@@ -13,7 +13,7 @@ import time
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
@@ -256,6 +256,15 @@ def create_app(state_dir=None, *, max_cases=1000, max_attempts=16):
     def evidence(op: str, request: Request, challenge: str | None = Query(None, pattern="^[0-9a-f]{32,128}$")):
         org = lab.authorize(op, request)
         return lab.evidence(org, op, challenge or secrets.token_hex(24))
+
+    @app.api_route("/incydenty", methods=["GET", "HEAD"])
+    @app.api_route("/incydenty/", methods=["GET", "HEAD"])
+    @app.api_route("/zasoby", methods=["GET", "HEAD"])
+    @app.api_route("/zasoby/", methods=["GET", "HEAD"])
+    async def short_page(request: Request):
+        page = request.scope["route"].path.rstrip("/") + ".html"
+        query = request.scope["query_string"].decode("latin-1")
+        return RedirectResponse(page + ("?" + query if query else ""), status_code=308)
 
     add_effect_routes(app, lab, read_object)
     app.mount("/", StaticFiles(directory=STATIC, html=True), name="portal")

@@ -6,7 +6,7 @@ W tym projekcie **Meta-SBOM** oznacza opis procesu zapisany w formacie Meta-BOM.
 
 ## Wydanie dostawcy, faktura i płatność
 
-Na stronie głównej wybierz **Laboratorium incydentów** lub przejdź pod `/incydenty.html`. Właściciel zatwierdza płatność 185,00 PLN dla Dostawcy Alfa. Jego podpisana polityka wskazuje dostawcę, treść wydania, kanał dostawy, adresata faktury i identyfikator dokumentu. Dostawca osobno podpisuje wydanie i fakturę. Przed księgowaniem system sprawdza podpisy i relacje pomiędzy dokumentami, a M7 ocenia warunki samej płatności.
+Na stronie głównej wybierz **Laboratorium incydentów** lub otwórz `/incydenty`. Skrót `/zasoby` prowadzi do prób pliku i wysyłki. Oba adresy zachowują wybraną kartę i zakładkę, np. `/incydenty?case=ch-klienci-it#case-graph`. Właściciel zatwierdza płatność 185,00 PLN dla Dostawcy Alfa. Jego podpisana polityka wskazuje dostawcę, treść wydania, kanał dostawy, adresata faktury i identyfikator dokumentu. Dostawca osobno podpisuje wydanie i fakturę. Przed księgowaniem system sprawdza podpisy i relacje pomiędzy dokumentami, a M7 ocenia warunki samej płatności.
 
 1. Wybierz kartę, np. październikowy przypadek zmiany rachunku kontrahenta w Singapurze. Przeczytaj ustalenie źródłowe i sprawdź, którą relację odwzorowuje laboratorium.
 2. Uruchom próbę zgodną oraz wariant powiązany z kartą. Zwykła próba tworzy sprawę w odrębnej organizacji testowej. Wariant ponownej płatności tworzy dwie sprawy dla tej samej organizacji i faktury. Porównaj identyfikatory, decyzje, zakwestionowane pola, wpisy w księdze i ocenę cyklometru.

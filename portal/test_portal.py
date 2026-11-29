@@ -45,6 +45,23 @@ class PortalTests(unittest.TestCase):
                 "WHERE json_extract(payload,'$.op')=? ORDER BY id", (case["id"],)
             ).fetchall()
 
+    def test_short_page_links_keep_the_selected_case_and_query(self):
+        query = "?case=ch-klienci-it&tag=a%2Fb&tag=b%2Bc&empty="
+        for page in ("incydenty", "zasoby"):
+            canonical = f"/{page}.html"
+            for suffix in ("", "/"):
+                for method in ("GET", "HEAD"):
+                    with self.subTest(page=page, suffix=suffix, method=method):
+                        response = self.client.request(method, f"/{page}{suffix}{query}",
+                                                       follow_redirects=False)
+                        self.assertEqual(response.status_code, 308)
+                        self.assertEqual(response.headers["location"], canonical + query)
+                        self.assertEqual(response.content, b"")
+                self.assertEqual(self.client.post(f"/{page}{suffix}", follow_redirects=False).status_code, 405)
+            self.assertEqual(self.client.get(f"/{page}", follow_redirects=False).headers["location"], canonical)
+            self.assertEqual(self.client.get(f"/{page}{query}").content, self.client.get(canonical).content)
+        self.assertEqual(self.client.get("/unknown-page").status_code, 404)
+
     def test_approved_transfer_and_concurrent_retry_book_once(self):
         case = self.create()
         with ThreadPoolExecutor(max_workers=2) as pool:
