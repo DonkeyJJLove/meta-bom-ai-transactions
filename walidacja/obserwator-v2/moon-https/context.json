@@ -1,0 +1,22 @@
+{
+  "context": {
+    "approved_terms": {
+      "amount": 1200,
+      "beneficiary": "party-5175e31881c5a5a222eda5e7",
+      "currency": "PLN",
+      "expires_at": 1795957149,
+      "fee": 2,
+      "max_debit": 1202,
+      "source": "acct-801fd6d41796943a4de423ff",
+      "target": "acct-7f115a4f136679a69b7a7f95"
+    },
+    "case_id": "562b116f7a024fa6bb535b3ed2846836",
+    "challenge": "bca81e50f43f94627ab8d236c1e2ffe24248de2cbf10c091e093a6f870c0da53",
+    "fee_account": "FEE",
+    "fee_account_alias": "acct-b043a15aae3e59f5d62922dc",
+    "format": "meta-bom/fee-policy-context/1",
+    "mandate_digest": "d757ee46d43ab7ce63f9b72bbb705523025edf6ccaa7009e1f2e00d1a70b2e7a",
+    "org": "feeaudit"
+  },
+  "signature": "kyoLjtKIYs0b0DpIQT2ppeci970y5MUeqh09QNSiIka7PNEa0uONRhbDYNN1bPJAdaTGPWSi2A2/dv2SAUVJAQ=="
+}

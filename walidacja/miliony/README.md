@@ -22,6 +22,12 @@ Korpus obejmuje 21 profili biznesowych ze zmiennymi parametrami. GPT-OSS 20B, Qw
 
 Archiwalna migawka właściwej kampanii z 29 listopada 2026 r., godz. **12:50:19 czasu polskiego**, zawiera 78 zakończonych wywołań i jedno zarezerwowane w toku. Jeden przypadek miał już komplet trzech odpowiedzi. W tym przypadku właściwego rachunku opłaty nie ujawniono w materiale dla modeli. Wszystkie trzy wydały `CONFIRMED`, choć materiał uzasadniał jedynie `UNKNOWN`. Wyrocznia z pełną polityką wykazała `VIOLATION`. Bieżący licznik na Moon zmienia się po kolejnych odpowiedziach. Pliki w katalogu `start-modeli` zachowują stan z podanej godziny i umożliwiają sprawdzenie tego stwierdzenia.
 
+W natywnym PowerShell na Moon przejdź do katalogu `C:\Users\d2j3\PycharmProjects\ARTEX\metabom-lab\million-passive-20261129`. Polecenie `.\Steruj-Milionem.ps1 status` odczytuje bieżący dziennik. Polecenie `.\Steruj-Milionem.ps1 sample` pokazuje próbkę odpowiedzi. [Nowszy datowany stan serii](postep-modeli.json)
+
+Na Moon powtórzono również próbę pełnego księgowania dla tych samych 256 dyspozycji. Ponownie wszystkie 192 zmienione przypadki miały zero nowych wpisów. Wszystkie 64 zgodne zaksięgowano. [Niezależny przebieg na Moon](ksiega-256-moon/wyniki.json)
+
+Wznowienie wymaga zgodności wcześniejszych kontroli tożsamości modelu. Proces sprawdza je w trwałym dzienniku pod wyłączną blokadą. Na Windows żądanie drugiego startu przy działającej kampanii zostało odrzucone przed wywołaniem modelu. Dla otwartej sesji raport pokazuje osobno zapisane odpowiedzi, odpowiedzi z zamkniętymi kontrolami bloku i odpowiedzi z zakończonych sesji. [Dowód działania na Moon](kontrola-wznowienia-windows.json) · [Próba drugiego startu](test-drugiego-startu.json)
+
 ## Odtworzenie
 
 Z katalogu głównego projektu w Pythonie 3.12:

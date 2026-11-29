@@ -23,7 +23,7 @@ from urllib.request import urlopen
 
 from .netio import send
 from .recount_b import recount
-from .witness import cyclometer, verify_and_pin
+from .archive_v1.witness import cyclometer, verify_and_pin
 
 HERE = Path(__file__).resolve().parent
 PROTOCOL = HERE / 'badanie/protokol-b.json'
@@ -125,7 +125,7 @@ def supervisor(mode,out):
     with marker.open('x') as f:
         json.dump({'mode':mode,'seed':seed,'protocol_sha256':hashlib.sha256(PROTOCOL.read_bytes()).hexdigest(),
                    'started_unix':time.time(), 'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in (HERE/name for name in ('engine.py','api.py','auth.py','observer.py','witness.py','netio.py','client.py',
+                    for p in (HERE/name for name in ('engine.py','api.py','auth.py','observer.py','archive_v1/witness.py','netio.py','client.py',
                                                      'recount_b.py','testnet.py'))}},f)
     with tempfile.TemporaryDirectory(prefix='metabom-series-b-') as temp:
         lab=ProcessLab(temp)

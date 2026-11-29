@@ -7,7 +7,10 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from transakcje import calibration, extended_calibration as lab, local_model_eval as local
 

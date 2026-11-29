@@ -12,6 +12,7 @@ import time
 from urllib.request import urlopen
 from urllib.error import HTTPError, URLError
 
+from .archive_v1 import witness as historical
 from .calibration import activate, initialize, put, read, ro
 from .calibration_client import fetch, submit
 
@@ -47,7 +48,9 @@ def run(root, public, seed, mode):
                                                          if first['receipt'] is None and d['receipt'] is not None]})
         put(root/'observations.json',final)
         for method in ('baseline','cyclometer'):
-            subprocess.run([sys.executable,'-m','transakcje.calibration_client',root/'profiles'/method/'access.json','evaluate'],check=True)
+            profile = read(root/'profiles'/method/'access.json')
+            rule = getattr(historical,method)
+            submit(profile,[rule(doc) for doc in fetch(profile)])
         if mode=='development': return
         public.mkdir(parents=True,exist_ok=True,mode=0o700)
         mailbox=public/'mailbox'

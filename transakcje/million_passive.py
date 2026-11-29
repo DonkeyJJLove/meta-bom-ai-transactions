@@ -11,6 +11,7 @@ import sqlite3
 import tempfile
 import time
 
+from . import million_pin_guard as pin_guard
 from . import calibration as c, extended_calibration as ext, large_model_eval as large
 from . import local_budget_control as budget, local_completion_backend as gguf, local_model_eval as local
 
@@ -25,6 +26,7 @@ EXPECTED = tuple(ext.SCENARIOS)
 OPTIONS = dict(large.OPTIONS,num_predict=512)
 NETWORK_ERRORS = (OSError,ValueError,KeyError,TypeError,http.client.HTTPException)
 FLOOR = 12
+FROZEN_RUNNER_SHA = "a232b6a4bda77cebe28ddc82f6578017b3d7b052f58a192518b63d53fc3012ad"
 
 SCHEMA = """
 CREATE TABLE plan (id INTEGER PRIMARY KEY CHECK(id=1), json TEXT NOT NULL, hash TEXT NOT NULL);
@@ -76,7 +78,7 @@ class Providers:
 def plan(cases, block_size, seed, source):
     if not 1 <= cases <= 1000000 or not 1 <= block_size <= 840 or not 1 <= len(seed) <= 96:
         raise ValueError("cases, block size or seed outside allowed bounds")
-    modules = [c,ext,ext.witness,large,local,gguf,budget]
+    modules = [c,ext,ext.witness,large,local,gguf,budget,pin_guard]
     from . import calibration_client
     modules.append(calibration_client)
     stamp = {m.__name__:large.version_hash(m) for m in modules}
@@ -166,7 +168,25 @@ def status(db):
             "target_pairs":conf["planned_pairs"],"state":state,"updated":changed,"block":b,
             "finalized":finalized,"remaining":conf["planned_pairs"]-finalized,"models":counts,
             "cases_with_three_finalized":triples[0],"cases_with_three_valid":triples[1],
-            "cases_with_three_confirmed_responses":triples[2]}
+            "cases_with_three_confirmed_responses":triples[2], "identity":pin_guard.assess(db, MODELS)}
+
+
+def validate_resume(db, out, requested):
+    stored_text, fingerprint = db.execute("SELECT json,hash FROM plan").fetchone()
+    stored = json.loads(stored_text)
+    if (c.digest(stored) != fingerprint or
+            json.loads((out/"plan.json").read_text(encoding="utf8")) != stored):
+        raise ValueError("plan file differs from journal")
+    if stored != requested:
+        # The historical collector is preserved as evidence. Only its operational
+        # wrapper changed. All prompts, model settings and other sources must match.
+        stamps = dict(requested["source_sha256"])
+        stamps.pop(pin_guard.__name__, None)
+        stamps["runner"] = FROZEN_RUNNER_SHA
+        if (requested["source_sha256"]["runner"] != pin_guard.APPROVED_LEGACY_SUCCESSOR or
+                stored != dict(requested, source_sha256=stamps)):
+            raise ValueError("resume source, options or plan differ")
+    pin_guard.require_resume(db, MODELS)
 
 
 def readonly(out):
@@ -257,10 +277,13 @@ def run(out,conf,providers,*,resume=False,min_free_gib=FLOOR):
             db.commit()
             (out/"blocks").mkdir()
             local.write_summary(out/"plan.json",conf)
-        elif db.execute("SELECT hash FROM plan").fetchone()[0] != c.digest(conf):
-            raise ValueError("resume source, options or plan differ")
-        elif json.loads((out/"plan.json").read_text(encoding="utf8")) != conf:
-            raise ValueError("plan file differs from journal")
+        else:
+            # The exclusive process lock covers both the check and the continuation.
+            # No new pin, STOP removal or interrupted-row write precedes this audit.
+            validate_resume(db, out, conf)
+            with db:
+                db.execute("CREATE TABLE IF NOT EXISTS guarded_resumes(utc TEXT,runner TEXT,guard TEXT)")
+                db.execute("INSERT INTO guarded_resumes VALUES(?,?,?)",(large.utc(),conf["source_sha256"]["runner"],large.version_hash(pin_guard)))
         # A grant to send is durable before the network call. Recovery never sends an uncertain pair a second time.
         for idx,m in db.execute("SELECT idx,model FROM attempts WHERE ended IS NULL").fetchall():
             finish(db,idx,m,"interrupted","interrupted_inflight",None,{},None,None)
@@ -272,6 +295,7 @@ def run(out,conf,providers,*,resume=False,min_free_gib=FLOOR):
         b = state["block"]
         n_total, size = conf["cases"],conf["block_size"]
         reason = "running"
+        active_model = None
         try:
             set_status(db,"checking_pins",b)
             for m in range(3):
@@ -294,6 +318,7 @@ def run(out,conf,providers,*,resume=False,min_free_gib=FLOOR):
                     if len(known) == n:
                         continue
                     check(db,providers,m,b,"before_block",full=(m==2 and b>0 and b%100==0))
+                    active_model = m
                     failures = 0
                     for i,row in enumerate(rows):
                         if row["idx"] in known:
@@ -307,6 +332,7 @@ def run(out,conf,providers,*,resume=False,min_free_gib=FLOOR):
                             reason = "transport_errors"
                             break
                     check(db,providers,m,b,"after_block")
+                    active_model = None
                     if reason != "running":
                         break
                 if reason != "running":
@@ -318,12 +344,13 @@ def run(out,conf,providers,*,resume=False,min_free_gib=FLOOR):
             raise
         except KeyboardInterrupt:
             reason = "interrupted"
-        if reason in ("complete","stopped"):
-            try:
-                check(db,providers,2,b,"session_final_full",True)
-            except ValueError:
-                set_status(db,"verification_failed",b)
-                raise
+        try:
+            if active_model is not None:
+                check(db,providers,active_model,b,"after_block")
+            check(db,providers,2,b,"session_final_full",True)
+        except ValueError:
+            set_status(db,"verification_failed",b)
+            raise
         set_status(db,reason,b)
         return status(db)
 

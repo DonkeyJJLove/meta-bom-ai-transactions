@@ -1,0 +1,17 @@
+{
+  "case_id": "562b116f7a024fa6bb535b3ed2846836",
+  "fee_authority_pin_sha256": "4ab3faf8e7ec30a8c89a00ea9b819b121aa99224e1dfab83067601a24f5d93d4",
+  "fee_minor": 2,
+  "ledger_entries": 2,
+  "nominal_amount_minor": 1200,
+  "observer_pin_sha256": "144f50e56c83ed668c0f266f57b280d5340fdfe360e0d3377ed4d290d5e7621f",
+  "org": "feeaudit",
+  "resource": "Moon WSL laboratory",
+  "signed_context_obtained_before_posting": true,
+  "unchanged_legs": true,
+  "verification": "case, random challenges, independently pinned observer and fee authority, 2 signatures on fresh observations",
+  "with_policy": "CONFIRMED",
+  "with_reason": "posted_effect_matches",
+  "without_policy": "UNKNOWN",
+  "without_reason": "independent_fee_policy_missing"
+}

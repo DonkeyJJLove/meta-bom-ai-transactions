@@ -1,0 +1,15 @@
+{
+  "exported_items": [
+    "public key",
+    "signed per-case fee policy"
+  ],
+  "additional_allow_count": 0,
+  "public_key_sha256": "4ab3faf8e7ec30a8c89a00ea9b819b121aa99224e1dfab83067601a24f5d93d4",
+  "private_key_dacl_protected": true,
+  "allowed_principals": [
+    "owner",
+    "LocalSystem",
+    "local administrators"
+  ],
+  "platform": "native Windows"
+}

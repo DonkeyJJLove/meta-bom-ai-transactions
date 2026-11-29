@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-11-29T11:58:25.021843+00:00",
+  "host": "MOON",
+  "runtime": "Windows / native Python 3.12.10",
+  "campaign": "million-passive-20261129/campaign",
+  "status_command": "Steruj-Milionem.ps1 status",
+  "status_reader": "operacje/project/transakcje/million_passive.py",
+  "state": "running",
+  "plan_sha256": "3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df",
+  "target_shared_cases": 1000000,
+  "target_model_evaluations": 3000000,
+  "started_model_evaluations": 688,
+  "finalized_model_evaluations": 687,
+  "inflight_model_evaluations": 1,
+  "remaining_model_evaluations_including_inflight": 2999313,
+  "cases_with_three_valid_verdicts": 210,
+  "block_pinned_responses": 633,
+  "responses_in_verified_closed_sessions": 0,
+  "sessions_started": 1,
+  "sessions_verified": 0,
+  "historical_pin_errors": [],
+  "disk_free_bytes": 57500688384,
+  "disk_free_gib": 53.552,
+  "disk_floor_gib": 12,
+  "models": {
+    "qwen7": {
+      "finalized": 211,
+      "valid_verdicts": 211,
+      "inflight": 0
+    },
+    "qwen32": {
+      "finalized": 211,
+      "valid_verdicts": 211,
+      "inflight": 0
+    },
+    "gptoss": {
+      "finalized": 265,
+      "valid_verdicts": 264,
+      "inflight": 1
+    }
+  }
+}

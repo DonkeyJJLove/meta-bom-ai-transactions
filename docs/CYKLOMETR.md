@@ -18,7 +18,11 @@ Meta-BOM łączy w obrębie jednej sprawy propozycję, podpisane poświadczenie 
 
 Odczyt jest niezależny od odpowiedzi wykonawcy: osobny proces otwiera SQLite w trybie tylko do odczytu i z zatwierdzonych wierszy oblicza ruchy dla danego ID. Nadal są to te same dane pod wspólną administracją. Podpis wiąże migawkę z kluczem obserwatora. Potwierdzenie rozliczenia przez zewnętrzny bank wymagałoby jego własnego źródła dowodu. [Kod odczytu stanu księgi](../transakcje/observer.py)
 
-## Trzy odczyty, które można przeliczyć
+## Skąd wiadomo, komu należała się opłata
+
+Dane księgi mówią, które konto otrzymało środki. Uprawniony odbiorca prowizji wynika z reguły operatora ustalonej dla konkretnego mandatu. Bieżący świadek weryfikuje podpis obserwatora oraz osobno podpis tej reguły. Jeśli niezależnie przypisane konto różni się od konta w pozycjach księgowych, wynikiem jest `VIOLATION`. Jeśli konto odbiorcy opłaty występuje jedynie w pokwitowaniu, zgodne ze sobą wpisy nie wystarczają do potwierdzenia całej operacji i świadek może zwrócić `UNKNOWN`. Dla podmienionej kwoty lub odbiorcy podstawowego przelewu wystarczy jedna dostępna obserwacja dowodząca sprzeczności. [Reguły oceny i wyniki poprawki](../walidacja/naprawa-cyklometru/README.md)
+
+## Trzy archiwalne odczyty
 
 Każda z poniższych spraw zaczynała od 1 000,00 PLN na A oraz zera na B, C i FEE. Tabela podaje ruchy w PLN potwierdzone w księdze. [Dane jednostkowe agenta i księgi](../transakcje/badanie/a-nota.jsonl) · [Oceny pasywnego agenta AI](../transakcje/badanie/a-nota-oceny.json)
 

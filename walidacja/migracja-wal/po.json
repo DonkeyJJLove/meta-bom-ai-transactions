@@ -1,0 +1,14 @@
+{
+  "databases": 160,
+  "constructors": 320,
+  "workers": 2,
+  "success": 320,
+  "failed": 0,
+  "errors": {},
+  "sample": [],
+  "seconds": 1.059,
+  "sqlite": "3.53.1",
+  "python": "3.12.14",
+  "integrity_and_epoch_and_trigger_and_wal": 160,
+  "engine_sha256": "4f805881c51b65e617ad534c39f87534829aa4739dcfa8451e2480f67bfb7ee9"
+}

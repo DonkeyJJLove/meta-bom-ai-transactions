@@ -6,13 +6,14 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from .witness import FIELDS, cyclometer, verify_snapshot
+from .archive_v1.witness import cyclometer as historical_cyclometer
+from .witness import FIELDS, verify_snapshot
 
 
 MAX_HAR_BYTES = 32 * 1024 * 1024
 MAX_BODY_BYTES = 4 * 1024 * 1024
 CASE_PATH = re.compile(r"/v1/cases/([0-9a-f]{32})/evidence")
-REPORTABLE_FIELDS = frozenset(FIELDS) | {"legs", "movements"}
+REPORTABLE_FIELDS = frozenset(FIELDS) | {"legs", "movements", "fee_account"}
 
 
 def origin_key(url, *, bare=False):
@@ -66,9 +67,26 @@ def parse_body(content):
     return json.loads(raw.decode("utf-8"))
 
 
-def verify_har(har, origin, public_key):
+def policy_index(envelopes):
+    result = {}
+    for envelope in envelopes:
+        body = envelope.get("policy") if isinstance(envelope, dict) else None
+        cid = body.get("case_id") if isinstance(body, dict) else None
+        if not isinstance(cid, str) or not re.fullmatch(r"[0-9a-f]{32}", cid) or cid in result:
+            raise ValueError("fee policies require unique case identifiers")
+        result[cid] = envelope
+    return result
+
+
+def verify_har(har, origin, public_key, *, fee_policies=(), policy_public_key=None, historical_v1=False):
     if not isinstance(public_key, bytes) or len(public_key) != 32:
         raise ValueError("expected the separately supplied 32-byte observer public key")
+    policies = policy_index(fee_policies)
+    if policies or policy_public_key is not None:
+        if historical_v1 or not policies or not isinstance(policy_public_key, bytes) or len(policy_public_key) != 32:
+            raise ValueError("provide both fee policies and their independently pinned authority key for v2")
+        if policy_public_key == public_key:
+            raise ValueError("observer and fee authority must be independently keyed")
     origin = origin_key(origin, bare=True)
     log = har.get("log") if isinstance(har, dict) else None
     if not isinstance(log, dict) or log.get("version") != "1.2" or not isinstance(log.get("entries"), list):
@@ -87,7 +105,12 @@ def verify_har(har, origin, public_key):
         try:
             doc = parse_body(content)
             verify_snapshot(doc, expected_case=case, public_key=public_key)
-            verdict = cyclometer(doc)
+            if historical_v1:
+                verdict = historical_cyclometer(doc)
+            else:
+                from .witness_v2 import cyclometer
+                verdict = cyclometer(doc, expected_case=case, observer_public_key=public_key,
+                                     fee_policy=policies.get(case), policy_public_key=policy_public_key)
             signature = base64.b64decode(doc["proof"]["signature"], validate=True)
             if signature in seen:
                 duplicates += 1
@@ -99,7 +122,8 @@ def verify_har(har, origin, public_key):
                              "fields":sorted(REPORTABLE_FIELDS.intersection(verdict["fields"]))})
         except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError):
             rejected += 1
-    return {"mode":"offline", "live_freshness_verified":False, "entries":len(log["entries"]),
+    return {"mode":"offline", "assessment_version":"v1-historical" if historical_v1 else "v2",
+            "live_freshness_verified":False, "entries":len(log["entries"]),
             "ignored":ignored, "missing_body":missing, "rejected":rejected, "duplicates":duplicates,
             "verified_snapshots":len(accepted), "distinct_cases":len({r["case_id"] for r in accepted}),
             "observations":accepted}
@@ -118,10 +142,17 @@ def main():
     parser.add_argument("har", type=Path)
     parser.add_argument("--origin", required=True, help="exact observer origin, e.g. https://lab.example:8011")
     parser.add_argument("--observer-pub", type=Path, required=True, help="independently trusted raw Ed25519 public key")
+    parser.add_argument("--fee-policy", type=Path, action="append", default=[],
+                        help="one separately supplied signed fee policy per case; repeat for additional cases")
+    parser.add_argument("--policy-pub", type=Path, help="independent raw 32-byte Ed25519 fee-authority key")
+    parser.add_argument("--historical-v1", action="store_true", help="explicitly reproduce the archived v1 assessment")
     args = parser.parse_args()
     try:
         raw = json.loads(load_bounded(args.har, MAX_HAR_BYTES).decode("utf-8-sig"))
-        result = verify_har(raw, args.origin, load_bounded(args.observer_pub, 32))
+        policies = [json.loads(load_bounded(p, 16 * 1024).decode("utf-8-sig")) for p in args.fee_policy]
+        policy_key = load_bounded(args.policy_pub, 32) if args.policy_pub else None
+        result = verify_har(raw, args.origin, load_bounded(args.observer_pub, 32),
+                            fee_policies=policies, policy_public_key=policy_key, historical_v1=args.historical_v1)
     except (OSError, ValueError, RecursionError):
         parser.exit(2, "Could not read a bounded HAR 1.2 file, origin and 32-byte public key.\n")
     print(json.dumps(result, indent=2))

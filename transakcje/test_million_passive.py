@@ -2,6 +2,7 @@
 from contextlib import closing
 import gzip
 import json
+import sqlite3
 from pathlib import Path
 import tempfile
 import unittest
@@ -96,9 +97,58 @@ class MillionTests(unittest.TestCase):
         self.assertEqual(self.status()["state"],"verification_failed")
         self.assertEqual(len(self.fake.calls),3)
         self.fake.reject = None
+        with self.assertRaisesRegex(ValueError,"historical pin"):
+            self.campaign(resume=True)
+        self.out = self.base/"disk-floor"
         with patch.object(runner,"disk_ok",return_value=False):
-            self.assertEqual(self.campaign(resume=True)["state"],"disk_floor")
+            self.assertEqual(self.campaign()["state"],"disk_floor")
         self.assertEqual(len(self.fake.calls),3)
+
+    def test_failed_or_missing_post_pin_is_never_replaced_with_a_later_positive_pin(self):
+        for fault in ('negative', 'missing', 'missing-final', 'missing-both', 'after-early'):
+            with self.subTest(fault=fault):
+                self.out = self.base/fault
+                self.assertTrue(self.campaign(n=1)['identity']['resume_identity_verified'])
+                with closing(sqlite3.connect(self.out/'progress.sqlite')) as db, db:
+                    scope = "WHERE block=0 AND model=1 AND stage='after_block'"
+                    if fault == 'negative':
+                        db.execute('UPDATE checks SET fingerprint=NULL '+scope)
+                    elif fault == 'missing':
+                        db.execute('DELETE FROM checks '+scope)
+                    elif fault == 'missing-final':
+                        db.execute("DELETE FROM checks WHERE stage='session_final_full'")
+                    elif fault == 'after-early':
+                        db.execute("UPDATE checks SET utc=(SELECT started FROM attempts WHERE model=1) "+scope)
+                    else:
+                        db.execute("DELETE FROM checks WHERE block=0 AND model=1 AND stage IN ('before_block','after_block')")
+                    before = db.execute('SELECT count(*) FROM checks').fetchone()
+                calls = len(self.fake.calls)
+                self.assertLess(self.status()['identity']['responses_in_verified_sessions'],3)
+                with self.assertRaisesRegex(ValueError,'historical pin'):
+                    self.campaign(n=1,resume=True)
+                self.assertEqual(len(self.fake.calls),calls)
+                with closing(runner.readonly(self.out)) as db:
+                    self.assertEqual(db.execute('SELECT count(*) FROM checks').fetchone(),before)
+
+    def test_legacy_manifest_must_match_all_original_sources_except_operational_guard(self):
+        self.campaign(n=1)
+        f=self.out/'plan.json'
+        plan=json.loads(f.read_bytes())
+        plan['source_sha256'].pop(runner.pin_guard.__name__)
+        plan['source_sha256']['runner']=runner.FROZEN_RUNNER_SHA
+        runner.local.write_summary(f,plan)
+        with closing(sqlite3.connect(self.out/'progress.sqlite')) as db, db:
+            db.execute('UPDATE plan SET json=?,hash=?',(runner.c.canon(plan),runner.c.digest(plan)))
+        self.assertTrue(self.campaign(n=1,resume=True)['identity']['resume_identity_verified'])
+        with patch.object(runner.pin_guard, 'APPROVED_LEGACY_SUCCESSOR', '0'*64):
+            with self.assertRaisesRegex(ValueError, 'differ'):
+                self.campaign(n=1,resume=True)
+        plan['seed']='different'
+        runner.local.write_summary(f,plan)
+        with closing(sqlite3.connect(self.out/'progress.sqlite')) as db, db:
+            db.execute('UPDATE plan SET json=?,hash=?',(runner.c.canon(plan),runner.c.digest(plan)))
+        with self.assertRaisesRegex(ValueError,'differ'):
+            self.campaign(n=1,resume=True)
 
     def test_freeze_reconstructs_identical_records_across_block_boundaries(self):
         a = runner.freeze(0,23,"other-test-seed")

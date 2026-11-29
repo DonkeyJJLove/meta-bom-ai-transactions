@@ -6,7 +6,7 @@ Polecenia wykonuje się z katalogu głównego repozytorium. Przeliczenie archiwu
 
 ```powershell
 $badanie = "walidacja/duze-modele"
-python -m transakcje.large_model_report $badanie "$badanie/qwen7b" "$badanie/qwen32b" "$badanie/gptoss64" --configuration GPT-OSS-512 "$badanie/korpus-105" "$badanie/gptoss512" --configuration Qwen-7B-512 "$badanie/korpus-105" "$badanie/qwen7b512" --configuration Qwen-32B-512 "$badanie/korpus-105" "$badanie/qwen32b512" --repeat-prefix "$badanie/qwen32b" "$badanie/qwen32b-partial" --order-probe "$badanie/qwen7b" "$badanie/order-qwen7b" --order-probe "$badanie/qwen32b" "$badanie/order-qwen32b" --order-probe "$badanie/gptoss64" "$badanie/order-gptoss" --out wynik-lokalny.json.gz --csv wynik-lokalny.csv.gz
+python -m transakcje.large_model_report $badanie "$badanie/qwen7b" "$badanie/qwen32b" "$badanie/gptoss64" --configuration Qwen-7B-512 "$badanie/korpus-105" "$badanie/qwen7b512" --configuration Qwen-32B-512 "$badanie/korpus-105" "$badanie/qwen32b512" --configuration GPT-OSS-512 "$badanie/korpus-105" "$badanie/gptoss512" --repeat-prefix "$badanie/qwen32b" "$badanie/qwen32b-partial" --order-probe "$badanie/qwen7b" "$badanie/order-qwen7b" --order-probe "$badanie/qwen32b" "$badanie/order-qwen32b" --order-probe "$badanie/gptoss64" "$badanie/order-gptoss" --out wynik-lokalny.json.gz --csv wynik-lokalny.csv.gz
 ```
 
 Program buduje lokalne księgi kalibracyjne, odtwarza wyrocznie i sprawdza, czy identyfikator sprawy, skrót promptu i odpowiedzi bazowe z każdego pliku pasują do zamrożonej obserwacji. Weryfikuje tożsamość podaną w dziennikach przebiegu oraz ponownie interpretuje zapisane końcowe odpowiedzi. Nowa próba pomiaru tożsamości modelu wymaga dostępu do odpowiedniego lokalnego serwera.

@@ -1,20 +1,26 @@
-# Pasywna weryfikacja przechwyconych odpowiedzi HAR 1.2
+# Pasywna weryfikacja odpowiedzi HAR 1.2
 
-Moduł czyta lokalny plik HAR 1.2 z już zebranego eksperymentu. Wybiera odpowiedzi HTTP 200 na GET konkretnego obserwatora i ścieżki `/v1/cases/{id}/evidence`. Weryfikuje podpis Ed25519 kluczem przekazanym przez operatora odrębnym kanałem. Sprawdza, czy podpisana sprawa odpowiada ścieżce i czy zapisany ślad jest spójny. Wynikiem są pseudonimowe identyfikatory spraw, werdykty, nazwy rozbieżnych pól oraz liczniki braków, odrzuceń i duplikatów. Oryginalny HAR może zawierać dane poufne. Narzędzie działa na miejscu, bez połączeń ani odtwarzania żądań.
+`python -m transakcje.har_read` czyta gotowy plik HAR offline. Wybiera odpowiedzi HTTP 200 na GET z oczekiwanego źródła i ścieżki `/v1/cases/{id}/evidence`. Weryfikuje podpis całej migawki zaufanym kluczem obserwatora, jej łańcuch zdarzeń i zgodność identyfikatora sprawy. Wynik zawiera wersję oceny, pseudonimowe identyfikatory spraw, werdykty, nazwy rozbieżnych pól i liczniki. Nagłówki, ciasteczka, parametry zapytania i surowe treści pozostają poza wyjściem. Program nie otwiera połączeń sieciowych.
 
-Na stanowisku z Pythonem 3.12 i zależnościami repozytorium wykonaj z jego katalogu głównego poniższe polecenia. `observer.pub` to surowy, 32-bajtowy klucz publiczny usługi obserwacyjnej. Do kontroli konkretnego archiwalnego materiału użyj klucza obowiązującego podczas jego rejestracji.
+Domyślny cyklometr v2 przy zgodnym przelewie z dodatnią opłatą wymaga **niezależnego potwierdzenia uprawnionego rachunku opłat**. Spójny nagłówek, nogi i ruchy wskazujące jeden rachunek mogą dziedziczyć ten sam błąd. Bez wiarygodnego wzorca taki przypadek daje `UNKNOWN`. Inne dodatnie dowody niezgodności, np. odmienny przelew główny, mogą uzasadniać `VIOLATION` już na podstawie dostępnych danych. Prawidłowa odmowa z niezależnie zaobserwowanym brakiem wpisu pozwala na `BLOCKED`.
 
-```sh
-python -m transakcje.har_read zapis.har --origin https://lab.example:8011 --observer-pub observer.pub
-python -m unittest transakcje.test_har_read -v
-```
+Z katalogu głównego repozytorium można uruchomić oba warianty oceny tych samych odpowiedzi.
 
-Limit pliku wynosi 32 MiB, pojedynczej odpowiedzi 4 MiB. Obsługiwany jest JSON zapisany w polu `response.content.text` jako tekst lub jako base64. Kod zakończenia 0 oznacza co najmniej jedną zweryfikowaną migawkę i kompletność wybranych odpowiedzi. Kod 1 oznacza brak weryfikowalnej migawki, pominiętą treść odpowiedzi lub błąd w wybranym materiale. Kod 2 oznacza błąd wejścia. `UNKNOWN` jest ważnym werdyktem dla podpisanej migawki z niewystarczającym dowodem. Nagłówki, ciasteczka, parametry zapytania i treści odpowiedzi pozostają poza wynikiem. Kopie tej samej podpisanej migawki liczone są osobno jako duplikaty.
+~~~sh
+python -m transakcje.har_read zapis.har --origin https://lab.example:8011 --observer-pub obserwator.pub
+python -m transakcje.har_read zapis.har --origin https://lab.example:8011 --observer-pub obserwator.pub --fee-policy polityka.json --policy-pub polityka.pub
+~~~
 
-Podpis poświadcza archiwalną odpowiedź i integralność jej treści. Czas i pochodzenie samego pliku HAR zależą od sposobu rejestracji. Badanie bieżącej świeżości wymaga osobnego zapytania do działającego obserwatora. Test importera używa podpisanej odpowiedzi z serii B-wydanie osadzonej w skonstruowanym pliku HAR, również w reprezentacji base64. Eksport z żywej instalacji ARTEX pozostaje osobną integracją. Dokumentacja ARTEX opisuje wymianę ruchu w formacie HAR 1.2. [Opis formatu w ARTEX](https://github.com/BaaRai/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docs/traffic-har.md)
+Operator pobiera klucze publiczne z odrębnych, zaufanych konfiguracji. Każdy jest surowym 32-bajtowym kluczem Ed25519. Klucz autorytetu polityki musi różnić się od klucza obserwatora. Plik `--fee-policy` to podpisane oświadczenie dla jednej sprawy, obejmujące także zatwierdzone warunki i skrót mandatu, jeżeli mandat go zawiera. Opcję można powtórzyć dla kolejnych spraw. Duplikat identyfikatora zatrzymuje import z błędem konfiguracji. Błędna sygnatura, cudzy klucz lub inny zakres mandatu uniemożliwiają oparcie potwierdzenia na takiej polityce. W świeżym teście HTTPS operator wybrał `FEE` przed wykonaniem. Obserwator potwierdził pseudonim tego jawnie wskazanego rachunku w kontekście sprawy. Odrębny autorytet sprawdził kontekst, skrót mandatu i losowe wyzwanie oraz podpisał politykę.
 
-W repozytorium dołączono [syntetyczny przykład HAR](przyklad-har/syntetyczny.har) i [publiczny klucz tej próbki](przyklad-har/observer.pub). To zarchiwizowana odpowiedź B w formacie HAR. Polecenie w głównym katalogu projektu:
+Limit pliku HAR wynosi 32 MiB, pojedynczej odpowiedzi 4 MiB, a przekazanej polityki 16 KiB. `response.content.text` może zawierać JSON jako tekst lub w base64. Kod zakończenia 0 oznacza co najmniej jedną uwierzytelnioną migawkę i brak błędów importu wybranych odpowiedzi. Taki rezultat może zawierać również `UNKNOWN` albo `VIOLATION`. Kod 1 oznacza brak zweryfikowanych migawek, brak treści albo odrzucony dowód, a 2 błąd wejścia lub konfiguracji. Duplikat tego samego podpisu liczy się tylko raz.
 
-```sh
-python -m transakcje.har_read transakcje/przyklad-har/syntetyczny.har --origin https://capture.invalid:8011 --observer-pub transakcje/przyklad-har/observer.pub
-```
+Flaga `--historical-v1` służy do odtworzenia starszego pomiaru. Wersja ta traktowała rachunek opłaty deklarowany w pokwitowaniu jako wzorzec. Raport oznacza ścieżkę `v1-historical`. Oddzielna polityka jest obsługiwana przez v2. Podpisana obserwacja świadczy o treści i źródle migawki. Czas archiwizacji, tożsamość programu, który wytworzył HAR, i jej aktualność przy późniejszym odczycie wymagają osobnych dowodów.
+
+~~~sh
+python -m unittest transakcje.test_har_read transakcje.test_har_policy -v
+python -m transakcje.passive_har_smoke verify walidacja/duze-modele/pasywny-har
+python -m transakcje.passive_har_smoke verify walidacja/duze-modele/pasywny-har/v2-https
+~~~
+
+[Obie sesje HTTPS, klucze i przypadek zmienionego rachunku](../walidacja/duze-modele/pasywny-har/README.md) · [Projekt i wyniki naprawy cyklometru](../walidacja/naprawa-cyklometru/README.md)

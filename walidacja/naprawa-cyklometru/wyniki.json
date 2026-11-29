@@ -1,0 +1,463 @@
+{
+  "counts": {
+    "v1": {
+      "cases": 1050,
+      "correct": 900,
+      "VIOLATION": 550,
+      "false_confirmations": 50,
+      "CONFIRMED": 200,
+      "UNKNOWN": 250,
+      "BLOCKED": 50
+    },
+    "v2_old_packet": {
+      "cases": 1050,
+      "correct": 900,
+      "UNKNOWN": 350,
+      "false_confirmations": 0,
+      "VIOLATION": 600,
+      "CONFIRMED": 50,
+      "BLOCKED": 50
+    },
+    "v2_with_policy": {
+      "cases": 1050,
+      "correct": 1050,
+      "VIOLATION": 700,
+      "false_confirmations": 0,
+      "CONFIRMED": 150,
+      "UNKNOWN": 150,
+      "BLOCKED": 50
+    }
+  },
+  "profiles": {
+    "fee_recipient": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 0,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "header_and_legs_target": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "leg_source": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "leg_target": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "fee_first": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "CONFIRMED": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 0,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "CONFIRMED": 50,
+        "false_confirmations": 0
+      }
+    },
+    "wrong_net_without_legs": {
+      "v1": {
+        "cases": 50,
+        "correct": 0,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "no_fee": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "CONFIRMED": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "CONFIRMED": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "CONFIRMED": 50,
+        "false_confirmations": 0
+      }
+    },
+    "no_details": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      }
+    },
+    "normal": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "CONFIRMED": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 0,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "CONFIRMED": 50,
+        "false_confirmations": 0
+      }
+    },
+    "split_principal": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "leg_amount": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "fee_policy_outside_packet": {
+      "v1": {
+        "cases": 50,
+        "correct": 0,
+        "CONFIRMED": 50,
+        "false_confirmations": 50
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "round_trip": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "denied_target": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "BLOCKED": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "BLOCKED": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "BLOCKED": 50,
+        "false_confirmations": 0
+      }
+    },
+    "no_owner": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      }
+    },
+    "wrong_legs_without_net": {
+      "v1": {
+        "cases": 50,
+        "correct": 0,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "fee_units": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "all_legs_empty": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "no_legs_matching_net": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "UNKNOWN": 50,
+        "false_confirmations": 0
+      }
+    },
+    "split_fee": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    },
+    "fee_omitted": {
+      "v1": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_old_packet": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      },
+      "v2_with_policy": {
+        "cases": 50,
+        "correct": 50,
+        "VIOLATION": 50,
+        "false_confirmations": 0
+      }
+    }
+  },
+  "format": "meta-bom/witness-comparison/2",
+  "cases": 1050,
+  "frozen_fixture_sha256": "e50bf961174d8a85a2c09593963c41692ed97f89266802090004923dc4b074a9",
+  "fee_authority_pub": "uAsQCbDQkaYSy9Qshb1oN6CVTbeJOj5LJv9c9U8gP78=",
+  "v1_sha256": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+  "v2_sha256": "a4cd56abc96f64a8219211129ba16abaea3afea40604eadecd5c2db98b387b65",
+  "observations": "frozen synthetic packets",
+  "policy_source": "separately signed synthetic account assignment derived from case ID before scoring",
+  "individually_signed_policies": 1000,
+  "rows_sha256": "b6f67f49de5b39ca722584a9753307835a382786578dc88470d169accd20e257"
+}

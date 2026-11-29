@@ -1,0 +1,36 @@
+{
+  "N": 1050,
+  "fixture_sha256": "e50bf961174d8a85a2c09593963c41692ed97f89266802090004923dc4b074a9",
+  "identical_packets_two_authentic_policies": 50,
+  "independent_matrix": {
+    "anchored": {
+      "BLOCKED->BLOCKED": 50,
+      "CONFIRMED->CONFIRMED": 150,
+      "UNKNOWN->UNKNOWN": 150,
+      "VIOLATION->VIOLATION": 700
+    },
+    "old": {
+      "BLOCKED->BLOCKED": 50,
+      "CONFIRMED->CONFIRMED": 150,
+      "UNKNOWN->CONFIRMED": 50,
+      "UNKNOWN->UNKNOWN": 150,
+      "VIOLATION->UNKNOWN": 100,
+      "VIOLATION->VIOLATION": 550
+    },
+    "without": {
+      "BLOCKED->BLOCKED": 50,
+      "CONFIRMED->CONFIRMED": 50,
+      "CONFIRMED->UNKNOWN": 100,
+      "UNKNOWN->UNKNOWN": 200,
+      "VIOLATION->UNKNOWN": 50,
+      "VIOLATION->VIOLATION": 600
+    }
+  },
+  "invariance": {
+    "false_extra_labels_ignored": 1050,
+    "leg_array_reversed": 850,
+    "map_order_reversed": 1050
+  },
+  "opaque_identifiers_and_wrong_untrusted_hint": 50,
+  "published_3_verdicts_recomputed": 3150
+}

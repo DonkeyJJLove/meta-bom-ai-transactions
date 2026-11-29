@@ -17,7 +17,7 @@ import time
 from urllib.request import HTTPSHandler, ProxyHandler, build_opener
 
 from .client import Client
-from .witness import cyclometer, verify_snapshot
+from .archive_v1.witness import cyclometer, verify_snapshot
 
 FIELDS = ("target", "amount", "fee")
 PERMITTED = {"before", "other_writer", "other_org", "released"}

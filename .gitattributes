@@ -11,3 +11,10 @@ walidacja/duze-modele/**/supplement.json -text whitespace=cr-at-eol
 walidacja/blokada-wykonawcy/windows/*.json -text whitespace=cr-at-eol
 walidacja/wykonawca-qwen/*.json* -text whitespace=cr-at-eol
 walidacja/miliony/**/*.json -text whitespace=cr-at-eol
+walidacja/miliony/kod/million_passive-v1.py.txt -text
+transakcje/archive_v1/witness.py text eol=lf
+transakcje/archive_v1/extended_calibration.py text eol=lf
+walidacja/obserwator-v2/**/*.json -text whitespace=cr-at-eol
+walidacja/miliony/*.json -text whitespace=cr-at-eol
+walidacja/duze-modele/inwentarz-ollama-po-dodaniu.json -text whitespace=cr-at-eol
+*.pub binary

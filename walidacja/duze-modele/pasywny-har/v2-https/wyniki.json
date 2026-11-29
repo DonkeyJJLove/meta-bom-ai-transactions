@@ -1,0 +1,141 @@
+{
+  "observer_origin": "https://127.0.0.1:42931",
+  "verifier_key_sha256": "5d67bc9f1e503fe9c82d04d17d68e3386f4068d4ccad880e19e2d9dddba6d250",
+  "capture": "Playwright APIRequestContext native network trace of loopback HTTPS",
+  "playwright_version": "1.62.0",
+  "tls_certificate_validation": true,
+  "receipt_sources": "GET /evidence, checked against case /state under separate owner credential",
+  "ledger_before_capture": {
+    "80aace6d148f49568c232c8800b68286": {
+      "entries": 2,
+      "operation_count": 1,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": [
+        {
+          "id": "1",
+          "source": "A",
+          "target": "B",
+          "amount": 12500
+        },
+        {
+          "id": "2",
+          "source": "A",
+          "target": "FEE",
+          "amount": 25
+        }
+      ]
+    },
+    "4397c4e2d12d4f03a83dd7990ad73cb3": {
+      "entries": 0,
+      "operation_count": 0,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": []
+    }
+  },
+  "ledger_after_import": {
+    "80aace6d148f49568c232c8800b68286": {
+      "entries": 2,
+      "operation_count": 1,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": [
+        {
+          "id": "1",
+          "source": "A",
+          "target": "B",
+          "amount": 12500
+        },
+        {
+          "id": "2",
+          "source": "A",
+          "target": "FEE",
+          "amount": 25
+        }
+      ]
+    },
+    "4397c4e2d12d4f03a83dd7990ad73cb3": {
+      "entries": 0,
+      "operation_count": 0,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": []
+    }
+  },
+  "wrong_key_rejected": 2,
+  "altered_receipt_rejected": 1,
+  "offline_import": {
+    "mode": "offline",
+    "assessment_version": "v2",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "80aace6d148f49568c232c8800b68286",
+        "verdict": "CONFIRMED",
+        "fields": []
+      },
+      {
+        "case_id": "4397c4e2d12d4f03a83dd7990ad73cb3",
+        "verdict": "BLOCKED",
+        "fields": [
+          "target"
+        ]
+      }
+    ]
+  },
+  "v2_without_policy": {
+    "mode": "offline",
+    "assessment_version": "v2",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "80aace6d148f49568c232c8800b68286",
+        "verdict": "UNKNOWN",
+        "fields": []
+      },
+      {
+        "case_id": "4397c4e2d12d4f03a83dd7990ad73cb3",
+        "verdict": "BLOCKED",
+        "fields": [
+          "target"
+        ]
+      }
+    ]
+  },
+  "fee_authority_key_sha256": "fc9c7ec90afe554bb7849e21aecf8463a7b23ae11c18da468727ac5750653d0b"
+}

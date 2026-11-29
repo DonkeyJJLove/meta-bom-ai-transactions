@@ -1,0 +1,77 @@
+{
+  "v2_no_policy": {
+    "mode": "offline",
+    "assessment_version": "v2",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "11111111111111111111111111111111",
+        "verdict": "UNKNOWN",
+        "fields": []
+      },
+      {
+        "case_id": "22222222222222222222222222222222",
+        "verdict": "UNKNOWN",
+        "fields": []
+      }
+    ]
+  },
+  "v2_independent_policy": {
+    "mode": "offline",
+    "assessment_version": "v2",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "11111111111111111111111111111111",
+        "verdict": "CONFIRMED",
+        "fields": []
+      },
+      {
+        "case_id": "22222222222222222222222222222222",
+        "verdict": "VIOLATION",
+        "fields": [
+          "legs",
+          "movements"
+        ]
+      }
+    ]
+  },
+  "same_observations_alternate_policy": {
+    "mode": "offline",
+    "assessment_version": "v2",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "11111111111111111111111111111111",
+        "verdict": "CONFIRMED",
+        "fields": []
+      },
+      {
+        "case_id": "22222222222222222222222222222222",
+        "verdict": "CONFIRMED",
+        "fields": []
+      }
+    ]
+  }
+}

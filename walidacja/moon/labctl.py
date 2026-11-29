@@ -32,7 +32,10 @@ SPEC = ("transakcje", "obserwator", "kolektor")
 def env():
     allowed = ("HOME", "PATH", "LANG", "LC_ALL")
     return {**{k: os.environ[k] for k in allowed if k in os.environ},
-            "MB_TX_STATE": str(STATE), "PYTHONPATH": str(ROOT), "NO_PROXY": "127.0.0.1,localhost"}
+            "MB_TX_STATE": str(STATE), "PYTHONPATH": str(ROOT), "NO_PROXY": "127.0.0.1,localhost",
+            "MB_TX_OBSERVER_PUBLIC_PIN":str(READER/"observer.pub"),
+            "MB_TX_FEE_POLICY_PINS":str(READER/"fee-pins"),
+            "MB_TX_FEE_POLICY_DIR":str(READER/"fee-policies")}
 
 
 def cli(module, *args, extra=None):
@@ -149,7 +152,7 @@ def renew():
     atomic(TOKEN, issue("observer",cid,86400)+"\n")
     key=READER/"observer.pub"
     if not key.exists():
-        cli("observer","--export-public",key)
+        raise RuntimeError("Provision the independently approved observer public key at "+str(key))
 
 
 def seed():
@@ -185,15 +188,21 @@ def check():
     token=TOKEN.read_text().strip()
     pub=READER/"observer.pub"
     sys.path.insert(0,str(ROOT))
-    from transakcje.witness import verify_and_pin, cyclometer
+    from transakcje.witness import verify_and_pin
+    from transakcje.witness_v2 import cyclometer
     challenge=secrets.token_hex(32)
-    row=http_json(address(1)+"/v1/cases/"+cid+"/evidence?challenge="+challenge, token)
+    response=http_json(address(1)+"/v2/cases/"+cid+"/assessment?challenge="+challenge,token)
+    row=response["evidence"]
     verify_and_pin(row,READER/"checkpoints",expected_case=cid,challenge=challenge,public_key=pub.read_bytes())
-    report=cyclometer(row)
+    fee_key = READER/"fee-pins"/(ORG+".pub")
+    report=cyclometer(row,expected_case=cid,challenge=challenge,observer_public_key=pub.read_bytes(),
+                      fee_policy=response["fee_policy"],policy_public_key=fee_key.read_bytes() if fee_key.exists() else None)
+    if report != response["assessment"]:
+        raise ValueError("server and independently pinned client verdicts differ")
     atomic(LIVE/"signed-demo.jsonl",json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n")
     if report["verdict"]!="CONFIRMED":
         raise ValueError("unexpected positive fixture verdict")
-    return {"schema":"meta-bom/moon-live-check/1","checked_unix":int(time.time()),"openapi_http_200":dict.fromkeys(SPEC,True),
+    return {"schema":"meta-bom/moon-live-check/2","checked_unix":int(time.time()),"openapi_http_200":dict.fromkeys(SPEC,True),
             "urls":[address(i) for i in range(3)],"case_id":cid,"verdict":report["verdict"],
             "entry_count":row["receipt"]["entries"], "challenge":challenge, "signed_readback_checked":True,"observer_public_key_sha256":hashlib.sha256(pub.read_bytes()).hexdigest()}
 

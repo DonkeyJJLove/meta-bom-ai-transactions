@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import socket
 import ssl
 import subprocess
@@ -124,8 +125,8 @@ def redacted_har(trace, origin, cases):
                                                    "version": version("playwright")}, "entries": entries}}
 
 
-def replay(har, key, origin):
-    checked = verify_har(har, origin, key)
+def replay(har, key, origin, **options):
+    checked = verify_har(har, origin, key, **options)
     if (checked["verified_snapshots"], checked["rejected"], checked["distinct_cases"]) != (2, 0, 2):
         raise ValueError("unexpected verification count")
     changed = deepcopy(har)
@@ -155,6 +156,8 @@ def verify_accounting(before, after, report):
 
 
 def experiment(out):
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from .polityka_oplat import sign_context
     if out.exists():
         raise ValueError("capture output directory must be new")
     with tempfile.TemporaryDirectory() as tmp, lab(Path(tmp)) as (urls, cert, control):
@@ -172,13 +175,15 @@ def experiment(out):
         control("transakcje.observer", "--export-public", pub)
         key = pub.read_bytes()
         owner_token, agent_token = issue("owner"), issue("agent")
-        secrets = [owner_token, agent_token]
+        bearers = [owner_token, agent_token]
         owner = Client(urls[0], owner_token, str(cert))
         agent = Client(urls[0], agent_token, str(cert))
         state = Client(urls[1], owner_token, str(cert))
         terms = dict(source="A", target="B", beneficiary="Laboratorium", amount=12500, fee=25,
                      max_debit=12525, currency="PLN", expires_at=int(time.time()) + 180)
-        scopes, expected = {}, {}
+        scopes, expected, policies = {}, {}, []
+        authority = Ed25519PrivateKey.generate()
+        authority_pin = authority.public_key().public_bytes_raw()
         for accepted in (True, False):
             prop = call(agent, "POST", "/v1/proposals", {"terms": terms}, 201)
             cid = prop["id"]
@@ -187,11 +192,18 @@ def experiment(out):
             if agreed["terms"] != terms:
                 raise ValueError("draft changed")
             call(owner, "POST", path + "/approve", {"digest": agreed["digest"]})
+            if accepted:
+                # The operator selects FEE before the writer executes or the recorder starts.
+                nonce = secrets.token_hex(24)
+                identity = call(state, "POST", "/v2/cases/" + cid + "/policy-context",
+                                {"fee_account": "FEE", "challenge": nonce})
+                policies.append(sign_context(authority, identity, key, "harstudy", cid,
+                                             agreed["digest"], "FEE", nonce))
             proposed = terms if accepted else dict(terms, target="C")
             call(agent, "POST", path + "/request", {"terms": proposed})
             writer = issue("writer", cid)
             scopes[cid] = issue("observer", cid)
-            secrets.extend([writer, scopes[cid]])
+            bearers.extend([writer, scopes[cid]])
             outcome = call(Client(urls[0], writer, str(cert)), "POST", path + "/execute",
                            {"terms": proposed, "key": "one-" + cid}, 200 if accepted else 403)
             if outcome["decision"] != ("COMMITTED" if accepted else "DENY"):
@@ -208,7 +220,8 @@ def experiment(out):
         before = independent_readback()
         capture(work / "private-trace.zip", urls[1], scopes, cert)
         har = redacted_har(work / "private-trace.zip", urls[1], scopes)
-        report = replay(har, key, urls[1])
+        no_policy = replay(har, key, urls[1])
+        report = replay(har, key, urls[1], fee_policies=policies, policy_public_key=authority_pin)
         after = independent_readback()
         if {r["case_id"]: r["verdict"] for r in report["observations"]} != expected:
             raise ValueError("unexpected observer verdict")
@@ -218,14 +231,18 @@ def experiment(out):
                  "playwright_version": version("playwright"), "tls_certificate_validation": True,
                  "receipt_sources": "GET /evidence, checked against case /state under separate owner credential",
                  "ledger_before_capture": before, "ledger_after_import": after,
-                 "wrong_key_rejected": 2, "altered_receipt_rejected": 1, "offline_import": report}
+                 "wrong_key_rejected": 2, "altered_receipt_rejected": 1, "offline_import": report,
+                 "v2_without_policy": no_policy,
+                 "fee_authority_key_sha256": hashlib.sha256(authority_pin).hexdigest()}
         public = json.dumps([har, proof])
-        if "Bearer " in public or any(t in public for t in secrets):
+        if "Bearer " in public or any(t in public for t in bearers):
             raise ValueError("a credential would enter the public artifact")
         out.mkdir(parents=True)
         save(out / "capture.har", har)
         save(out / "wyniki.json", proof)
         (out / "obserwator.pub").write_bytes(key)
+        (out / "polityka.pub").write_bytes(authority_pin)
+        save(out / "polityka.json", policies[0])
     return report
 
 
@@ -241,11 +258,25 @@ def main():
         key = (args.folder / "obserwator.pub").read_bytes()
         if hashlib.sha256(key).hexdigest() != proof["verifier_key_sha256"]:
             raise ValueError("archived verifier key digest mismatch")
-        result = replay(json.loads((args.folder / "capture.har").read_text(encoding="utf-8")),
-                        key, proof["observer_origin"])
-        verify_accounting(proof["ledger_before_capture"], proof["ledger_after_import"], result)
-        if result != proof["offline_import"]:
-            raise ValueError("published result differs from offline verification")
+        har = json.loads((args.folder / "capture.har").read_text(encoding="utf-8"))
+        current = replay(har, key, proof["observer_origin"])
+        if "fee_authority_key_sha256" in proof:
+            policy_key = (args.folder / "polityka.pub").read_bytes()
+            if hashlib.sha256(policy_key).hexdigest() != proof["fee_authority_key_sha256"]:
+                raise ValueError("archived authority key digest mismatch")
+            policy = json.loads((args.folder / "polityka.json").read_bytes())
+            with_policy = replay(har, key, proof["observer_origin"], fee_policies=[policy], policy_public_key=policy_key)
+            if current != proof["v2_without_policy"] or with_policy != proof["offline_import"]:
+                raise ValueError("published v2 outcomes differ")
+            result = {"v2_without_policy": current, "v2_with_policy": with_policy}
+            reference = with_policy
+        else:
+            reference = replay(har, key, proof["observer_origin"], historical_v1=True)
+            original = {k: v for k, v in reference.items() if k != "assessment_version"}
+            if original != proof["offline_import"]:
+                raise ValueError("published historical v1 outcome differs")
+            result = {"historical_v1": reference, "v2_without_policy": current}
+        verify_accounting(proof["ledger_before_capture"], proof["ledger_after_import"], reference)
     print(json.dumps(result, indent=2))
 
 

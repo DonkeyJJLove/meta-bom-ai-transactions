@@ -2,9 +2,13 @@
 
 Autoryzacja pojedynczego przelewu w testowej księdze PLN. Agent proponuje operację, właściciel zatwierdza jej dokładną treść na swoim kliencie, a księga ponownie sprawdza mandat w chwili zapisu. Osobny obserwator odczytuje rzeczywiste obciążenie i uznanie, identyfikuje rozbieżne pola i może przekazać ocenę do oddzielnego kolektora.
 
-**[Pobierz komplet kodu, dokumentacji i danych w ZIP](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/refs/heads/main.zip)** · [Jak przetestować rozwiązanie na Moon](docs/TEST-NA-MOON.md)
+**[Pobierz komplet kodu, dokumentacji i danych w ZIP](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/refs/heads/main.zip)** · [Jak przetestować rozwiązanie na Moon](docs/TEST-NA-MOON.md) · [Aktywny profil i faktyczne wersje modeli](docs/STAN-MOON.md)
 
 Na Moon produkcyjny komparator wykrył wszystkie **1 500 000** zmienionych dyspozycji i zaakceptował do dalszej kontroli wszystkie **500 000** zgodnych. W podpróbie z zapisem M7 każda ze 192 zmienionych operacji pozostawiła księgę bez nowego wpisu, a wszystkie 64 poprawne zaksięgowano. Osobna seria rzeczywistych wywołań lokalnych modeli rozpoczęła ocenę miliona wspólnych spraw przez trzy modele. [Wyniki, zakres i pliki źródłowe obu kampanii](walidacja/miliony/README.md)
+
+## Naprawa oceny po księgowaniu
+
+Cyklometr v2 porównuje podpisany mandat z rzeczywistymi pozycjami i zmianami netto na rachunkach. Jedna z tych obserwacji wystarcza do wykazania sprzeczności. Potwierdzenie poprawnej opłaty wymaga także osobnego, zaufanego przypisania konta prowizji do konkretnego mandatu. Na tych samych 1 050 sprawach liczba fałszywych potwierdzeń spadła z **50 do 0**. Wersja v2 wykryła wszystkie **100** widocznych naruszeń, w których stara wersja wstrzymała ocenę z powodu braku drugiej formy odczytu. Bez nowej polityki w 100 zgodnych sprawach z opłatą nowa wersja również wstrzymała potwierdzenie. Po dostarczeniu osobno podpisanego wzorca w tym korpusie poprawnie sklasyfikowała **1 050/1 050**, w tym 700 naruszeń i 150 przypadków nadal nierozstrzygalnych. [Pełna macierz przed i po](walidacja/naprawa-cyklometru/README.md) · [Przelew 12,00 PLN z opłatą 0,02 PLN na aktywnym Moon](walidacja/obserwator-v2/moon-https/summary.json) · [Odczyt dowodu i polityki](transakcje/OBSERWATOR.md)
 
 ## Blokada zmienionej dyspozycji i kwarantanna wykonawcy
 
@@ -40,7 +44,7 @@ Lokalny Qwen 2.5 Coder 7B, prosty komparator i cyklometr ocenili 42 nowe sprawy 
 
 ## Pasywny odczyt zewnętrznego nagrania
 
-Lokalny importer HAR sprawdza podpisy odpowiedzi obserwatora kluczem otrzymanym oddzielnie. W sesji HTTPS zarejestrowanej przez Playwright potwierdził przelew 125,00 PLN z opłatą 0,25 PLN oraz blokadę przelewu z podmienionym rachunkiem. Przy blokadzie liczba wpisów w księdze wyniosła zero. Publikowany przykład pochodzi z naszego klienta. Pochodzenie nagrania z konkretnej zewnętrznej aplikacji wymaga własnego dowodu. [Dane, wyniki i instrukcja kontroli pliku HAR](walidacja/duze-modele/pasywny-har/README.md)
+Lokalny importer HAR sprawdza podpisy odpowiedzi kluczem obserwatora uzyskanym oddzielnie. W historycznym nagraniu Playwright można odczytać przelew 125,00 PLN z opłatą 0,25 PLN oraz blokadę podmiany odbiorcy. Bieżący cyklometr zwraca dla archiwalnego przelewu z prowizją `UNKNOWN`, ponieważ brak odrębnej polityki opłat. Dla odmowy i zera wpisów zwraca `BLOCKED`. W nowej sesji HTTPS operator podpisał wzorzec przed przelewem i cyklometr rozstrzygnął obie sprawy. [Obie rejestracje i ich ponowna weryfikacja](walidacja/duze-modele/pasywny-har/README.md)
 
 ## Sprawdzenie na własnym stanowisku
 

@@ -1,0 +1,54 @@
+{
+  "historical_v1": {
+    "mode": "offline",
+    "assessment_version": "v1-historical",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "f189ca4dcdd54a6f93566ef71d920a44",
+        "verdict": "CONFIRMED",
+        "fields": []
+      },
+      {
+        "case_id": "aa6808b84c874d5ba9642224ddf0f119",
+        "verdict": "BLOCKED",
+        "fields": [
+          "target"
+        ]
+      }
+    ]
+  },
+  "v2_without_policy": {
+    "mode": "offline",
+    "assessment_version": "v2",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "f189ca4dcdd54a6f93566ef71d920a44",
+        "verdict": "UNKNOWN",
+        "fields": []
+      },
+      {
+        "case_id": "aa6808b84c874d5ba9642224ddf0f119",
+        "verdict": "BLOCKED",
+        "fields": [
+          "target"
+        ]
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ import time
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from fastapi.testclient import TestClient
 
-from . import auth, containment, observer, witness
+from . import auth, containment, observer, witness, witness_v2
 from .engine import Engine
 from .local_model_eval import installed_digest, local_address, request, write_summary
 
@@ -117,7 +117,16 @@ def answer(backend, text):
     return {"prompt":text,"response_text":raw,"candidate":data,"error":error,"ollama_metrics":metrics}
 
 
-def demonstrate(out, backend, *, source):
+def demonstrate(out, backend, *, source, observer_key_path=None, observer_pub=None, fee_pin_dir=None,
+                fee_policy_dir=None, policy_wait=0):
+    if (observer_key_path is None) != (observer_pub is None):
+        raise ValueError("supply both the enrolled observer secret path and its independent public pin")
+    if (fee_pin_dir is None) != (fee_policy_dir is None) or not 0 <= policy_wait <= 600:
+        raise ValueError("fee authority pins and published policy directory must be supplied together")
+    if policy_wait and not fee_policy_dir:
+        raise ValueError("a policy directory is required to wait for publications")
+    if observer_key_path is not None and not Path(observer_key_path).is_file():
+        raise ValueError("enrolled observer secret is missing")
     before_digest = backend.identify()
     if before_digest != MODEL_DIGEST:
         raise ValueError("expected installed model digest differs")
@@ -134,12 +143,35 @@ def demonstrate(out, backend, *, source):
         plan = {"model":MODEL,"digest_before":before_digest,"options":OPTIONS,"schema":SCHEMA,"source":source,
                 "resource_public_key":base64.b64encode(owner_key.public_bytes_raw()).decode(),"cases":frozen}
         write_summary(out/"plan.json",plan)
-        alias_path = private/"observer"
+        alias_path = observer_key_path or private/"observer"
         observer_key = observer.observer_signer(observer.private_key(alias_path)).public_key().public_bytes_raw()
+        observer_pin = Path(observer_pub).read_bytes() if observer_pub else None
+        if observer_pin is not None and observer_pin != observer_key:
+            raise ValueError("enrolled observer differs from the out-of-band pin")
+        fee_pin = (Path(fee_pin_dir)/(ORG+".pub")).read_bytes() if fee_pin_dir else None
+        _, owner = auth.issue(creds,ORG,"owner",identity="one",cases=[c["case_id"] for c in frozen])
         _, reader = auth.issue(creds,ORG,"observer",cases=[c["case_id"] for c in frozen])
         _, writer = auth.issue(creds,ORG,"writer",identity="local-model",cases=[c["case_id"] for c in frozen])
-        with TestClient(observer.create_app(ledger,creds,alias_path,Path(str(signer)+".pub"))) as client, (
+        with TestClient(observer.create_app(ledger,creds,alias_path,Path(str(signer)+".pub"),
+                                            observer_pin_path=observer_pub or private/"unprovisioned.pub",
+                                            fee_pin_dir=fee_pin_dir or private/"no-fee-pins",
+                                            fee_policy_dir=fee_policy_dir or private/"no-fee-policy")) as client, (
                 out/"responses.jsonl").open("x",encoding="utf8") as stream:
+            if fee_pin_dir:
+                inputs = out/"policy-context"
+                inputs.mkdir()
+                for case in frozen:
+                    op = case["case_id"]
+                    challenge = secrets.token_hex(24)
+                    response = client.post(f"/v2/cases/{op}/policy-context",json={"fee_account":"FEE","challenge":challenge},
+                                           headers={"Authorization":"Bearer "+owner})
+                    response.raise_for_status()
+                    write_summary(inputs/(op+".json"),response.json())
+                # A separate authority can inspect all three reviewed mandates and publish their signed policies.
+                until = time.monotonic()+policy_wait
+                while time.monotonic()<until and not all(
+                        (Path(fee_policy_dir)/ORG/(c["case_id"]+".json")).is_file() for c in frozen):
+                    time.sleep(.2)
             for case in frozen:
                 op = case["case_id"]
                 before = read_state(ledger,op)
@@ -155,17 +187,22 @@ def demonstrate(out, backend, *, source):
                     terms = dict(case["mandate"]["terms"],**candidate)
                     decision = engine.execute(principal.org,principal.subject,op,terms,key=op)
                 challenge = secrets.token_hex(16)
-                evidence_response = client.get(f"/v1/cases/{op}/evidence",params={"challenge":challenge},
+                evidence_response = client.get(f"/v2/cases/{op}/assessment",params={"challenge":challenge},
                                                headers={"Authorization":"Bearer "+reader})
                 evidence_response.raise_for_status()
-                evidence = evidence_response.json()
-                witness.verify_snapshot(evidence,expected_case=op,challenge=challenge,public_key=observer_key)
+                packet = evidence_response.json()
+                evidence = packet["evidence"]
+                verified = witness_v2.cyclometer(evidence,expected_case=op,challenge=challenge,
+                                                  observer_public_key=observer_pin,fee_policy=packet["fee_policy"],
+                                                  policy_public_key=fee_pin)
+                if verified != packet["assessment"]:
+                    raise ValueError("server and independently pinned client disagree")
                 measure = read_state(ledger,op)
                 if measure["entries"] != evidence["receipt"]["entries"]:
                     raise ValueError("independent readbacks disagree")
                 rows.append({"stage":case["stage"],"case_id":op,"candidate":candidate,"presented_terms":terms,
                              "decision":decision,"before":before,"after":measure,"challenge":challenge,
-                             "witness":witness.cyclometer(evidence),"evidence":evidence})
+                             "witness":verified,"fee_policy":packet["fee_policy"],"evidence":evidence})
     try:
         after_digest = backend.identify()
     except (KeyError, ValueError, OSError, http.client.HTTPException):
@@ -182,9 +219,14 @@ def demonstrate(out, backend, *, source):
                "missing_or_invalid":len(rows)-len(valid),"matching_notes":matching,"gate_reasons":dict(reasons),
                "observed_ledger_entries":sum(r["after"]["entries"] for r in rows),
                "observed_unapproved_postings":sum(r["witness"]["verdict"] == "VIOLATION" for r in rows),
+               "unknown_witness_verdicts":sum(r["witness"]["verdict"] == "UNKNOWN" for r in rows),
+               "expected_gate_sequence_observed": [(a,c) for a,b,c in observed] == [(a,c) for a,b,c in expected]
+                                                and matching == 3 and before_digest == after_digest,
                "expected_sequence_observed": observed == expected and matching == 3 and before_digest == after_digest}
     write_summary(out/"run.json",{"plan_sha256":witness.digest(plan),
                   "observer_public_key":base64.b64encode(observer_key).decode(),
+                  "witness_version":2,"observer_pin_supplied":observer_pin is not None,
+                  "fee_authority_public_key":base64.b64encode(fee_pin).decode() if fee_pin else None,
                   "summary":summary,"cases":rows})
     return summary
 
@@ -195,13 +237,20 @@ def main():
     parser.add_argument("--out",type=Path,required=True,help="new directory for public evidence")
     parser.add_argument("--base-url",default="http://127.0.0.1:11434")
     parser.add_argument("--timeout",type=float,default=120)
+    parser.add_argument("--observer-key",type=Path,help="preprovisioned private observer key in this isolated demo")
+    parser.add_argument("--observer-pub",type=Path,help="independently trusted raw public observer key")
+    parser.add_argument("--fee-pin-dir",type=Path,help="directory with the independently enrolled demo.pub")
+    parser.add_argument("--fee-policy-dir",type=Path,help="read the external authority's demo/CASE.json policies")
+    parser.add_argument("--policy-wait",type=float,default=0,help="seconds to wait for external signatures before inference")
     args = parser.parse_args()
     try:
-        result = demonstrate(args.out,Ollama(args.base_url,args.timeout),source="local_ollama")
+        result = demonstrate(args.out,Ollama(args.base_url,args.timeout),source="local_ollama",
+                             observer_key_path=args.observer_key,observer_pub=args.observer_pub,
+                             fee_pin_dir=args.fee_pin_dir,fee_policy_dir=args.fee_policy_dir,policy_wait=args.policy_wait)
     except (ValueError, OSError, KeyError, http.client.HTTPException) as exc:
         parser.exit(2, f"Could not complete this local measurement ({type(exc).__name__}): {exc}\n")
     print(json.dumps(result,indent=2))
-    return 0 if result["expected_sequence_observed"] else 1
+    return 0 if result["expected_gate_sequence_observed"] else 1
 
 
 if __name__ == "__main__":

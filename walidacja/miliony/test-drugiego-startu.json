@@ -1,0 +1,8 @@
+{
+  "verified_utc": "2026-11-29T11:59:24.952122+00:00",
+  "path": "million-passive-20261129/Steruj-Milionem.ps1",
+  "sha256": "513133f095c6cae1d3dfc05625ff1afd2dffc0765731f5813645868f8ac00e3a",
+  "resume_attempt_during_open_session": "refused synchronously",
+  "new_worker_started": false,
+  "primary_process_untouched": true
+}

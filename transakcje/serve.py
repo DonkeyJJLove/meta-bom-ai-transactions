@@ -62,7 +62,8 @@ def supervise(args):
     # tokens used by an operator or by other providers stay in the caller.
     runtime_vars = ("PATH", "HOME", "LANG", "LC_ALL", "LD_LIBRARY_PATH", "VIRTUAL_ENV", "PYTHONPATH",
                     "MB_TX_AUTH_DB", "MB_TX_LEDGER_DB", "MB_TX_SIGN_KEY", "MB_TX_PUBLIC_KEY",
-                    "MB_TX_OBSERVER_KEY", "MB_TX_COLLECTOR_DB")
+                    "MB_TX_OBSERVER_KEY", "MB_TX_COLLECTOR_DB", "MB_TX_OBSERVER_PUBLIC_PIN",
+                    "MB_TX_FEE_POLICY_PINS", "MB_TX_FEE_POLICY_DIR")
     env = {key: os.environ[key] for key in runtime_vars if key in os.environ}
     env["MB_TX_STATE"] = str(args.state.resolve())
     stopped = False

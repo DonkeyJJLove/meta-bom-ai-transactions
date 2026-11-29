@@ -185,7 +185,26 @@ class Engine:
         self.key = _load_key(Path(key_path))
         self.clock = clock
         with closing(self._connect()) as db:
-            db.execute("PRAGMA journal_mode=WAL")
+            # Two connections upgrading from rollback journals may both hold a read lock.
+            # SQLite can return BUSY immediately on this upgrade, bypassing its busy handler.
+            timeout_ms = db.execute("PRAGMA busy_timeout").fetchone()[0]
+            deadline = time.monotonic() + timeout_ms / 1000
+            db.execute("PRAGMA busy_timeout=0")
+            delay = 0.005
+            while True:
+                try:
+                    mode = db.execute("PRAGMA journal_mode=WAL").fetchone()[0]
+                    break
+                except sqlite3.OperationalError as exc:
+                    remaining = deadline - time.monotonic()
+                    code = getattr(exc, "sqlite_errorcode", None)
+                    if code is None or (code & 0xff) != sqlite3.SQLITE_BUSY or remaining <= 0:
+                        raise
+                    time.sleep(min(delay, remaining))
+                    delay = min(delay * 2, 0.05)
+            if mode.lower() != "wal":
+                raise sqlite3.OperationalError(f"SQLite selected journal mode {mode!r}, expected WAL")
+            db.execute(f"PRAGMA busy_timeout={timeout_ms}")
             with db:
                 db.execute("BEGIN IMMEDIATE")
                 if not db.execute("SELECT 1 FROM sqlite_master WHERE name='tx_orgs'").fetchone():

@@ -17,9 +17,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 from fastapi import FastAPI, Depends, HTTPException, Query
 from fastapi.responses import Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
-from . import auth
+from . import auth, polityka_oplat, witness_v2
 from .key_permissions import protect_private_key
 from .witness import ZERO, FIELDS, canonical, digest, snapshot_message
 
@@ -94,6 +94,31 @@ class Evidence(BaseModel):
     receipt: Receipt | None
     checkpoint: Checkpoint
     proof: SnapshotProof
+
+
+class PolicyRequest(BaseModel):
+    model_config = ConfigDict(strict=True,extra="forbid")
+    fee_account: str = Field(pattern=r"^[A-Z0-9_-]{1,32}$")
+    challenge: str = Field(pattern=r"^[0-9a-f]{32,128}$")
+
+
+class PolicyContext(BaseModel):
+    context: dict
+    signature: str
+
+
+class Verdict(BaseModel):
+    case_id: str
+    verdict: str
+    reason: str
+    fields: list[str]
+    evidence_ids: list[str]
+
+
+class Assessment(BaseModel):
+    evidence: Evidence
+    fee_policy: dict | None
+    assessment: Verdict
 
 
 class StreamItem(BaseModel):
@@ -261,8 +286,17 @@ def state(db, org, op):
             "terms":terms,"balances":accounts,"movements":movements}
 
 
-def create_app(db_path=None, auth_path=None, key_path=None, public_key_path=None):
+def create_app(db_path=None, auth_path=None, key_path=None, public_key_path=None, *,
+               observer_pin_path=None, fee_pin_dir=None, fee_policy_dir=None):
     app = FastAPI(title="Meta-BOM AI — pasywny odczyt zasobu", version="1.0")
+    @app.middleware("http")
+    async def private_v2(request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/v2/"):
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["Vary"] = "Authorization"
+        return response
+
     def paths():
         ledger = db_path or auth.ledger_path()
         public = public_key_path or os.environ.get("MB_TX_PUBLIC_KEY")
@@ -289,12 +323,7 @@ def create_app(db_path=None, auth_path=None, key_path=None, public_key_path=None
                 truth.pop("total_entries")
             return truth
 
-    @app.get("/v1/cases/{op}/evidence",response_model=Evidence,responses=JSONL_RESPONSE)
-    def evidence(op: str, format: str=Query("json",pattern="^(json|jsonl)$"),
-                 challenge: str | None=Query(None,pattern="^[0-9a-f]{32,128}$"),
-                 creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
-        ledger, credentials, alias_path, pub_path = paths()
-        p = authenticate_role(creds,"observer",op,credentials)
+    def signed_evidence(op, challenge, p, ledger, alias_path, pub_path):
         key, pub = keys(alias_path,pub_path)
         label = partial(alias,key,op)
         with snapshot(ledger) as db:
@@ -318,9 +347,59 @@ def create_app(db_path=None, auth_path=None, key_path=None, public_key_path=None
         envelope = {"case_id":op,"events":events,"receipt":receipt,"checkpoint":tip,
                     "proof":{"challenge":challenge,"public_key":base64.b64encode(
                         signer.public_key().public_bytes_raw()).decode(),"signature":base64.b64encode(signature).decode()}}
+        return envelope
+
+    @app.get("/v1/cases/{op}/evidence",response_model=Evidence,responses=JSONL_RESPONSE)
+    def evidence(op: str, format: str=Query("json",pattern="^(json|jsonl)$"),
+                 challenge: str | None=Query(None,pattern="^[0-9a-f]{32,128}$"),
+                 creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
+        """Signed raw evidence for this case. Use v2 assessment to reconcile fees against independent policy."""
+        ledger, credentials, alias_path, pub_path = paths()
+        p = authenticate_role(creds,"observer",op,credentials)
+        envelope = signed_evidence(op,challenge,p,ledger,alias_path,pub_path)
         if format == "jsonl":
             return Response(canonical(envelope) + b"\n",media_type="application/x-ndjson")
         return envelope
+
+    @app.post("/v2/cases/{op}/policy-context",response_model=PolicyContext)
+    def policy_context(op: str, body: PolicyRequest, creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
+        """Project a fee account supplied by the case owner before posting. The fee authority signs separately."""
+        ledger, credentials, alias_path, pub_path = paths()
+        p = authenticate_role(creds,"owner",op,credentials)
+        with snapshot(ledger) as db:
+            check_case(db,p.org,op)
+            row = db.execute("SELECT owner,state FROM tx_cases WHERE org=? AND id=?",(p.org,op)).fetchone()
+            if row["owner"] != p.subject:
+                raise HTTPException(403,"an approved mandate of this owner is required")
+            if row["state"] != "APPROVED" or db.execute(
+                    "SELECT 1 FROM transactions WHERE grant_id IN (?,?) LIMIT 1",(op,op+":fee")).fetchone():
+                raise HTTPException(409,"policy context requires an approved, unposted mandate")
+            key, pub = keys(alias_path,pub_path)
+            events, _ = projection(db,p.org,op,key,pub)
+            approval = next((e["data"] for e in reversed(events) if e["kind"]=="approval"),None)
+            if not approval:
+                raise HTTPException(409,"missing reviewed approval")
+        return polityka_oplat.make_context(observer_signer(key),p.org,op,approval["digest"],approval["terms"],
+                                          body.fee_account,alias(key,op,"acct",body.fee_account),body.challenge)
+
+    @app.get("/v2/cases/{op}/assessment",response_model=Assessment)
+    def assessment(op: str, challenge: str=Query(...,pattern="^[0-9a-f]{32,128}$"),
+                   creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
+        """Verify fresh signed evidence and the independent fee authority for the authenticated organization."""
+        ledger, credentials, alias_path, pub_path = paths()
+        p = authenticate_role(creds,"observer",op,credentials)
+        envelope = signed_evidence(op,challenge,p,ledger,alias_path,pub_path)
+        observer_pin = polityka_oplat.read_public_key(observer_pin_path or os.environ.get("MB_TX_OBSERVER_PUBLIC_PIN"))
+        fee_pin = polityka_oplat.read_pin(fee_pin_dir or os.environ.get("MB_TX_FEE_POLICY_PINS"),p.org)
+        # Prohibit reusing either the observer key or the approval service key as a separate fee authority.
+        if fee_pin in (observer_pin,polityka_oplat.read_public_key(pub_path)):
+            fee_pin = None
+        approval = next((e["data"] for e in reversed(envelope["events"]) if e["kind"]=="approval"),None)
+        signed = polityka_oplat.published_policy(fee_policy_dir or os.environ.get("MB_TX_FEE_POLICY_DIR"),
+                                                p.org,op,fee_pin,approval)
+        result = witness_v2.cyclometer(envelope,fee_policy=signed,policy_public_key=fee_pin,
+                                       observer_public_key=observer_pin,expected_case=op,challenge=challenge)
+        return {"evidence":envelope,"fee_policy":signed,"assessment":result}
 
     @app.get("/v1/events",response_model=EventPage,responses=JSONL_RESPONSE)
     def stream(after: int=Query(0,ge=0), case_id: str|None=None,

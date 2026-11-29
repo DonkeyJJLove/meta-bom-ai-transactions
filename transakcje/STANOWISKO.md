@@ -92,8 +92,8 @@ Na kliencie audytora ustaw `MB_TX_OBSERVER_TOKEN` na własne poświadczenie. Kli
 
 ```sh
 export MB_TX_OBSERVER_TOKEN="$(cat /sciezka/do/pliku-obserwatora)"
-python -m transakcje.witness --url "https://$TX_HOST:8011" --case "$TX_CASE" \
-  --ca "$MB_TX_CA" --observer-pub /sciezka/do/observer.pub --pin-dir "$HOME/punkty-kontrolne-meta-bom" > ocena.json
+python -m transakcje.witness_v2 --url "https://$TX_HOST:8011" --case "$TX_CASE" \
+  --ca "$MB_TX_CA" --observer-pub /sciezka/do/observer.pub --policy-pub /sciezka/do/polityka.pub --pin-dir "$HOME/punkty-kontrolne-meta-bom" > ocena.json
 ```
 
 W celu przesłania werdyktu do kolektora użyj pól `method`, `verdict`, `reason`, `fields` i `evidence_ids`. Kolektor zwraca ID przyjętej oceny.

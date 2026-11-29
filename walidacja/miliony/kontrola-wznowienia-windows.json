@@ -1,0 +1,82 @@
+{
+  "captured_utc": "2026-11-29T12:01:23.067840+00:00",
+  "native_tests": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.718s\n\nOK",
+  "native_completed_pilot_copy_after_guarded_resume": {
+    "count": 3,
+    "identity": {
+      "sessions_started": 1,
+      "sessions_verified": 1,
+      "attempts_recorded": 3,
+      "attempts_with_block_pins": 3,
+      "responses_with_block_pins": 3,
+      "responses_in_verified_sessions": 3,
+      "historical_pin_errors": [],
+      "resume_identity_verified": true
+    }
+  },
+  "main_read_only": {
+    "format": "meta-bom/million-paired/1",
+    "source": "local_inference",
+    "plan_sha256": "3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df",
+    "target_cases": 1000000,
+    "target_pairs": 3000000,
+    "state": "disk_floor",
+    "updated": "2026-11-29T12:00:33.883555+00:00",
+    "block": 2,
+    "finalized": 1061,
+    "remaining": 2998939,
+    "models": {
+      "qwen7": {
+        "finalized": 421,
+        "confirmed_responses": 421,
+        "valid": 421,
+        "correct": 80,
+        "incorrect": 341,
+        "invalid": 0,
+        "transport": 0,
+        "interrupted": 0,
+        "inflight": 0
+      },
+      "qwen32": {
+        "finalized": 219,
+        "confirmed_responses": 219,
+        "valid": 219,
+        "correct": 103,
+        "incorrect": 116,
+        "invalid": 0,
+        "transport": 0,
+        "interrupted": 0,
+        "inflight": 0
+      },
+      "gptoss": {
+        "finalized": 421,
+        "confirmed_responses": 421,
+        "valid": 419,
+        "correct": 231,
+        "incorrect": 188,
+        "invalid": 2,
+        "transport": 0,
+        "interrupted": 0,
+        "inflight": 0
+      }
+    },
+    "cases_with_three_finalized": 219,
+    "cases_with_three_valid": 218,
+    "cases_with_three_confirmed_responses": 219,
+    "identity": {
+      "sessions_started": 1,
+      "sessions_verified": 0,
+      "attempts_recorded": 1061,
+      "attempts_with_block_pins": 1061,
+      "responses_with_block_pins": 1061,
+      "responses_in_verified_sessions": 0,
+      "historical_pin_errors": [],
+      "resume_identity_verified": false
+    }
+  },
+  "pinned_runner_v1": "a232b6a4bda77cebe28ddc82f6578017b3d7b052f58a192518b63d53fc3012ad",
+  "pinned_approved_legacy_successor": "409506e2255ff05c42ce82f45ab7312067f16fbe1a3f0eb350fe686beaddc6fe",
+  "guard_sha256": "8766dda6a08844c5d2cd561a49e364d546b64550ec592b450bbb6ae4c52ccea9",
+  "helper_sha256": "513133f095c6cae1d3dfc05625ff1afd2dffc0765731f5813645868f8ac00e3a",
+  "disk_free_bytes": 6821818368
+}

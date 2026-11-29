@@ -14,7 +14,7 @@ import tempfile
 import time
 
 from .netio import send
-from .witness import baseline, cyclometer, verify_snapshot
+from .archive_v1.witness import baseline, cyclometer, verify_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 PROTOCOL = ROOT/'walidacja/rozszerzone/https/protokol.json'
@@ -190,7 +190,7 @@ def run(directory):
         raise ValueError('select a fresh output directory')
     protocol=json.loads(PROTOCOL.read_text())
     source=Path(__file__).resolve().parent
-    files=('extended_contracts.py','engine.py','api.py','auth.py','observer.py','witness.py','client.py','testnet.py','netio.py')
+    files=('extended_contracts.py','engine.py','api.py','auth.py','observer.py','archive_v1/witness.py','client.py','testnet.py','netio.py')
     with tempfile.TemporaryDirectory(prefix='metabom-https96-') as tmp:
         lab=ProcessLab(tmp)
         try:

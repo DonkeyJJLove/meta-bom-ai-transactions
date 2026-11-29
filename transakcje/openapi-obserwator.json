@@ -1,6 +1,35 @@
 {
   "components": {
     "schemas": {
+      "Assessment": {
+        "properties": {
+          "assessment": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "fee_policy": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fee Policy"
+          }
+        },
+        "required": [
+          "evidence",
+          "fee_policy",
+          "assessment"
+        ],
+        "title": "Assessment",
+        "type": "object"
+      },
       "Checkpoint": {
         "properties": {
           "case_id": {
@@ -183,6 +212,46 @@
           "amount"
         ],
         "title": "LedgerLeg",
+        "type": "object"
+      },
+      "PolicyContext": {
+        "properties": {
+          "context": {
+            "additionalProperties": true,
+            "title": "Context",
+            "type": "object"
+          },
+          "signature": {
+            "title": "Signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "signature"
+        ],
+        "title": "PolicyContext",
+        "type": "object"
+      },
+      "PolicyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "challenge": {
+            "pattern": "^[0-9a-f]{32,128}$",
+            "title": "Challenge",
+            "type": "string"
+          },
+          "fee_account": {
+            "pattern": "^[A-Z0-9_-]{1,32}$",
+            "title": "Fee Account",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fee_account",
+          "challenge"
+        ],
+        "title": "PolicyRequest",
         "type": "object"
       },
       "Readback": {
@@ -443,6 +512,45 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "Verdict": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "verdict",
+          "reason",
+          "fields",
+          "evidence_ids"
+        ],
+        "title": "Verdict",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -460,6 +568,7 @@
   "paths": {
     "/v1/cases/{op}/evidence": {
       "get": {
+        "description": "Signed raw evidence for this case. Use v2 assessment to reconcile fees against independent policy.",
         "operationId": "evidence_v1_cases__op__evidence_get",
         "parameters": [
           {
@@ -667,6 +776,116 @@
           }
         ],
         "summary": "Stream"
+      }
+    },
+    "/v2/cases/{op}/assessment": {
+      "get": {
+        "description": "Verify fresh signed evidence and the independent fee authority for the authenticated organization.",
+        "operationId": "assessment_v2_cases__op__assessment_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "op",
+            "required": true,
+            "schema": {
+              "title": "Op",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "challenge",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32,128}$",
+              "title": "Challenge",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assessment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Assessment"
+      }
+    },
+    "/v2/cases/{op}/policy-context": {
+      "post": {
+        "description": "Project a fee account supplied by the case owner before posting. The fee authority signs separately.",
+        "operationId": "policy_context_v2_cases__op__policy_context_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "op",
+            "required": true,
+            "schema": {
+              "title": "Op",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyContext"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Policy Context"
       }
     }
   }

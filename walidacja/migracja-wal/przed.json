@@ -1,0 +1,44 @@
+{
+  "databases": 160,
+  "constructors": 320,
+  "workers": 2,
+  "success": 304,
+  "failed": 16,
+  "errors": {
+    "('OperationalError', 'SQLITE_BUSY', 'database is locked', 'db.execute(\"PRAGMA journal_mode=WAL\")')": 16
+  },
+  "sample": [
+    [
+      5,
+      [
+        "OperationalError",
+        "SQLITE_BUSY",
+        "database is locked",
+        "db.execute(\"PRAGMA journal_mode=WAL\")"
+      ]
+    ],
+    [
+      17,
+      [
+        "OperationalError",
+        "SQLITE_BUSY",
+        "database is locked",
+        "db.execute(\"PRAGMA journal_mode=WAL\")"
+      ]
+    ],
+    [
+      44,
+      [
+        "OperationalError",
+        "SQLITE_BUSY",
+        "database is locked",
+        "db.execute(\"PRAGMA journal_mode=WAL\")"
+      ]
+    ]
+  ],
+  "seconds": 0.654,
+  "sqlite": "3.53.1",
+  "python": "3.12.14",
+  "integrity_and_epoch_and_trigger_and_wal": 160,
+  "engine_sha256": "e9565add1cc0664f8e7656c087ceb66325f5dc8bc0c927b0d1a764c03c67af8f"
+}

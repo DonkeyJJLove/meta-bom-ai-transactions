@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from . import auth, collector, observer
 from .engine import Engine
-from .witness import baseline, cyclometer, verify_and_pin, verify_snapshot
+from .archive_v1.witness import baseline, cyclometer, verify_and_pin, verify_snapshot
 
 
 class WitnessTest(unittest.TestCase):

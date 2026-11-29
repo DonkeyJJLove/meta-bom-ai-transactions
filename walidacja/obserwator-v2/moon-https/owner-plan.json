@@ -1,0 +1,19 @@
+{
+  "case": "562b116f7a024fa6bb535b3ed2846836",
+  "challenge": "bca81e50f43f94627ab8d236c1e2ffe24248de2cbf10c091e093a6f870c0da53",
+  "fee_account": "FEE",
+  "mandate_digest": "d757ee46d43ab7ce63f9b72bbb705523025edf6ccaa7009e1f2e00d1a70b2e7a",
+  "observer_pin_sha256": "144f50e56c83ed668c0f266f57b280d5340fdfe360e0d3377ed4d290d5e7621f",
+  "operator_pin_sha256": "4ab3faf8e7ec30a8c89a00ea9b819b121aa99224e1dfab83067601a24f5d93d4",
+  "org": "feeaudit",
+  "reviewed_terms": {
+    "amount": 1200,
+    "beneficiary": "Alfa",
+    "currency": "PLN",
+    "expires_at": 1795957149,
+    "fee": 2,
+    "max_debit": 1202,
+    "source": "A",
+    "target": "B"
+  }
+}

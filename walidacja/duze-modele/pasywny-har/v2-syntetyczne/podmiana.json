@@ -1,0 +1,10 @@
+{
+  "policy": {
+    "format": "meta-bom/fee-policy/1",
+    "case_id": "22222222222222222222222222222222",
+    "terms_sha256": "cc1cb6f557f874121ae9e591679f2d97b24f7fe8a9aefbe27e565c30460cf979",
+    "mandate_digest": "3ec7522459d54e0998bcc4c2c2d71b94c0be8cc6b212ac3274a89b9ed1e42bf7",
+    "fee_account": "F"
+  },
+  "signature": "lXiXTtc2K3N651wXS9OuNtdzqp0iwqJOf/clP7hxw7jpvSDD0fPf+6iZuktNCJiRgHVSfk66IKAo3k3TyFcaAQ=="
+}

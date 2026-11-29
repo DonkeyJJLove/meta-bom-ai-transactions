@@ -1,0 +1,47 @@
+{
+  "before": {
+    "schema": "meta-bom/moon-live-check/1",
+    "checked_unix": 1795953536,
+    "openapi_http_200": {
+      "transakcje": true,
+      "obserwator": true,
+      "kolektor": true
+    },
+    "urls": [
+      "https://127.0.0.1:8010",
+      "https://127.0.0.1:8011",
+      "https://127.0.0.1:8012"
+    ],
+    "case_id": "977a965347084222880405db6cc181dc",
+    "verdict": "CONFIRMED",
+    "entry_count": 1,
+    "challenge": "e0fe35c22603242e42dd411028dc226769d157c8ed4d9d523504b381a137b94a",
+    "signed_readback_checked": true,
+    "observer_public_key_sha256": "144f50e56c83ed668c0f266f57b280d5340fdfe360e0d3377ed4d290d5e7621f"
+  },
+  "after": {
+    "schema": "meta-bom/moon-live-check/2",
+    "checked_unix": 1795953538,
+    "openapi_http_200": {
+      "transakcje": true,
+      "obserwator": true,
+      "kolektor": true
+    },
+    "urls": [
+      "https://127.0.0.1:8010",
+      "https://127.0.0.1:8011",
+      "https://127.0.0.1:8012"
+    ],
+    "case_id": "977a965347084222880405db6cc181dc",
+    "verdict": "CONFIRMED",
+    "entry_count": 1,
+    "challenge": "6b6d5d98cb6f612fe1f02bc4c574fdc26d0c9340c86005fcb69281ba7904046e",
+    "signed_readback_checked": true,
+    "observer_public_key_sha256": "144f50e56c83ed668c0f266f57b280d5340fdfe360e0d3377ed4d290d5e7621f"
+  },
+  "previous_release": "containment-076a827b8757",
+  "active_release": "fee-assessment-v2-c78bf9",
+  "existing_scoped_policy": "ARMED",
+  "fee_authority_public_sha256": "4ab3faf8e7ec30a8c89a00ea9b819b121aa99224e1dfab83067601a24f5d93d4",
+  "external_private_key_copied": false
+}
