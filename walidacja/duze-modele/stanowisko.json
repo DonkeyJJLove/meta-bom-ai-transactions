@@ -1,0 +1,58 @@
+{
+  "host": "Moon",
+  "observed_utc": "2026-11-29T11:07:56.8255588Z",
+  "platform": "Windows",
+  "hardware": {
+    "gpu": [
+      {
+        "Name": "NVIDIA GeForce RTX 5090",
+        "DriverVersion": "32.0.16.1088"
+      },
+      {
+        "Name": "AMD Radeon(TM) Graphics",
+        "DriverVersion": "32.0.21042.62"
+      }
+    ],
+    "cpu": [
+      {
+        "Name": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+        "NumberOfCores": 16,
+        "NumberOfLogicalProcessors": 32
+      }
+    ],
+    "ram_bytes": 66193330176
+  },
+  "ollama_version": "0.40.16",
+  "ollama_models": [
+    {
+      "name": "qwen2.5-coder:32b",
+      "digest": "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+      "size_bytes": 19851349898,
+      "family": "qwen2",
+      "format": "gguf",
+      "parameter_size": "32.8B",
+      "quantization": "Q4_K_M"
+    },
+    {
+      "name": "qwen2.5-coder:7b",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "size_bytes": 4683087561,
+      "family": "qwen2",
+      "format": "gguf",
+      "parameter_size": "7.6B",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "llama_cpp_models": [
+    {
+      "public_model_id": "gpt-oss-20b-MXFP4.gguf",
+      "reported_by": "llamacpp",
+      "trained_context": 131072,
+      "parameter_count": 20914757184,
+      "reported_tensor_bytes": 12096558336,
+      "verified_file_bytes": 12109566624,
+      "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+      "hash_read_time_utc": "2026-11-29T11:10:11.6832283Z"
+    }
+  ]
+}

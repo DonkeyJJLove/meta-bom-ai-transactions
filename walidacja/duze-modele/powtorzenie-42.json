@@ -1,0 +1,35 @@
+{
+  "environment": "MOON / native Windows",
+  "comparison_time_utc": "2026-11-29T11:10:18.891858+00:00",
+  "user_run": "wyniki-qwen-20261129-120553",
+  "comparison_target": "walidacja/model-lokalny/moon",
+  "observer_code_commit": "1e860ebf51f46d08c9838557e042f945862ff2df",
+  "elapsed_s_repeat": 9.7083,
+  "elapsed_s_public": 13.9391,
+  "case_ids_matched": 42,
+  "identical_by_case": {
+    "model_verdict": 42,
+    "model_response_text": 42,
+    "baseline": 42,
+    "cyclometer": 42,
+    "reference": 42,
+    "reference_with_policy": 42,
+    "prompt_sha256": 42
+  },
+  "fixture_byte_match": true,
+  "identical_summary_fields": {
+    "correct": 8,
+    "cases": 42,
+    "digest_before": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "digest_after": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "seed": 7901,
+    "corpus_seed": "moon-paired-holdout-v1",
+    "fixture_sha256": "8154f5e51ea53fa3e41abfb6125b7f63b26e2cec10d2bc9a87efe099dd2571bb",
+    "witness_sha256": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38"
+  },
+  "repeat_sha256": {
+    "cases.jsonl": "c594a78e0dd1573fc1d5b7c3867a3860dab1321ee4d5208acb7de2ab94d5f21d",
+    "fixtures.jsonl.gz": "3eb9bb40361a316d8856029bdb1178ba09bb047331b607adca1ce4aa3e29df48",
+    "summary.json": "d6bc70ae23750cb3426393b458845a9dbdcae9fa90c724416a0848815f950447"
+  }
+}
