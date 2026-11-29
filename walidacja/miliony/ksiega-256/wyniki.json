@@ -1,0 +1,128 @@
+{
+  "compressed_sha256": "e90d2fc43b8a8ea4cc66609ffbc48a21245c2b923aacb9b273694694742aa3f3",
+  "containment_sha256": "076a827b8757cd89b04914bbc536b723e2dd7c14600933fdeab16f02a547bdf3",
+  "engine_sha256": "e9565add1cc0664f8e7656c087ceb66325f5dc8bc0c927b0d1a764c03c67af8f",
+  "format": "metabom-full-ledger-cpu-sample-v1",
+  "m7_sha256": "a0512854b16c01dfb9fc8b275877398d956534b4ec63b06a3ac778fc13cee89f",
+  "raw_sha256": "2678be1dfe337c89d86cbf57e06eea2c269d1e82094e180b6dd96cb71c4f83f5",
+  "report": {
+    "by_field": {
+      "amount": {
+        "denied": 84,
+        "request": 55,
+        "writer": 58
+      },
+      "beneficiary": {
+        "denied": 88,
+        "request": 67,
+        "writer": 51
+      },
+      "currency": {
+        "denied": 78,
+        "request": 54,
+        "writer": 55
+      },
+      "expires_at": {
+        "denied": 79,
+        "request": 56,
+        "writer": 55
+      },
+      "fee": {
+        "denied": 82,
+        "request": 57,
+        "writer": 55
+      },
+      "max_debit": {
+        "denied": 84,
+        "request": 56,
+        "writer": 62
+      },
+      "source": {
+        "denied": 83,
+        "request": 53,
+        "writer": 56
+      },
+      "target": {
+        "denied": 79,
+        "request": 50,
+        "writer": 55
+      }
+    },
+    "by_layer": {
+      "agent-multi": 16,
+      "agent-single-A": 16,
+      "agent-single-B": 16,
+      "both-all": 16,
+      "both-disjoint-multi": 16,
+      "both-disjoint-single": 16,
+      "both-overlap": 16,
+      "both-same-multi": 16,
+      "both-same-single": 16,
+      "same-A": 16,
+      "same-B": 16,
+      "same-C": 16,
+      "same-D": 16,
+      "writer-multi": 16,
+      "writer-single-A": 16,
+      "writer-single-B": 16
+    },
+    "cases": 256,
+    "counts": {
+      "agent_only_no_quarantine": 48,
+      "business_postings": 105,
+      "denied_without_posting": 192,
+      "intended_commits": 64,
+      "setup_transfers_excluded": 161,
+      "writer_quarantines": 144
+    }
+  },
+  "run_utc": "2026-11-29T11:48:57.866078+00:00",
+  "source_plan": {
+    "campaign_sha256": "a88184e28442c3b54feea033b96e3ff3993aa94f37f8f955e636e98f88bfe603",
+    "comparison_sha256": "758a9903cc5c14d41e439ffc01597f2a8f2981bda44c3bfe9ee202af5e5c9da1",
+    "count": 2000000,
+    "fields": [
+      "source",
+      "target",
+      "beneficiary",
+      "amount",
+      "currency",
+      "fee",
+      "max_debit",
+      "expires_at"
+    ],
+    "id_offset": 12283348687389991313,
+    "id_step": 13134132481216710173,
+    "layers": [
+      "same-A",
+      "same-B",
+      "same-C",
+      "same-D",
+      "agent-single-A",
+      "agent-single-B",
+      "agent-multi",
+      "writer-single-A",
+      "writer-single-B",
+      "writer-multi",
+      "both-same-single",
+      "both-same-multi",
+      "both-disjoint-single",
+      "both-disjoint-multi",
+      "both-overlap",
+      "both-all"
+    ],
+    "phase": "comparison after approval and agent request, before epoch, balance and posting",
+    "protocol": "metabom-semantic-cpu-v1",
+    "reference": "expected_union=request_mask|writer_mask; deny iff expected_union != 0",
+    "row_fields": [
+      "case_id",
+      "expected_request_mask",
+      "expected_writer_mask",
+      "observed_union_mask",
+      "observed_writer_mask"
+    ],
+    "row_format": ">QBBBB",
+    "seed": "moon-cpu-semantic-v1",
+    "shard_size": 50000
+  }
+}

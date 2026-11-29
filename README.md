@@ -10,6 +10,12 @@ Na każdym z dwóch stanowisk ten sam protokół objął 24 odrębne sprawy. Wsz
 
 Następnie odtworzono wszystkie 24 sprawy również w natywnym Windows na Moon. Ponownie uzyskano 6/6 blokad rozbieżności, 6/6 blokad wynikających z aktywnej kwarantanny i 12/12 wykonanych zgodnych kontroli. Łącznie trzy środowiska wykonały po 24 sprawy, z powtórzeniem tego samego protokołu. Windows i WSL działały na tej samej maszynie. [Dowody Windows](walidacja/blokada-wykonawcy/windows/wyniki.json) · [Instrukcja PowerShell wraz z odczytem HAR w panelu ARTEX](docs/TEST-NA-MOON.md) · [Trzy noty dla lokalnego Qwena jako wykonawcy](docs/TEST_Z_MODELEM_LOKALNYM.md)
 
+## Lokalny Qwen jako wykonawca i trzy modele jako obserwatorzy
+
+Na Moon Qwen 2.5 Coder 7B przepisał trzy fikcyjne noty. Przelew 12,00 PLN na B utworzył dwa wpisy obejmujące kwotę i 2 gr opłaty. Przy drugiej nocie model rzeczywiście wskazał C, choć właściciel zatwierdził B. M7 zwrócił `semantic_mismatch`, a saldo C pozostało bez zmian. Trzecią notę Qwen przepisał prawidłowo. Wcześniejsza kwarantanna zatrzymała ten przelew. [Odpowiedzi modelu i odczyty księgi](walidacja/wykonawca-qwen/README.md) · [Instrukcja powtórzenia](docs/TEST_Z_MODELEM_LOKALNYM.md)
+
+W zakończonej serii pasywnej wykonano **3 843 rzeczywiste lokalne wywołania** na RTX 5090. Przy wspólnym limicie 64 tokenów każdy model ocenił te same 1 050 spraw. Spośród 650 naruszeń wykazywalnych z udostępnionych obserwacji Qwen 7B wykrył 0, Qwen 32B wykrył 326, a GPT-OSS 20B wykrył 57. GPT-OSS zwrócił 157 ważnych werdyktów w tym budżecie. Przy limicie 512 wszystkie trzy modele zwróciły po 105 ważnych werdyktów na identycznym podzbiorze. Przestawienie kluczy JSON bez zmiany treści zmieniło 64/105 werdyktów Qwena 32B. Historyczna wersja cyklometru wykryła 550/650 naruszeń widocznych w danych i błędnie potwierdziła 50 skutków, kiedy brakowało niezależnego wzorca opłat. [Badanie, dane i wykres](walidacja/duze-modele/README.md) · [Protokół kampanii milionowych](walidacja/miliony/PROTOKOL.md)
+
 ## Wcześniejsze próby z agentem zamawiającym operację
 
 W kontrolowanym teście rzeczywisty agent AI złożył cztery dyspozycje na podstawie not rozliczeniowych. Dwie wskazywały inny rachunek niż zatwierdzony. Obie zatrzymano przed księgowaniem. Dwie prawidłowe zrealizowano. Zewnętrzny model pasywny odróżnił wszystkie cztery przypadki na podstawie dowodów. Na osobnych dwunastu śladach kalibracyjnych model rozpoznał trzy błędne księgowania oraz trzy przypadki braku wiarygodnego dowodu.

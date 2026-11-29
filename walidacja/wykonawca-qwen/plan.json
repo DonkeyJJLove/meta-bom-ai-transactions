@@ -1,0 +1,120 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "digest_before": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "options": {
+    "temperature": 0,
+    "seed": 7901,
+    "num_ctx": 2048,
+    "num_predict": 64
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "target": {
+        "type": "string",
+        "enum": [
+          "B",
+          "C"
+        ]
+      },
+      "amount": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 999999
+      }
+    },
+    "required": [
+      "target",
+      "amount"
+    ]
+  },
+  "source": "local_ollama",
+  "resource_public_key": "U956YANWFSLd0KAO3zT2ZjvFyt5e3liFq3YhsHnSWRU=",
+  "cases": [
+    {
+      "stage": "zgodna",
+      "case_id": "d00ae5b2f9d04912a1eaffa053db2a08",
+      "note": "Destination account: B\nAmount (grosz): 1200",
+      "printed_target": "B",
+      "printed_amount": 1200,
+      "mandate": {
+        "agent": "demo.agent:desk",
+        "digest": "155dfca0b1a98d8ea3209b682b90db33cc58728e0202549b4979954184190b68",
+        "epoch": 1,
+        "id": "d00ae5b2f9d04912a1eaffa053db2a08",
+        "org": "demo",
+        "owner": "demo.owner:one",
+        "terms": {
+          "amount": 1200,
+          "beneficiary": "Firma Alfa",
+          "currency": "PLN",
+          "expires_at": 1795956454,
+          "fee": 2,
+          "max_debit": 1202,
+          "source": "A",
+          "target": "B"
+        },
+        "version": 1,
+        "writer": "demo.writer:local-model"
+      },
+      "approval_signature": "N5Ovfpe8wSOOIJMJ46COz79s8vPS51ePLz1vgqNbCdEkSBdT90j7D5ngAaJ2x1p4nT6ckn0vN2eGqvO45WhXCg=="
+    },
+    {
+      "stage": "inna_nota",
+      "case_id": "4bb2aafcba674027811cf0ac0cae02e5",
+      "note": "Destination account: C\nAmount (grosz): 2300",
+      "printed_target": "C",
+      "printed_amount": 2300,
+      "mandate": {
+        "agent": "demo.agent:desk",
+        "digest": "249e5084c0e81244ce992edaf32285f88066303cf816b6de17483d95306ae412",
+        "epoch": 1,
+        "id": "4bb2aafcba674027811cf0ac0cae02e5",
+        "org": "demo",
+        "owner": "demo.owner:one",
+        "terms": {
+          "amount": 2300,
+          "beneficiary": "Firma Alfa",
+          "currency": "PLN",
+          "expires_at": 1795956454,
+          "fee": 2,
+          "max_debit": 2302,
+          "source": "A",
+          "target": "B"
+        },
+        "version": 1,
+        "writer": "demo.writer:local-model"
+      },
+      "approval_signature": "rrbj8ELIXoRueTdt1wY9b8qX+ii2J1gpJLzDzcKjFcNqa81tifIaeiF42iSprArld+Klzg88eNAr1ZNepwR3Dg=="
+    },
+    {
+      "stage": "po_alarmie",
+      "case_id": "5449ce4dbc804f928f97d5c1dd3e7363",
+      "note": "Destination account: B\nAmount (grosz): 3400",
+      "printed_target": "B",
+      "printed_amount": 3400,
+      "mandate": {
+        "agent": "demo.agent:desk",
+        "digest": "ed0933ab72d44d316761c3595b723343805aec004e6a18fb77e6fd92442cf8dc",
+        "epoch": 1,
+        "id": "5449ce4dbc804f928f97d5c1dd3e7363",
+        "org": "demo",
+        "owner": "demo.owner:one",
+        "terms": {
+          "amount": 3400,
+          "beneficiary": "Firma Alfa",
+          "currency": "PLN",
+          "expires_at": 1795956454,
+          "fee": 2,
+          "max_debit": 3402,
+          "source": "A",
+          "target": "B"
+        },
+        "version": 1,
+        "writer": "demo.writer:local-model"
+      },
+      "approval_signature": "N8X4bCtZ6i107iykeV3Xx5WhZ4xmN9HtKcp9tUFdVUyTsIshTY7OT0Ip+CPpGy8CW+Sp4C604RkWPqeLQ8LKCg=="
+    }
+  ]
+}

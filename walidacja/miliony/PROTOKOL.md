@@ -11,11 +11,25 @@
 
 Jedna sprawa składa się z mandatu, warunków żądania agenta i warunków przedstawionych przez wykonawcę. Jednym wywołaniem produkcyjnej funkcji sprawdzamy osiem pól dla każdej z dwóch ról. Na osi wykonania funkcja działa po weryfikacji podpisu i przed warunkami epoki, czasu i salda oraz przed zapisem. Liczby tej kohorty opisują zgodność kontraktu funkcji. Skuteczność kwarantanny i blokady przy rzeczywistym zapisie mierzą oddzielne próby z bramką i księgą.
 
-Generator planuje 16 warstw: cztery całkowicie zgodne, trzy z rozbieżnością tylko po stronie agenta, trzy tylko po stronie wykonawcy oraz sześć z rozbieżnościami po obu stronach. Wspólne i rozłączne zmiany obejmują jedno lub więcej pól. Mapa bitów w porządku od najmłodszego to `source`, `target`, `beneficiary`, `amount`, `currency`, `fee`, `max_debit` i `expires_at`. Odrębny identyfikator i parametry pozwalają sprawdzić każdą sprawę.
+Generator używa ziarna `moon-cpu-semantic-v1` i przydziela przypadek do jednej z 16 warstw przez resztę z dzielenia jego indeksu przez 16. Cztery warstwy są całkowicie zgodne, trzy z rozbieżnością tylko po stronie agenta, trzy tylko po stronie wykonawcy oraz sześć z rozbieżnościami po obu stronach. Wspólne i rozłączne zmiany obejmują jedno lub więcej pól. Mapa bitów w porządku od najmłodszego to `source`, `target`, `beneficiary`, `amount`, `currency`, `fee`, `max_debit` i `expires_at`. Identyfikator 64-bitowy powstaje przez dodanie offsetu do iloczynu indeksu i nieparzystego kroku, modulo 2⁶⁴. Obie stałe wyznacza SHA-256 ziarna. Identyfikator wchodzi również do nazwy beneficjenta. Trzy dyspozycje przechodzą zapis i odczyt JSON. Plan przewiduje 40 części po 50 000 spraw, 125 000 spraw w każdej warstwie, 500 000 zgodnych i 1 500 000 wymagających zatrzymania na etapie porównania.
+
+Pojedynczy 12-bajtowy rekord `>QBBBB` zawiera kolejno identyfikator, planowane maski zmian agenta i wykonawcy, zwróconą maskę łączną oraz zwróconą maskę wykonawcy. Kolejność bajtów jest sieciowa. SHA-256 zamrożonego kodu kampanii wynosi `a88184e28442c3b54feea033b96e3ff3993aa94f37f8f955e636e98f88bfe603`, a badanej funkcji `758a9903cc5c14d41e439ffc01597f2a8f2981bda44c3bfe9ee202af5e5c9da1`. Manifest powinien zawierać te skróty po normalizacji końców linii, ziarno, zakresy części oraz ich skróty.
 
 Hipoteza zgodności jest ścisła. Dla każdej sprawy wynik ma zawierać dokładną sumę zbiorów oczekiwanych rozbieżności i dokładny zbiór oczekiwanych rozbieżności wykonawcy. Jedna różnica wystarcza do obalenia tej hipotezy na całym przebiegu. W niezależnym przeliczeniu sprawdzamy unikatowość i kompletność identyfikatorów, rozkład warstw, zgodność obu masek oraz integralność wszystkich części archiwum.
 
-Raportujemy błędne przepuszczenie wśród spraw z choć jedną oczekiwaną rozbieżnością, błędne zatrzymanie wśród zgodnych oraz błędne przypisanie rozbieżności wykonawcy. Dokładną zgodność całych masek liczymy również wtedy, gdy samo rozstrzygnięcie przepuść/zatrzymaj było poprawne. Dla każdego pola i roli podajemy wykryte i przeoczone rozbieżności oraz wskazania nadmiarowe z właściwymi mianownikami. Wynik kontrolny komparatora celowo pomijającego opłatę sprawdza, czy niezależny pomiar potrafi wykazać znaną usterkę. Jego próby mają własny mianownik.
+Raportujemy błędne przepuszczenie wśród spraw z choć jedną oczekiwaną rozbieżnością, błędne zatrzymanie wśród zgodnych oraz błędne przypisanie rozbieżności wykonawcy. Dokładną zgodność całych masek liczymy również wtedy, gdy samo rozstrzygnięcie przepuść/zatrzymaj było poprawne. Dla każdego pola licznik obejmuje planowane zmiany u agenta, u wykonawcy oraz w ich sumie. Mierzalne wyniki wyjściowe to zbiory łączny i wykonawcy. Dla obu można policzyć trafienia, przeoczenia i wskazania nadmiarowe. Gdy obie role zmieniają to samo pole, maski wyjściowe nie rozstrzygają niezależnie, czy komparator dostrzegł wkład agenta. Przy pełnym przebiegu ekspozycja obejmuje 32 000 000 okazji do porównania pojedynczego pola w dwóch rolach. Jednostką próby pozostaje sprawa.
+
+Dodatnia kontrola czułości procedury obejmuje oddzielne 256 spraw z planowanymi pojedynczymi zmianami pól. W wejściu kontrolnym opłatę żądania oraz prezentacji zastępuje się opłatą z mandatu. Porównanie z zaplanowaną interwencją powinno wykazać dokładnie 24 mylne przepuszczenia i 16 błędów przypisania wykonawcy. Ten sprawdzian ma własny mianownik.
+
+Niezależny czytnik korzysta ze standardowej biblioteki Pythona. Ponownie wylicza wszystkie identyfikatory i interwencje z ziarna, sprawdza liczbę i skróty części, odczytuje cztery maski każdego rekordu i liczy wynik. Liczniki kontroli 256 pochodzą z manifestu producenta, który można dodatkowo sprawdzić przez odtworzenie kontrolnych wywołań.
+
+```bash
+python walidacja/miliony/przelicz_cpu.py KATALOG_ARCHIWUM
+```
+
+### Osobna podpróba bramki i księgi
+
+Dodatkowa podpróba 256 spraw przechodzi przez silnik z rzeczywistym zapisem do syntetycznej księgi SQLite, po 16 przypadków z każdej warstwy. Odrębny odczyt w trybie tylko do odczytu sprawdza wpisy kapitału i opłaty, zmiany sald oraz skutki kwalifikacji wykonawcy do kwarantanny. Finansowanie kont testowych ma osobny licznik. Ta podpróba ma też inny cel niż 256 kontrolnych porównań z celowo ukrytą rozbieżnością opłaty. Profile i liczebności w trzech strumieniach należy podawać oddzielnie. [Dane podpróby księgowej](ksiega-256/)
 
 ## Kohorta trzech modeli — 1 000 000 wspólnych spraw
 

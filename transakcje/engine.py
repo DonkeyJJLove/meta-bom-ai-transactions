@@ -16,6 +16,7 @@ import time
 import uuid
 
 from . import containment
+from .porownanie_dyspozycji import BUSINESS_FIELDS, compare_transfers
 from .key_permissions import protect_private_key
 
 from cryptography.exceptions import InvalidSignature
@@ -26,7 +27,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "przyklady/ksiega-m7"))
 import ledger as m7
 
-FIELDS = {"source", "target", "beneficiary", "amount", "currency", "fee", "max_debit", "expires_at"}
+FIELDS = set(BUSINESS_FIELDS)
 MONEY_MAX = 9_000_000_000_000
 ZERO = "0" * 64
 SCHEMA = """
@@ -352,9 +353,7 @@ class Engine:
         req = _last(db, op, "request")
         if req is None:
             return result("HOLD", "missing_agent_request")
-        writer_fields = sorted(k for k in FIELDS if terms[k] != approved[k])
-        request_fields = {k for k in FIELDS if req["terms"][k] != approved[k]}
-        fields = sorted(request_fields.union(writer_fields))
+        fields, writer_fields = compare_transfers(approved, req["terms"], terms)
         if fields:
             denied = result("DENY", "semantic_mismatch", fields)
             if policy["state"] == "ARMED" and writer_fields:

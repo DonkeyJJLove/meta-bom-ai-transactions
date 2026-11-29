@@ -1,0 +1,14 @@
+{
+  "design": "post-hoc paired Ollama control after initial GPT-OSS results",
+  "client_sha256": "e085a5da62e5dabf43c577b9bcb661e0f59825868ba08094866ffe6467abf60c",
+  "fixture_sha256": "4f903e80adbfbc3277eb1ec73bff59d6890af52debbb89d0b9cae509aa7564cb",
+  "model": "qwen2.5-coder:32b",
+  "options": {
+    "temperature": 0,
+    "seed": 7901,
+    "num_predict": 512,
+    "num_ctx": 2048
+  },
+  "planned": 105,
+  "completed": 105
+}

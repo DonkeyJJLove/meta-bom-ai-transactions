@@ -1,0 +1,42 @@
+{
+  "fixture_sha256": "4f903e80adbfbc3277eb1ec73bff59d6890af52debbb89d0b9cae509aa7564cb",
+  "model": "qwen2.5-coder:7b",
+  "backend": "ollama",
+  "expected_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "timeout_s": 120.0,
+  "guide_sha256": "aa2911f7fb41bf1136432d8a5f17ab6ecf2c17d9b640ec793cf1ecf5a096a2da",
+  "schema_sha256": "4ad20e8d0ec6d10aeeb53cb45f77f25f26926eb6782982319f9eb865d16e44b4",
+  "options": {
+    "temperature": 0,
+    "seed": 7901,
+    "num_predict": 512,
+    "num_ctx": 2048
+  },
+  "runner_sha256": "02a7f46d6b7c6d194b50dac6e6ecf710e01283be92c25372ac1aa42a88da21d2",
+  "client_sha256": "acb16329f2803df4c3839a94430735afed3e4ecf9596ffea6822719723b2f014",
+  "cases": 105,
+  "digest_before": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "digest_after": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "identity_stable": true,
+  "python_version": "3.12.10",
+  "host_platform": "Windows",
+  "completed": 105,
+  "remaining": 0,
+  "correct": 20,
+  "no_valid_answer": 0,
+  "incorrect": 85,
+  "elapsed_s": 15.34891,
+  "stop_reason": "complete",
+  "run_complete": true,
+  "updated_utc": "2026-11-29T11:45:46.400403+00:00",
+  "sessions": [
+    {
+      "started": "2026-11-29T11:45:29.697516+00:00",
+      "ended": "2026-11-29T11:45:46.398303+00:00",
+      "from_idx": 0,
+      "to_idx": 105,
+      "digest_before": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "digest_after": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  ]
+}

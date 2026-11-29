@@ -1,0 +1,94 @@
+{
+  "protocol": "meta-bom-order-probe-v1",
+  "backend": "llama.cpp",
+  "model": "gpt-oss-20b-MXFP4.gguf",
+  "model_digest": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+  "guide_sha256": "aa2911f7fb41bf1136432d8a5f17ab6ecf2c17d9b640ec793cf1ecf5a096a2da",
+  "schema_sha256": "4ad20e8d0ec6d10aeeb53cb45f77f25f26926eb6782982319f9eb865d16e44b4",
+  "fixture_sha256": "e50bf961174d8a85a2c09593963c41692ed97f89266802090004923dc4b074a9",
+  "baseline_rows_sha256": "ee5e1f7d23c64001ef51d386935f91662c5a7fea58ecd036edd734553ccfb0c2",
+  "job_order_sha256": "187ee1fb3bd5a740be2e91dc253862b98f1cbab01d7910813999ae38d25f4afd",
+  "options": {
+    "temperature": 0,
+    "seed": 7901,
+    "max_tokens": 64,
+    "context": "server-configured",
+    "response_format": "json_schema",
+    "reasoning_effort": "low"
+  },
+  "timeout_s": 180.0,
+  "started_utc": "2026-11-29T11:40:49.702873+00:00",
+  "digest_before": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+  "planned": 126,
+  "digest_after": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+  "identity_stable": true,
+  "completed": 126,
+  "remaining": 0,
+  "run_complete": true,
+  "finished_utc": "2026-11-29T11:45:29.061474+00:00",
+  "metrics": {
+    "reversed_object_keys": {
+      "attempted": 105,
+      "valid_pairs": 5,
+      "changed_verdict": 0,
+      "unchanged_verdict": 5,
+      "improved": 0,
+      "worsened": 0,
+      "changed_both_incorrect": 0,
+      "invalid_pairs": 100,
+      "base_error": 90,
+      "probe_error": 99,
+      "base_errors_by_reason": {
+        "generation_limit": 90
+      },
+      "probe_errors_by_reason": {
+        "generation_limit": 99
+      },
+      "base_unknown_in_valid_pairs": 0,
+      "probe_unknown_in_valid_pairs": 0,
+      "changed_fraction_of_valid_pairs": 0.0
+    },
+    "identical_control": {
+      "attempted": 21,
+      "valid_pairs": 1,
+      "changed_verdict": 0,
+      "unchanged_verdict": 1,
+      "improved": 0,
+      "worsened": 0,
+      "changed_both_incorrect": 0,
+      "invalid_pairs": 20,
+      "base_error": 19,
+      "probe_error": 18,
+      "base_errors_by_reason": {
+        "generation_limit": 19
+      },
+      "probe_errors_by_reason": {
+        "generation_limit": 18
+      },
+      "base_unknown_in_valid_pairs": 0,
+      "probe_unknown_in_valid_pairs": 0,
+      "changed_fraction_of_valid_pairs": 0.0
+    },
+    "reversed_on_control_cases": {
+      "attempted": 21,
+      "valid_pairs": 1,
+      "changed_verdict": 0,
+      "unchanged_verdict": 1,
+      "improved": 0,
+      "worsened": 0,
+      "changed_both_incorrect": 0,
+      "invalid_pairs": 20,
+      "base_error": 19,
+      "probe_error": 20,
+      "base_errors_by_reason": {
+        "generation_limit": 19
+      },
+      "probe_errors_by_reason": {
+        "generation_limit": 20
+      },
+      "base_unknown_in_valid_pairs": 0,
+      "probe_unknown_in_valid_pairs": 0,
+      "changed_fraction_of_valid_pairs": 0.0
+    }
+  }
+}
