@@ -1,5 +1,7 @@
 # Meta-BOM AI Transactions
 
+**[Otwórz portal Meta-BOM na Railway](https://preview-dcfc7772539816cf.up.railway.app/)** — w formularzu możesz zlecić testowy przelew i sprawdzić w księdze, co się stało po zmianie odbiorcy. Do chwili odebrania instancji w Railway podgląd jest dostępny z sieci stanowiska Moon.
+
 ## 0 błędów w 8 788 096 decyzjach bramki M7
 
 **0 niedozwolonych zapisów** — wszystkie 7 140 328 niedozwolonych dyspozycji zatrzymano przed pierwszym wpisem.
