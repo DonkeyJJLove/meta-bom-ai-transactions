@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-29T12:10:12.908252+00:00",
+  "tested_new_case_ids": 1000000,
+  "previous_allocated_ids": 421,
+  "previous_ids_with_attempts": 421,
+  "overlap": 0,
+  "new_seed": "moon-paired-million-2026-v2",
+  "old_seed": "moon-paired-million-2026-v1",
+  "disk_free_bytes": 55451938816,
+  "verification": "exact membership of every new planned case identifier in the set of all previously allocated identifiers"
+}

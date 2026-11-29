@@ -1,0 +1,18 @@
+{
+  "source": "native Windows with deterministic provider and controlled free-space function, no model calls",
+  "observed_utc": "2026-11-29T12:09:18.594973+00:00",
+  "floor_gib": 12,
+  "before": {
+    "state": "disk_floor",
+    "durable_attempts": 2,
+    "verified_sessions": 1,
+    "resume_allowed": true
+  },
+  "after": {
+    "state": "complete",
+    "durable_attempts": 12,
+    "unique_attempts": 12,
+    "duplicate_pairs": 0,
+    "verified_sessions": 2
+  }
+}

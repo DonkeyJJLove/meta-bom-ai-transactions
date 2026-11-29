@@ -1,0 +1,16 @@
+{
+  "captured_utc": "2026-11-29T12:12:16.152957+00:00",
+  "source": "native SQLite online backup of own experiment",
+  "sql_snapshot_consistent": true,
+  "live_database_modified": false,
+  "files": {
+    "checks.json": "4f1ca674525240c1f7f830cff7cc3be27030a48b961f2a169e4bb6e7f342939d",
+    "plan.json": "bea7c430568ebb28a5f766146a278b45ee8974e7d37f140e814efbc0a769e8a2",
+    "progress.sqlite": "23b8a7481053bcaba2adcfc11cc817f4c0670b6c4ead8891f37e7268760f1f05",
+    "sample.json": "2f6377adadd14c2b7cea824d7a3b05b215bde498aa507f993d7a380678180751",
+    "status.json": "25f676f179df385ef254be62ee55a11871756e83c09a9e97c526ca5f67c352e6",
+    "blocks/000000.jsonl.gz": "54ba38d164f48309b02142c15b966acee8fcf8ca04bfb32a68c1072d6487eccd",
+    "blocks/000001.jsonl.gz": "61cedfb0833191e5a51fb4810d04e085d6738c857917af96c83968e6a608b468"
+  },
+  "disk_free_bytes": 8695250944
+}

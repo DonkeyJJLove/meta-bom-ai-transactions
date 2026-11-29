@@ -1,0 +1,27 @@
+{
+  "platform": "native Windows",
+  "interpreter": "CPython 3.12.10",
+  "cryptography": "50.0.0",
+  "execution_account_type": "LocalSystem",
+  "command": "python -m unittest -v transakcje.test_checkpoint_store",
+  "exit_code": 0,
+  "tests": [
+    "test_current_cli_rejects_older_signed_read_after_success",
+    "test_legacy_json_file_challenge_and_atomic_failure",
+    "test_only_one_process_can_establish_one_of_two_forks",
+    "test_two_processes_never_replace_newer_with_older_prefix"
+  ],
+  "elapsed_seconds": 2.867,
+  "source_sha256": {
+    "transakcje/__init__.py": "49ebdc5921914430f17fc832bedad8c0cdb7c87854b67a959d26e8b89bc1dae9",
+    "transakcje/checkpoint_store.py": "5111b9e06ff1c05fffb39861790853fc35b8512bd92087a8aa5245af2d84865b",
+    "transakcje/test_checkpoint_store.py": "56112ffccb7ebb83eec3b36a8c35dba0a4e87ce1696598c23d09466de643dc9a",
+    "transakcje/witness.py": "c30ca366aa593ccdcdc355d8004547c19683d6ba212cb8eccc106ac1bf695614",
+    "transakcje/witness_v2.py": "a4cd56abc96f64a8219211129ba16abaea3afea40604eadecd5c2db98b387b65",
+    "transakcje/client.py": "4bf8c48385c77199128dfbdd3427279604ea2d2233fe2439190d51dc45489abc",
+    "transakcje/archive_v1/__init__.py": "c72e456d40c19a0609d603ead2cc7da8ea0b6c3ffc1f2d154f49124004fe30b2",
+    "transakcje/archive_v1/client.py": "c5e6e7819f95d979d76ca00d19d227ae5942b7d623daac22a778506549e1069b",
+    "transakcje/archive_v1/witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38"
+  },
+  "affected_scope": "isolated temporary checkpoint fixture; no inference or live service changes"
+}

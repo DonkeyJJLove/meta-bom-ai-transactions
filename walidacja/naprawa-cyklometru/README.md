@@ -26,3 +26,5 @@ W bieżącym odczycie podpisanego materiału korzystaj z `transakcje.witness_v2`
 [Historyczny świadek v1](../../transakcje/archive_v1/witness.py) · [Metoda v2](../../transakcje/witness_v2.py) · [Protokół pomiaru i skrypt](../../transakcje/compare_witness_v2.py) · [Wynik ogółem i według scenariusza](wyniki.json) · [1050 porównań i podpisy](sprawy.jsonl.gz) · [Klucz publiczny testowej domeny polityki](polityka.pub) · [Oryginalny korpus](../duze-modele/fixtures.jsonl.gz)
 
 [Wyniki niezależnego przeliczenia 3150 werdyktów](niezalezne-przeliczenie.json) · [Próby niezgodnych podpisów i błędnych zakresów](proby-podpisow.txt) · [Pomiar z żywej usługi na Moon](../obserwator-v2/moon-https/summary.json)
+
+Opcja `--pin-dir` zachowała nowszy odczyt w próbie dwóch równoległych procesów oraz odrzuciła starszą, poprawnie podpisaną obserwację. Na natywnym Windows z CPythonem 3.12.10 wszystkie cztery testy przeszły w 2,867 s. [Wynik Windows i skróty źródeł](punkty-kontrolne-windows.json)

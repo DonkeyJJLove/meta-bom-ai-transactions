@@ -12,7 +12,13 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from transakcje import calibration, extended_calibration as lab, local_model_eval as local
+from transakcje import calibration, extended_calibration as lab, local_model_eval as local, million_pin_guard
+
+PLANS = {
+    (1, 'moon-paired-million-pilot-2026-v1'): 'ff77c531e8b71cc5ecb301aea033cd50db07ea70feb7aee424375e6538cd5b74',
+    (1000000, 'moon-paired-million-2026-v1'): '3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df',
+    (1000000, 'moon-paired-million-2026-v2'): 'b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7',
+}
 
 
 def require(condition, message):
@@ -30,6 +36,8 @@ def read_json(path):
 
 def replay(directory):
     evidence=read_json(directory/'evidence.json')
+    require({'checks.json','status.json','plan.json','progress.sqlite'} <= evidence['files'].keys(),
+            'incomplete snapshot manifest')
     for file,expected in evidence['files'].items():
         filename=(directory/file).resolve()
         require(filename.is_relative_to(directory.resolve()),'invalid export member')
@@ -40,8 +48,7 @@ def replay(directory):
         db.row_factory=sqlite3.Row
         recorded=db.execute('SELECT json,hash FROM plan').fetchone()
         require(dict(json.loads(recorded['json']))==plan and recorded['hash']==calibration.digest(plan),'plan mismatch')
-        require((plan['cases'],plan['seed']) in {(1,'moon-paired-million-pilot-2026-v1'),
-                                                (1000000,'moon-paired-million-2026-v1')},'unrecognized plan')
+        require(PLANS.get((plan['cases'],plan['seed']))==recorded['hash'],'unrecognized plan')
         require(plan['planned_pairs']==plan['cases']*3 and plan['ollama_options']['num_predict']==
                 plan['gguf_options']['max_tokens']==512 and len(plan['models'])==3,'model plan mismatch')
         pinned=(('qwen7','dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364'),
@@ -49,11 +56,19 @@ def replay(directory):
                 ('gptoss','27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901'))
         require(plan['source']=='local_inference' and [(m['key'],m['digest']) for m in plan['models']]==list(pinned),
                 'model configuration differs from the pinned three-model design')
-        sessions=list(db.execute('SELECT model,stage,fingerprint FROM checks'))
-        require({s['model'] for s in sessions if s['stage']=='session_full'}=={0,1,2},'missing preflight')
-        require(all(s['fingerprint']==plan['models'][s['model']]['digest'] for s in sessions),'identity changed')
+        checks=[list(row) for row in db.execute('SELECT block,model,stage,fingerprint,utc FROM checks ORDER BY seq')]
+        require(checks==read_json(directory/'checks.json'),'exported identity checks differ from journal')
+        require({row[1] for row in checks if row[2]=='session_full'}=={0,1,2},'missing preflight')
+        identity=million_pin_guard.assess(db,[(key,None,digest) for key,digest in pinned])
+        require(not identity['historical_pin_errors'],'invalid historical model identity checks')
+        status=read_json(directory/'status.json')
+        state=db.execute('SELECT state FROM run_state WHERE id=1').fetchone()[0]
+        require(status['state']==state,'exported session state differs from journal')
+        if 'identity' in status or plan['seed']=='moon-paired-million-2026-v2':
+            require(status.get('identity')==identity,'exported identity accounting differs from journal')
         frozen={}
         for block,start,n,digest in db.execute('SELECT block,start,count,digest FROM blocks ORDER BY block'):
+            require(f'blocks/{block:06}.jsonl.gz' in evidence['files'],'unlisted block archive')
             raw=gzip.decompress((directory/'blocks'/f'{block:06}.jsonl.gz').read_bytes())
             require(sha(raw)==digest,'frozen block differs from journal')
             rows=list(map(json.loads,raw.splitlines()))
@@ -121,13 +136,18 @@ def replay(directory):
                               'observable':f['ref'],'full_policy':f['world'],'prompt_sha256':f['hash']})
         require(totals==Counter({(m,o):n for m,o,n in db.execute('SELECT model,outcome,n FROM totals')}),
                 'journal aggregates differ from raw responses')
+        require(identity['attempts_recorded']==final_rows+in_flight and
+                0<=identity['responses_in_verified_sessions']<=identity['responses_with_block_pins']<=
+                sum(n for (m,o),n in totals.items() if o in ('correct','incorrect','invalid')),
+                'invalid session response denominators')
         triples=[tuple(v.values()) for v in by_case.values() if len(v)==3]
         expected=(len(triples),sum(all(z in ('correct','incorrect') for z in x) for x in triples),
                   sum(all(z in ('correct','incorrect','invalid') for z in x) for x in triples))
         require(expected==tuple(db.execute('SELECT finalized,valid,confirmed FROM triples').fetchone()),
                 'derived triple counts differ')
     return {'snapshot_utc':evidence['captured_utc'],'source_sha256':sha(source.read_bytes()),
-            'plan_sha256':recorded['hash'],'seed':plan['seed'],'target_cases':plan['cases'],'target_calls':plan['planned_pairs'],
+            'plan_sha256':recorded['hash'],'seed':plan['seed'],'state':state,'identity':identity,
+            'target_cases':plan['cases'],'target_calls':plan['planned_pairs'],
             'frozen':len(frozen),'finalized':final_rows,'inflight':in_flight,'pending_unstarted':plan['planned_pairs']-final_rows-in_flight,
             'triples_finalized':expected[0],'triples_valid':expected[1],'triples_with_received_responses':expected[2],
             'observable_by_model':{m['key']:{o:n for (k,o),n in totals.items() if k==i} for i,m in enumerate(plan['models'])},

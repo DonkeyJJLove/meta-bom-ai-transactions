@@ -1,0 +1,9 @@
+{
+  "authorized_fee_entries": 2,
+  "fee_free_entries": 1,
+  "https_executions": 10,
+  "lower_level_denials_without_entries": 8,
+  "protected_rejections_without_entries": 4,
+  "replays_without_new_effect": 2,
+  "unenrolled_positive_controls": 2
+}

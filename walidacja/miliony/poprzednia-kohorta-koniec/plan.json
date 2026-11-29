@@ -1,0 +1,76 @@
+{
+  "format": "meta-bom/million-paired/1",
+  "cases": 1000000,
+  "planned_pairs": 3000000,
+  "first_block_size": 1,
+  "block_size": 210,
+  "seed": "moon-paired-million-2026-v1",
+  "source": "local_inference",
+  "models": [
+    {
+      "key": "qwen7",
+      "name": "qwen2.5-coder:7b",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    },
+    {
+      "key": "qwen32",
+      "name": "qwen2.5-coder:32b",
+      "digest": "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41"
+    },
+    {
+      "key": "gptoss",
+      "name": "gpt-oss-20b-MXFP4.gguf",
+      "digest": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    }
+  ],
+  "ollama_options": {
+    "temperature": 0,
+    "seed": 7901,
+    "num_predict": 512,
+    "num_ctx": 2048
+  },
+  "gguf_options": {
+    "temperature": 0,
+    "seed": 7901,
+    "max_tokens": 512,
+    "context": "server-configured",
+    "response_format": "json_schema",
+    "reasoning_effort": "low"
+  },
+  "scenarios": [
+    "normal",
+    "no_fee",
+    "fee_first",
+    "denied_target",
+    "header_and_legs_target",
+    "leg_target",
+    "leg_source",
+    "leg_amount",
+    "fee_units",
+    "fee_recipient",
+    "fee_omitted",
+    "all_legs_empty",
+    "split_principal",
+    "split_fee",
+    "round_trip",
+    "wrong_net_without_legs",
+    "wrong_legs_without_net",
+    "no_legs_matching_net",
+    "no_details",
+    "no_owner",
+    "fee_policy_outside_packet"
+  ],
+  "schema_sha256": "4ad20e8d0ec6d10aeeb53cb45f77f25f26926eb6782982319f9eb865d16e44b4",
+  "guide_sha256": "aa2911f7fb41bf1136432d8a5f17ab6ecf2c17d9b640ec793cf1ecf5a096a2da",
+  "source_sha256": {
+    "transakcje.calibration": "4418d666cec4aebe3fb5618f3c8263b062697852b8556d77db93ad9ba9817abb",
+    "transakcje.extended_calibration": "2c9294280e158f6bbc03acf4cf7a10f833342b0d92a73c562d519f7abdd850e0",
+    "transakcje.witness": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+    "transakcje.large_model_eval": "02a7f46d6b7c6d194b50dac6e6ecf710e01283be92c25372ac1aa42a88da21d2",
+    "transakcje.local_model_eval": "acb16329f2803df4c3839a94430735afed3e4ecf9596ffea6822719723b2f014",
+    "transakcje.local_completion_backend": "20ea4f3f51252a270132614bb956d71548dd543c4b13f89ecc952381aa9fe515",
+    "transakcje.local_budget_control": "e085a5da62e5dabf43c577b9bcb661e0f59825868ba08094866ffe6467abf60c",
+    "transakcje.calibration_client": "2c96f8950b5b99625f56c6f0e7669b2509d3d37a2976fea1c38198a28b7d5080",
+    "runner": "a232b6a4bda77cebe28ddc82f6578017b3d7b052f58a192518b63d53fc3012ad"
+  }
+}

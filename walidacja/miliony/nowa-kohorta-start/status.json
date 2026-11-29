@@ -1,0 +1,60 @@
+{
+  "format": "meta-bom/million-paired/1",
+  "source": "local_inference",
+  "plan_sha256": "b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7",
+  "target_cases": 1000000,
+  "target_pairs": 3000000,
+  "state": "disk_floor",
+  "updated": "2026-11-29T12:11:13.553245+00:00",
+  "block": 1,
+  "finalized": 27,
+  "remaining": 2999973,
+  "models": {
+    "qwen7": {
+      "finalized": 1,
+      "confirmed_responses": 1,
+      "valid": 1,
+      "correct": 0,
+      "incorrect": 1,
+      "invalid": 0,
+      "transport": 0,
+      "interrupted": 0,
+      "inflight": 0
+    },
+    "qwen32": {
+      "finalized": 25,
+      "confirmed_responses": 25,
+      "valid": 25,
+      "correct": 14,
+      "incorrect": 11,
+      "invalid": 0,
+      "transport": 0,
+      "interrupted": 0,
+      "inflight": 0
+    },
+    "gptoss": {
+      "finalized": 1,
+      "confirmed_responses": 1,
+      "valid": 1,
+      "correct": 1,
+      "incorrect": 0,
+      "invalid": 0,
+      "transport": 0,
+      "interrupted": 0,
+      "inflight": 0
+    }
+  },
+  "cases_with_three_finalized": 1,
+  "cases_with_three_valid": 1,
+  "cases_with_three_confirmed_responses": 1,
+  "identity": {
+    "sessions_started": 1,
+    "sessions_verified": 1,
+    "attempts_recorded": 27,
+    "attempts_with_block_pins": 27,
+    "responses_with_block_pins": 27,
+    "responses_in_verified_sessions": 27,
+    "historical_pin_errors": [],
+    "resume_identity_verified": true
+  }
+}

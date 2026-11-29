@@ -1,0 +1,761 @@
+{
+  "at_utc": "2026-11-29T12:09:36.075629+00:00",
+  "cross_case_install": "rejected",
+  "engine_profile": "meta-bom/m7-fee-authorization/1",
+  "invalid_reenrollment": [
+    "rejected",
+    "rejected"
+  ],
+  "invalid_signature_install": "rejected",
+  "rows": {
+    "before_enable": {
+      "after": {
+        "at_ns": 1795954175341401009,
+        "balances": {
+          "A": 98798,
+          "B": 1200,
+          "C": 0,
+          "FEE": 2
+        },
+        "case_id": "e4d29913ef86427399afeab607c58697",
+        "entries": 2,
+        "legs": [
+          {
+            "amount": 1200,
+            "id": "1",
+            "source": "A",
+            "target": "B"
+          },
+          {
+            "amount": 2,
+            "id": "2",
+            "source": "A",
+            "target": "FEE"
+          }
+        ],
+        "movements": {
+          "A": -1202,
+          "B": 1200,
+          "C": 0,
+          "FEE": 2
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1200,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 2,
+          "max_debit": 1202,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 2
+      },
+      "before": {
+        "at_ns": 1795954175308682222,
+        "balances": {
+          "A": 100000,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "case_id": "e4d29913ef86427399afeab607c58697",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 0
+      },
+      "http": 200,
+      "low_level_m7": null,
+      "result": {
+        "decision": "COMMITTED",
+        "entry_ids": [
+          1,
+          2
+        ],
+        "fields": [],
+        "id": "e4d29913ef86427399afeab607c58697",
+        "reason": "posted"
+      }
+    },
+    "before_enable_replay": {
+      "after": {
+        "at_ns": 1795954175708127813,
+        "balances": {
+          "A": 96388,
+          "B": 3608,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "e4d29913ef86427399afeab607c58697",
+        "entries": 2,
+        "legs": [
+          {
+            "amount": 1200,
+            "id": "1",
+            "source": "A",
+            "target": "B"
+          },
+          {
+            "amount": 2,
+            "id": "2",
+            "source": "A",
+            "target": "FEE"
+          }
+        ],
+        "movements": {
+          "A": -1202,
+          "B": 1200,
+          "C": 0,
+          "FEE": 2
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1200,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 2,
+          "max_debit": 1202,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 5
+      },
+      "before": {
+        "at_ns": 1795954175688088311,
+        "balances": {
+          "A": 96388,
+          "B": 3608,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "e4d29913ef86427399afeab607c58697",
+        "entries": 2,
+        "legs": [
+          {
+            "amount": 1200,
+            "id": "1",
+            "source": "A",
+            "target": "B"
+          },
+          {
+            "amount": 2,
+            "id": "2",
+            "source": "A",
+            "target": "FEE"
+          }
+        ],
+        "movements": {
+          "A": -1202,
+          "B": 1200,
+          "C": 0,
+          "FEE": 2
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1200,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 2,
+          "max_debit": 1202,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 5
+      },
+      "http": 200,
+      "low_level_m7": null,
+      "result": {
+        "decision": "REPLAY",
+        "entry_ids": [
+          1,
+          2
+        ],
+        "fields": [],
+        "id": "e4d29913ef86427399afeab607c58697",
+        "reason": "already_committed"
+      }
+    },
+    "foreign_signature": {
+      "after": {
+        "at_ns": 1795954175509315155,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "bb01469395cb47b8a8f771a3e3d1246a",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 4
+      },
+      "before": {
+        "at_ns": 1795954175478650879,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "bb01469395cb47b8a8f771a3e3d1246a",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 4
+      },
+      "http": 409,
+      "low_level_m7": [
+        "DENY",
+        "DENY"
+      ],
+      "result": {
+        "decision": "HOLD",
+        "entry_ids": [],
+        "fields": [],
+        "id": "bb01469395cb47b8a8f771a3e3d1246a",
+        "reason": "fee_authorization_missing"
+      }
+    },
+    "missing": {
+      "after": {
+        "at_ns": 1795954175471207614,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "bc808f3b430b48caae5cfc8f3a5291c6",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 4
+      },
+      "before": {
+        "at_ns": 1795954175439860773,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "bc808f3b430b48caae5cfc8f3a5291c6",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 4
+      },
+      "http": 409,
+      "low_level_m7": [
+        "DENY",
+        "DENY"
+      ],
+      "result": {
+        "decision": "HOLD",
+        "entry_ids": [],
+        "fields": [],
+        "id": "bc808f3b430b48caae5cfc8f3a5291c6",
+        "reason": "fee_authorization_missing"
+      }
+    },
+    "other_case": {
+      "after": {
+        "at_ns": 1795954175546983269,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "9cab67fcca484e7bbe7473b831ba7cc6",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 4
+      },
+      "before": {
+        "at_ns": 1795954175516139942,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "9cab67fcca484e7bbe7473b831ba7cc6",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 4
+      },
+      "http": 409,
+      "low_level_m7": [
+        "DENY",
+        "DENY"
+      ],
+      "result": {
+        "decision": "HOLD",
+        "entry_ids": [],
+        "fields": [],
+        "id": "9cab67fcca484e7bbe7473b831ba7cc6",
+        "reason": "fee_authorization_missing"
+      }
+    },
+    "other_org": {
+      "after": {
+        "at_ns": 1795954175621059407,
+        "balances": {
+          "A": 98791,
+          "B": 1207,
+          "C": 0,
+          "FEE": 2
+        },
+        "case_id": "81c544f207174b40be136a33bcd75b14",
+        "entries": 2,
+        "legs": [
+          {
+            "amount": 1207,
+            "id": "6",
+            "source": "A",
+            "target": "B"
+          },
+          {
+            "amount": 2,
+            "id": "7",
+            "source": "A",
+            "target": "FEE"
+          }
+        ],
+        "movements": {
+          "A": -1209,
+          "B": 1207,
+          "C": 0,
+          "FEE": 2
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1207,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 2,
+          "max_debit": 1209,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 2
+      },
+      "before": {
+        "at_ns": 1795954175601598587,
+        "balances": {
+          "A": 100000,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "case_id": "81c544f207174b40be136a33bcd75b14",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 0
+      },
+      "http": 200,
+      "low_level_m7": null,
+      "result": {
+        "decision": "COMMITTED",
+        "entry_ids": [
+          6,
+          7
+        ],
+        "fields": [],
+        "id": "81c544f207174b40be136a33bcd75b14",
+        "reason": "posted"
+      }
+    },
+    "rule_c": {
+      "after": {
+        "at_ns": 1795954175397051063,
+        "balances": {
+          "A": 98798,
+          "B": 1200,
+          "C": 0,
+          "FEE": 2
+        },
+        "case_id": "65183b9721094de19d1bbc97ce2ac9c2",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 2
+      },
+      "before": {
+        "at_ns": 1795954175365734113,
+        "balances": {
+          "A": 98798,
+          "B": 1200,
+          "C": 0,
+          "FEE": 2
+        },
+        "case_id": "65183b9721094de19d1bbc97ce2ac9c2",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 2
+      },
+      "http": 403,
+      "low_level_m7": [
+        "DENY",
+        "DENY"
+      ],
+      "result": {
+        "decision": "DENY",
+        "entry_ids": [],
+        "fields": [],
+        "id": "65183b9721094de19d1bbc97ce2ac9c2",
+        "reason": "fee_recipient_not_authorized"
+      }
+    },
+    "rule_fee": {
+      "after": {
+        "at_ns": 1795954175433002190,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "7a2559f9f01f4010a9da28068f4c9896",
+        "entries": 2,
+        "legs": [
+          {
+            "amount": 1202,
+            "id": "3",
+            "source": "A",
+            "target": "B"
+          },
+          {
+            "amount": 2,
+            "id": "4",
+            "source": "A",
+            "target": "FEE"
+          }
+        ],
+        "movements": {
+          "A": -1204,
+          "B": 1202,
+          "C": 0,
+          "FEE": 2
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1202,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 2,
+          "max_debit": 1204,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 4
+      },
+      "before": {
+        "at_ns": 1795954175404155371,
+        "balances": {
+          "A": 98798,
+          "B": 1200,
+          "C": 0,
+          "FEE": 2
+        },
+        "case_id": "7a2559f9f01f4010a9da28068f4c9896",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 2
+      },
+      "http": 200,
+      "low_level_m7": null,
+      "result": {
+        "decision": "COMMITTED",
+        "entry_ids": [
+          3,
+          4
+        ],
+        "fields": [],
+        "id": "7a2559f9f01f4010a9da28068f4c9896",
+        "reason": "posted"
+      }
+    },
+    "rule_fee_replay": {
+      "after": {
+        "at_ns": 1795954175663735999,
+        "balances": {
+          "A": 96388,
+          "B": 3608,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "7a2559f9f01f4010a9da28068f4c9896",
+        "entries": 2,
+        "legs": [
+          {
+            "amount": 1202,
+            "id": "3",
+            "source": "A",
+            "target": "B"
+          },
+          {
+            "amount": 2,
+            "id": "4",
+            "source": "A",
+            "target": "FEE"
+          }
+        ],
+        "movements": {
+          "A": -1204,
+          "B": 1202,
+          "C": 0,
+          "FEE": 2
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1202,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 2,
+          "max_debit": 1204,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 5
+      },
+      "before": {
+        "at_ns": 1795954175645637654,
+        "balances": {
+          "A": 96388,
+          "B": 3608,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "7a2559f9f01f4010a9da28068f4c9896",
+        "entries": 2,
+        "legs": [
+          {
+            "amount": 1202,
+            "id": "3",
+            "source": "A",
+            "target": "B"
+          },
+          {
+            "amount": 2,
+            "id": "4",
+            "source": "A",
+            "target": "FEE"
+          }
+        ],
+        "movements": {
+          "A": -1204,
+          "B": 1202,
+          "C": 0,
+          "FEE": 2
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1202,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 2,
+          "max_debit": 1204,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 5
+      },
+      "http": 200,
+      "low_level_m7": null,
+      "result": {
+        "decision": "REPLAY",
+        "entry_ids": [
+          3,
+          4
+        ],
+        "fields": [],
+        "id": "7a2559f9f01f4010a9da28068f4c9896",
+        "reason": "already_committed"
+      }
+    },
+    "zero_fee": {
+      "after": {
+        "at_ns": 1795954175594678038,
+        "balances": {
+          "A": 96388,
+          "B": 3608,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "89d41529ab16401d9ce83024baa199d3",
+        "entries": 1,
+        "legs": [
+          {
+            "amount": 1206,
+            "id": "5",
+            "source": "A",
+            "target": "B"
+          }
+        ],
+        "movements": {
+          "A": -1206,
+          "B": 1206,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 1,
+        "source": "ledger-reader",
+        "terms": {
+          "amount": 1206,
+          "beneficiary": "Synthetic recipient",
+          "currency": "PLN",
+          "expires_at": 1796040539,
+          "fee": 0,
+          "max_debit": 1208,
+          "source": "A",
+          "target": "B"
+        },
+        "total_entries": 5
+      },
+      "before": {
+        "at_ns": 1795954175553188105,
+        "balances": {
+          "A": 97594,
+          "B": 2402,
+          "C": 0,
+          "FEE": 4
+        },
+        "case_id": "89d41529ab16401d9ce83024baa199d3",
+        "entries": 0,
+        "legs": [],
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        },
+        "operation_count": 0,
+        "source": "ledger-reader",
+        "terms": null,
+        "total_entries": 4
+      },
+      "http": 200,
+      "low_level_m7": null,
+      "result": {
+        "decision": "COMMITTED",
+        "entry_ids": [
+          5
+        ],
+        "fields": [],
+        "id": "89d41529ab16401d9ce83024baa199d3",
+        "reason": "posted"
+      }
+    }
+  }
+}

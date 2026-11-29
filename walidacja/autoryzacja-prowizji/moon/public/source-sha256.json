@@ -1,0 +1,10 @@
+{
+  "source_sha256": {
+    "transakcje/engine.py": "913b617150db6859e5d74b76fe605762f677c81d52d26e187bf638ae1981b240",
+    "transakcje/autoryzacja_prowizji.py": "22f64aa2b2676b18fd67a6e25f0fcbbce93e61706aa283ee013c544f1c647931",
+    "transakcje/proba_autoryzacji_prowizji.py": "175a0d657309b2f47fac3d6bd382d26169f205daaff45c0e467d083a39523077",
+    "przyklady/ksiega-m7/ledger.py": "a0512854b16c01dfb9fc8b275877398d956534b4ec63b06a3ac778fc13cee89f"
+  },
+  "overlay_zip_sha256": "14fcb38b20a679470de60c86280b2a2355bbf3d70b4fe1e89e263fc24b428adb",
+  "fee_authority": "distinct native Windows domain; only public certificates and public key on WSL target"
+}

@@ -1,0 +1,10 @@
+{
+  "source_sha256": {
+    "transakcje/engine.py": "a76dab111631aefa9cde4063eab9939712c0f78370583f81380bde7252bf9376",
+    "transakcje/autoryzacja_prowizji.py": "1cc033f575be6e3c647e981be50031f91af585c514235693d86e341af3e0a205",
+    "transakcje/proba_autoryzacji_prowizji.py": "175a0d657309b2f47fac3d6bd382d26169f205daaff45c0e467d083a39523077",
+    "przyklady/ksiega-m7/ledger.py": "a0512854b16c01dfb9fc8b275877398d956534b4ec63b06a3ac778fc13cee89f"
+  },
+  "python": "3.12.14",
+  "fee_authority": "separate local signing key; substrate and simulator on one host"
+}

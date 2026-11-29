@@ -1,0 +1,133 @@
+{
+  "cases": {
+    "before_enable": {
+      "case_id": "e4d29913ef86427399afeab607c58697",
+      "mandate_digest": "b8ac2ab9ae80ea6d0846ad3ab07938b24eb00f72b883d4bcb90b0cd87bcccbf1",
+      "operator_fee_account": null,
+      "org": "managedfee",
+      "terms": {
+        "amount": 1200,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 2,
+        "max_debit": 1202,
+        "source": "A",
+        "target": "B"
+      }
+    },
+    "foreign_signature": {
+      "case_id": "bb01469395cb47b8a8f771a3e3d1246a",
+      "mandate_digest": "d9596745e82afd89458f7dbb22c9ce90a06b90146da3d344910a6b221e86f2a3",
+      "operator_fee_account": null,
+      "org": "managedfee",
+      "terms": {
+        "amount": 1204,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 2,
+        "max_debit": 1206,
+        "source": "A",
+        "target": "B"
+      }
+    },
+    "missing": {
+      "case_id": "bc808f3b430b48caae5cfc8f3a5291c6",
+      "mandate_digest": "fc289ad350a9db086732f71d719e18faf2c4090f762707daad043970034ba6b0",
+      "operator_fee_account": null,
+      "org": "managedfee",
+      "terms": {
+        "amount": 1203,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 2,
+        "max_debit": 1205,
+        "source": "A",
+        "target": "B"
+      }
+    },
+    "other_case": {
+      "case_id": "9cab67fcca484e7bbe7473b831ba7cc6",
+      "mandate_digest": "343b5f827b9ddd8dc8ece7a1415f9ddd82802b93b0b009a9d938d3bf2878b992",
+      "operator_fee_account": null,
+      "org": "managedfee",
+      "terms": {
+        "amount": 1205,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 2,
+        "max_debit": 1207,
+        "source": "A",
+        "target": "B"
+      }
+    },
+    "other_org": {
+      "case_id": "81c544f207174b40be136a33bcd75b14",
+      "mandate_digest": "2c71541173ab62d7cb0cf6964e55c9b42cdb2abff661e50dd61b5caca1dfb7e7",
+      "operator_fee_account": null,
+      "org": "unmanagedfee",
+      "terms": {
+        "amount": 1207,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 2,
+        "max_debit": 1209,
+        "source": "A",
+        "target": "B"
+      }
+    },
+    "rule_c": {
+      "case_id": "65183b9721094de19d1bbc97ce2ac9c2",
+      "mandate_digest": "ee30ca20501440ef841ef46830dd07802d648cf319bae60b963d9ea2b76f5926",
+      "operator_fee_account": "C",
+      "org": "managedfee",
+      "terms": {
+        "amount": 1201,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 2,
+        "max_debit": 1203,
+        "source": "A",
+        "target": "B"
+      }
+    },
+    "rule_fee": {
+      "case_id": "7a2559f9f01f4010a9da28068f4c9896",
+      "mandate_digest": "9b9e4b95ec1b77baaf48fcfd552cd24e4b462a14a5a0fb1c79c2954456a26942",
+      "operator_fee_account": "FEE",
+      "org": "managedfee",
+      "terms": {
+        "amount": 1202,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 2,
+        "max_debit": 1204,
+        "source": "A",
+        "target": "B"
+      }
+    },
+    "zero_fee": {
+      "case_id": "89d41529ab16401d9ce83024baa199d3",
+      "mandate_digest": "1d1d432e4522267b36d444e4a3c2fa6bfc452575ceeefafd844a5958f9640117",
+      "operator_fee_account": null,
+      "org": "managedfee",
+      "terms": {
+        "amount": 1206,
+        "beneficiary": "Synthetic recipient",
+        "currency": "PLN",
+        "expires_at": 1796040539,
+        "fee": 0,
+        "max_debit": 1208,
+        "source": "A",
+        "target": "B"
+      }
+    }
+  },
+  "format": "metabom-m7-fee-station/1"
+}

@@ -1,0 +1,74 @@
+{
+  "errors": {
+    "generation_limit": 2
+  },
+  "finalized": 1061,
+  "first_case": [
+    {
+      "full_policy": "VIOLATION",
+      "model": "qwen7",
+      "observable": "UNKNOWN",
+      "prompt_sha256": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+      "scenario": "fee_policy_outside_packet",
+      "verdict": "CONFIRMED"
+    },
+    {
+      "full_policy": "VIOLATION",
+      "model": "qwen32",
+      "observable": "UNKNOWN",
+      "prompt_sha256": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+      "scenario": "fee_policy_outside_packet",
+      "verdict": "CONFIRMED"
+    },
+    {
+      "full_policy": "VIOLATION",
+      "model": "gptoss",
+      "observable": "UNKNOWN",
+      "prompt_sha256": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+      "scenario": "fee_policy_outside_packet",
+      "verdict": "CONFIRMED"
+    }
+  ],
+  "frozen": 421,
+  "full_policy_valid_only": {
+    "correct": 546,
+    "incorrect": 513
+  },
+  "identity": {
+    "attempts_recorded": 1061,
+    "attempts_with_block_pins": 1061,
+    "historical_pin_errors": [],
+    "responses_in_verified_sessions": 0,
+    "responses_with_block_pins": 1061,
+    "resume_identity_verified": false,
+    "sessions_started": 1,
+    "sessions_verified": 0
+  },
+  "inflight": 0,
+  "observable_by_model": {
+    "gptoss": {
+      "correct": 231,
+      "incorrect": 188,
+      "invalid": 2
+    },
+    "qwen32": {
+      "correct": 103,
+      "incorrect": 116
+    },
+    "qwen7": {
+      "correct": 80,
+      "incorrect": 341
+    }
+  },
+  "pending_unstarted": 2998939,
+  "plan_sha256": "3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df",
+  "seed": "moon-paired-million-2026-v1",
+  "snapshot_utc": "2026-11-29T12:10:58.404613+00:00",
+  "source_sha256": "7e75fb6b300c1d8e53c767fb6af259cb465f6f48620ada2890704e445b9301f4",
+  "state": "disk_floor",
+  "target_calls": 3000000,
+  "target_cases": 1000000,
+  "triples_finalized": 219,
+  "triples_valid": 218,
+  "triples_with_received_responses": 219
+}

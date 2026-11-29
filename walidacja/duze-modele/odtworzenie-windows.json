@@ -1,0 +1,27 @@
+{
+  "old_commit": "6583baf947e04a3054143e576c4c2d4b5e817df3",
+  "new_commit": "f65d0d22ea8157904b49e9d55f658d31447f8fc3",
+  "user_files_unchanged": 3,
+  "tracked_clean": true,
+  "commit": "f65d0d22ea8157904b49e9d55f658d31447f8fc3",
+  "native_python": "3.12.10",
+  "main": 3150,
+  "budget": 315,
+  "order": 378,
+  "sum": 3843,
+  "partial_separate": 564,
+  "outputs": {
+    "raport.json.gz": {
+      "raw_sha256": "de345bcae9b051f44c56a2bb07110b3d4592ebfec93c893f8982f1067cffb65a",
+      "bytes": 989184,
+      "identical_to_published": true
+    },
+    "podsumowanie.csv.gz": {
+      "raw_sha256": "b0379023f7392ef36aeacf7c3ad78d07e6b797650e72a5f6363aeb3017f450e2",
+      "bytes": 140715,
+      "identical_to_published": true
+    }
+  },
+  "elapsed_s": 0.968201,
+  "utc": "2026-11-29T12:08:24.624901+00:00"
+}

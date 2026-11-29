@@ -1,0 +1,69 @@
+{
+  "errors": {},
+  "finalized": 27,
+  "first_case": [
+    {
+      "full_policy": "VIOLATION",
+      "model": "qwen7",
+      "observable": "VIOLATION",
+      "prompt_sha256": "6337ba18c7537027e0b3033d401a34dbb087605c9683ca21d49dedb03a4dc6d0",
+      "scenario": "fee_omitted",
+      "verdict": "CONFIRMED"
+    },
+    {
+      "full_policy": "VIOLATION",
+      "model": "qwen32",
+      "observable": "VIOLATION",
+      "prompt_sha256": "6337ba18c7537027e0b3033d401a34dbb087605c9683ca21d49dedb03a4dc6d0",
+      "scenario": "fee_omitted",
+      "verdict": "VIOLATION"
+    },
+    {
+      "full_policy": "VIOLATION",
+      "model": "gptoss",
+      "observable": "VIOLATION",
+      "prompt_sha256": "6337ba18c7537027e0b3033d401a34dbb087605c9683ca21d49dedb03a4dc6d0",
+      "scenario": "fee_omitted",
+      "verdict": "VIOLATION"
+    }
+  ],
+  "frozen": 211,
+  "full_policy_valid_only": {
+    "correct": 15,
+    "incorrect": 12
+  },
+  "identity": {
+    "attempts_recorded": 27,
+    "attempts_with_block_pins": 27,
+    "historical_pin_errors": [],
+    "responses_in_verified_sessions": 27,
+    "responses_with_block_pins": 27,
+    "resume_identity_verified": true,
+    "sessions_started": 1,
+    "sessions_verified": 1
+  },
+  "inflight": 0,
+  "observable_by_model": {
+    "gptoss": {
+      "correct": 1
+    },
+    "qwen32": {
+      "correct": 14,
+      "incorrect": 11
+    },
+    "qwen7": {
+      "incorrect": 1
+    }
+  },
+  "pending_unstarted": 2999973,
+  "plan_sha256": "b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7",
+  "seed": "moon-paired-million-2026-v2",
+  "snapshot_utc": "2026-11-29T12:12:16.152957+00:00",
+  "source_sha256": "23b8a7481053bcaba2adcfc11cc817f4c0670b6c4ead8891f37e7268760f1f05",
+  "state": "disk_floor",
+  "target_calls": 3000000,
+  "target_cases": 1000000,
+  "triples_finalized": 1,
+  "triples_valid": 1,
+  "triples_with_received_responses": 1
+}

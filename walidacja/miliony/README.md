@@ -20,13 +20,19 @@ Z planu wybrano 256 indeksów obejmujących wszystkie warstwy. Pełna ścieżka 
 
 Korpus obejmuje 21 profili biznesowych ze zmiennymi parametrami. GPT-OSS 20B, Qwen 7B i Qwen 32B mają otrzymać identyczne prompty przy limicie 512 tokenów. Model jest tu obserwatorem skutku. Plan wynosi **3 000 000 inferencji dla 1 000 000 różnych spraw**. Trzy niezbędne piny, ziarno, opcje, skróty źródeł i sposób zapisu określa manifest. W osobnym pilotażu każde z trzech pierwszych wywołań dostarczyło poprawnie sformatowaną odpowiedź. Dwa werdykty z trzech zgadzały się z dostępnym dowodem.
 
-Archiwalna migawka właściwej kampanii z 29 listopada 2026 r., godz. **12:50:19 czasu polskiego**, zawiera 78 zakończonych wywołań i jedno zarezerwowane w toku. Jeden przypadek miał już komplet trzech odpowiedzi. W tym przypadku właściwego rachunku opłaty nie ujawniono w materiale dla modeli. Wszystkie trzy wydały `CONFIRMED`, choć materiał uzasadniał jedynie `UNKNOWN`. Wyrocznia z pełną polityką wykazała `VIOLATION`. Bieżący licznik na Moon zmienia się po kolejnych odpowiedziach. Pliki w katalogu `start-modeli` zachowują stan z podanej godziny i umożliwiają sprawdzenie tego stwierdzenia.
+Pierwsza migawka początkowej serii z 29 listopada 2026 r., godz. **12:50:19 czasu polskiego**, zawiera 78 zakończonych wywołań i jedno zarezerwowane w toku. Jeden przypadek miał już komplet trzech odpowiedzi. W tym przypadku właściwego rachunku opłaty nie ujawniono w materiale dla modeli. Wszystkie trzy wydały `CONFIRMED`, choć materiał uzasadniał jedynie `UNKNOWN`. Wyrocznia z pełną polityką wykazała `VIOLATION`. Bieżący licznik na Moon zmienia się po kolejnych odpowiedziach. Pliki w katalogu `start-modeli` zachowują stan z podanej godziny i umożliwiają sprawdzenie tego stwierdzenia.
 
-W natywnym PowerShell na Moon przejdź do katalogu `C:\Users\d2j3\PycharmProjects\ARTEX\metabom-lab\million-passive-20261129`. Polecenie `.\Steruj-Milionem.ps1 status` odczytuje bieżący dziennik. Polecenie `.\Steruj-Milionem.ps1 sample` pokazuje próbkę odpowiedzi. [Nowszy datowany stan serii](postep-modeli.json)
+W natywnym PowerShell na Moon przejdź do katalogu `C:\Users\d2j3\PycharmProjects\ARTEX\metabom-lab\million-passive-20261129`. Polecenie `.\Steruj-Milionem.ps1 status` odczytuje bieżący dziennik. Polecenie `.\Steruj-Milionem.ps1 sample` pokazuje próbkę odpowiedzi. [Końcowy stan początkowej serii](poprzednia-kohorta-koniec/status.json) · [Stan nowej serii z godz. 13:12](nowa-kohorta-start/status.json)
 
 Na Moon powtórzono również próbę pełnego księgowania dla tych samych 256 dyspozycji. Ponownie wszystkie 192 zmienione przypadki miały zero nowych wpisów. Wszystkie 64 zgodne zaksięgowano. [Niezależny przebieg na Moon](ksiega-256-moon/wyniki.json)
 
 Wznowienie wymaga zgodności wcześniejszych kontroli tożsamości modelu. Proces sprawdza je w trwałym dzienniku pod wyłączną blokadą. Na Windows żądanie drugiego startu przy działającej kampanii zostało odrzucone przed wywołaniem modelu. Dla otwartej sesji raport pokazuje osobno zapisane odpowiedzi, odpowiedzi z zamkniętymi kontrolami bloku i odpowiedzi z zakończonych sesji. [Dowód działania na Moon](kontrola-wznowienia-windows.json) · [Próba drugiego startu](test-drugiego-startu.json)
+
+## Pierwsza sesja i właściwa kontynuacja
+
+Początkowy program zatrzymał się przy spadku wolnego miejsca poniżej 12 GiB. Zapisał 1 061 odpowiedzi ze sprawdzonymi tożsamościami przed i po odpowiednich blokach. W tej ścieżce starego programu brakowało końcowego pomiaru tożsamości całej sesji. Te odpowiedzi tworzą osobną serię archiwalną. Po naprawie na Windows próba kontrolna zatrzymała się po dwóch wywołaniach i poprawnie zamknęła sesję. Wznowienie dokończyło 12 z 12 unikatowych par bez ponawiania wysłanych dyspozycji.
+
+Właściwy nowy przebieg `campaign-v2` wystartował 29 listopada o 13:10 czasu polskiego, z ziarnem `moon-paired-million-2026-v2`, wspólnym dla trzech modeli. Wszystkie 1 000 000 planowanych identyfikatorów spraw porównano z 421 przydzielonymi we wcześniejszym przebiegu. Wspólnych ID było zero. Limit dysku pozostał na poziomie 12 GiB. Do pełnego wyniku tej nowej kampanii zalicza się wywołania przypisane do niej. W migawce z godz. 13:12 czasu polskiego zapisano 27 rzeczywistych odpowiedzi, w tym jedną sprawę ocenioną przez wszystkie trzy modele. Wszystkie 27 przeszło końcową kontrolę tożsamości sesji. Przy ok. 8,1 GiB dostępnego miejsca następne wywołania zostały wstrzymane. [27 odpowiedzi w nowej kohorcie](nowa-kohorta-start/) · [1 061 odpowiedzi w poprzedniej kohorcie](poprzednia-kohorta-koniec/). [Test granicy dysku i wznowienia](pauza-i-wznowienie-v2.json) · [Kontrola rozłączności przypadków](rozlacznosc-kohort.json)
 
 ## Odtworzenie
 
@@ -36,7 +42,8 @@ Z katalogu głównego projektu w Pythonie 3.12:
 python walidacja/miliony/przelicz_cpu.py walidacja/miliony/moon-cpu-2m
 python -m transakcje.kampania_cpu verify --out walidacja/miliony/moon-cpu-2m --replay
 python -m transakcje.proba_ksiegi_cpu verify --out walidacja/miliony/ksiega-256
-python walidacja/miliony/sprawdz_migawke.py walidacja/miliony/start-modeli
+python walidacja/miliony/sprawdz_migawke.py walidacja/miliony/poprzednia-kohorta-koniec
+python walidacja/miliony/sprawdz_migawke.py walidacja/miliony/nowa-kohorta-start
 ~~~
 
 Kampanię inferencji prowadzi się lokalnie. Sprawy o tym samym mechanizmie są ze sobą powiązane. Wynik na tym korpusie określa skuteczność dla ustalonych profili i zakresów parametrów. Częstość błędów w produkcji zależy także od rozkładu rzeczywistych zleceń i od tego, czy każdy zapis przechodzi przez M7.

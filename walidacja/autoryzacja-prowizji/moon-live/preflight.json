@@ -1,0 +1,20 @@
+{
+  "isolated": {
+    "exit": 0,
+    "tests": [
+      "test_activation_persists_and_legacy_replay_has_no_new_effect",
+      "test_approved_raw_m7_writer_checks_each_leg",
+      "test_authorization_import_and_submission_serialize",
+      "test_cannot_replace_pin_or_accepted_claim_or_use_measurement_as_permission",
+      "test_excludes_resource_and_known_observer_keys",
+      "test_busy_budget_expires_without_partial_migration",
+      "test_readonly_error_is_propagated_without_retry",
+      "test_simultaneous_legacy_migrations",
+      "test_upgrade_retries_real_busy_and_keeps_the_migration_timeout"
+    ]
+  },
+  "tls": {
+    "exit": 0,
+    "tests": []
+  }
+}

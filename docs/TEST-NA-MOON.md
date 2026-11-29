@@ -26,6 +26,12 @@ Sprawdź podpisy 24 odczytów z Moon i wpisy księgi w każdej sprawie. Osobne p
 & $py -m transakcje.wyscig_blokady verify walidacja/blokada-wykonawcy/wyscig-40-par.json
 ~~~
 
+W osobnym teście zabezpieczenia prowizji odczytaj rzeczywiste skutki odmowy, braku dokumentu oraz poprawnej polityki FEE:
+
+~~~powershell
+& $py -m transakcje.proba_autoryzacji_prowizji verify walidacja/autoryzacja-prowizji/moon
+~~~
+
 ## Nowa seria
 
 Każde uruchomienie stawia prywatne usługi testowe, wydaje laboratoryjne tokeny i przygotowuje pustą księgę. Do właściciela, wykonawcy i niezależnego obserwatora należą odrębne role. Polecenia zapisują dowody w nowym katalogu tymczasowym Windows.

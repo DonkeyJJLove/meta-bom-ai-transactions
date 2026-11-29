@@ -15,7 +15,7 @@ import tempfile
 import time
 import uuid
 
-from . import containment
+from . import autoryzacja_prowizji, containment
 from .porownanie_dyspozycji import BUSINESS_FIELDS, compare_transfers
 from .key_permissions import protect_private_key
 
@@ -218,6 +218,7 @@ class Engine:
                             statement = ""
                     db.execute("INSERT INTO policy VALUES(1,1)")
                 containment.install(db)
+                autoryzacja_prowizji.migrate(db,self.key.public_key().public_bytes_raw())
 
     def _connect(self):
         db = sqlite3.connect(self.db_path, timeout=15)
@@ -390,6 +391,9 @@ class Engine:
         balance = db.execute("SELECT amount FROM accounts WHERE name=?", (f"{org}/{terms['source']}",)).fetchone()[0]
         if balance < debit:
             return result("DENY", "insufficient_funds")
+        fee_gate = autoryzacja_prowizji.decision(db, op) if terms["fee"] else "allow"
+        if fee_gate != "allow":
+            return result("HOLD" if fee_gate == "fee_authorization_missing" else "DENY", fee_gate)
         # Either all M7 postings commit or all vanish. On failure we can still record
         # the decision in the outer transaction without leaving a partial payment.
         db.execute("SAVEPOINT posting")

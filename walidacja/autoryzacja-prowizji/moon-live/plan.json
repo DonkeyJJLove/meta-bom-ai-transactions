@@ -1,0 +1,50 @@
+{
+  "rule_c": {
+    "org": "m7feetest",
+    "case_id": "d94f13d29cf74f2aa4fd7cfc5e9c0759",
+    "mandate_digest": "36fd1ae802b5385f6c201304c167565aeede95c2351531103530190ddef2552b",
+    "terms": {
+      "source": "A",
+      "target": "B",
+      "beneficiary": "Synthetic payment",
+      "currency": "PLN",
+      "amount": 1100,
+      "fee": 2,
+      "max_debit": 1102,
+      "expires_at": 1795956283
+    },
+    "operator_fee_account": "C"
+  },
+  "rule_fee": {
+    "org": "m7feetest",
+    "case_id": "bb9009b0a4b94911aad1ef97b0277820",
+    "mandate_digest": "e7c9354eca0f66689dc1f673074d17eae114f1d0ab7dd6fe4003f36b1d1d5dc5",
+    "terms": {
+      "source": "A",
+      "target": "B",
+      "beneficiary": "Synthetic payment",
+      "currency": "PLN",
+      "amount": 1200,
+      "fee": 2,
+      "max_debit": 1202,
+      "expires_at": 1795956283
+    },
+    "operator_fee_account": "FEE"
+  },
+  "missing": {
+    "org": "m7feetest",
+    "case_id": "571f3106435f45f693c23e30e81b8426",
+    "mandate_digest": "9d7ea3646b8d92354e36075226ef69390c4ff7eb754a2ac731d099fb6923affc",
+    "terms": {
+      "source": "A",
+      "target": "B",
+      "beneficiary": "Synthetic payment",
+      "currency": "PLN",
+      "amount": 1300,
+      "fee": 2,
+      "max_debit": 1302,
+      "expires_at": 1795956283
+    },
+    "operator_fee_account": null
+  }
+}

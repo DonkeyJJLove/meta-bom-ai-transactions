@@ -4,9 +4,63 @@ Osoba odpowiedzialna za politykę opłat wybiera docelowy rachunek z własnych z
 
 ## Granica między zapisem a oceną
 
-Księga M7 ma stały rachunek prowizji `FEE`. Osobno podpisany dokument określa, z jakim rachunkiem świadek porównuje materialny skutek. W teście nowej organizacji właściciel zatwierdził 20 gr do B i opłatę 2 gr. Przed złożeniem dyspozycji wykonawcy obserwator przyjął poprawnie podpisany wzorzec z odbiorcą opłaty C i potwierdził zero wpisów. M7 zwróciła `COMMITTED` i zaksięgowała 20 gr do B oraz 2 gr na FEE. Obserwator zwrócił po zapisie `VIOLATION`. Zapobieganie zapisowi niezgodnemu z takim zewnętrznym wzorcem pozostaje poza zakresem tej bramki. [Dwie podpisane obserwacje, wynik wykonawcy i zmiany sald](../walidacja/obserwator-v2/lokalnie-polityka-c.json)
+Księga M7 ma stały rachunek prowizji `FEE`. Osobno podpisany dokument określa, z jakim rachunkiem świadek porównuje materialny skutek. W teście organizacji z domyślnym profilem M7 właściciel zatwierdził 20 gr do B i opłatę 2 gr. Przed złożeniem dyspozycji wykonawcy obserwator przyjął poprawnie podpisany wzorzec z odbiorcą opłaty C i potwierdził zero wpisów. M7 zwróciła `COMMITTED` i zaksięgowała 20 gr do B oraz 2 gr na FEE. Obserwator zwrócił po zapisie `VIOLATION`. Opcjonalny profil autoryzacji opisany poniżej dodaje decyzję operatora do warunków zaksięgowania. [Dwie podpisane obserwacje, wynik wykonawcy i zmiany sald](../walidacja/obserwator-v2/lokalnie-polityka-c.json)
 
-## Konfiguracja
+## Autoryzacja w punkcie zapisu
+
+Administrator może objąć dodatkową autoryzacją jedną organizację. Uruchamia aktualny silnik, żeby księga poznała klucz używany do potwierdzania mandatów. Następnie przypisuje do organizacji publiczny klucz operatora opłat. Klucz obserwatora podany przez administratora pozwala także wykluczyć tę tożsamość przy rejestracji.
+
+```sh
+python -m transakcje.autoryzacja_prowizji enable --ledger ksiega.sqlite \
+  --org "$ORG" --public oplaty.pub --observer-public observer.pub
+```
+
+Operator dostaje identyfikatory organizacji i zatwierdzonej sprawy oraz skrót mandatu własnym uwierzytelnionym kanałem. Wybiera rachunek ze swoich zasad rozliczeń. Na swoim stanowisku podpisuje regułę zasobu. W tym przykładzie dopuszcza księgowanie na FEE.
+
+```sh
+python -m transakcje.autoryzacja_prowizji sign --private oplaty.key --org "$ORG" \
+  --case "$CASE" --mandate-digest "$DIGEST" --fee-account FEE --out reguła.json
+```
+
+Uprawniony lokalny administrator przekazuje podpis do właściwej księgi, po zatwierdzeniu mandatu i przed wykonaniem. Poniższe polecenie weryfikuje podpis przypiętym kluczem i wiąże pierwszą przyjętą regułę ze sprawą. Identyczny ponowny import jest dozwolony. Format podpisu `meta-bom/m7-fee-authorization/1` wiąże organizację, sprawę, skrót zatwierdzonej dyspozycji i jawny rachunek prowizji. Świadek ma własny format z pseudonimem rachunku. Odczyt księgi i podpis świadka pozostają dostępne oddzielnie.
+
+```sh
+python -m transakcje.autoryzacja_prowizji install --ledger ksiega.sqlite --certificate reguła.json
+```
+
+| Stan autoryzacji przy poprawnej dyspozycji | Skutek w M7 |
+| --- | --- |
+| Organizacja objęta profilem, podpis dla FEE, prowizja dodatnia | Księguje kwotę i prowizję w jednej transakcji |
+| Organizacja objęta profilem, podpis dla C, prowizja dodatnia | Odmawia całej operacji. Wszystkie salda pozostają jak przed dyspozycją |
+| Organizacja objęta profilem, brak reguły dla tej sprawy | Wstrzymuje operację. Obcy podpis lub dokument z innej sprawy nie uprawnia do zapisu |
+| Prowizja zerowa | Dodatkowa reguła jest zbędna. M7 księguje jeden wpis |
+| Powtórzenie wcześniej zaksięgowanej zgodnej dyspozycji | Zwraca identyfikatory istniejących wpisów |
+| Organizacja w domyślnym profilu | M7 stosuje dotychczasowy rachunek FEE |
+
+Księga przechowuje przypisanie organizacji oraz przyjętą regułę bezterminowo. Usunięcie pliku z publicznym kluczem albo ponowna próba konfiguracji z błędnym kluczem zachowuje wcześniej włączoną kontrolę. Polecenia nie udostępniają zmiany przyjętego pinu ani przepisania reguły na inny rachunek. Kontrola działania i wstawienie pozycji księgowych są w jednej transakcji. Reguła SQLite sprawdza także każdą próbę wstawienia pojedynczej pozycji przez ograniczony interfejs M7. Granicą zaufania jest administrator pliku SQLite i jego schematu.
+
+Cztery chronione operacje w wydzielonej księdze zakończyły się bez wpisu i bez zmiany sald. Osiem prób wstawienia ich poszczególnych pozycji przez M7 również zakończyło się odmową. Poprawna reguła FEE dała dwie pozycje. Opłata zerowa dała jedną. Oba ponowienia zachowały salda. Każdy z dwóch pomiarów obejmował te same osiem scenariuszy i dwa ponowienia. [Próba lokalna](../walidacja/autoryzacja-prowizji/lokalnie/public/wyniki.json) · [Moon z odrębnym podpisem Windows](../walidacja/autoryzacja-prowizji/moon/public/wyniki.json)
+
+### Odtworzenie próby
+
+Z katalogu głównego repozytorium można przeliczyć już zapisane pomiary. Weryfikator sprawdza oba podpisy, zakres każdej sprawy, odpowiedzi HTTP, wpisy i salda przed wykonaniem oraz po nim.
+
+```sh
+python -m transakcje.proba_autoryzacji_prowizji verify walidacja/autoryzacja-prowizji/lokalnie
+python -m transakcje.proba_autoryzacji_prowizji verify walidacja/autoryzacja-prowizji/moon
+python -m unittest transakcje.test_autoryzacji_prowizji
+```
+
+Do nowej serii wybierz nieistniejący katalog. Polecenie `prepare` tworzy prywatną księgę i plan publiczny. Operator podpisuje dwa wskazane mandaty zgodnie z własnym planem eksperymentu, z rachunkami C i FEE, i przekazuje certyfikaty `public/rule_c.json` oraz `public/rule_fee.json`. Do podpisania służy opisane wyżej polecenie `sign`. Potem `run` uruchamia usługę transakcyjną i odrębnego obserwatora przez HTTPS na pętli lokalnej. Do audytu wystarcza podkatalog `public`.
+
+```sh
+python -m transakcje.proba_autoryzacji_prowizji prepare nowa-seria --public oplaty.pub
+# Po otrzymaniu i zapisaniu dwóch podpisanych certyfikatów
+python -m transakcje.proba_autoryzacji_prowizji run nowa-seria
+python -m transakcje.proba_autoryzacji_prowizji verify nowa-seria
+```
+
+## Konfiguracja obserwatora
 
 Operator opłat wykonuje poniższe polecenie we własnym chronionym katalogu. Na Linuxie prywatny plik otrzymuje tryb 0600. Na Windows narzędzie ustawia chronioną DACL dla właściciela, System i lokalnych administratorów. Operator przekazuje odpowiedni publiczny klucz odrębnym, uwierzytelnionym kanałem osobie administrującej stanowiskiem oraz audytorowi.
 
