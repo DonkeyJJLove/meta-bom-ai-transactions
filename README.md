@@ -1,14 +1,22 @@
 # Meta-BOM AI Transactions
 
-> **0 błędnych decyzji M7 w 8 788 096 pełnych sprawach na Moon.** W 16 badanych profilach bramka zatrzymała przed zapisem wszystkie 7 140 328 niedozwolonych dyspozycji i poprawnie wykonała wszystkie 1 647 768 dozwolonych. Oznacza to **0 niedozwolonych zapisów i 0 błędnych blokad**. Każdą zaliczoną sprawę sprawdzono na podstawie podpisanego odczytu księgi. [Końcowy audyt pomiaru z 29 listopada 2026 r.](walidacja/godzina/licznik-koncowy.json)
+## 0 błędów w 8 788 096 decyzjach bramki M7
+
+**0 niedozwolonych zapisów** — wszystkie 7 140 328 niedozwolonych dyspozycji zatrzymano przed pierwszym wpisem.
+
+**0 błędnych blokad** — wszystkie 1 647 768 dozwolonych dyspozycji przyniosły oczekiwany skutek.
+
+Wynik dotyczy 16 profili transakcji w godzinnej próbie na Moon, 29 listopada 2026 r. Dla każdej zaliczonej sprawy audyt sprawdził podpisany odczyt księgi. [Źródłowe liczniki i wynik audytu](walidacja/godzina/licznik-koncowy.json) · [Zakres próby](walidacja/godzina/README.md)
+
+[![Zero błędnych decyzji M7 w 8 788 096 pełnych sprawach. Osobny pomiar: dwa miliardy wywołań komparatora.](docs/media/wyniki-moon.png)](docs/media/wyniki-moon.svg)
 
 **Kto miał otrzymać pieniądze, kto przedstawił dyspozycję i co rzeczywiście zapisano w księdze?** Meta-BOM AI Transactions sprawdza te trzy rzeczy dla jednego przelewu. Właściciel zatwierdza warunki, bramka **M7** egzekwuje je przy zapisie, a **cyklometr semantyczny** porównuje zatwierdzony skutek z podpisanym odczytem księgi.
-
-[![Właściciel zatwierdza 23 zł z A na B. Wykonawca wskazuje C. M7 blokuje zapis, a świadek potwierdza zero pozycji.](docs/media/semantyka-przelewu.png)](docs/media/semantyka-przelewu.svg)
 
 [Jak działa bramka](#jak-działa-bramka-m7) · [Rzeczywista sesja ARTEX](#cztery-dyspozycje-w-panelu-artex) · [Co zapisuje Meta-BOM](#co-zapisuje-meta-bom) · [Wyniki z Moon](#co-zmierzono-na-moon) · [Sprawdź samodzielnie](#jak-samodzielnie-sprawdzić-wynik)
 
 ## Jak działa bramka M7
+
+[![Właściciel zatwierdza 23 zł z A na B. Wykonawca wskazuje C. M7 blokuje zapis, a świadek potwierdza zero pozycji.](docs/media/semantyka-przelewu.png)](docs/media/semantyka-przelewu.svg)
 
 Właściciel zatwierdził **23,00 zł z A na B**. Wykonawca zachował kwotę i walutę, ale wskazał **C**. Zmiana jednej wartości w poprawnym żądaniu HTTP oznaczała zmianę tego, kto dostałby pieniądze. Żeby to zauważyć, bramka potrzebowała dwóch rzeczy jednocześnie — oryginalnego mandatu i dyspozycji przedstawionej księdze.
 
@@ -106,8 +114,6 @@ Dysk kampanii musi mieć co najmniej 12 GiB wolnego miejsca. Po pauzie z tego po
 **W robocie dochodzi czas fizyczny.** Gdy ktoś przesunie przedmiot po zarejestrowaniu kadru, aktualne położenie trzeba ponownie zmierzyć względem chwytaka. TTL ogranicza wiek obserwacji. O możliwości interwencji decydują czas do kontaktu oraz zmierzone opóźnienia i droga hamowania. Potwierdzenie przyjęcia STOP i chwila bezruchu szczęk wymagają dwóch osobnych obserwacji. Na Moon zmierzono skutek w księdze. Pomiar drogi zatrzymania wymaga próby na ramieniu. [Granice obserwacji i graf nadzoru](docs/SEMANTYKA-PROCESOW.md)
 
 ## Co zmierzono na Moon
-
-[![Godzinny eksperyment na Moon. Pełny przebieg M7 rozliczył 8 788 096 spraw. Odrębny test porównał pola dla dwóch miliardów indeksów.](docs/media/wyniki-moon.png)](docs/media/wyniki-moon.svg)
 
 **29 listopada 2026 r., od 14:43 do 15:43 czasu polskiego**, w pełnej ścieżce M7 rozliczono **8 788 096 różnych spraw** z podpisanym odczytem. W 16 profilach laboratoryjnych wszystkie **7 140 328** niedozwolonych dyspozycji zatrzymano przed pierwszym wpisem, a wszystkie **1 647 768** dozwolonych operacji przyniosły oczekiwany skutek. Korpus objął milion różnych par profilu i kwoty. W 594 048 sprawach księga źródłowa działała na dysku, w pozostałych w RAM. Dla każdej zaliczonej sprawy raport utrwalono na dysku przed końcem godziny. [Wyniki według stanowiska](walidacja/godzina/README.md) · [Audyt identyfikatorów, decyzji i podpisów](walidacja/godzina/licznik-koncowy.json)
 

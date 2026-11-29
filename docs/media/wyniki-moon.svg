@@ -1,31 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" role="img" aria-labelledby="title desc" xml:lang="pl">
-<title id="title">Dwa pomiary na Moon</title>
-<desc id="desc">Godzinny pomiar M7 objął 8 788 096 pełnych spraw z podpisanym odczytem. Zatrzymano 7 140 328 niedozwolonych i wykonano 1 647 768 dozwolonych. W osobnym pomiarze komparator wykonał 2 miliardy porównań, wskazując zmiany dla 1 125 000 000 indeksów.</desc>
-<rect width="1200" height="770" fill="#f8f6ee"/>
-<text x="52" y="49" font-family="Open Sans, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="1.9" fill="#167458">MOON  /  14:43–15:43 CET</text>
-<text x="1148" y="49" font-family="Open Sans, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="end" letter-spacing="0" fill="#506370">29.11.2026</text>
-<path d="M52,68 H1148" fill="none" stroke="#b6c4be" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49" y="138" font-family="Open Sans, Arial, sans-serif" font-size="55" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">Dwa pomiary, dwie jednostki</text>
-<text x="53" y="187" font-family="Open Sans, Arial, sans-serif" font-size="32" font-weight="650" text-anchor="start" letter-spacing="0" fill="#102b3e">Pełna ścieżka M7</text>
-<text x="50" y="272" font-family="Open Sans, Arial, sans-serif" font-size="87" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">8 788 096</text>
-<text x="1148" y="245" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#385260">spraw z podpisanym</text>
-<text x="1148" y="283" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#385260">odczytem z księgi</text>
-<rect x="52" y="313" width="890.5" height="24" rx="0" fill="#102b3e"/>
-<rect x="942.5" y="313" width="205.5" height="24" rx="0" fill="#167458"/>
-<rect x="52" y="370" width="15" height="15" rx="0" fill="#102b3e"/>
-<text x="84" y="386" font-family="Open Sans, Arial, sans-serif" font-size="37" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">7 140 328</text>
-<text x="84" y="424" font-family="Open Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start" letter-spacing="0" fill="#385260">blokad przed zapisem</text>
-<rect x="663" y="370" width="15" height="15" rx="0" fill="#167458"/>
-<text x="695" y="386" font-family="Open Sans, Arial, sans-serif" font-size="37" font-weight="700" text-anchor="start" letter-spacing="0" fill="#167458">1 647 768</text>
-<text x="695" y="424" font-family="Open Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start" letter-spacing="0" fill="#385260">dozwolonych wykonań</text>
-<rect x="0" y="469" width="1200" height="301" rx="0" fill="#e3e2ef"/>
-<rect x="0" y="469" width="1200" height="2" rx="0" fill="#c2bbd6"/>
-<text x="52" y="520" font-family="Open Sans, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="1.9" fill="#615691">OSOBNY POMIAR KOMPARATORA</text>
-<text x="50" y="606" font-family="Open Sans, Arial, sans-serif" font-size="78" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">2 000 000 000</text>
-<text x="1148" y="576" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#3a4160">wywołań funkcji</text>
-<text x="1148" y="614" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#3a4160">porównującej</text>
-<path d="M52,643 H1148" fill="none" stroke="#b7b1cc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52" y="694" font-family="Open Sans, Arial, sans-serif" font-size="39" font-weight="700" text-anchor="start" letter-spacing="0" fill="#615691">1 125 000 000</text>
-<text x="396" y="693" font-family="Open Sans, Arial, sans-serif" font-size="29" font-weight="600" text-anchor="start" letter-spacing="0" fill="#343955">indeksów ze zmianą treści</text>
-<text x="53" y="735" font-family="Open Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#404863">Pomiar obejmuje porównanie mandatu, wniosku i polecenia wykonawcy.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" role="img" aria-labelledby="title desc" xml:lang="pl">
+  <title id="title">0 błędnych decyzji M7 w 8 788 096 pełnych sprawach na Moon</title>
+  <desc id="desc">W 16 profilach laboratoryjnych stwierdzono zero niedozwolonych zapisów i zero błędnych blokad. Bramka zatrzymała wszystkie 7 140 328 niedozwolonych dyspozycji i wykonała wszystkie 1 647 768 dozwolonych. Odrębny pomiar objął 2 miliardy porównań pól.</desc>
+  <rect width="900" height="720" fill="#f7f6ee"/>
+  <rect width="900" height="263" fill="#0e283b"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <g font-size="22" font-weight="bold" fill="#85efd1">
+      <text x="38" y="42">LAB MOON</text>
+      <text x="866" y="42" text-anchor="end" font-size="20" fill="#d0e0e7">29.11.2026  ·  14:43–15:43 CET</text>
+    </g>
+    <path d="M38 60H862" stroke="#476070"/>
+    <text x="34" y="146" font-size="68" font-weight="bold" fill="#88f0d3">0 błędnych decyzji M7</text>
+    <text x="38" y="201" font-size="40" font-weight="bold" fill="#ffffff">8 788 096 pełnych spraw</text>
+    <text x="39" y="239" font-size="25" fill="#d0e0e7">16 profili transakcji  ·  podpisany odczyt księgi</text>
+
+    <path d="M452 298V508" stroke="#c5cfcc" stroke-width="2"/>
+    <g fill="#103448">
+      <text x="38" y="350" font-size="68" font-weight="bold">0</text>
+      <text x="37" y="390" font-size="29" font-weight="bold">niedozwolonych</text>
+      <text x="37" y="426" font-size="29" font-weight="bold">zapisów</text>
+      <text x="38" y="473" font-size="34" font-weight="bold" fill="#18644f">7 140 328</text>
+      <text x="38" y="505" font-size="24">zatrzymano przed zapisem</text>
+
+      <text x="490" y="350" font-size="68" font-weight="bold">0</text>
+      <text x="489" y="390" font-size="29" font-weight="bold">błędnych</text>
+      <text x="489" y="426" font-size="29" font-weight="bold">blokad</text>
+      <text x="490" y="473" font-size="34" font-weight="bold" fill="#18644f">1 647 768</text>
+      <text x="490" y="505" font-size="24">poprawnie wykonano</text>
+    </g>
+
+    <rect x="0" y="540" width="900" height="180" fill="#e5e4f1"/>
+    <text x="38" y="577" font-size="21" font-weight="bold" fill="#525174">OSOBNY POMIAR KOMPARATORA</text>
+    <text x="37" y="636" font-size="46" font-weight="bold" fill="#192e43">2 000 000 000</text>
+    <text x="455" y="634" font-size="27" fill="#343955">porównań pól dyspozycji</text>
+    <path d="M38 655H862" stroke="#b5b5cd"/>
+    <text x="38" y="690" font-size="25" fill="#343955">Dla 1 125 000 000 indeksów wykryto zmianę treści.</text>
+  </g>
 </svg>
