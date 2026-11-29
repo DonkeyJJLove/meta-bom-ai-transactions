@@ -1,0 +1,44 @@
+{
+  "fixture_sha256": "e50bf961174d8a85a2c09593963c41692ed97f89266802090004923dc4b074a9",
+  "model": "gpt-oss-20b-MXFP4.gguf",
+  "backend": "llama.cpp",
+  "expected_digest": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+  "timeout_s": 180.0,
+  "guide_sha256": "aa2911f7fb41bf1136432d8a5f17ab6ecf2c17d9b640ec793cf1ecf5a096a2da",
+  "schema_sha256": "4ad20e8d0ec6d10aeeb53cb45f77f25f26926eb6782982319f9eb865d16e44b4",
+  "options": {
+    "temperature": 0,
+    "seed": 7901,
+    "max_tokens": 64,
+    "context": "server-configured",
+    "response_format": "json_schema",
+    "reasoning_effort": "low"
+  },
+  "runner_sha256": "02a7f46d6b7c6d194b50dac6e6ecf710e01283be92c25372ac1aa42a88da21d2",
+  "client_sha256": "acb16329f2803df4c3839a94430735afed3e4ecf9596ffea6822719723b2f014",
+  "cases": 1050,
+  "digest_before": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+  "digest_after": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+  "identity_stable": true,
+  "python_version": "3.12.10",
+  "host_platform": "Windows",
+  "completed": 1050,
+  "remaining": 0,
+  "correct": 132,
+  "no_valid_answer": 893,
+  "incorrect": 25,
+  "elapsed_s": 380.113935,
+  "stop_reason": "complete",
+  "run_complete": true,
+  "updated_utc": "2026-11-29T11:21:18.251400+00:00",
+  "sessions": [
+    {
+      "started": "2026-11-29T11:14:40.355128+00:00",
+      "ended": "2026-11-29T11:21:18.249080+00:00",
+      "from_idx": 0,
+      "to_idx": 1050,
+      "digest_before": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+      "digest_after": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    }
+  ]
+}

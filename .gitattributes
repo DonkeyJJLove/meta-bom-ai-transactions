@@ -3,3 +3,5 @@ walidacja/model-lokalny/moon/cases.jsonl -text whitespace=cr-at-eol
 walidacja/model-lokalny/moon/summary.json -text whitespace=cr-at-eol
 walidacja/duze-modele/**/cases.jsonl -text whitespace=cr-at-eol
 walidacja/duze-modele/**/summary.json -text whitespace=cr-at-eol
+walidacja/duze-modele/**/manifest.json -text whitespace=cr-at-eol
+walidacja/duze-modele/**/pairs.jsonl -text whitespace=cr-at-eol

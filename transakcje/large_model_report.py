@@ -117,7 +117,9 @@ def read_run(path, manifest, fixtures):
         same_summary(meta,'options',dict(LLAMA_OPTIONS,max_tokens=limit))
     else:
         check(backend == 'ollama', 'unsupported inference backend')
-        same_summary(meta,'options',runner.OPTIONS)
+        budget=meta['options'].get('num_predict')
+        check(type(budget) is int and budget in (64,512), 'unsupported Ollama generation budget')
+        same_summary(meta,'options',dict(runner.OPTIONS,num_predict=budget))
     same_summary(meta,'client_sha256',runner.version_hash(llm))
     same_summary(meta,'runner_sha256',runner.version_hash(runner))
     check(isinstance(name,str) and name and name not in RULES,'invalid model name')
@@ -278,6 +280,9 @@ def report(frozen, paths, unavailable=None, pending=None, subset_runs=(), config
             sources[key]=(small,subset)
         native,targets=sources[key]
         model,rows,status=read_run(path,native,targets)
+        token_key='num_predict' if status['backend']=='ollama' else 'max_tokens'
+        check(label is not None or status['options'][token_key]==64,
+              'primary model run must use 64 tokens; specify an explicit named --configuration for a different budget')
         observation=(native['fixture_sha256'],model,status['model_digest'],
                      calibration.digest(status['options']),status['input_rows_sha256'])
         check(observation not in seen_runs,'duplicate model run or relabelled copy')

@@ -123,9 +123,23 @@ class ReportTest(unittest.TestCase):
     def test_truncation_even_if_raw_verdict_parses(self):
         p=self.run_stub('test.gguf',backend='llama.cpp',options=dict(audit.LLAMA_OPTIONS,max_tokens=180),
                         generate=lambda _: ('{"verdict":"CONFIRMED"}',{'finish_reason':'length'}))
-        result=audit.report(self.frozen,[p])
+        with self.assertRaisesRegex(ValueError, '64 tokens'):
+            audit.report(self.frozen,[p])
+        result=audit.report(self.frozen,[],configurations=[('test.gguf',self.frozen,p)])
         stats=result['methods']['test.gguf']['populations']['all']['oracle_observable']
         self.assertEqual((stats['attempted'],stats['valid'],stats['errors']),(21,0,21))
+
+    def test_ollama_supplement_needs_explicit_identity_and_exact_controls(self):
+        p=self.run_stub('qwen',options=dict(runner.OPTIONS,num_predict=512))
+        with self.assertRaisesRegex(ValueError,'64 tokens'):
+            audit.report(self.frozen,[p])
+        result=audit.report(self.frozen,[],configurations=[('qwen-512',self.frozen,p)])
+        self.assertEqual(result['methods']['qwen-512']['options'],dict(runner.OPTIONS,num_predict=512))
+        meta,rows=self.read(p)
+        meta['options']['temperature']=1
+        self.save(p,meta,rows)
+        with self.assertRaisesRegex(ValueError,'options'):
+            audit.report(self.frozen,[],configurations=[('qwen-512',self.frozen,p)])
 
     def test_tampered_inputs_or_counters_rejected(self):
         p=self.run_stub('unit')
