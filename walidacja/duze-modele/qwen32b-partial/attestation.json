@@ -1,0 +1,30 @@
+{
+  "reason": "native os.replace raised WinError 5 on summary.tmp -> summary.json after a durable append",
+  "verified_utc": "2026-11-29T11:28:14.275951+00:00",
+  "source": "GET loopback Ollama /api/tags, after interrupted process exit",
+  "digest": "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+  "journal": {
+    "attempts": 564,
+    "completed_rows": 564,
+    "min_idx": 0,
+    "max_idx": 563
+  },
+  "sessions": [
+    [
+      1,
+      "2026-11-29T11:21:18.599158+00:00",
+      null,
+      0,
+      null,
+      "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+      null
+    ]
+  ],
+  "sha256": {
+    "cases.jsonl": "4fa6d8143b2a5e49a15a53f5e3a21e490ad4a3703352038800e401da1f140666",
+    "original-error.log": "261506f28cf4ba946c8cbf3c18ad99f96f569dbfec2eb44979c30956f7cdf9d5",
+    "progress.sqlite": "719295bf42e5d4ea95ef316b167b74377a4b8f0fd522559d8e73046449d98f39",
+    "summary.json": "66df15ec4de08100e07340aa6e4e7fd65239b7ba06044d95639be2c993f16b77",
+    "summary.tmp": "1e0b28d179b0476971e97d661b9979ebb860e7f31d1770b2a901d5e8d3544f69"
+  }
+}

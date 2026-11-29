@@ -5,3 +5,6 @@ walidacja/duze-modele/**/cases.jsonl -text whitespace=cr-at-eol
 walidacja/duze-modele/**/summary.json -text whitespace=cr-at-eol
 walidacja/duze-modele/**/manifest.json -text whitespace=cr-at-eol
 walidacja/duze-modele/**/pairs.jsonl -text whitespace=cr-at-eol
+walidacja/duze-modele/**/summary.tmp -text whitespace=cr-at-eol
+walidacja/duze-modele/**/attestation.json -text whitespace=cr-at-eol
+walidacja/duze-modele/**/supplement.json -text whitespace=cr-at-eol
