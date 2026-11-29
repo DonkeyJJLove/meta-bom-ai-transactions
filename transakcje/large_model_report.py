@@ -1,11 +1,15 @@
 """Audit a frozen SQLite corpus and paired, possibly partial passive model observations offline."""
 import argparse
 from collections import Counter
+from contextlib import closing
+import csv
 import gzip
 import hashlib
 from itertools import combinations
 import json
+import io
 import math
+import sqlite3
 from pathlib import Path
 import sys
 import tempfile
@@ -105,8 +109,8 @@ def same_summary(meta, key, value):
     check(meta.get(key) == value, f'run checkpoint mismatch: {key}')
 
 
-def read_run(path, manifest, fixtures):
-    meta = parse((path/'summary.json').read_bytes())
+def read_run(path, manifest, fixtures, *, summary_file='summary.json'):
+    meta = parse((path/summary_file).read_bytes())
     name = meta['model']
     for key in ('guide_sha256','schema_sha256'):
         same_summary(meta,key,manifest[key])
@@ -256,7 +260,52 @@ def pair(ids, fixtures, left, right, oracle):
             'left_minus_right_correct_count':l-r,'left_minus_right_accuracy_pp':ratio(100*(l-r),len(ids))}
 
 
-def report(frozen, paths, unavailable=None, pending=None, subset_runs=(), configurations=()):
+def repeat_prefix(manifest, fixtures, rerun, interrupted):
+    """Compare an interrupted export with its clean repeated run without pooling observations."""
+    attestation = parse((interrupted/'attestation.json').read_bytes())
+    for filename in ('summary.tmp','summary.json','cases.jsonl','progress.sqlite'):
+        check(attestation['sha256'][filename] == sha((interrupted/filename).read_bytes()),
+              'interrupted-export hash mismatch: '+filename)
+    original = parse((interrupted/'summary.json').read_bytes())
+    name, early, partial = read_run(interrupted,manifest,fixtures,summary_file='summary.tmp')
+    new_name, final, completed = read_run(rerun,manifest,fixtures)
+    check(partial['status']=='partial' and not partial['final_identity_verified'],
+          'interrupted run must be labelled as a partial observation')
+    check(completed['status']=='complete' and completed['final_identity_verified'],
+          'repeat comparison requires a clean completed run')
+    check(name==new_name and partial['options']==completed['options'] and partial['backend']==completed['backend']
+          and partial['model_digest']==completed['model_digest']==attestation['digest'],
+          'repeat uses a different model, budget or runtime')
+    archived=list(early.values())
+    check(0 <= original['completed'] <= len(archived) < len(final),'invalid archived prefix length')
+    db_uri=(interrupted/'progress.sqlite').resolve().as_uri()+'?mode=ro&immutable=1'
+    with closing(sqlite3.connect(db_uri,uri=True)) as db:
+        records=db.execute('SELECT idx,row_json FROM attempts ORDER BY idx').fetchall()
+    check(len(records)==len(archived),'journal differs in length')
+    for index, (stored_index, encoded) in enumerate(records):
+        check(stored_index==index and encoded is not None and parse(encoded)==archived[index],
+              'journal entry differs from archived response')
+    same_text=same_verdict=same_error=both_valid=0
+    transitions=Counter()
+    for cid, first in early.items():
+        second=final[cid]
+        check(first['prompt_sha256']==second['prompt_sha256'],'different repeated prompt')
+        same_text += first['model_response_text']==second['model_response_text']
+        same_verdict += first['model_verdict']==second['model_verdict']
+        same_error += first['error']==second['error']
+        both_valid += first['model_verdict'] is not None and second['model_verdict'] is not None
+        transitions[(first['model_verdict'] or NO_ANSWER,second['model_verdict'] or NO_ANSWER)]+=1
+    return {'model':name,'native_model_digest':partial['model_digest'],'options':partial['options'],
+            'main_rows':len(final),'archived_summary_rows':original['completed'],'archived_journal_rows':len(records),
+            'common_cases_and_exact_prompt':len(early),'both_valid':both_valid,
+            'identical_final_text':same_text,'identical_verdict_including_no_answer':same_verdict,
+            'identical_error_status':same_error,'transitions':{
+                a:{b:transitions[a,b] for b in (*LABELS,NO_ANSWER)} for a in (*LABELS,NO_ANSWER)},
+            'partial_end_identity':'separate host readback after interruption',
+            'included_in_primary_counts':False}
+
+
+def report(frozen, paths, unavailable=None, pending=None, subset_runs=(), configurations=(), repeat_runs=(), order_probes=()):
     manifest, fixtures = read_corpus(frozen)
     tables={m:{cid:(v['methods'][m]['verdict'],None) for cid,v in fixtures.items()} for m in RULES}
     statuses={m:{'status':'reference','source':'independent SQLite replay'} for m in RULES}
@@ -332,9 +381,21 @@ def report(frozen, paths, unavailable=None, pending=None, subset_runs=(), config
     for left,right in combinations(tables,2):
         paired.append({'left':left,'right':right,'populations':{p:{o:pair(ids,fixtures,tables[left],tables[right],o)
                         for o in REFS} for p,ids in populations.items()}})
-    return {'fixture_sha256':manifest['fixture_sha256'],'planned_cases':len(fixtures),'seeds':manifest['seeds'],
+    orders={}
+    for normal,probe in order_probes:
+        from .order_probe import recount
+        meta=parse((probe/'summary.json').read_bytes())
+        model=meta['model']
+        check(model not in orders, 'duplicate order probe')
+        check(model in statuses and statuses[model]['input_rows_sha256']==meta['baseline_rows_sha256'],
+              'order probe must refer to the included primary run')
+        metrics=recount(frozen,normal,probe)
+        orders[model]={k:meta[k] for k in ('planned','completed','remaining','run_complete','model_digest','job_order_sha256')}
+        orders[model]['metrics']=metrics
+    return {'order_probes':orders,'fixture_sha256':manifest['fixture_sha256'],'planned_cases':len(fixtures),'seeds':manifest['seeds'],
             'scenario_count':len(lab.SCENARIOS),'methods':methods,'unavailable':unmeasured,'quarantined':quarantined,'pending_models':waiting,
             'joint_completed':{'n':len(shared),'case_ids_sha256':calibration.digest(shared),'methods':shared_methods},'paired':paired,
+            'repeat_prefix':[repeat_prefix(manifest,fixtures,complete,partial) for complete,partial in repeat_runs],
             'definitions':{'oracle_observable':'reference given exported observations',
               'oracle_world':'independent SQLite postings versus full frozen owner policy',
               'NO_ANSWER':'recorded error; includes interrupted_inflight, where inference completion is unknown; counted as incorrect',
@@ -346,6 +407,37 @@ def report(frozen, paths, unavailable=None, pending=None, subset_runs=(), config
               'latency':'seconds per completed inference request, including errors; nearest-rank sample p50/p95. Comparator timing not measured.'}}
 
 
+def csv_summary(result):
+    """Rectangular method results on native and common cases; matrices and paired comparisons in JSON."""
+    target=io.StringIO(newline='')
+    metric_columns=('planned','attempted','valid','errors','pending','correct','accuracy_per_attempt',
+                    'accuracy_per_valid','unknown_predictions','violations','violations_detected',
+                    'recall_violation_per_attempt','false_confirmed_on_violation','false_violation_alarms',
+                    'nonviolations','false_alarm_rate')
+    latency_columns=('n','sum','mean','p50','p95')
+    writer=csv.DictWriter(target,fieldnames=['method','native_model','backend','token_budget','status','scope',
+                          'population','reference',*metric_columns,*['time_s_'+k for k in latency_columns]],
+                          lineterminator='\n')
+    writer.writeheader()
+    for method,info in result['methods'].items():
+        options=info.get('options',{})
+        identity={'method':method,'native_model':info.get('model'),'backend':info.get('backend'),
+                  'token_budget':options.get('num_predict',options.get('max_tokens')),'status':info['status']}
+        for scope,populations in [('native',info['populations']),('joint',result['joint_completed']['methods'][method])]:
+            for population,scores in populations.items():
+                for reference,scorecard in scores.items():
+                    latency=scorecard['elapsed_s'] or {}
+                    writer.writerow({**identity,'scope':scope,'population':population,'reference':reference,
+                                     **{k:scorecard[k] for k in metric_columns},
+                                     **{'time_s_'+k:v for k,v in latency.items()}})
+    for key in ('quarantined','pending_models','unavailable'):
+        for method,info in result[key].items():
+            writer.writerow({'method':method,'native_model':info.get('model'),'status':info['status'],
+                             'scope':'native','population':'all',
+                             **{k:info[k] for k in ('planned','attempted','valid','errors','pending')}})
+    return target.getvalue().encode('utf-8')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('frozen',type=Path)
@@ -355,6 +447,11 @@ def main():
                         help='native checkpoint on a verified subset of the primary cases')
     parser.add_argument('--configuration',action='append',nargs=3,default=[],metavar=('LABEL','CORPUS','RUN'),
                         help='explicit result label for another configuration of the same model; native name is retained')
+    parser.add_argument('--order-probe',action='append',nargs=2,type=Path,default=[],
+                        metavar=('PRIMARY_RUN','ORDER_RUN'),help='recount paired order changes from raw probe responses')
+    parser.add_argument('--csv',type=Path,help='also export method, group, profile and latency metrics as CSV or CSV.GZ')
+    parser.add_argument('--repeat-prefix',action='append',nargs=2,type=Path,default=[],
+                        metavar=('COMPLETE_RUN','ARCHIVED_RUN'),help='check repeated outputs separately on an interrupted prefix')
     parser.add_argument('--pending',action='append',default=[],metavar='MODEL=REASON')
     parser.add_argument('--out',type=Path,help='JSON or .json.gz')
     args=parser.parse_args()
@@ -367,16 +464,25 @@ def main():
             labels[name]=reason
         return labels
     configs=[(label,Path(source),Path(path)) for label,source,path in args.configuration]
-    result=report(args.frozen,args.runs,declarations(args.unavailable),declarations(args.pending),args.subset_run,configs)
+    result=report(args.frozen,args.runs,declarations(args.unavailable),declarations(args.pending),args.subset_run,configs,args.repeat_prefix,args.order_probe)
     raw=json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()+b'\n'
+    inputs=(args.frozen,*args.runs,*(p for entry in args.subset_run+args.repeat_prefix+args.order_probe for p in entry),
+            *(p for label,source,path in configs for p in (source,path)))
+    protected={'fixtures.jsonl.gz','manifest.json','cases.jsonl','pairs.jsonl','summary.json','summary.tmp',
+               'progress.sqlite','attestation.json'}
+    outputs=[]
     if args.out:
-        target=args.out.resolve()
-        for directory in (args.frozen,*args.runs,*(p for entry in args.subset_run for p in entry),
-                          *(p for label,source,path in configs for p in (source,path))):
-            if target in (directory.resolve()/name for name in ('fixtures.jsonl.gz','manifest.json','cases.jsonl','summary.json')):
-                parser.error('output cannot overwrite verified inputs')
-        target.write_bytes(gzip.compress(raw,mtime=0) if target.suffix=='.gz' else raw)
-    else:
+        outputs.append((args.out.resolve(),raw))
+    if args.csv:
+        outputs.append((args.csv.resolve(),csv_summary(result)))
+    if len({p for p,data in outputs})<len(outputs):
+        parser.error('JSON and CSV require distinct output paths')
+    for target,_ in outputs:
+        if any(target.parent==directory.resolve() and target.name in protected for directory in inputs):
+            parser.error('output cannot overwrite verified inputs')
+    for target,data in outputs:
+        target.write_bytes(gzip.compress(data,mtime=0) if target.suffix=='.gz' else data)
+    if not args.out:
         sys.stdout.buffer.write(raw)
 
 

@@ -1,5 +1,7 @@
 """Explicit, ephemeral test observations for the offline recount; no inference service."""
+import csv
 import gzip
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -72,6 +74,11 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(result['unavailable']['uninstalled']['pending'],0)
         self.assertEqual(result['pending_models']['queued']['pending'],n)
         self.assertNotIn('queued',result['methods'])
+        csvrows=list(csv.DictReader(io.StringIO(audit.csv_summary(result).decode())))
+        single=next(r for r in csvrows if (r['method'],r['scope'],r['population'],r['reference'])==
+                    ('A','joint','all','oracle_observable'))
+        self.assertEqual((single['planned'],single['attempted'],single['token_budget']),('5','5','64'))
+        self.assertEqual(next(r['status'] for r in csvrows if r['method']=='uninstalled'),'unavailable')
         with self.assertRaisesRegex(ValueError,'duplicate model run'):
             audit.report(self.frozen,[first,first])
 
@@ -140,6 +147,35 @@ class ReportTest(unittest.TestCase):
         self.save(p,meta,rows)
         with self.assertRaisesRegex(ValueError,'options'):
             audit.report(self.frozen,[],configurations=[('qwen-512',self.frozen,p)])
+
+    def test_interrupted_prefix_and_journal_attestation(self):
+        complete=self.run_stub('same-model')
+        self.root=self.root/'prior'
+        self.root.mkdir()
+        sequence=iter([True,False,False,False])
+        def generate(_):
+            if next(sequence):
+                return '{"verdict":"CONFIRMED"}',{}
+            raise OSError('unit transport')
+        archived=self.run_stub('same-model',generate)
+        with (archived/'summary.json').open() as stream:
+            summary=json.load(stream)
+        summary.update(stop_reason='running',digest_after=None,identity_stable=None)
+        summary.pop('sessions')
+        (archived/'summary.tmp').write_text(json.dumps(summary))
+        summary['completed']-=1
+        (archived/'summary.json').write_text(json.dumps(summary))
+        files=('summary.tmp','summary.json','progress.sqlite','cases.jsonl')
+        attestation={'digest':PIN,'sha256':{k:audit.sha((archived/k).read_bytes()) for k in files}}
+        (archived/'attestation.json').write_text(json.dumps(attestation))
+        r=audit.report(self.frozen,[complete],repeat_runs=[(complete,archived)])
+        proof=r['repeat_prefix'][0]
+        self.assertEqual((proof['archived_summary_rows'],proof['common_cases_and_exact_prompt'],
+                          proof['identical_final_text'],proof['identical_verdict_including_no_answer']),(3,4,1,1))
+        self.assertFalse(proof['included_in_primary_counts'])
+        (archived/'cases.jsonl').write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError,'interrupted-export hash'):
+            audit.repeat_prefix(self.manifest,self.fixtures,complete,archived)
 
     def test_tampered_inputs_or_counters_rejected(self):
         p=self.run_stub('unit')
