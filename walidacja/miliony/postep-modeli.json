@@ -1,23 +1,23 @@
 {
-  "observed_utc": "2026-11-29T12:16:46.410998+00:00",
+  "observed_utc": "2026-11-29T12:18:38.176457+00:00",
   "directory": "campaign-v2",
-  "state": "disk_floor",
+  "state": "running",
   "plan_sha256": "b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7",
   "target_shared_cases": 1000000,
   "target_model_evaluations": 3000000,
-  "started_model_evaluations": 27,
-  "finalized_model_evaluations": 27,
-  "inflight_model_evaluations": 0,
-  "remaining_model_evaluations_including_inflight": 2999973,
+  "started_model_evaluations": 156,
+  "finalized_model_evaluations": 155,
+  "inflight_model_evaluations": 1,
+  "remaining_model_evaluations_including_inflight": 2999845,
   "cases_with_three_valid_verdicts": 1,
   "cases_with_three_finalized": 1,
   "block_pinned_responses": 27,
   "responses_in_verified_closed_sessions": 27,
-  "sessions_started": 1,
+  "sessions_started": 2,
   "sessions_verified": 1,
   "historical_pin_errors": [],
   "persisted_final_session_pin_checks": 1,
-  "guarded_resume_allowed": true,
+  "guarded_resume_allowed": false,
   "models": {
     "qwen7": {
       "finalized": 1,
@@ -25,9 +25,9 @@
       "inflight": 0
     },
     "qwen32": {
-      "finalized": 25,
-      "valid_verdicts": 25,
-      "inflight": 0
+      "finalized": 153,
+      "valid_verdicts": 153,
+      "inflight": 1
     },
     "gptoss": {
       "finalized": 1,
@@ -40,23 +40,23 @@
   "campaign": "million-passive-20261129/campaign-v2",
   "status_command": "Steruj-Milionem.ps1 status",
   "new_seed": "moon-paired-million-2026-v2",
-  "disk_free_bytes": 54696869888,
-  "disk_free_gib": 50.94,
+  "disk_free_bytes": 55459201024,
+  "disk_free_gib": 51.65,
   "disk_floor_gib": 12,
   "supervision": {
     "interval_s": 60,
     "minimum_consecutive_readings_before_automatic_resume": 2,
     "native_process_id": 41152,
     "latest_event": {
-      "utc": "2026-11-29T12:16:24.278557+00:00",
+      "utc": "2026-11-29T12:18:24.556531+00:00",
       "action": "observed",
-      "state": "disk_floor",
+      "state": "running",
       "manual_hold": false,
-      "free_bytes": 54700838912
+      "free_bytes": 55471763456
     }
   },
   "previous_cohort_excluded": {
-    "observed_utc": "2026-11-29T12:16:46.415828+00:00",
+    "observed_utc": "2026-11-29T12:18:38.180960+00:00",
     "directory": "campaign",
     "state": "disk_floor",
     "plan_sha256": "3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df",

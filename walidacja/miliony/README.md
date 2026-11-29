@@ -34,6 +34,8 @@ Początkowy program zatrzymał się przy spadku wolnego miejsca poniżej 12 GiB.
 
 Właściwy nowy przebieg `campaign-v2` wystartował 29 listopada o 13:10 czasu polskiego, z ziarnem `moon-paired-million-2026-v2`, wspólnym dla trzech modeli. Wszystkie 1 000 000 planowanych identyfikatorów spraw porównano z 421 przydzielonymi we wcześniejszym przebiegu. Wspólnych ID było zero. Limit dysku pozostał na poziomie 12 GiB. Do pełnego wyniku tej nowej kampanii zalicza się wywołania przypisane do niej. W migawce z godz. 13:12 czasu polskiego zapisano 27 rzeczywistych odpowiedzi, w tym jedną sprawę ocenioną przez wszystkie trzy modele. Wszystkie 27 przeszło końcową kontrolę tożsamości sesji. Przy ok. 8,1 GiB dostępnego miejsca następne wywołania zostały wstrzymane. [27 odpowiedzi w nowej kohorcie](nowa-kohorta-start/) · [1 061 odpowiedzi w poprzedniej kohorcie](poprzednia-kohorta-koniec/). [Test granicy dysku i wznowienia](pauza-i-wznowienie-v2.json) · [Kontrola rozłączności przypadków](rozlacznosc-kohort.json)
 
+Na Moon działa nadzór, który co minutę odczytuje stan kampanii i wolne miejsce. Po dwóch kolejnych odczytach co najmniej 12 GiB sam wznowił serię o 13:17 czasu polskiego. Kolejna kontrola potwierdziła zachowanie wszystkich 27 wcześniejszych wierszy, 67 nowych odpowiedzi i zero zduplikowanych par model–sprawa. O 13:18:38 seria miała 155 ukończonych wywołań. Pierwsze 27 miało już także końcową kontrolę sesji. [Nadzór i dowód rzeczywistego wznowienia](nadzor-moon.json) · [Datowany stan postępu](postep-modeli.json) · [Pomiar wolnego miejsca](pojemnosc-moon.json)
+
 ## Odtworzenie
 
 Z katalogu głównego projektu w Pythonie 3.12:

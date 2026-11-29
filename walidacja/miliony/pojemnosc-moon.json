@@ -1,0 +1,38 @@
+{
+  "observed_utc": "2026-11-29T12:17:27.9371896Z",
+  "fixed_local_volumes": [
+    {
+      "drive": "C:",
+      "capacity_bytes": 1999228628992,
+      "free_bytes": 54776512512,
+      "filesystem": "NTFS"
+    },
+    {
+      "drive": "E:",
+      "capacity_bytes": 2000381014016,
+      "free_bytes": 1545272332288,
+      "filesystem": "NTFS"
+    }
+  ],
+  "observed_archive": {
+    "cohort": "campaign (original; closed on disk floor)",
+    "sqlite_snapshot_bytes": 425984,
+    "finalized_model_evaluations": 1061,
+    "total_allocated_case_ids": 421,
+    "gzip_block_count": 3,
+    "gzip_block_bytes": 117510
+  },
+  "linear_extrapolation": {
+    "target_model_evaluations": 3000000,
+    "target_case_ids": 1000000,
+    "sqlite_bytes_scaled_by_evaluations": 1204478794,
+    "gzip_bytes_scaled_by_allocated_cases": 279121140,
+    "projected_sqlite_plus_blocks_bytes": 1483599934,
+    "projected_sqlite_plus_blocks_gib": 1.382,
+    "reserve_gib": 12,
+    "exclusions": [
+      "active SQLite WAL, temporary checkpoints, output copies, growth in allocation overhead and unrelated host usage"
+    ],
+    "scope": "measurement-based estimate, not a bound or a reservation"
+  }
+}

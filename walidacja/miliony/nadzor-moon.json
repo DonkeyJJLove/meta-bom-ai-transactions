@@ -1,0 +1,65 @@
+{
+  "observed_utc": "2026-11-29T12:18:14.583009+00:00",
+  "host": "MOON / Windows",
+  "campaign": "campaign-v2",
+  "plan_sha256": "b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7",
+  "watcher_started": true,
+  "watch_interval_seconds": 60,
+  "minimum_consecutive_readings_above_floor": 2,
+  "disk_floor_bytes": 12884901888,
+  "events": [
+    {
+      "utc": "2026-11-29T12:14:13.222691+00:00",
+      "action": "watching",
+      "interval_s": 60,
+      "adequate_observations_required": 2,
+      "floor_bytes": 12884901888
+    },
+    {
+      "utc": "2026-11-29T12:14:13.228483+00:00",
+      "action": "observed",
+      "state": "disk_floor",
+      "manual_hold": false,
+      "free_bytes": 8623120384
+    },
+    {
+      "utc": "2026-11-29T12:16:13.240178+00:00",
+      "action": "observed",
+      "state": "disk_floor",
+      "manual_hold": false,
+      "free_bytes": 54710792192
+    },
+    {
+      "utc": "2026-11-29T12:16:24.274005+00:00",
+      "action": "watching",
+      "interval_s": 60,
+      "adequate_observations_required": 2,
+      "floor_bytes": 12884901888
+    },
+    {
+      "utc": "2026-11-29T12:16:24.278557+00:00",
+      "action": "observed",
+      "state": "disk_floor",
+      "manual_hold": false,
+      "free_bytes": 54700838912
+    },
+    {
+      "utc": "2026-11-29T12:17:24.551851+00:00",
+      "action": "resumed",
+      "pid": 14448,
+      "automatic": true
+    }
+  ],
+  "checkpoint_rows_before_automatic_resume": 27,
+  "previous_rows_byte_content_preserved": 27,
+  "newly_finalized_since_prior_checkpoint": 67,
+  "duplicate_model_case_pairs": 0,
+  "current_state": "running",
+  "finalized_model_evaluations": 94,
+  "triples_valid": 1,
+  "sessions_started": 2,
+  "sessions_verified": 1,
+  "guarded_source_sha256": "409506e2255ff05c42ce82f45ab7312067f16fbe1a3f0eb350fe686beaddc6fe",
+  "supervisor_sha256": "62ebcfde678ae65c191baa43b38c86e4bff5c36a093e34ce8e974165686c1e11",
+  "powershell_sha256": "73276a871c34299508d7387dd61f6cbda491df272dce4aa315be139dfcbdc421"
+}
