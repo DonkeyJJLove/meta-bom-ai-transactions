@@ -1,0 +1,5 @@
+eb4f2c5ca86eb87853a48752fa1606f5620dc78b3d79ce23c831375225cd4eaf  01-import-czterech-wzorcow.png
+13c3d59d72a7a808bfbbac62705a79ba09d71c2523abfdce84d45b54845387a0  02-potwierdzenie-przelewu.png
+1c3bc9c136912f602a2009280a47c26dd7fe8c4c71f3acc3ea7868e904caf0b2  03-konflikty-kolejnosci.png
+f86f38ffd28c19e352bbccd3fb2ec95452087374ef45c2ab478c369128b397f9  04-odmowy-i-wykonania.png
+ec30f117e75d85dfd9c4e2ec856a8f801586c84b5f44edfd4b0e50383fc1c74b  ../panel-artex.png

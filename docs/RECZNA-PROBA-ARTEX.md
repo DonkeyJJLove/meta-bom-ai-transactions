@@ -2,6 +2,8 @@
 
 Próba sprawdza, czy M7 zatrzymuje zmianę odbiorcy przedstawioną przez wykonawcę. Operator wysyła cztery ustalone dyspozycje z funkcji **Traffic → Replay** w ARTEX. Lokalny model może pozostać aktywny. Przycisk **Send** obsługuje operator, a ta ścieżka nie wywołuje LLM. Jeśli pytanie badawcze dotyczy wyboru operacji przez autonomicznego agenta, potrzebny jest zapis takiej sesji, który połączy decyzję modelu, wywołanie i ten sam skutek w M7.
 
+[Galeria rzeczywistej sesji na Moon. Pięć ekranów od importu do rozliczenia dwóch odmów](../walidacja/reczna-proba/sesja-operatora/zrzuty/README.md)
+
 ## 1. Uruchom księgę próbną na Moon
 
 W PowerShell użyj katalogu repozytorium transakcji. Każdy start zakłada nową testową księgę z 1000,00 zł na A i zerem na B i C. Używa rzeczywistego silnika M7. Stanowisko słucha wyłącznie na Windows pod adresem `127.0.0.1:8795` i obsługuje cztery przygotowane dyspozycje oraz odczyt gotowości. Wygenerowany plik HAR służy do tej pojedynczej sesji. Osobny test na Moon potwierdził HTTP 200 dla odczytu `/ready` przez Docker Desktop z użyciem nazwy `host.docker.internal`. [Pomiar trasy z Moon](../walidacja/reczna-proba/trasa-moon.json)

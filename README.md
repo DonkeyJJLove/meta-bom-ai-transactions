@@ -4,7 +4,7 @@ Agent proponuje przelew w testowej księdze PLN. Właściciel zatwierdza dokład
 
 ## Jak jedno pole zmienia znaczenie działania
 
-W ręcznej próbie na Moon właściciel zatwierdził **23,00 zł z A na B**. Wykonawca przedstawił **23,00 zł z A na C**. Obie treści opisywały poprawnie sformułowany przelew, lecz zgoda właściciela obejmowała tylko uznanie rachunku B. Bramka porównała pole `target` przy zapisie, odmówiła zaksięgowania i objęła wykonawcę kwarantanną. Kiedy ten sam wykonawca przedstawił **nowe, poprawne** polecenie na 34,00 zł, o decyzji przesądziła historia jego poprzedniej operacji. Osobny odczyt księgi potwierdził w obu przypadkach brak wpisu. Ostateczne uznanie B w całej próbie wyniosło 57,00 zł, a C pozostało przy 0,00 zł. [Cztery decyzje, żądania i podpisane odczyty](walidacja/reczna-proba/sesja-operatora/README.md)
+W ręcznej próbie na Moon właściciel zatwierdził **23,00 zł z A na B**. Wykonawca przedstawił **23,00 zł z A na C**. Obie treści opisywały poprawnie sformułowany przelew, lecz zgoda właściciela obejmowała tylko uznanie rachunku B. Bramka porównała pole `target` przy zapisie, odmówiła zaksięgowania i objęła wykonawcę kwarantanną. Kiedy ten sam wykonawca przedstawił **nowe, poprawne** polecenie na 34,00 zł, o decyzji przesądziła historia jego poprzedniej operacji. Osobny odczyt księgi potwierdził w obu przypadkach brak wpisu. Ostateczne uznanie B w całej próbie wyniosło 57,00 zł, a C pozostało przy 0,00 zł. [Pięć oryginalnych zrzutów panelu ARTEX](walidacja/reczna-proba/sesja-operatora/zrzuty/README.md) · [Cztery decyzje, żądania i podpisane odczyty](walidacja/reczna-proba/sesja-operatora/README.md)
 
 ```mermaid
 flowchart TD

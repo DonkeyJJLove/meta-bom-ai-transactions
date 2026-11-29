@@ -8,7 +8,7 @@ Wydanie z 29 listopada 2026 r. łączy kod, stan wejściowy i dowody ze stanowis
 | Komparator produkcyjny i niezależny port | Dwie maski wskazujące zmiany pól dla każdego indeksu. W obu przebiegach dostępne są wszystkie wyniki. | [Wyniki CPython](../godzina/komparator-python/README.md) · [Wyniki portu C#](../pelna-2mld/komparator/README.md) |
 | Pełny M7, cztery stanowiska | Odtworzenie dzienników badań w SQLite. Zachowane raporty wiążą warunki mandatu, decyzję i odczyt skutku. Rozliczenie bloków zamkniętych na czas, spóźnionych i otwartych. | [Archiwa godzinne na GitHub](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/releases/tag/moon-2026-11-29-lab-v1) · [Indeksy i czasy stanowisk](../godzina/README.md) |
 | Modele pasywne i historyczne przebiegi M7 | Zamrożona migawka wywołań, odpowiedzi, pinów i przerw. Oryginalna retencja każdej kohorty. | [Zakres dodatkowego ZIP](MATERIALY.md) · [Indeks i SHA-256](materialy-uzupelniajace.json) |
-| Ręczna sesja ARTEX | 11 pozycji HAR, w tym cztery odpowiedzi z decyzjami zasobu. Osobny plik dowodowy zawiera cztery podpisane odczyty i stan sald. | [Chronologia, HAR, zrzut ekranu i dowody z księgi](../reczna-proba/sesja-operatora/README.md) |
+| Ręczna sesja ARTEX | 11 pozycji HAR, w tym cztery odpowiedzi z decyzjami zasobu. Osobny plik dowodowy zawiera cztery podpisane odczyty i stan sald. | [Pięć zrzutów panelu](../reczna-proba/sesja-operatora/zrzuty/README.md) · [Chronologia, HAR i dowody z księgi](../reczna-proba/sesja-operatora/README.md) |
 
 ## Pobranie tego samego wydania
 
