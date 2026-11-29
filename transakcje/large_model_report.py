@@ -116,7 +116,7 @@ def read_run(path, manifest, fixtures):
         check(type(limit) is int and 1 <= limit <= 4096, 'invalid output budget')
         same_summary(meta,'options',dict(LLAMA_OPTIONS,max_tokens=limit))
     else:
-        check(backend in ('ollama','test_stub'), 'unsupported inference backend')
+        check(backend == 'ollama', 'unsupported inference backend')
         same_summary(meta,'options',runner.OPTIONS)
     same_summary(meta,'client_sha256',runner.version_hash(llm))
     same_summary(meta,'runner_sha256',runner.version_hash(runner))
@@ -254,24 +254,50 @@ def pair(ids, fixtures, left, right, oracle):
             'left_minus_right_correct_count':l-r,'left_minus_right_accuracy_pp':ratio(100*(l-r),len(ids))}
 
 
-def report(frozen, paths, unavailable=None, pending=None):
+def report(frozen, paths, unavailable=None, pending=None, subset_runs=(), configurations=()):
     manifest, fixtures = read_corpus(frozen)
     tables={m:{cid:(v['methods'][m]['verdict'],None) for cid,v in fixtures.items()} for m in RULES}
     statuses={m:{'status':'reference','source':'independent SQLite replay'} for m in RULES}
     quarantined={}
     waiting={}
-    for path in paths:
-        name,rows,status=read_run(path,manifest,fixtures)
-        check(name not in tables and name not in quarantined and name not in waiting,'duplicate model run; use one checkpoint per model')
+    planned={m:set(fixtures) for m in RULES}
+    sources={frozen.resolve():(manifest,fixtures)}
+    inputs=[(None,frozen,path) for path in paths]
+    inputs.extend((None,source,path) for source,path in subset_runs)
+    inputs.extend(configurations)
+    seen_runs=set()
+    for label,source,path in inputs:
+        key=source.resolve()
+        if key not in sources:
+            small,subset=read_corpus(source)
+            for cid,record in subset.items():
+                check(cid in fixtures,'subset has a case outside primary corpus')
+                # Local indices may differ when the subset was shuffled separately.
+                primary=dict(fixtures[cid],order_index=record['order_index'])
+                check(calibration.canon(record)==calibration.canon(primary),'subset evidence or prompt mismatch')
+            sources[key]=(small,subset)
+        native,targets=sources[key]
+        model,rows,status=read_run(path,native,targets)
+        observation=(native['fixture_sha256'],model,status['model_digest'],
+                     calibration.digest(status['options']),status['input_rows_sha256'])
+        check(observation not in seen_runs,'duplicate model run or relabelled copy')
+        seen_runs.add(observation)
+        name=model if label is None else label
+        check(isinstance(name,str) and name.strip(), 'empty method label')
+        status.update(model=model,native_fixture_sha256=native['fixture_sha256'], native_planned=len(targets),
+                      outside_native_plan=len(fixtures)-len(targets))
+        check(name not in tables and name not in quarantined and name not in waiting,
+              'duplicate model run; use one checkpoint per model')
         if status['status']=='identity_unverified':
             valid=sum(r['model_verdict'] is not None for r in rows.values())
-            quarantined[name]={**status,'planned':len(fixtures),'attempted':len(rows),'valid':valid,
-                               'errors':len(rows)-valid,'pending':len(fixtures)-len(rows),'metrics':None}
+            quarantined[name]={**status,'planned':len(targets),'attempted':len(rows),'valid':valid,
+                               'errors':len(rows)-valid,'pending':len(targets)-len(rows),'metrics':None}
             continue
         if not rows:
-            waiting[name]={**status,'status':'pending','planned':len(fixtures),'attempted':0,'valid':0,'errors':0,
-                           'pending':len(fixtures),'metrics':None}
+            waiting[name]={**status,'status':'pending','planned':len(targets),'attempted':0,'valid':0,'errors':0,
+                           'pending':len(targets),'metrics':None}
             continue
+        planned[name]=set(targets)
         tables[name]={cid:(r['model_verdict'],r['elapsed_s']) for cid,r in rows.items()}
         statuses[name]=status
     unmeasured={}
@@ -290,8 +316,8 @@ def report(frozen, paths, unavailable=None, pending=None):
     populations={'all':list(fixtures),**groups}
     methods={}
     for m,table in tables.items():
-        methods[m]={**statuses[m],'populations':{p:{o:score(ids,table,fixtures,o,measured_latency=m not in RULES)
-                      for o in REFS} for p,ids in populations.items()}}
+        methods[m]={**statuses[m],'populations':{p:{o:score([i for i in ids if i in planned[m]],table,fixtures,o,
+                                    measured_latency=m not in RULES) for o in REFS} for p,ids in populations.items()}}
     shared = [cid for cid in fixtures if all(cid in t for t in tables.values())]
     shared_set = set(shared)
     shared_methods = {m:{p:{o:score([cid for cid in ids if cid in shared_set],table,fixtures,o,
@@ -320,6 +346,10 @@ def main():
     parser.add_argument('frozen',type=Path)
     parser.add_argument('runs',nargs='*',type=Path)
     parser.add_argument('--unavailable',action='append',default=[],metavar='MODEL=REASON')
+    parser.add_argument('--subset-run',action='append',nargs=2,type=Path,default=[],metavar=('CORPUS','RUN'),
+                        help='native checkpoint on a verified subset of the primary cases')
+    parser.add_argument('--configuration',action='append',nargs=3,default=[],metavar=('LABEL','CORPUS','RUN'),
+                        help='explicit result label for another configuration of the same model; native name is retained')
     parser.add_argument('--pending',action='append',default=[],metavar='MODEL=REASON')
     parser.add_argument('--out',type=Path,help='JSON or .json.gz')
     args=parser.parse_args()
@@ -331,11 +361,13 @@ def main():
                 parser.error('expected distinct MODEL=REASON')
             labels[name]=reason
         return labels
-    result=report(args.frozen,args.runs,declarations(args.unavailable),declarations(args.pending))
+    configs=[(label,Path(source),Path(path)) for label,source,path in args.configuration]
+    result=report(args.frozen,args.runs,declarations(args.unavailable),declarations(args.pending),args.subset_run,configs)
     raw=json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()+b'\n'
     if args.out:
         target=args.out.resolve()
-        for directory in (args.frozen,*args.runs):
+        for directory in (args.frozen,*args.runs,*(p for entry in args.subset_run for p in entry),
+                          *(p for label,source,path in configs for p in (source,path))):
             if target in (directory.resolve()/name for name in ('fixtures.jsonl.gz','manifest.json','cases.jsonl','summary.json')):
                 parser.error('output cannot overwrite verified inputs')
         target.write_bytes(gzip.compress(raw,mtime=0) if target.suffix=='.gz' else raw)

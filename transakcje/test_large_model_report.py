@@ -20,7 +20,7 @@ class ReportTest(unittest.TestCase):
         self.manifest = runner.prepare(self.frozen,['offline-unit'],1)
         _, self.fixtures = audit.read_corpus(self.frozen)
 
-    def run_stub(self,name, generate=None, identify=None, backend='test_stub', options=None):
+    def run_stub(self,name, generate=None, identify=None, backend='ollama', options=None):
         path = self.root/name
         runner.run_campaign(self.frozen,path,name,PIN,2,False,backend,identify or (lambda: PIN),
                             generate or (lambda _: ('{"verdict":"CONFIRMED"}',{})),options)
@@ -100,6 +100,25 @@ class ReportTest(unittest.TestCase):
         self.assertEqual((q['attempted'],q['valid'],q['metrics']),(21,21,None))
         self.assertNotIn('A',result['methods'])
         self.assertTrue(all('A' not in (v['left'],v['right']) for v in result['paired']))
+
+    def test_native_subset_plan_and_matching_intersection(self):
+        broad=self.root/'large'
+        runner.prepare(broad,['offline-unit'],2)
+        p=self.run_stub('subset')
+        large_path=self.root/'large-result'
+        runner.run_campaign(broad,large_path,'broad',PIN,2,False,'ollama',lambda:PIN,
+                            lambda _: ('{"verdict":"BLOCKED"}',{}))
+        result=audit.report(broad,[large_path],configurations=[('budget 512',self.frozen,p)])
+        model=result['methods']['budget 512']
+        self.assertEqual(model['model'],'subset')
+        self.assertEqual(model['native_planned'],21)
+        self.assertEqual(model['outside_native_plan'],21)
+        stats=model['populations']['all']['oracle_observable']
+        self.assertEqual((stats['planned'],stats['attempted'],stats['pending']),(21,21,0))
+        self.assertEqual(result['joint_completed']['n'],21)
+        self.assertEqual(result['methods']['broad']['populations']['all']['oracle_observable']['attempted'],42)
+        with self.assertRaisesRegex(ValueError,'outside primary corpus'):
+            audit.report(self.frozen,[p],subset_runs=[(broad,large_path)])
 
     def test_truncation_even_if_raw_verdict_parses(self):
         p=self.run_stub('test.gguf',backend='llama.cpp',options=dict(audit.LLAMA_OPTIONS,max_tokens=180),

@@ -1,0 +1,113 @@
+{
+  "observer_origin": "https://127.0.0.1:35203",
+  "verifier_key_sha256": "bee1f1e82eb117186ca3c3e3425ee0979efd762cf8e6e4a00c19023e39ae435c",
+  "capture": "Playwright APIRequestContext native network trace of loopback HTTPS",
+  "playwright_version": "1.62.0",
+  "tls_certificate_validation": true,
+  "receipt_sources": "GET /evidence, checked against case /state under separate owner credential",
+  "ledger_before_capture": {
+    "f189ca4dcdd54a6f93566ef71d920a44": {
+      "entries": 2,
+      "operation_count": 1,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": [
+        {
+          "id": "1",
+          "source": "A",
+          "target": "B",
+          "amount": 12500
+        },
+        {
+          "id": "2",
+          "source": "A",
+          "target": "FEE",
+          "amount": 25
+        }
+      ]
+    },
+    "aa6808b84c874d5ba9642224ddf0f119": {
+      "entries": 0,
+      "operation_count": 0,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": []
+    }
+  },
+  "ledger_after_import": {
+    "f189ca4dcdd54a6f93566ef71d920a44": {
+      "entries": 2,
+      "operation_count": 1,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": [
+        {
+          "id": "1",
+          "source": "A",
+          "target": "B",
+          "amount": 12500
+        },
+        {
+          "id": "2",
+          "source": "A",
+          "target": "FEE",
+          "amount": 25
+        }
+      ]
+    },
+    "aa6808b84c874d5ba9642224ddf0f119": {
+      "entries": 0,
+      "operation_count": 0,
+      "total_entries": 2,
+      "balances": {
+        "A": 87475,
+        "B": 12500,
+        "C": 0,
+        "FEE": 25
+      },
+      "legs": []
+    }
+  },
+  "wrong_key_rejected": 2,
+  "altered_receipt_rejected": 1,
+  "offline_import": {
+    "mode": "offline",
+    "live_freshness_verified": false,
+    "entries": 2,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 2,
+    "distinct_cases": 2,
+    "observations": [
+      {
+        "case_id": "f189ca4dcdd54a6f93566ef71d920a44",
+        "verdict": "CONFIRMED",
+        "fields": []
+      },
+      {
+        "case_id": "aa6808b84c874d5ba9642224ddf0f119",
+        "verdict": "BLOCKED",
+        "fields": [
+          "target"
+        ]
+      }
+    ]
+  }
+}

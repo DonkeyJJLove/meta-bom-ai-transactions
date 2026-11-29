@@ -18,6 +18,10 @@ W rozszerzonej serii 96 dyspozycji HTTPS bramka zatrzymała 64 rozbieżności pr
 
 Lokalny Qwen 2.5 Coder 7B, prosty komparator i cyklometr ocenili 42 nowe sprawy z tych samych śladów. Poprawnych ocen było odpowiednio 8, 12 i 36. Wśród 26 przypadków, dla których dostępny materiał dowodził naruszenia, Qwen wykrył 0, a cyklometr 22. W osobnej serii 96 transakcji bramka zatrzymała wszystkie 64 niezgodne dyspozycje przed zapisem. [Pełny pomiar, surowe odpowiedzi i instrukcja odtworzenia](walidacja/model-lokalny/README.md) · [Stan księgi po próbach HTTPS](walidacja/rozszerzone/https/moon-po/summary.json)
 
+## Pasywny odczyt zewnętrznego nagrania
+
+Lokalny importer HAR sprawdza podpisy odpowiedzi obserwatora kluczem otrzymanym oddzielnie. W sesji HTTPS zarejestrowanej przez Playwright potwierdził przelew 125,00 PLN z opłatą 0,25 PLN oraz blokadę przelewu z podmienionym rachunkiem. Przy blokadzie liczba wpisów w księdze wyniosła zero. Publikowany przykład pochodzi z naszego klienta. Pochodzenie nagrania z konkretnej zewnętrznej aplikacji wymaga własnego dowodu. [Dane, wyniki i instrukcja kontroli pliku HAR](walidacja/duze-modele/pasywny-har/README.md)
+
 ## Sprawdzenie na własnym stanowisku
 
 W PowerShell, z katalogu głównego tego repozytorium, poniższe polecenie weryfikuje sumy SHA-256 materiałów oraz wersje trzech specyfikacji OpenAPI. Pełne scenariusze księgowe uruchamia się w Pythonie.
