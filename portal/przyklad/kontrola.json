@@ -1,0 +1,16 @@
+[
+  {
+    "id": "04791316d50146258f5ec45870e04778",
+    "challenge": "94f1912c0afa920c39607667dbfa19ac67e94b6901193e7f",
+    "status": 200,
+    "decision": "COMMITTED",
+    "expect": "CONFIRMED"
+  },
+  {
+    "id": "da1a2dc23f5649af8b133cb1cea0c9b9",
+    "challenge": "b980e70559136c3d0c136a96a80dd7ebdec4ba36f523a4a9",
+    "status": 403,
+    "decision": "DENY",
+    "expect": "BLOCKED"
+  }
+]

@@ -1,0 +1,29 @@
+name: metabom-portal
+services:
+  portal:
+    build:
+      context: ..
+      dockerfile: portal/Dockerfile
+    image: metabom-portal:local
+    pull_policy: never
+    ports:
+      - "127.0.0.1:18795:8080"
+    volumes:
+      - ledger:/state
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 96
+    mem_limit: 384m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+volumes:
+  ledger:

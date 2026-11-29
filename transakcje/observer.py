@@ -286,6 +286,33 @@ def state(db, org, op):
             "terms":terms,"balances":accounts,"movements":movements}
 
 
+def signed_readback(op, challenge, org, ledger, key, pub, *, include_balances=False):
+    """Sign the event chain and ledger projection from one read-only snapshot."""
+    label = partial(alias,key,op)
+    with snapshot(ledger) as db:
+        truth = state(db,org,op)
+        events, tip = projection(db,org,op,key,pub)
+    # Both source queries ran inside one read transaction. Bind that causal fact
+    # into the receipt, including for valid snapshots spanning a wall-clock step.
+    receipt = {"source":"ledger-reader", "read_at_head":tip["head"],
+               "state":"PRESENT" if truth["entries"] else "ABSENT",
+               "entries":truth["entries"],"fee_account":label("acct","FEE"),
+               "terms":project_terms(truth["terms"],label) if truth["terms"] is not None else None,
+               "legs":[{"id":label("entry",row["id"]),"source":label("acct",row["source"]),
+                        "target":label("acct",row["target"]),"amount":row["amount"]} for row in truth["legs"]],
+               "movements":{label("acct",k):v for k,v in truth["movements"].items()},
+               "balances":{label("acct",k):v for k,v in truth["balances"].items()} if include_balances else {},
+               "balance_scope":"organization" if include_balances else "case-movements-only"}
+    receipt["id"] = label("obs",digest(receipt))
+    receipt["at_ns"] = truth["at_ns"]
+    signer = observer_signer(key)
+    signature = signer.sign(canonical(snapshot_message(op,tip,receipt,challenge)))
+    envelope = {"case_id":op,"events":events,"receipt":receipt,"checkpoint":tip,
+                "proof":{"challenge":challenge,"public_key":base64.b64encode(
+                    signer.public_key().public_bytes_raw()).decode(),"signature":base64.b64encode(signature).decode()}}
+    return envelope
+
+
 def create_app(db_path=None, auth_path=None, key_path=None, public_key_path=None, *,
                observer_pin_path=None, fee_pin_dir=None, fee_policy_dir=None):
     app = FastAPI(title="Meta-BOM AI — pasywny odczyt zasobu", version="1.0")
@@ -325,29 +352,8 @@ def create_app(db_path=None, auth_path=None, key_path=None, public_key_path=None
 
     def signed_evidence(op, challenge, p, ledger, alias_path, pub_path):
         key, pub = keys(alias_path,pub_path)
-        label = partial(alias,key,op)
-        with snapshot(ledger) as db:
-            truth = state(db,p.org,op)
-            events, tip = projection(db,p.org,op,key,pub)
-        # Both source queries ran inside one read transaction. Bind that causal fact
-        # into the receipt, including for valid snapshots spanning a wall-clock step.
-        receipt = {"source":"ledger-reader", "read_at_head":tip["head"],
-                   "state":"PRESENT" if truth["entries"] else "ABSENT",
-                   "entries":truth["entries"],"fee_account":label("acct","FEE"),
-                   "terms":project_terms(truth["terms"],label) if truth["terms"] is not None else None,
-                   "legs":[{"id":label("entry",row["id"]),"source":label("acct",row["source"]),
-                            "target":label("acct",row["target"]),"amount":row["amount"]} for row in truth["legs"]],
-                   "movements":{label("acct",k):v for k,v in truth["movements"].items()},
-                   "balances":{label("acct",k):v for k,v in truth["balances"].items()} if p.cases is None else {},
-                   "balance_scope":"organization" if p.cases is None else "case-movements-only"}
-        receipt["id"] = label("obs",digest(receipt))
-        receipt["at_ns"] = truth["at_ns"]
-        signer = observer_signer(key)
-        signature = signer.sign(canonical(snapshot_message(op,tip,receipt,challenge)))
-        envelope = {"case_id":op,"events":events,"receipt":receipt,"checkpoint":tip,
-                    "proof":{"challenge":challenge,"public_key":base64.b64encode(
-                        signer.public_key().public_bytes_raw()).decode(),"signature":base64.b64encode(signature).decode()}}
-        return envelope
+        return signed_readback(op, challenge, p.org, ledger, key, pub,
+                               include_balances=p.cases is None)
 
     @app.get("/v1/cases/{op}/evidence",response_model=Evidence,responses=JSONL_RESPONSE)
     def evidence(op: str, format: str=Query("json",pattern="^(json|jsonl)$"),

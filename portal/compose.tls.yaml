@@ -1,0 +1,19 @@
+# Docker Compose 2.24.4+. Paths are relative to portal/ or absolute.
+services:
+  portal:
+    ports: !override
+      - "${METABOM_TLS_BIND:-127.0.0.1}:18796:8080"
+    volumes:
+      - type: bind
+        source: "${METABOM_TLS_CERT:?Provide the lab PEM certificate chain path}"
+        target: /tls/cert.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${METABOM_TLS_KEY:?Provide the lab TLS private key path}"
+        target: /tls/key.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["--ssl-certfile", "/tls/cert.pem", "--ssl-keyfile", "/tls/key.pem"]

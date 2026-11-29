@@ -12,7 +12,7 @@ Wynik dotyczy 16 profili transakcji w godzinnej próbie na Moon, 29 listopada 20
 
 **Kto miał otrzymać pieniądze, kto przedstawił dyspozycję i co rzeczywiście zapisano w księdze?** Meta-BOM AI Transactions sprawdza te trzy rzeczy dla jednego przelewu. Właściciel zatwierdza warunki, bramka **M7** egzekwuje je przy zapisie, a **cyklometr semantyczny** porównuje zatwierdzony skutek z podpisanym odczytem księgi.
 
-[Jak działa bramka](#jak-działa-bramka-m7) · [Rzeczywista sesja ARTEX](#cztery-dyspozycje-w-panelu-artex) · [Co zapisuje Meta-BOM](#co-zapisuje-meta-bom) · [Wyniki z Moon](#co-zmierzono-na-moon) · [Sprawdź samodzielnie](#jak-samodzielnie-sprawdzić-wynik)
+[Otwórz laboratorium WWW we własnym środowisku](portal/README.md) · [Jak działa bramka](#jak-działa-bramka-m7) · [Rzeczywista sesja ARTEX](#cztery-dyspozycje-w-panelu-artex) · [Co zapisuje Meta-BOM](#co-zapisuje-meta-bom) · [Wyniki z Moon](#co-zmierzono-na-moon) · [Sprawdź samodzielnie](#jak-samodzielnie-sprawdzić-wynik)
 
 ## Jak działa bramka M7
 

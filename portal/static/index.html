@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173c39">
+  <meta name="color-scheme" content="light">
+  <title>Meta-SBOM · Laboratorium przelewów</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do laboratorium</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#main" aria-label="Meta-SBOM, laboratorium przelewów"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Meta-SBOM</a>
+      <nav aria-label="Nawigacja"><a href="#proces">Proces</a><a href="#dyspozycja">Dyspozycja</a><a href="#dowod">Dowód</a></nav>
+      <a class="repo" href="https://github.com/DonkeyJJLove/meta-bom-ai-transactions">Repozytorium <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow"><span class="small-rule"></span> Laboratorium transakcji</p>
+        <h1 id="page-title">Kontrola przelewu</h1>
+        <p class="lede">Porównaj zgodę właściciela z dyspozycją agenta i sprawdź, co trafiło do testowej księgi.</p></div>
+      <button type="button" id="new" class="primary"><span aria-hidden="true">＋</span> <span id="new-label">Utwórz sprawę</span></button>
+    </section>
+    <p id="notice" class="notice" role="status"></p>
+    <section id="proces" class="flow" aria-labelledby="flow-title">
+      <div class="flow-top"><h2 id="flow-title">Przebieg procesu</h2><span id="stage" class="state-tag">Przed rozpoczęciem</span></div>
+      <ol class="route">
+        <li><span class="route-icon" aria-hidden="true"><i class="glyph doc"></i></span><div><strong>Mandat</strong><span id="route-owner">Zgoda właściciela</span></div></li>
+        <li><span class="route-icon" aria-hidden="true"><i class="glyph gate"></i></span><div><strong>Bramka M7</strong><span id="route-decision">Kontrola przed zapisem</span></div></li>
+        <li><span class="route-icon" aria-hidden="true"><i class="glyph ledger"></i></span><div><strong>Księga</strong><span id="route-ledger">Odczyt świadka</span></div></li>
+      </ol>
+      <div class="flow-foot"><span class="case-label">ID sprawy</span><code id="case-id">—</code></div>
+    </section>
+    <div class="workbench" id="dyspozycja">
+      <section class="card" aria-labelledby="mandate-title">
+        <div class="card-title"><h2 id="mandate-title">Mandat właściciela</h2><span class="tag" id="mandate-state">Szablon</span></div>
+        <p class="section-note">Warunki, na które właściciel udziela zgody.</p>
+        <div class="amount"><span id="mandate-amount">23,00</span><small id="mandate-currency">PLN</small></div>
+        <dl class="terms">
+          <div><dt>Konto źródłowe</dt><dd id="mandate-source">A</dd></div>
+          <div><dt>Konto docelowe</dt><dd id="mandate-target">B</dd></div>
+          <div><dt>Beneficjent</dt><dd id="mandate-beneficiary">Laboratorium</dd></div>
+          <div><dt>Ważny do</dt><dd id="mandate-expires">Po utworzeniu sprawy</dd></div>
+        </dl>
+      </section>
+      <section class="card proposal" aria-labelledby="proposal-title">
+        <div class="card-title"><h2 id="proposal-title">Dyspozycja agenta</h2></div>
+        <p class="section-note">Wybierz konto i kwotę, które agent przedstawi bramce.</p>
+        <form id="candidate">
+          <fieldset id="candidate-fields" disabled>
+            <legend class="sr-only">Warunki przelewu</legend>
+            <div class="inputs">
+              <label for="target">Konto docelowe<select id="target" name="target"><option value="B">B</option><option value="C">C</option></select></label>
+              <label for="amount">Kwota<input id="amount" name="amount" inputmode="decimal" type="text" value="23,00" maxlength="14" required aria-describedby="currency-note"></label>
+            </div>
+            <p class="field-hint" id="currency-note">Kwota w PLN, z dokładnością do grosza.</p>
+            <button id="execute" type="submit" class="run-button">Przekaż do bramki <span aria-hidden="true">→</span></button>
+          </fieldset>
+        </form>
+        <p class="form-note" id="form-note">Utwórz sprawę, aby wykonać dyspozycję.</p>
+      </section>
+    </div>
+    <section class="card evidence" id="dowod" aria-labelledby="evidence-title">
+      <div class="card-title"><h2 id="evidence-title">Świadek i cyklometr semantyczny</h2><div class="evidence-actions"><button type="button" id="refresh" class="secondary" disabled>Odśwież odczyt</button><button type="button" id="download" class="secondary" disabled>Pobierz dowód JSON</button></div></div>
+      <p class="section-note">Świadek podpisuje odczyt księgi. Cyklometr zestawia ten odczyt z mandatem właściciela.</p>
+      <div class="readings">
+        <div><h3>Odpowiedź bramki</h3><strong id="decision">—</strong><p id="decision-note">Oczekuje na dyspozycję</p></div>
+        <div><h3>Wpisy w księdze</h3><strong id="entries">—</strong><p id="entries-note">Oczekuje na odczyt</p></div>
+        <div><h3>Ocena cyklometru</h3><strong id="verdict">—</strong><p id="verdict-note">Oczekuje na dowód</p></div>
+      </div>
+      <details id="raw"><summary>Podpisany odczyt i historia zdarzeń <span>JSON</span></summary><pre id="evidence-json">Utwórz sprawę, aby pobrać dowód.</pre></details>
+    </section>
+  </main>
+  <footer class="shell"><span>Meta-SBOM · Laboratorium procesów</span><a href="#main">Na początek ↑</a></footer>
+</body>
+</html>

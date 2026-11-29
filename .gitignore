@@ -7,3 +7,5 @@ tx-state/
 *.sqlite-shm
 *.sqlite-wal
 *.key
+
+/portal-state/
