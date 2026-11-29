@@ -1,0 +1,18 @@
+{
+  "exit_codes": {
+    "containment": 0,
+    "full": 0,
+    "tls": 0
+  },
+  "unit_results": {
+    "containment": [
+      "Ran 8 tests in 0.713s",
+      "OK"
+    ],
+    "full": [
+      "Ran 35 tests in 3.324s",
+      "OK"
+    ]
+  },
+  "test_sha256": "34ad205fa137be11c9c1a7e65360c7429c9628bd4183c878671843e0fe5f2621"
+}

@@ -15,6 +15,8 @@ import tempfile
 import time
 import uuid
 
+from . import containment
+
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -191,6 +193,7 @@ class Engine:
                             db.execute(statement)
                             statement = ""
                     db.execute("INSERT INTO policy VALUES(1,1)")
+                containment.install(db)
 
     def _connect(self):
         db = sqlite3.connect(self.db_path, timeout=15)
@@ -330,6 +333,9 @@ class Engine:
             if terms != approved:
                 return result("CONFLICT", "committed_with_different_terms", sorted(k for k in FIELDS if terms[k]!=approved[k]))
             return result("REPLAY", "already_committed", entries=entries)
+        policy = containment.status(db,org,case["writer"])
+        if policy["state"] == "QUARANTINED":
+            return {**result("DENY","writer_quarantined"), "containment":containment.decision_evidence(policy,op)}
         if case["state"] == "REVOKED":
             return result("DENY", "mandate_revoked")
         if case["state"] != "APPROVED":
@@ -342,9 +348,15 @@ class Engine:
         req = _last(db, op, "request")
         if req is None:
             return result("HOLD", "missing_agent_request")
-        fields = sorted(k for k in FIELDS if terms[k]!=approved[k] or req["terms"][k]!=approved[k])
+        writer_fields = sorted(k for k in FIELDS if terms[k] != approved[k])
+        request_fields = {k for k in FIELDS if req["terms"][k] != approved[k]}
+        fields = sorted(request_fields.union(writer_fields))
         if fields:
-            return result("DENY", "semantic_mismatch", fields)
+            denied = result("DENY", "semantic_mismatch", fields)
+            if policy["state"] == "ARMED" and writer_fields:
+                activated = containment.quarantine(db,policy,op,writer_fields)
+                denied["containment"] = containment.decision_evidence(activated,op)
+            return denied
         epoch = db.execute("SELECT epoch FROM tx_orgs WHERE org=?", (org,)).fetchone()[0]
         if epoch != case["epoch"]:
             return result("DENY", "stale_epoch")

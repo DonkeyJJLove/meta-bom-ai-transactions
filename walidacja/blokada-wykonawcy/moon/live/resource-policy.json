@@ -1,0 +1,37 @@
+{
+  "resource_policy": {
+    "org": "moonlab",
+    "subject": "moonlab.writer:artex",
+    "state": "ARMED",
+    "event_id": "a137b146aca44c1484ca8d15dcae8247",
+    "action": "ENABLE",
+    "previous_event_id": null,
+    "trigger_case_id": null,
+    "trigger_fields": [],
+    "reason": "Test ochrony zasobu w wydzielonej organizacji laboratoryjnej",
+    "at_ns": 1795951918149440019
+  },
+  "named_credentials_before": 0,
+  "named_credentials_after": 0,
+  "reference_case": "977a965347084222880405db6cc181dc",
+  "reference_verdict": "CONFIRMED",
+  "reference_entry_count": 1,
+  "read_at_head": "c2d2ae6f6c52d8bbdbebebf88f3ad720d76354941451e8aa91f5d5f19dc8f137",
+  "same_tls_certificate_and_reader_key": true,
+  "openapi_http_200": {
+    "transakcje": true,
+    "obserwator": true,
+    "kolektor": true
+  },
+  "active_release": "containment-076a827b8757",
+  "previous_release": "observer-57999c9446d8",
+  "previous_ledger_backup_integrity": "ok",
+  "runtime_code_sha256": {
+    "test_containment_station.py": "626b8a0c430e7a3e669d6495dc3fbe5e45fc1e6148c6c5491d1275d082921ad3",
+    "containment.py": "076a827b8757cd89b04914bbc536b723e2dd7c14600933fdeab16f02a547bdf3",
+    "engine.py": "5dc0d85914798d0f21c4107485c5452beb36575458423ff1e1a1f4be58ed8096",
+    "observer.py": "6818dfb932e588725f71297cd5f2cb3dd0096678078699f5b61a18d8cfa1321c",
+    "witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+    "api.py": "545775e244cadff928c822a0a2dd8273eca10a2665d1cb64c2ce9b23a853e009"
+  }
+}

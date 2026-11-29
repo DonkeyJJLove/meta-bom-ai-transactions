@@ -1,0 +1,18 @@
+{
+  "execution_attempts": 24,
+  "series": 3,
+  "altered": 6,
+  "semantic_violations_rejected_before_posting": 6,
+  "writer_originated_changes_triggering_quarantine": 3,
+  "agent_only_changes_with_writer_still_armed": 3,
+  "conforming_commands": 18,
+  "false_semantic_alarms": 0,
+  "quarantined_conforming_commands_refused_without_posting": 6,
+  "allowed_controls_posted": 12,
+  "false_blocks_in_allowed_controls": 0,
+  "independent_signed_snapshots_verified": 24,
+  "service_restarts": 1,
+  "jsonl_sha256": "e57153548ad0337387db50f9da60c33a20c082fde3a6f0e5f021d58a38fa7155",
+  "public_key_sha256": "925dfb7e7d7bd0e467328eec69fc1ce255672db66723931fbccfdc297d78cf60",
+  "tls_certificate_sha256": "f1a818bed4161f6ade2231468dda223c8932c6b4298140712827c2c45652e8d2"
+}

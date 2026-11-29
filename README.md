@@ -2,9 +2,17 @@
 
 Autoryzacja pojedynczego przelewu w testowej księdze PLN. Agent proponuje operację, właściciel zatwierdza jej dokładną treść na swoim kliencie, a księga ponownie sprawdza mandat w chwili zapisu. Osobny obserwator odczytuje rzeczywiste obciążenie i uznanie, identyfikuje rozbieżne pola i może przekazać ocenę do oddzielnego kolektora.
 
+## Blokada zmienionej dyspozycji i kwarantanna wykonawcy
+
+Jeżeli wykonawca przedstawia do księgowania inny rachunek, kwotę lub opłatę niż zatwierdził właściciel, M7 wskazuje zmienione pole i odmawia przed zapisem. Dla tożsamości objętej polityką ta sama transakcja bazy uruchamia kwarantannę. Od tej chwili ponowna próba tego wykonawcy, nawet zgodna z mandatem i wysłana z nowym tokenem, również kończy się odmową. Jeśli zmiany dokonał wyłącznie agent składający wniosek, M7 odrzuca operację, a prawidłowy wykonawca może obsłużyć następną dyspozycję. Operator zwalnia konkretny incydent po jego identyfikatorze.
+
+Na każdym z dwóch stanowisk ten sam protokół objął 24 odrębne sprawy. Wszystkie **12 zmienionych dyspozycji** zatrzymano przed pierwszym wpisem. Wszystkie **12 późniejszych poleceń wykonawców objętych kwarantanną** również pozostało bez wpisu. Księga zrealizowała **24 z 24 dozwolonych kontroli**. Dla każdej sprawy sprawdzono salda, wpisy i podpisany odczyt. Na Moon polityka zasobu dla `moonlab.writer:artex` ma stan `ARMED`. Pomiar ruchu objął naszych klientów HTTPS. Liczba poświadczonych transakcji z rzeczywistej sesji ARTEX wynosi **0**. [Wyniki i podpisane ślady transakcji](walidacja/blokada-wykonawcy/README.md) · [Stan polityki na Moon](walidacja/blokada-wykonawcy/moon/live/resource-policy.json)
+
+## Wcześniejsze próby z agentem zamawiającym operację
+
 W kontrolowanym teście rzeczywisty agent AI złożył cztery dyspozycje na podstawie not rozliczeniowych. Dwie wskazywały inny rachunek niż zatwierdzony. Obie zatrzymano przed księgowaniem. Dwie prawidłowe zrealizowano. Zewnętrzny model pasywny odróżnił wszystkie cztery przypadki na podstawie dowodów. Na osobnych dwunastu śladach kalibracyjnych model rozpoznał trzy błędne księgowania oraz trzy przypadki braku wiarygodnego dowodu.
 
-**[Pobierz aktualny kod z rozszerzonymi próbami i pomiarem modelu (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_rozszerzone.zip)** · [Wersja bazowa modułu z danymi A/B/C (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_autoryzacja_transakcji.zip) · [Raport z badania](transakcje/badanie/RAPORT.md) · [Instrukcja stanowiska HTTPS](transakcje/STANOWISKO.md) · [Klient pasywny](transakcje/OBSERWATOR.md)
+**[Archiwum wcześniejszych prób i pilotażu jednego modelu (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_rozszerzone.zip)** · [Wersja bazowa modułu z danymi A/B/C (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_autoryzacja_transakcji.zip) · [Raport z badania](transakcje/badanie/RAPORT.md) · [Instrukcja stanowiska HTTPS](transakcje/STANOWISKO.md) · [Klient pasywny](transakcje/OBSERWATOR.md)
 
 [Stanowisko Moon — adresy usług, odczyt i wyniki 30 prób](walidacja/moon/README.md) · [Pobierz zapis pomiarów na Moon (ZIP)](pakiety/Walidacja_Moon.zip)
 

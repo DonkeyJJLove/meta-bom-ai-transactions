@@ -205,6 +205,11 @@ def projection(db, org, case_id, key, public_key):
             data = {"terms": project_terms(payload.get("terms",{}), label)}
         else:
             data = {k: payload[k] for k in ("decision","reason","fields") if k in payload}
+            if kind == "decision" and "containment" in payload:
+                policy = payload["containment"]
+                data["containment"] = {"state":policy["state"], "event_ref":label("policy",policy["event_id"])}
+                if policy.get("trigger_case_id") == case_id:
+                    data["containment"]["trigger_fields"] = policy["trigger_fields"]
         if kind == "approval":
             attestation = payload["attestation"]
             if (attestation["org"] != org or attestation["id"] != case_id
