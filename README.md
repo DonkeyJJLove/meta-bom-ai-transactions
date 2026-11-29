@@ -10,7 +10,9 @@ Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent prz
 
 **Meta-BOM rozszerza ideę SBOM na przebieg pojedynczej sprawy.** Pod wspólnym identyfikatorem łączy mandat i jego wersję, uczestników, wniosek agenta, dyspozycję wykonawcy, decyzję z uzasadnieniem oraz dowód odczytany z księgi. Dzięki temu można ustalić, na którym etapie zmienił się odbiorca i czy ta zmiana dotarła aż do księgi.
 
-**[Otwórz portal Meta-BOM na Railway](https://preview-dcfc7772539816cf.up.railway.app/)** — w formularzu możesz zlecić testowy przelew i sprawdzić w księdze, co się stało po zmianie odbiorcy. Do chwili odebrania instancji w Railway podgląd jest dostępny z sieci stanowiska Moon.
+**[Otwórz portal Meta-BOM](https://preview-dcfc7772539816cf.up.railway.app/)** · **[Laboratorium incydentów i dostaw](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html)**
+
+W nowym laboratorium płatność **185 zł dla Dostawcy Alfa** zależy również od tego, kto podpisał wydanie, jaka treść dotarła do odbiorcy i czy faktura dotyczy właśnie tej dostawy. Można porównać zgodną sprawę ze sprawą, w której zmieniono jedną lub kilka z tych relacji, a następnie pobrać podpisany odczyt księgi. Katalog zawiera 24 opisy opublikowane od lipca do listopada 2026 r. Wiele z nich prowadzi do tej samej kontroli. Każda karta wskazuje źródło, analogię i granicę próby. [Instrukcja i zakres pomiaru](portal/README.md#wydanie-dostawcy-faktura-i-płatność)
 
 ## 0 błędów w 8 788 096 decyzjach bramki M7
 

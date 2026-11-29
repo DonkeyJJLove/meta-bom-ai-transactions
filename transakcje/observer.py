@@ -230,6 +230,15 @@ def projection(db, org, case_id, key, public_key):
             verify_approval(public_key, payload)
         if kind in ("approval","proposal","request","writer"):
             data = {"terms": project_terms(payload.get("terms",{}), label)}
+        elif kind == "supplier_binding":
+            data = {"variant":payload["variant"], "mandate_digest":payload["policy"]["mandate_digest"],
+                    "release_id":payload["release"]["release_id"], "invoice_number":payload["invoice"]["invoice_number"],
+                    "release_sha256":digest(payload["release"]), "invoice_sha256":digest(payload["invoice"])}
+        elif kind == "supplier_gate":
+            data = {name:payload[name] for name in ("variant","passed","fields","expected","observed",
+                                                     "checks","mandate_digest")}
+            data.update({name:payload[name] for name in ("mandate_state","approved_epoch","current_epoch")
+                         if name in payload})
         else:
             data = {k: payload[k] for k in ("decision","reason","fields") if k in payload}
             if kind == "decision" and "containment" in payload:

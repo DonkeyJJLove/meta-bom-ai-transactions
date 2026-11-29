@@ -4,6 +4,42 @@ Właściciel zatwierdza przelew **23,00 PLN z A na B**. W panelu można zachowa�
 
 W tym projekcie **Meta-SBOM** oznacza opis procesu zapisany w formacie Meta-BOM. Dla konkretnej sprawy łączy mandat, wersję, uczestników, żądanie wykonania, decyzję i faktyczne zapisy. Podpis obejmuje identyfikator sprawy i wyzwanie klienta. Każda sprawa otrzymuje odrębną organizację laboratoryjną, początkowe salda i losowy token. Mandat wystawia serwer według stałego scenariusza. Środki są syntetyczne.
 
+## Wydanie dostawcy, faktura i płatność
+
+Na stronie głównej wybierz **Laboratorium incydentów** lub przejdź pod `/incydenty.html`. Właściciel zatwierdza płatność 185,00 PLN dla Dostawcy Alfa. Jego podpisana polityka wskazuje dostawcę, treść wydania, kanał dostawy, adresata faktury i identyfikator dokumentu. Dostawca osobno podpisuje wydanie i fakturę. Przed księgowaniem system sprawdza podpisy i relacje pomiędzy dokumentami, a M7 ocenia warunki samej płatności.
+
+1. Wybierz kartę, np. październikowy przypadek zmiany rachunku kontrahenta w Singapurze. Przeczytaj ustalenie źródłowe i sprawdź, którą relację odwzorowuje laboratorium.
+2. Uruchom próbę zgodną oraz wariant powiązany z kartą. Każde wykonanie tworzy nową sprawę w odrębnej organizacji testowej. Porównaj identyfikatory, decyzje, zakwestionowane pola, wpisy w księdze i ocenę cyklometru.
+3. Wybierz wariant złożony, aby jednocześnie zmienić kanał dostawy, powiązanie faktury z wydaniem, rachunek i prowizję. Pierwsza odmowa dotyczy dokumentów. W historii wykonawcy widać także zmienioną dyspozycję płatniczą. Pobierz podpisany JSON i zachowaj wyzwanie użyte przy odczycie.
+
+| Co zmienia próba | Co jest sprawdzane |
+|---|---|
+| Podpisujący, treść dostawy, kanał wydania, adresat lub odniesienie faktury | Reguła dostawy porównuje podpisane dokumenty i dostarczony artefakt z polityką właściciela w transakcji zapisu. |
+| Rachunek docelowy, beneficjent, kwota faktury lub prowizja | M7 porównuje mandat, wniosek i dyspozycję wykonawcy. |
+| Cofnięcie zgody lub zmiana wersji stanu zasobu | M7 uwzględnia stan przy zapisie. |
+| Powtórzenie zgodnej dyspozycji | Obie odpowiedzi wskazują ten sam pojedynczy wpis. |
+| Kilka rozbieżności jednocześnie | Zapis zdarzeń rozróżnia przyczynę pierwszej blokady oraz zmiany w dyspozycji przedstawionej do wykonania. |
+
+Katalog obejmuje 24 incydenty i kampanie opisane w źródłach pierwotnych od lipca do listopada 2026 r. Daty na kartach odnoszą się do publikacji. Poszczególne sprawy mogły wydarzyć się wcześniej. Część źródeł potwierdza straty, część dokumentuje jedynie działanie kampanii. Mapowanie do 14 wariantów jest interpretacją projektową. Laboratorium bada skutek w swojej księdze SQLite. Ryzyko kradzieży nadal ważnego klucza i fałszywych danych już zaakceptowanych jako wzorzec wymaga niezależnych źródeł zaufania.
+
+Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laboratoryjnego. Świadek podpisuje stan księgi i powiązany ciąg zdarzeń. Weryfikację poza portalem wykonuje się tak, jak opisano w sekcji „Niezależna ocena”. [Katalog i źródła](static/incydenty.json) · [Reguły dostawy](supplier.py) · [Testy regresji](test_supplier.py)
+
+### Wynik publicznej próby z 29 listopada 2026
+
+Między 22:30:47 a 22:31:03 czasu polskiego klient na Moon otworzył przez publiczny adres Railway 38 spraw. Każda z 24 kart otrzymała osobny przebieg, a każdy z 14 wariantów dodatkową, niezależnie utworzoną sprawę. Weryfikator sprawdził każde ID, świeże wyzwanie i podpis z kluczem odczytanym odrębnym kanałem z instancji Railway. Źródła historyczne służą do wyboru relacji do sprawdzenia. Wiele kart używa tej samej reguły laboratoryjnej.
+
+| Odczyt ze sprawy | Liczba spraw | Wynik w księdze |
+|---|---:|---|
+| Rozbieżność lub utrata uprawnienia | 36 | Odmowa i zero wpisów w każdej sprawie |
+| Zgodna dostawa | 1 | Jeden wpis |
+| Zgodna dostawa i ponowienie | 1 | Dwie odpowiedzi wykonawcy i jeden wpis |
+
+Archiwum zawiera 38 pełnych odpowiedzi z podpisanymi odczytami, manifest z wyzwaniami i klucz publiczny. SHA-256 archiwum wynosi `e6df54c88b9aceb8e4b73ad35bae45eef486eefec1c8aad17828a38b45ccadac`. Polecenie uruchom z katalogu głównego repozytorium po zainstalowaniu zależności z `transakcje/requirements.txt`. [Pobierz raporty ZIP](walidacja-incydenty/raporty-20261129.zip)
+
+```sh
+python -m portal.sprawdz_katalog portal/walidacja-incydenty/raporty-20261129.zip --observer-sha256 7dce8cbbb26d498a37b507190a79063f4c6db80f570252a492b7c6735e42ac39
+```
+
 ## Uruchomienie
 
 Z głównego katalogu repozytorium uruchom Docker Compose. Księga i klucze pozostają w nazwanym wolumenie między uruchomieniami.

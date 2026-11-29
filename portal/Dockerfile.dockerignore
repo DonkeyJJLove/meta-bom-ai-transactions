@@ -3,10 +3,15 @@
 !portal/Dockerfile
 !portal/__init__.py
 !portal/server.py
+!portal/supplier.py
 !portal/static/
 !portal/static/index.html
 !portal/static/app.js
 !portal/static/style.css
+!portal/static/incydenty.html
+!portal/static/incydenty.css
+!portal/static/incydenty.js
+!portal/static/incydenty.json
 !transakcje/
 !transakcje/requirements.txt
 !transakcje/__init__.py

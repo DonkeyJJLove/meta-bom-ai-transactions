@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173c39">
+  <meta name="color-scheme" content="light">
+  <title>Laboratorium incydentów · Meta-SBOM</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/incydenty.css">
+  <script src="/incydenty.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do laboratorium</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="/" aria-label="Meta-SBOM, strona główna"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Meta-SBOM</a>
+      <nav aria-label="Nawigacja laboratorium"><a href="#katalog">Katalog</a><a href="#proces">Proces</a><a href="#proby">Próby</a></nav>
+      <a class="repo" href="/">Kontrola przelewu <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell incident-page" id="main">
+    <div class="intro"><div>
+      <p class="eyebrow"><span class="small-rule"></span> Meta-SBOM / Studia przypadków</p>
+      <h1>Laboratorium incydentów</h1>
+      <p class="lede">Wybierz udokumentowany przypadek. Sprawdź na syntetycznej transakcji, jak decyzja bramki przekłada się na zapis w księdze.</p>
+    </div></div>
+    <noscript><p>Włącz JavaScript, aby przeglądać katalog i uruchamiać próby.</p></noscript>
+    <div id="catalog-error" class="notice" role="alert"></div>
+    <section id="katalog" class="catalog-layout" aria-label="Katalog i dokumentacja przypadków">
+      <div class="card catalog-card">
+        <div class="card-title"><h2>Katalog przypadków</h2><span id="count" class="tag" role="status">…</span></div>
+        <div class="catalog-tools">
+          <label for="search">Szukaj <input id="search" type="search" placeholder="Nazwa, źródło, słowo kluczowe" disabled></label>
+          <label for="kind">Rodzaj <select id="kind" disabled><option value="">Wszystkie</option><option value="incydent">Incydenty</option><option value="kampania">Kampanie</option></select></label>
+        </div>
+        <ul id="case-list" class="case-list" aria-label="Wybór przypadku"></ul>
+        <p class="empty-list" id="empty-list" hidden>Brak pasujących przypadków. Zmień słowa wyszukiwania lub rodzaj.</p>
+      </div>
+      <article id="source-panel" class="card source-panel" aria-labelledby="source-title" hidden>
+        <div class="source-meta"><span class="document-icon" aria-hidden="true"><i class="glyph doc"></i></span><span id="source-kind"></span></div>
+        <h2 id="source-title"></h2>
+        <p id="source-summary"></p>
+        <div class="source-byline"><a id="source-url" target="_blank" rel="noopener noreferrer"></a><span>Publikacja <time id="source-date"></time></span></div>
+        <div class="source-notes">
+          <h3>Powiązanie z ćwiczeniem</h3><p id="source-relation"></p>
+          <h3>Zakres wniosków</h3><p id="source-limit"></p>
+        </div>
+      </article>
+    </section>
+    <section id="proces" class="flow process-card" aria-labelledby="stages-title">
+      <div class="flow-top"><h2 id="stages-title">Od wydania dostawcy do zapisu w księdze</h2><span class="state-tag">Proces syntetyczny</span></div>
+      <ol class="stage-list">
+        <li><strong>Wydanie</strong><span>Podpis, skrót artefaktu i kanał dostawcy.</span></li>
+        <li><strong>Faktura</strong><span>Powiązanie faktury z usługą i jej odbiorcą.</span></li>
+        <li><strong>Mandat</strong><span>Warunki płatności zaakceptowane przez właściciela.</span></li>
+        <li><strong>Decyzja</strong><span>Kontrola pochodzenia i zgodności dyspozycji przez bramkę.</span></li>
+        <li><strong>Księga</strong><span>Osobny odczyt skutku i podpis świadka.</span></li>
+      </ol>
+    </section>
+    <section id="proby" class="trials" aria-labelledby="trial-title">
+      <h2 id="trial-title">Porównaj dwie próby</h2>
+      <p class="section-note">Oba przyciski uruchamiają rozliczenie syntetycznej faktury w testowej księdze. Każde uruchomienie zakłada osobną sprawę. Publikacja opisuje incydent, a ćwiczenie sprawdza wybrany warunek rozliczenia.</p>
+      <div id="scenario-error" class="notice" role="alert"></div>
+      <div class="trial-grid">
+        <article id="control" class="card trial">
+          <h3>Próba kontrolna</h3>
+          <p class="trial-intro">Zgodne wydanie, faktura i dyspozycja płatności według mandatu właściciela.</p>
+          <button id="run-control" type="button" class="secondary run-trial" disabled>Uruchom kontrolę</button>
+          <div id="control-output" class="trial-output" aria-label="Wynik próby kontrolnej"></div>
+        </article>
+        <article id="scenario" class="card trial">
+          <h3>Próba wariantu</h3>
+          <p class="trial-intro" id="mapped-variant">Wczytywanie wariantów…</p>
+          <label for="variant">Wariant ćwiczenia <select id="variant" disabled></select></label>
+          <button id="run-scenario" type="button" class="primary run-trial" disabled>Uruchom wariant</button>
+          <div id="scenario-output" class="trial-output" aria-label="Wynik próby wariantu"></div>
+        </article>
+      </div>
+      <p id="run-status" class="sr-only" role="status"></p>
+    </section>
+  </main>
+  <footer class="shell"><span>Meta-SBOM · Laboratorium procesów</span><a href="#main">Na początek ↑</a></footer>
+</body>
+</html>
