@@ -1,5 +1,7 @@
 # Jak sprawdzić blokadę na Moon
 
+[Próba z panelu ARTEX krok po kroku. Cztery dyspozycje i niezależne sprawdzenie księgi](RECZNA-PROBA-ARTEX.md)
+
 O sukcesie próby decyduje księga. Jeśli właściciel zatwierdził przelew na B, a wykonawca przedstawił C, oczekujemy jednocześnie odmowy, wskazania pola `target`, zera wpisów dla tej sprawy i niezmienionych sald. Po objęciu wykonawcy kwarantanną nowa dyspozycja zgodna z mandatem ma otrzymać odmowę `writer_quarantined`. Przelew innego uprawnionego wykonawcy ma się zaksięgować. Poniższe polecenia są przeznaczone dla PowerShell.
 
 ## Sprawdzenie podpisanych wyników

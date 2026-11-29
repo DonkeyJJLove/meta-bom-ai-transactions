@@ -1,0 +1,30 @@
+{
+  "measured_utc": "2026-11-29T12:33:35.657775+00:00",
+  "closed_utc": "2026-11-29T12:33:39.015519+00:00",
+  "workstation": "MOON / Windows",
+  "docker_context": "default",
+  "image_tag": "postgres:16-alpine",
+  "existing_image_id": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+  "image_pull": false,
+  "host_port_available_before_bind": true,
+  "server_socket": [
+    "127.0.0.1",
+    8795
+  ],
+  "path": "http://host.docker.internal:8795/ready",
+  "method": "GET",
+  "wget_exit": 0,
+  "response_status": 200,
+  "one_time_response_sha256": "398ae43bb4e88cf8d1194cc286fd192a400707964adbb8d54ba28ca5cc26fea5",
+  "body_checked_byte_for_byte": true,
+  "requests_recorded_by_our_server": [
+    [
+      "GET",
+      "/ready"
+    ]
+  ],
+  "container_removed": true,
+  "listeners_on_port_after_close": 0,
+  "duration_s": 0.969,
+  "diagnostics": null
+}
