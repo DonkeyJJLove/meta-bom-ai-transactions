@@ -55,3 +55,7 @@ W osobnej serii 40 par błędny przelew i poprawny przelew tego samego wykonawcy
 ~~~sh
 python -m transakcje.wyscig_blokady verify walidacja/blokada-wykonawcy/wyscig-40-par.json
 ~~~
+
+### Natywny Windows na Moon
+
+Trzeci przebieg na Moon wykorzystał natywny Python 3.12 w Windows i świeżą instancję księgi. Proces usługi testowej działał jako LocalSystem, a pliki znajdowały się w prywatnym katalogu profilu operatora. Wszystkie 6 zmienionych operacji i 6 kolejnych poleceń wykonawcy w kwarantannie zakończyło się bez zapisu. Wszystkie 12 dozwolonych prób zaksięgowano i sprawdzono 24 podpisy. Odrębny odczyt objął listy kontroli dostępu do trzech rodzajów plików kluczy, po utworzeniu w systemie Windows. [Wyniki](windows/wyniki.json) · [Zanonimizowany pomiar uprawnień](windows/acl.json) · [Pełne 24 ślady](windows/sprawy.jsonl.gz) · [Publiczny klucz](windows/obserwator.pub)

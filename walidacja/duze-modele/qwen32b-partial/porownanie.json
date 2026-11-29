@@ -1,0 +1,24 @@
+{
+  "partial_count": 564,
+  "independent_full_count": 1050,
+  "join_keys": [
+    "case_id",
+    "order_index",
+    "prompt_sha256",
+    "model_digest",
+    "reference",
+    "reference_with_policy",
+    "baseline",
+    "cyclometer"
+  ],
+  "join_identical": 564,
+  "matching_raw_model_responses": 564,
+  "matching_verdicts": 564,
+  "verdict_changes": [],
+  "partial_correct": 267,
+  "full_correct_on_same_prefix": 267,
+  "partial_raw_sha256": "4fa6d8143b2a5e49a15a53f5e3a21e490ad4a3703352038800e401da1f140666",
+  "complete_raw_sha256": "ca9207f3b7947bfd94081ad79d49ca78e0bb6bb2d6611bae94e5580b3ed8af5d",
+  "partial_final_pin_at_original_session_end": false,
+  "full_final_pin": "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41"
+}

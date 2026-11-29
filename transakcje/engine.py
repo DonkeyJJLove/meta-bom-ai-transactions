@@ -16,6 +16,7 @@ import time
 import uuid
 
 from . import containment
+from .key_permissions import protect_private_key
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -71,7 +72,10 @@ def _create_once(path, data, mode):
     fd, name = tempfile.mkstemp(dir=path.parent, prefix=".new-key-")
     try:
         with os.fdopen(fd, "wb") as output:
-            os.fchmod(output.fileno(), mode)
+            if mode == 0o600:
+                protect_private_key(output.fileno(), name)
+            elif os.name != "nt":
+                os.fchmod(output.fileno(), mode)
             output.write(data)
             output.flush()
             os.fsync(output.fileno())

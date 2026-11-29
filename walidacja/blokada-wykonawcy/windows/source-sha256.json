@@ -1,0 +1,13 @@
+{
+  "portable_patch_sha256": {
+    "witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+    "containment.py": "076a827b8757cd89b04914bbc536b723e2dd7c14600933fdeab16f02a547bdf3",
+    "test_containment_station.py": "626b8a0c430e7a3e669d6495dc3fbe5e45fc1e6148c6c5491d1275d082921ad3",
+    "serve.py": "7695fa66d468cb71805d540fcdb20571ad8e2f35f4bf599befe20d428723847d",
+    "observer.py": "ca158ce911f81f9591ecb42a9441b7f2bf86e7164ca8ed5be779655829df2be1",
+    "key_permissions.py": "05da79227478b0c217f490774fbb9be8ac2315ad6bb29ee55affaecfda0b62e6",
+    "engine.py": "865b56f192eaa0ec4bbddbe20f19121217916a3f2951ed97ca9cdeea336e881d",
+    "test_key_permissions.py": "a366047d9c757f4b23e9a36d16981bb9fa2756c34cef8fe248a29eda3e74a1f2"
+  },
+  "base_commit": "5514c5ade2d6ed2a462028eb28bea74a203aadea"
+}

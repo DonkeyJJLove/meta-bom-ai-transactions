@@ -20,6 +20,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 
 from . import auth
+from .key_permissions import protect_private_key
 from .witness import ZERO, FIELDS, canonical, digest, snapshot_message
 
 bearer = HTTPBearer(auto_error=False)
@@ -137,6 +138,7 @@ def private_key(path):
         fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         try:
             with os.fdopen(fd, "wb") as f:
+                protect_private_key(f.fileno(), temp)
                 f.write(secrets.token_bytes(32))
                 f.flush()
                 os.fsync(f.fileno())

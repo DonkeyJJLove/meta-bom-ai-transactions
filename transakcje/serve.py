@@ -10,6 +10,8 @@ import subprocess
 import sys
 import time
 
+from .key_permissions import protect_private_key
+
 
 def make_certificate(destination, names, days):
     """Create a pinned self-signed server identity for an isolated test network."""
@@ -42,6 +44,7 @@ def make_certificate(destination, names, days):
             .sign(private, hashes.SHA256()))
     destination.mkdir(mode=0o700, parents=True, exist_ok=False)
     with os.fdopen(os.open(destination / "server.key", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
+        protect_private_key(f.fileno(), destination / "server.key")
         f.write(private.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
                                       serialization.NoEncryption()))
     (destination / "server.pem").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
