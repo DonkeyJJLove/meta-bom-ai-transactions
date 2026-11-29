@@ -1,5 +1,15 @@
 # Meta-BOM AI Transactions
 
+## Idea działania
+
+Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent przekazuje dyspozycję, a wykonawca przedstawia ją do zaksięgowania. Jeśli po drodze ktoś podmieni **B na C**, kwota się zgadza, a żądanie nadal ma poprawny format. Zmieniło się jednak znaczenie operacji, bo pieniądze dostałby inny odbiorca. Podpisany mandat właściciela daje systemowi punkt odniesienia także wtedy, gdy agent i wykonawca zgodnie wskazują C.
+
+**Przed zapisem działa bramka M7.** W tej samej transakcji, w której może powstać wpis w księdze, bramka porównuje wniosek agenta i dyspozycję wykonawcy z mandatem. Sprawdza też, czy uprawnienie nadal obowiązuje. Dla ważnego mandatu i zgodnej dyspozycji laboratorium księguje 23 zł na B. Przy podmianie na C bramka wskazuje rozbieżne pole `target` i odmawia przed pierwszym wpisem.
+
+**Po decyzji świadek odczytuje księgę i podpisuje wynik.** Cyklometr semantyczny sprawdza podpis, wiąże odczyt z konkretną sprawą i porównuje zaobserwowany przepływ z tym, na który zgodził się właściciel. W pierwszej próbie widzi jeden wpis na B (`CONFIRMED`), w drugiej odmowę i zero wpisów (`BLOCKED`). Zapis sprzeczny z mandatem oznacza `VIOLATION`. Gdy dowody nie wystarczają do rozstrzygnięcia, wynikiem jest `UNKNOWN`.
+
+**Meta-BOM rozszerza ideę SBOM na przebieg pojedynczej sprawy.** Pod wspólnym identyfikatorem łączy mandat i jego wersję, uczestników, wniosek agenta, dyspozycję wykonawcy, decyzję z uzasadnieniem oraz dowód odczytany z księgi. Dzięki temu można ustalić, na którym etapie zmienił się odbiorca i czy ta zmiana dotarła aż do księgi.
+
 **[Otwórz portal Meta-BOM na Railway](https://preview-dcfc7772539816cf.up.railway.app/)** — w formularzu możesz zlecić testowy przelew i sprawdzić w księdze, co się stało po zmianie odbiorcy. Do chwili odebrania instancji w Railway podgląd jest dostępny z sieci stanowiska Moon.
 
 ## 0 błędów w 8 788 096 decyzjach bramki M7
@@ -11,8 +21,6 @@
 Wynik dotyczy 16 profili transakcji w godzinnej próbie na Moon, 29 listopada 2026 r. Dla każdej zaliczonej sprawy audyt sprawdził podpisany odczyt księgi. [Źródłowe liczniki i wynik audytu](walidacja/godzina/licznik-koncowy.json) · [Zakres próby](walidacja/godzina/README.md)
 
 [![Zero błędnych decyzji M7 w 8 788 096 pełnych sprawach. Osobny pomiar: dwa miliardy wywołań komparatora.](docs/media/wyniki-moon.png)](docs/media/wyniki-moon.svg)
-
-**Kto miał otrzymać pieniądze, kto przedstawił dyspozycję i co rzeczywiście zapisano w księdze?** Meta-BOM AI Transactions sprawdza te trzy rzeczy dla jednego przelewu. Właściciel zatwierdza warunki, bramka **M7** egzekwuje je przy zapisie, a **cyklometr semantyczny** porównuje zatwierdzony skutek z podpisanym odczytem księgi.
 
 [Otwórz laboratorium WWW we własnym środowisku](portal/README.md) · [Jak działa bramka](#jak-działa-bramka-m7) · [Rzeczywista sesja ARTEX](#cztery-dyspozycje-w-panelu-artex) · [Co zapisuje Meta-BOM](#co-zapisuje-meta-bom) · [Wyniki z Moon](#co-zmierzono-na-moon) · [Sprawdź samodzielnie](#jak-samodzielnie-sprawdzić-wynik)
 
