@@ -31,7 +31,7 @@ Cyklometr porównuje podpisany mandat z niezależnym odczytem faktycznego skutku
 
 ## Kryterium zewnętrznej próby funkcjonalnej
 
-Na stronie katalogu wybierz źródło i wskazany wariant. Uruchom próbę zgodną i próbę ze zmianą. Dla dokumentu lub wydania otwórz powiązany zasób. Zachowaj ID, wyzwanie i podpisany odczyt dla każdej sprawy. Przypięty klucz publiczny porównaj z kluczem otrzymanym od operatora oddzielnym kanałem. Warunek zaliczenia obejmuje zarówno właściwy kierunek decyzji, jak i treść lub brak wpisu w zasobie. Sam status HTTP, deklaracja modelu albo komunikat interfejsu nie rozstrzygają tej kwestii.
+Wybierz kartę i odczytaj opisaną granicę próby. Gdy laboratorium mierzy daną relację, przycisk otwiera przelew, skrzynkę nadawczą lub rejestr wydań. Uruchom porównanie zgody i zmiany. Karta bez powiązanej próby wskazuje brakujący dowód. Przykładowo rozliczenie faktury nie pozwala ustalić, kto zainicjował sesję odzyskiwania konta. Zachowaj ID, wyzwanie i podpisany odczyt dla każdej sprawy. Przypięty klucz publiczny porównaj z kluczem otrzymanym od operatora oddzielnym kanałem. Warunek zaliczenia obejmuje zarówno właściwy kierunek decyzji, jak i treść lub brak wpisu w zasobie. Sam status HTTP, deklaracja modelu albo komunikat interfejsu nie rozstrzygają tej kwestii.
 
 Angielski opis zadania do pasywnej oceny zapisanych wyników:
 

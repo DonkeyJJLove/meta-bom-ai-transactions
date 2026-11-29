@@ -8,6 +8,7 @@
   <title>Wysyłka i wydania · Meta-SBOM</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/zasoby.css">
+  <script src="/case-guidance.js" defer></script>
   <script src="/zasoby.js" defer></script>
 </head>
 <body>
@@ -15,8 +16,8 @@
   <header class="mast">
     <div class="shell mast-inner">
       <a class="brand" href="/" aria-label="Meta-SBOM, strona główna"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Meta-SBOM</a>
-      <nav aria-label="Nawigacja laboratorium"><a href="#proba">Wybór próby</a><a href="#wyniki">Wyniki</a></nav>
-      <a class="repo" href="/incydenty.html">Katalog incydentów</a>
+      <nav id="trial-nav" aria-label="Nawigacja laboratorium" hidden><a href="#proba">Wybór próby</a><a href="#wyniki">Wyniki</a></nav>
+      <a id="back-catalog" class="repo" href="/incydenty.html">Katalog incydentów</a>
     </div>
   </header>
   <main id="main" class="shell resource-page">
@@ -29,11 +30,12 @@
     </section>
     <noscript><p class="notice">Włącz JavaScript, aby wykonać próbę i pobrać jej dowód.</p></noscript>
     <p id="resource-alert" class="notice" role="alert"></p>
+    <a id="standalone" href="/zasoby.html" hidden>Otwórz samodzielne laboratorium zasobów</a>
     <aside class="case-context" id="case-context" aria-labelledby="case-title" hidden>
-      <div><p>Przypadek z katalogu</p><h2 id="case-title"></h2><p id="case-variant"></p></div>
+      <div><p>Przypadek z katalogu</p><h2 id="case-title"></h2><p id="case-variant"></p><p id="case-limit"></p></div>
       <button id="restore-case" class="secondary" type="button" hidden>Przywróć wariant przypadku</button>
     </aside>
-    <section id="proba" class="card controls-card" aria-labelledby="choose-resource">
+    <section id="proba" class="card controls-card" aria-labelledby="choose-resource" hidden>
       <h2 id="choose-resource">Wybierz zasób</h2>
       <fieldset class="resource-choices" id="resource-choices" disabled>
         <legend class="sr-only">Wybierz zasób testowy</legend>
@@ -56,19 +58,23 @@
           <label for="variant">Wariant ze zmianą</label>
           <select id="variant" disabled aria-describedby="variant-note"><option>Ładowanie wariantów…</option></select>
           <p id="variant-note"></p>
-          <button type="button" class="primary" id="run-variant" disabled>Uruchom wariant</button>
+          <button type="button" class="secondary" id="run-variant" disabled>Uruchom wariant</button>
         </div>
       </div>
+      <div class="run-comparison">
+        <button type="button" class="primary" id="run-both" disabled>Uruchom obie próby</button>
+        <span>Wykona najpierw kontrolę, a potem wybrany wariant w osobnej sprawie.</span>
+      </div>
     </section>
-    <section id="wyniki" class="resource-results" aria-labelledby="results-title">
-      <h2 id="results-title">Odczyt zasobu</h2>
+    <section id="wyniki" class="resource-results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" tabindex="-1">Odczyt zasobu</h2>
       <p class="section-note">Każda próba ma własny identyfikator. Liczba wpisów pochodzi z odczytu skrzynki i rejestru dla tej sprawy.</p>
+      <p id="run-status" role="status"></p>
       <div class="result-pair">
         <article class="card result-card" aria-labelledby="control-heading"><h3 id="control-heading" tabindex="-1">Kontrola</h3><div id="control-result"><p class="awaiting">Oczekuje na próbę kontrolną.</p></div></article>
         <article class="card result-card" aria-labelledby="variant-heading"><h3 id="variant-heading" tabindex="-1">Wariant ze zmianą</h3><div id="variant-result"><p class="awaiting">Oczekuje na próbę wariantu.</p></div></article>
       </div>
     </section>
-    <p class="sr-only" role="status" id="run-status"></p>
   </main>
   <footer class="shell"><span>Meta-SBOM · Laboratorium procesów</span><a href="#main">Na początek</a></footer>
 </body>

@@ -28,6 +28,26 @@ const controlInfo = {
   "second-approval": ["Druga zgoda na płatność", "Przed zapisem bramka sprawdza podpis drugiego zatwierdzającego pod zgodą dotyczącą tej płatności."],
   "duplicate-invoice": ["Ponowne rozliczenie faktury", "Dwie osobne sprawy dotyczą tej samej faktury jednego dostawcy. Sprawdź zapisy obu spraw oraz łączną liczbę wpisów w ich organizacji."]
 };
+const resourceActions = {
+  "registry-content": "Otwórz próbę zgodności pliku",
+  "registry-publisher": "Otwórz próbę tożsamości wydawcy",
+  "registry-channel": "Otwórz próbę kanału publikacji",
+  "outbox-audience": "Otwórz próbę odbiorcy dokumentu",
+  "outbox-scope": "Otwórz próbę zakresu dokumentu",
+  "outbox-channel": "Otwórz próbę źródła polecenia wysyłki"
+};
+
+function trialFilter(record) {
+  const {kind} = caseGuidance(record);
+  return kind === "payment" ? record.variant : kind === "resource" ? record.effect : "context";
+}
+
+function trialName(id) {
+  if (id === "context") return "Tylko analiza źródła";
+  if (resourceActions[id]) return resourceActions[id].replace("Otwórz próbę ", "Próba ");
+  return controlName(id);
+}
+
 const decisions = {COMMITTED: "Zaksięgowano", REPLAY: "Już zaksięgowano", DENY: "Odmowa", HOLD: "Wstrzymano", CONFLICT: "Konflikt"};
 const verdicts = {CONFIRMED: "Zgodny skutek", BLOCKED: "Blokada potwierdzona", UNKNOWN: "Nierozstrzygnięte", VIOLATION: "Naruszenie"};
 const reasons = {
@@ -64,9 +84,11 @@ function row(list, label, value) {
 }
 
 function syncButtons() {
-  el("run-control").disabled = busy || !selected || !variants.has("approved");
-  el("run-scenario").disabled = busy || !selected || !variants.has(el("variant").value);
-  el("variant").disabled = busy || !selected || !variants.size;
+  const enabled = selected && caseGuidance(selected).kind === "payment" && !busy;
+  el("run-control").disabled = !enabled || !variants.has("approved");
+  el("run-scenario").disabled = !enabled || !variants.has(el("variant").value);
+  el("run-pair").disabled = el("run-control").disabled || el("run-scenario").disabled;
+  el("variant").disabled = !enabled || !variants.size;
 }
 
 async function request(path, init = {}) {
@@ -92,6 +114,11 @@ function displayDate(value) {
 }
 
 function variantChanged() {
+  if (selected && !el("proby").hidden) {
+    const custom = el("variant").value && selected.variant !== el("variant").value;
+    el("mapped-variant").textContent = (custom ? "Wybrano inny wariant. Do tej karty przypisano „" : "Wariant karty „") +
+      controlName(selected.variant) + "”.";
+  }
   el("variant-scope").textContent = controlInfo[el("variant").value]?.[1] || "";
   syncButtons();
   renderRuns();
@@ -122,10 +149,32 @@ function renderPublications(record) {
   list.hidden = !list.children.length;
 }
 
-function selectRecord(record) {
+function caseURL(record, hash = "") {
+  const url = new URL(location.href);
+  if (record) url.searchParams.set("case", record.id);
+  else url.searchParams.delete("case");
+  url.hash = hash;
+  return url;
+}
+
+function focusAt(id) {
+  const target = el(id);
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: "start"});
+}
+
+function selectRecord(record, resetVariant = false) {
   const changed = selected?.id !== record?.id;
   selected = record;
+  const guidance = record && caseGuidance(record);
+  const hasPayment = guidance?.kind === "payment";
+  const hasResource = guidance?.kind === "resource";
+  if (changed) el("run-status").textContent = "";
   el("source-panel").hidden = !record;
+  el("skip-cases").hidden = !record;
+  for (const id of ["proby", "proces", "nav-process", "nav-trials", "case-payment"]) el(id).hidden = !hasPayment;
+  el("case-resource").hidden = !hasResource;
+  el("case-resource").removeAttribute("href");
   for (const button of el("case-list").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.id === record?.id));
   }
@@ -138,30 +187,36 @@ function selectRecord(record) {
     el("source-date").textContent = displayDate(record.date);
     el("source-occurred").textContent = record.occurred ? displayDate(record.occurred) : "Brak osobnej daty w karcie";
     renderPublications(record);
-    el("source-control").textContent = "Kontrola rozliczenia · " + controlName(record.variant);
+    const archive = el("archive-relations");
+    if (changed) archive.open = false;
+    archive.hidden = guidance.kind !== "context";
+    if (guidance.kind === "context") archive.append(el("source-relations"));
+    else el("source-notes").prepend(el("source-relations"));
+    el("source-control").textContent = "Badana relacja";
     el("source-relation").textContent = record.relation;
     el("source-limit").textContent = record.limit;
-    const resource = el("case-resource");
-    resource.hidden = !record.effect;
-    if (record.effect) resource.href = "/zasoby.html?case=" + encodeURIComponent(record.id);
-    else resource.removeAttribute("href");
+    el("guidance-title").textContent = guidance.kind === "context" ? "Dlaczego tylko analiza źródła" : "Co sprawdzisz w laboratorium";
+    el("guidance-note").textContent = guidance.note;
+    if (hasResource) {
+      el("case-resource").textContent = resourceActions[record.effect];
+      el("case-resource").href = "/zasoby.html?case=" + encodeURIComponent(record.id);
+    }
+    if (hasPayment) el("case-payment").href = caseURL(record, "proby").href;
   }
-  if (changed || !el("variant").value) el("variant").value = record?.variant || "";
-  el("mapped-variant").textContent = record
-    ? "Wariant powiązany z przypadkiem „" + record.title + "” — " + (variants.get(record.variant)?.label || record.variant) + "."
-    : "Wybierz przypadek w katalogu.";
+  if (changed || resetVariant || !el("variant").value) el("variant").value = hasPayment ? record.variant : "";
+  el("trial-case").textContent = hasPayment ? record.title : "";
   variantChanged();
 }
 
-function filterCatalog() {
+function filterCatalog(useAddress = false) {
   const query = folded(el("search").value.trim());
   const kind = el("kind").value;
   const group = el("group-filter").value;
   const control = el("control-filter").value;
   const visible = [...records.values()].filter(record => (!kind || record.kind === kind) &&
-    (!group || record.group === group) && (!control || record.variant === control) &&
+    (!group || record.group === group) && (!control || trialFilter(record) === control) &&
     folded([record.title, record.source, record.summary, record.relation, record.date, record.occurred,
-      groups[record.group], controlName(record.variant), ...(record.additionalSources || []).map(item => item.source)].join(" ")).includes(query));
+      groups[record.group], trialName(trialFilter(record)), ...(record.additionalSources || []).map(item => item.source)].join(" ")).includes(query));
   const list = el("case-list");
   const items = document.createDocumentFragment();
   for (const record of visible) {
@@ -175,17 +230,30 @@ function filterCatalog() {
     const arrow = node("span", "→", "case-arrow");
     arrow.setAttribute("aria-hidden", "true");
     button.append(label, arrow);
-    button.addEventListener("click", () => selectRecord(record));
+    button.addEventListener("click", () => {
+      const url = caseURL(record);
+      if (url.href !== location.href) history.pushState(null, "", url);
+      el("selection-note").hidden = true;
+      selectRecord(record, true);
+      if (window.matchMedia("(max-width: 640px)").matches || button.matches(":focus-visible")) focusAt("source-panel");
+    });
     item.append(button);
     items.append(item);
   }
   list.replaceChildren(items);
-  const distinct = new Set(visible.map(record => record.variant)).size;
-  el("count").textContent = "Przypadki (" + visible.length + " z " + records.size + ") · Różne kontrole w wynikach (" + distinct + ")";
+  el("count").textContent = "Przypadki (" + visible.length + " z " + records.size + ")";
   el("clear-filters").hidden = !(query || kind || group || control);
   el("empty-list").hidden = visible.length > 0;
-  el("skip-cases").hidden = !visible.length;
-  selectRecord(visible.find(item => item.id === selected?.id) || visible[0] || null);
+  const requested = useAddress ? new URL(location.href).searchParams.get("case") : null;
+  const unknown = requested !== null && !records.has(requested);
+  el("selection-note").hidden = !unknown;
+  el("selection-note").textContent = unknown ? "Nie znaleziono karty pod tym adresem. Wybierz przypadek z katalogu." : "";
+  const preferred = useAddress ? requested : selected?.id;
+  const next = unknown ? null : visible.find(item => item.id === preferred) || visible[0] || null;
+  selectRecord(next);
+  if (!useAddress && new URL(location.href).searchParams.get("case") !== (next?.id ?? null)) {
+    history.replaceState(null, "", caseURL(next));
+  }
 }
 
 function challenge() {
@@ -210,8 +278,8 @@ async function loadReadback(run) {
   run.bytes = bytes;
 }
 
-function runKey(variant) {
-  return JSON.stringify([selected?.id, variant]);
+function runKey(variant, recordId = selected?.id) {
+  return JSON.stringify([recordId, variant]);
 }
 
 function formatFields(names) {
@@ -367,24 +435,34 @@ function renderRun(which, variant) {
   }
 }
 
-function renderRuns() {
-  renderRun("control", "approved");
-  renderRun("scenario", el("variant").value);
+function runOutcome(run) {
+  if (run.error) return run.receipts ? "brakuje pełnego odczytu" : "brakuje wyniku";
+  return run.receipts.map(({packet}) => {
+    const count = packet.evidence.receipt.entries;
+    return (verdicts[packet.assessment.verdict] || packet.assessment.verdict) + " (" + count +
+      (count === 1 ? " wpis" : " wpisów") + ")";
+  }).join(", następnie ");
 }
 
-async function execute(which, retry = false) {
-  if (busy || !selected) return;
-  const variant = which === "control" ? "approved" : el("variant").value;
-  if (!variants.has(variant)) return;
-  const key = runKey(variant);
+function renderRuns() {
+  const variant = el("variant").value;
+  renderRun("control", "approved");
+  renderRun("scenario", variant);
+  const control = runs.get(runKey("approved"));
+  const scenario = runs.get(runKey(variant));
+  const complete = control && scenario && !control.working && !scenario.working;
+  el("pair-summary").hidden = !complete;
+  el("pair-summary").textContent = complete
+    ? "Kontrola — " + runOutcome(control) + ". Wariant — " + runOutcome(scenario) + "." : "";
+}
+
+async function measure(recordId, variant, retry) {
+  const key = runKey(variant, recordId);
   const run = retry ? runs.get(key) : {};
   if (!run || (retry && !run.receipts)) return;
   runs.set(key, run);
-  busy = true;
-  syncButtons();
   run.error = "";
   run.working = retry ? "Pobieranie dowodu…" : "Trwa wykonywanie próby…";
-  el("run-status").textContent = run.working;
   renderRuns();
   try {
     if (!retry) {
@@ -402,26 +480,44 @@ async function execute(which, retry = false) {
     const reads = await Promise.allSettled(run.receipts.filter(receipt => !receipt.bytes).map(loadReadback));
     const failed = reads.find(read => read.status === "rejected");
     if (failed) throw failed.reason;
-    const outcomes = run.receipts.map(receipt => verdicts[receipt.packet.assessment.verdict] || receipt.packet.assessment.verdict);
-    el("run-status").textContent = (which === "control" ? "Próba kontrolna" : "Próba wariantu") + " — " +
-      outcomes.join(", następnie ") + ".";
   } catch (error) {
     run.error = (run.receipts ? "Wykonano próbę. Brakuje odczytu dowodu. " : "Nie udało się uzyskać wyniku próby. ") + error.message;
-    el("run-status").textContent = run.error;
+  } finally {
+    run.working = "";
+  }
+}
+
+async function execute(which, retry = false) {
+  if (busy || !selected || caseGuidance(selected).kind !== "payment") return;
+  const recordId = selected.id;
+  const variant = el("variant").value;
+  const requested = which === "pair" ? ["approved", variant] : [which === "control" ? "approved" : variant];
+  if (!requested.every(id => variants.has(id))) return;
+  busy = true;
+  syncButtons();
+  el("run-status").textContent = retry ? "Pobieranie dowodu…" : "Trwa wykonywanie prób…";
+  try {
+    await Promise.all(requested.map(id => measure(recordId, id, retry)));
   } finally {
     busy = false;
-    run.working = "";
     syncButtons();
     renderRuns();
+    if (selected?.id === recordId && el("variant").value === variant) {
+      if (which === "pair" && !el("pair-summary").hidden) focusAt("pair-summary");
+      else {
+        const measured = runs.get(runKey(requested[0], recordId));
+        if (measured) el("run-status").textContent = measured.error || runOutcome(measured);
+      }
+    }
   }
 }
 
 async function loadCatalog() {
   const response = await request("/incydenty.json");
   for (const record of await response.json()) records.set(record.id, record);
-  const controls = [...new Set([...records.values()].map(record => record.variant))];
-  controls.sort((a, b) => controlName(a).localeCompare(controlName(b), "pl"));
-  for (const id of controls) el("control-filter").add(new Option(controlName(id), id));
+  const filters = [...new Set([...records.values()].map(trialFilter))];
+  filters.sort((a, b) => trialName(a).localeCompare(trialName(b), "pl"));
+  for (const id of filters) el("control-filter").add(new Option(trialName(id), id));
   const areas = new Set([...records.values()].map(record => record.group).filter(Boolean));
   for (const id of areas) el("group-filter").add(new Option(groups[id] || id, id));
   el("group-label").hidden = !areas.size;
@@ -429,7 +525,9 @@ async function loadCatalog() {
   el("control-filter").disabled = false;
   el("search").disabled = false;
   el("kind").disabled = false;
-  filterCatalog();
+  filterCatalog(true);
+  const focusTarget = {"#proby": "trial-title", "#source-panel": "source-panel"}[location.hash];
+  if (selected && focusTarget && (focusTarget !== "trial-title" || !el("proby").hidden)) focusAt(focusTarget);
 }
 
 async function loadVariants() {
@@ -443,16 +541,29 @@ async function loadVariants() {
   selectRecord(selected);
 }
 
-el("search").addEventListener("input", filterCatalog);
-el("kind").addEventListener("change", filterCatalog);
-el("group-filter").addEventListener("change", filterCatalog);
-el("control-filter").addEventListener("change", filterCatalog);
+el("search").addEventListener("input", () => filterCatalog());
+for (const id of ["kind", "group-filter", "control-filter"]) el(id).addEventListener("change", () => filterCatalog());
+window.addEventListener("popstate", () => {
+  if (!records.size) return;
+  for (const id of ["search", "kind", "group-filter", "control-filter"]) el(id).value = "";
+  filterCatalog(true);
+});
+el("case-payment").addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (!selected || caseGuidance(selected).kind !== "payment") return;
+  el("variant").value = selected.variant;
+  variantChanged();
+  if (location.href !== el("case-payment").href) history.pushState(null, "", el("case-payment").href);
+  focusAt("trial-title");
+});
 el("clear-filters").addEventListener("click", () => {
   for (const id of ["search", "kind", "group-filter", "control-filter"]) el(id).value = "";
   filterCatalog();
   el("search").focus();
 });
 el("variant").addEventListener("change", variantChanged);
+el("run-pair").addEventListener("click", () => execute("pair"));
 el("run-control").addEventListener("click", () => execute("control"));
 el("run-scenario").addEventListener("click", () => execute("scenario"));
 loadCatalog().catch(error => { el("catalog-error").textContent = "Nie udało się wczytać katalogu. " + error.message; });

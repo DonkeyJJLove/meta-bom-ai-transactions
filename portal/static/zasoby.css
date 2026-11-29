@@ -16,6 +16,13 @@
 .resource-page .resource-setup h3, .resource-page .resource-setup label { margin: 0 0 6px; font-size: 15px; font-weight: 650; }
 .resource-page .resource-setup p, .resource-page .awaiting { margin: 6px 0 15px; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .resource-page .resource-setup button { min-height: 42px; margin-top: auto; }
+.resource-page .run-comparison { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+.resource-page .run-comparison span, .resource-page #case-limit { color: var(--muted); font-size: 13px; }
+.resource-page #case-limit { margin-top: 6px; }
+.resource-page #standalone { display: inline-block; margin: 0 0 22px; }
+.resource-page #standalone[hidden], .resource-page .case-context[hidden] { display: none; }
+#trial-nav[hidden] { display: none; }
+.resource-page #run-status:not(:empty) { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--green); background: #ecf5ee; }
 .resource-page .resource-results { margin: 28px 0 36px; }
 .resource-page .resource-results > h2 { font-size: 26px; letter-spacing: -.04em; }
 .resource-page .result-pair { margin-top: 16px; align-items: start; }

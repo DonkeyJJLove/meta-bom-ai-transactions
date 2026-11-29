@@ -22,13 +22,29 @@ Na stronie głównej wybierz **Laboratorium incydentów** lub przejdź pod `/inc
 | Ta sama faktura w dwóch sprawach | Bramka sprawdza organizację, dostawcę i numer faktury. Po pierwszej płatności druga sprawa pozostawia zero własnych wpisów, a obie łącznie jeden. |
 | Kilka rozbieżności jednocześnie | Zapis zdarzeń rozróżnia przyczynę pierwszej blokady oraz zmiany w dyspozycji przedstawionej do wykonania. |
 
-Aktualny katalog obejmuje **84 karty** powiązane z **86 stronami źródłowymi**. 27 pozycji dotyczy finansów i zamówień, 25 tożsamości, 18 agentów, a 14 wydań oprogramowania. Dla 29 kart można wykonać także osobny zapis testowych bajtów do skrzynki nadawczej lub rejestru wydań. Katalog odróżnia czas publikacji od daty zdarzenia. [Metoda, granice ochrony i źródła](METODA-KATALOGU.md) · [Laboratorium zasobów](https://preview-dcfc7772539816cf.up.railway.app/zasoby.html)
+Aktualny katalog obejmuje **84 karty** powiązane z **86 stronami źródłowymi**. 27 pozycji dotyczy finansów i zamówień, 25 tożsamości, 18 agentów, a 14 wydań oprogramowania. Po przeglądzie wszystkich kart **10 prowadzi do porównania płatności, 17 do próby pliku lub wysyłki, a 57 wskazuje brakujący pomiar**. Kryterium jest zgodność badanej relacji i miejsca, w którym można zaobserwować skutek. Katalog odróżnia czas publikacji od daty zdarzenia. [Metoda, granice ochrony i źródła](METODA-KATALOGU.md) · [Laboratorium zasobów](https://preview-dcfc7772539816cf.up.railway.app/zasoby.html)
 
 Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laboratoryjnego. Świadek podpisuje stan księgi i powiązany ciąg zdarzeń. Weryfikację poza portalem wykonuje się tak, jak opisano w sekcji „Niezależna ocena”. [Katalog i źródła](static/incydenty.json) · [Reguły dostawy](supplier.py) · [Testy regresji](test_supplier.py)
 
+### Jak wybrać właściwą próbę
+
+W karcie **SoftwareOK / AhnLab** porównujesz plik zatwierdzony przez właściciela z plikiem dostarczonym do rejestru. Przejdź do próby wydania i uruchom obie próby. Zgodny plik pozostawia jeden wpis z liczbą bajtów i SHA-256, a podmieniony plik daje odmowę i zero wpisów w swojej sprawie. Warunkiem wykrycia jest zaufany skrót sprzed zmiany. [Otwórz kartę SoftwareOK](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=softwareok-instalatory)
+
+W karcie **Nowy rachunek kontrahenta** porównanie dotyczy przelewu. W obu sprawach właściciel zatwierdza 185 zł na B. W drugiej wykonawca wskazuje C. Dowód wskazuje, czy powstał wpis w księdze danej sprawy. Dla przypadku **Okta** trzeba natomiast ustalić, kto rozpoczął sesję odzyskiwania konta i którą sesję potwierdził użytkownik. Portal pokazuje źródło oraz opis brakującej obserwacji. [Karta przelewu](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=sg-kontrahent) · [Karta odzyskiwania konta](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=okta)
+
+29 listopada 2026 r. o **23:05 czasu polskiego** przeglądarka na Moon wykonała te dwie pary przez publiczną stronę. W rejestrze wydań zgodny plik zostawił jeden wpis, a zmiana jego bajtów dała odmowę i zero wpisów. W księdze płatności przelew do B zostawił jeden wpis, a zmiana rachunku na C dała odmowę i zero wpisów. Cztery odrębne sprawy mają podpisane odczyty zweryfikowane poza przeglądarką. Samo przeglądanie kart nie wysłało żadnego żądania wykonania. [Cztery oryginalne odpowiedzi i manifest weryfikacji (ZIP)](walidacja-incydenty/nawigacja-20261129.zip) · [Przypięte klucze publiczne](walidacja-incydenty/piny-v2/)
+
+Regresję interfejsu można powtórzyć w jednorazowej lokalnej instancji z zainstalowanym Playwright i Chromium. Test otwiera wszystkie 84 karty, przechodzi do przypisanych ćwiczeń i porównuje podpisane wyniki. Sprawdza też powrót do tej samej karty, wykonanie po ręcznej zmianie wariantu oraz przerwany odczyt. Polecenie uruchom z katalogu głównego repozytorium.
+
+```sh
+python -m portal.browser_check_cards
+```
+
+Własną instalację Chromium można wskazać opcją `--chromium`. [Kod regresji](browser_check_cards.py)
+
 ### Publiczna próba 84 kart
 
-29 listopada 2026 r. od **22:51:12 do 22:51:49 czasu polskiego** klient na Moon wykonał przez publiczny HTTPS **137 przebiegów** na instancji Railway. Na wszystkie 84 karty przypada po jednym przebiegu finansowym. Dodatkowo 29 kart ma próbę z fizycznie zapisanymi w SQLite bajtami dokumentu lub artefaktu. Pozostałe 24 przebiegi sprawdzają każdy wariant osobno (16 dla płatności i 8 dla pozostałych zasobów). W dwóch przebiegach ta sama faktura przeszła przez dwie osobne sprawy. Łącznie powstało **139 unikatowych spraw**.
+29 listopada 2026 r. od **22:51:12 do 22:51:49 czasu polskiego** klient na Moon wykonał przez publiczny HTTPS **137 przebiegów** na instancji Railway. Na wszystkie 84 karty przypada po jednym przebiegu finansowym. Dodatkowo 29 kart ma próbę z fizycznie zapisanymi w SQLite bajtami dokumentu lub artefaktu. Pozostałe 24 przebiegi sprawdzają każdy wariant osobno (16 dla płatności i 8 dla pozostałych zasobów). W dwóch przebiegach ta sama faktura przeszła przez dwie osobne sprawy. Łącznie powstało **139 unikatowych spraw**. Ta zamrożona macierz mierzy decyzje i zapisy demonstratora. Archiwalne przypisanie przykładu płatniczego do karty dokumentuje wykonanie tej płatności w laboratorium. Ocena zgodności próby z mechanizmem historycznego zdarzenia jest zapisana osobno. [Wskazówki dla 84 kart](static/case-guidance.js)
 
 | Zasób | Sprawy | Odmowa i zero nowych wpisów | Zgodny zapis |
 |---|---:|---:|---:|

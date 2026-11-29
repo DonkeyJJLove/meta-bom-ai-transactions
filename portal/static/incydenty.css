@@ -98,3 +98,11 @@
 
 .trial details .terms { margin-top: 8px; }
 .trial details h4 { margin: 12px 0 3px; font-size: 13px; text-transform: capitalize; }
+
+.incident-page [hidden], .mast nav a[hidden] { display: none; }
+#trial-case { margin: 8px 0; font-weight: 650; }
+.pair-summary { margin: 14px 0 0; padding: 12px 16px; border-left: 3px solid var(--green); background: #f0f6f2; }
+#trial-title:focus-visible, #pair-summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+#source-relations + h3 { margin-top: 11px; }
+#archive-relations { margin-top: 12px; }
+#archive-relations[open] #source-relations { padding-top: 10px; }
