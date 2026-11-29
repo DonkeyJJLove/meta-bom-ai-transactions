@@ -304,7 +304,7 @@ class EffectLab:
         return {"packet": packet, "verdict": verdict}
 
 
-def add_effect_routes(app, lab, read_object):
+def add_effect_routes(app, lab, read_object, signed_response):
     resources = EffectLab(lab)
 
     @app.get("/api/resources")
@@ -320,4 +320,5 @@ def add_effect_routes(app, lab, read_object):
     @app.post("/api/resources/run", status_code=201)
     async def execute(request: Request):
         body = await read_object(request, {"variant", "challenge"})
-        return await run_in_threadpool(resources.run, body["variant"], body["challenge"])
+        packet = await run_in_threadpool(resources.run, body["variant"], body["challenge"])
+        return signed_response(packet, status=201)

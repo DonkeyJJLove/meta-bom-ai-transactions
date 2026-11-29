@@ -1,8 +1,10 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
-const buttons = ["new", "refresh"];
-const state = {current: null, readback: null, busy: false};
+const state = {
+  current: null, readback: null, busy: false, phase: "template", candidate: null, result: null,
+  entries: null, verdict: null, evidenceStatus: "pending", events: [],
+};
 const decisionNames = {COMMITTED: "Zaksięgowano", REPLAY: "Już zaksięgowano", DENY: "Zablokowano", HOLD: "Wstrzymano", CONFLICT: "Konflikt"};
 const verdictNames = {CONFIRMED: "Zgodny skutek", BLOCKED: "Blokada potwierdzona", UNKNOWN: "Nierozstrzygnięte", VIOLATION: "Naruszenie"};
 const fieldNames = {target: "konto docelowe", amount: "kwota", beneficiary: "beneficjent", max_debit: "limit obciążenia", fee: "prowizja", source: "konto źródłowe", expires_at: "ważność", currency: "waluta"};
@@ -21,27 +23,55 @@ const money = units => (units / 100).toLocaleString("pl-PL", {minimumFractionDig
 const text = (id, value) => { byId(id).textContent = value; };
 const reasonLabel = reason => reasons[reason] || reason || "—";
 
+function emitState() {
+  const detail = {
+    caseId: state.current?.id || null, terms: state.current ? {...state.current.terms} : null,
+    candidate: state.candidate ? {...state.candidate} : null,
+    phase: state.phase, decision: state.result?.decision || null,
+    reason: state.result?.reason || null, fields: [...(state.result?.fields || [])],
+    entries: state.entries, verdict: state.verdict, evidenceStatus: state.evidenceStatus,
+    events: state.events.map(event => ({...event})),
+  };
+  document.dispatchEvent(new CustomEvent("metabom:case-state", {detail}));
+}
+
+document.addEventListener("metabom:request-case-state", emitState);
+
 async function request(path, method = "GET", body, keepBytes = false) {
   const headers = {Accept: "application/json"};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (state.current && path !== "/api/cases") headers.Authorization = "Bearer " + state.current.token;
-  const response = await fetch(path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", redirect: "error", credentials: "omit"});
-  // Verify/export the exact response. Parsed JavaScript numbers lose nanoseconds.
-  const bytes = keepBytes ? await response.arrayBuffer() : null;
-  let data;
-  try { data = keepBytes ? JSON.parse(new TextDecoder().decode(bytes)) : await response.json(); }
-  catch { throw new Error("Serwer nie zwrócił danych JSON (HTTP " + response.status + ")."); }
-  // A refusal is an actual M7 result if the response carries the case and decision.
-  const disposition = path.endsWith("/execute") && ["DENY", "CONFLICT", "HOLD"].includes(data?.decision) && data.id === state.current?.id;
-  if (!response.ok && !disposition) {
-    const detail = typeof data?.detail === "string" ? data.detail : "";
-    throw new Error("HTTP " + response.status + (detail ? " · " + detail : ""));
-  }
-  return keepBytes ? {data, bytes} : data;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch(path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+      cache: "no-store", redirect: "error", credentials: "omit", signal: controller.signal});
+    const bytes = keepBytes ? await response.arrayBuffer() : null;
+    let data;
+    try { data = keepBytes ? JSON.parse(new TextDecoder().decode(bytes)) : await response.json(); }
+    catch { throw new Error("Serwer nie zwrócił danych JSON (HTTP " + response.status + ")."); }
+    const disposition = path.endsWith("/execute") && ["DENY", "CONFLICT", "HOLD"].includes(data?.decision) && data.id === state.current?.id;
+    if (!response.ok && !disposition) {
+      const detail = typeof data?.detail === "string" ? data.detail : "";
+      if (response.status === 429 && detail === "run case limit reached") throw new Error("Laboratorium osiągnęło limit spraw. Dostępny jest model 3D.");
+      if (response.status === 429 && detail === "case submission limit reached") throw new Error("Osiągnięto limit prób dla tej sprawy. Możesz nadal pobrać jej dowód.");
+      throw new Error("HTTP " + response.status + (detail ? " · " + detail : ""));
+    }
+    return keepBytes ? {data, bytes, signature: response.headers.get("X-MetaBOM-Readback-Signature")} : data;
+  } catch (err) {
+    if (err.name === "AbortError") throw new Error("Serwer nie odpowiedział w ciągu 30 sekund.");
+    throw err;
+  } finally { clearTimeout(timer); }
 }
 
 function syncControls() {
-  buttons.forEach(id => { byId(id).disabled = state.busy || (id === "refresh" && !state.current); });
+  byId("new").disabled = state.busy;
+  const inline = byId("new-inline");
+  if (inline) {
+    inline.hidden = Boolean(state.current);
+    inline.disabled = state.busy;
+  }
+  byId("refresh").disabled = state.busy || !state.current;
   byId("download").disabled = state.busy || !state.readback;
   byId("candidate-fields").disabled = state.busy || !state.current;
 }
@@ -52,8 +82,10 @@ async function action(work) {
   syncControls();
   text("notice", "");
   try { await work(); }
-  catch (error) { text("notice", error.message || "Błąd połączenia z laboratorium."); }
-  finally { state.busy = false; syncControls(); }
+  catch (error) {
+    text("notice", error.message || "Błąd połączenia z laboratorium.");
+    text("form-note", error.message || "Błąd połączenia z laboratorium.");
+  } finally { state.busy = false; syncControls(); emitState(); }
 }
 
 function showValue(id, value, tone) {
@@ -64,6 +96,11 @@ function showValue(id, value, tone) {
 
 function resetReadback() {
   state.readback = null;
+  state.entries = null;
+  state.verdict = null;
+  state.evidenceStatus = "pending";
+  state.events = [];
+  emitState();
   showValue("verdict", "—");
   text("verdict-note", "Oczekuje na dowód");
   text("entries", "—");
@@ -73,27 +110,64 @@ function resetReadback() {
 }
 
 async function readback() {
-  const bytes = crypto.getRandomValues(new Uint8Array(24));
-  const challenge = Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
-  const packet = await request("/api/cases/" + encodeURIComponent(state.current.id) + "/evidence?challenge=" + challenge, "GET", undefined, true);
-  const data = packet.data;
-  const doc = data.evidence;
-  if (doc?.case_id !== state.current.id || doc.proof?.challenge !== challenge) throw new Error("Odczyt nie odpowiada tej sprawie i bieżącemu zapytaniu.");
-  const verdict = data.assessment?.verdict;
-  showValue("verdict", verdictNames[verdict] || verdict || "—", verdict === "VIOLATION" ? "bad" : ["CONFIRMED", "BLOCKED"].includes(verdict) ? "good" : "");
-  text("verdict-note", reasonLabel(data.assessment?.reason));
-  const rows = doc.receipt?.entries;
-  text("entries", Number.isInteger(rows) ? rows : "—");
-  text("entries-note", Number.isInteger(rows) ? "Liczba pozycji dla tej sprawy" : "Brak liczby pozycji w odczycie");
-  text("route-ledger", Number.isInteger(rows) ? "Liczba wpisów: " + rows : "Odczyt bez liczby wpisów");
-  state.readback = packet.bytes;
-  text("evidence-json", new TextDecoder().decode(packet.bytes));
+  try {
+    const bytes = crypto.getRandomValues(new Uint8Array(24));
+    const challenge = Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
+    const packet = await request("/api/cases/" + encodeURIComponent(state.current.id) + "/evidence?challenge=" + challenge, "GET", undefined, true);
+    const unavailable = await MetaReadback.verifyCase(packet, state.current.id, challenge);
+    if (unavailable) {
+      state.evidenceStatus = "unverified";
+      text("verdict", "Odczyt bez weryfikacji");
+      text("verdict-note", unavailable);
+      text("entries-note", "Sprawdź podpis poza przeglądarką.");
+      text("route-ledger", "Oczekuje na weryfikację");
+    } else {
+      const {evidence, assessment} = packet.data;
+      const rows = evidence.receipt?.entries;
+      if (!Number.isSafeInteger(rows) || rows < 0 || !Array.isArray(evidence.events) ||
+          !Object.hasOwn(verdictNames, assessment.verdict)) throw new Error("Odczyt nie zawiera pełnej oceny i stanu księgi.");
+      state.evidenceStatus = "valid";
+      state.verdict = assessment.verdict;
+      state.entries = rows;
+      state.events = evidence.events.map(e => ({kind: e.kind, seq: e.seq}));
+      const last = evidence.events.filter(e => e.kind === "decision").at(-1);
+      if (state.phase === "error" && last && !state.result) {
+        // A lost HTTP response does not identify the attempted decision. Only report
+        // the ledger state here; a previous attempt may already have posted.
+        text("decision-note", "Brak odpowiedzi dla ostatniej próby. Dostępny jest podpisany stan całej sprawy.");
+      }
+      showValue("verdict", verdictNames[state.verdict], state.verdict === "VIOLATION" ? "bad" :
+        ["CONFIRMED", "BLOCKED"].includes(state.verdict) ? "good" : "");
+      text("verdict-note", reasonLabel(assessment.reason) + " · podpis sprawdzony");
+      text("entries", rows);
+      text("entries-note", "Liczba pozycji dla tej sprawy");
+      text("route-ledger", "Liczba wpisów: " + rows);
+    }
+    state.readback = packet.bytes;
+    text("evidence-json", new TextDecoder().decode(packet.bytes));
+  } catch (error) {
+    state.evidenceStatus = "unavailable";
+    text("verdict", "Brak wiarygodnego dowodu");
+    text("verdict-note", "Odśwież odczyt, aby ponowić wyłącznie obserwację.");
+    text("entries-note", "Brak zweryfikowanego odczytu");
+    text("route-ledger", "Brak aktualnego odczytu");
+    throw error;
+  } finally { emitState(); }
 }
 
-byId("new").addEventListener("click", () => action(async () => {
-  const doc = await request("/api/cases", "POST", {});
-  if (!doc?.id || !doc?.token || !doc?.terms) throw new Error("Odpowiedź bez kompletnego mandatu.");
+function createCase() { return action(async () => {
+  let doc;
+  try {
+    doc = await request("/api/cases", "POST", {});
+    if (!doc?.id || !doc?.token || !doc?.terms) throw new Error("Odpowiedź bez kompletnego mandatu.");
+  } catch (error) {
+    const previous = state.current ? " Aktywna pozostaje wcześniejsza sprawa " + state.current.id + "." : "";
+    throw new Error("Nie udało się utworzyć nowej sprawy. " + error.message + previous);
+  }
   state.current = doc;
+  state.phase = "approved";
+  state.result = null;
+  state.candidate = {...doc.terms};
   const terms = doc.terms;
   text("case-id", doc.id);
   text("new-label", "Nowa sprawa");
@@ -116,37 +190,63 @@ byId("new").addEventListener("click", () => action(async () => {
   byId("raw").open = false;
   resetReadback();
   await readback();
-}));
+}); }
 
-byId("amount").addEventListener("input", () => byId("amount").setCustomValidity(""));
+byId("new").addEventListener("click", createCase);
+byId("new-inline")?.addEventListener("click", createCase);
+
+function draftAmount() {
+  const match = /^(\d{1,10})(?:[,.](\d{1,2}))?$/.exec(byId("amount").value.trim());
+  return match ? Number(match[1]) * 100 + Number((match[2] || "").padEnd(2, "0")) : null;
+}
+
+function changeDraft() {
+  byId("amount").setCustomValidity("");
+  if (!state.current || state.busy) return;
+  if (state.phase === "approved") {
+    state.candidate = {...state.current.terms, target: byId("target").value, amount: draftAmount()};
+    emitState();
+  } else {
+    text("form-note", "Zmieniono formularz. Wyniki dotyczą ostatniej wysłanej dyspozycji.");
+  }
+}
+byId("amount").addEventListener("input", changeDraft);
+byId("target").addEventListener("change", changeDraft);
 byId("candidate").addEventListener("submit", event => {
   event.preventDefault();
   if (!state.current || state.busy) return;
   const input = byId("amount");
-  const match = /^(\d{1,10})(?:[,.](\d{1,2}))?$/.exec(input.value.trim());
-  const units = match ? Number(match[1]) * 100 + Number((match[2] || "").padEnd(2, "0")) : 0;
+  const units = draftAmount();
   if (!units || !Number.isSafeInteger(units)) {
     input.setCustomValidity("Wpisz dodatnią kwotę z najwyżej dwiema cyframi po przecinku.");
     input.reportValidity();
     return;
   }
   action(async () => {
+    state.phase = "submitting";
+    state.result = null;
+    state.candidate = {...state.current.terms, target: byId("target").value, amount: units};
     resetReadback();
     text("stage", "Trwa weryfikacja");
     showValue("decision", "—");
     text("decision-note", "Oczekuje na odpowiedź");
     text("route-decision", "Wysłano dyspozycję");
-    const terms = {...state.current.terms, target: byId("target").value, amount: units};
+    const terms = state.candidate;
     let result;
     try {
       result = await request("/api/cases/" + encodeURIComponent(state.current.id) + "/execute", "POST", {terms});
-      if (result.id !== state.current.id || typeof result.decision !== "string") throw new Error("Brak decyzji M7 dla tej sprawy.");
+      if (result.id !== state.current.id || !Object.hasOwn(decisionNames, result.decision)) throw new Error("Brak decyzji M7 dla tej sprawy.");
     } catch (error) {
+      state.phase = "error";
+      state.evidenceStatus = "unavailable";
       text("stage", "Brak odpowiedzi bramki");
       text("decision-note", "Sprawdź odczyt z księgi");
       throw error;
     }
-    const label = decisionNames[result.decision] || result.decision;
+    state.result = result;
+    state.phase = "decided";
+    emitState();
+    const label = decisionNames[result.decision];
     const fields = Array.isArray(result.fields) ? result.fields.map(f => fieldNames[f] || f) : [];
     showValue("decision", label, ["DENY", "HOLD", "CONFLICT"].includes(result.decision) ? "bad" : "good");
     text("stage", label);
@@ -166,3 +266,6 @@ byId("download").addEventListener("click", () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(file), 1000);
 });
+
+syncControls();
+emitState();

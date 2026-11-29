@@ -72,6 +72,10 @@ def check(page, origin, state):
         payment, resource = (page.locator(item) for item in ("#case-payment", "#case-resource"))
         financial = op in FINANCIAL if op in archive_ids else row.get("lab_route") == "payment"
         using_resource = op in RESOURCES if op in archive_ids else row.get("lab_route") == "resource"
+        model = page.locator("#case-model")
+        assert model.is_visible() == (not financial and not using_resource), op
+        if model.is_visible():
+            assert context_case_id(model.get_attribute("href")) == op
         assert payment.is_visible() == financial, op
         assert resource.is_visible() == using_resource, op
         if payment.is_visible():

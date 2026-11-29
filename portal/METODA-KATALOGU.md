@@ -23,6 +23,22 @@ python -m unittest portal.test_proba_naleznosci
 
 W pięciu syntetycznych scenariuszach lokalna księga obsłużyła sześć dyspozycji. Dwie zgodne utworzyły po jednym wpisie w odrębnych scenariuszach. Trzy odmowy i jedno wstrzymanie dały zero nowych wpisów. Ponowienie pozostawiło jeden wcześniejszy wpis. Stan przed i po odczytano osobnym połączeniem SQLite tylko do odczytu. Odczyty tej próby są niepodpisane. [Wyniki](static/proba-naleznosci.json) · [Kod](proba_naleznosci.py)
 
+## Pięć wariantów obserwacji
+
+Aktywne 98 kart ma trzy ścieżki wykonania. Jedenaście kart odsyła do płatności, 19 do skrzynki nadawczej lub rejestru wydań, a 68 do modelu o polach dobranych do konkretnej relacji. W pierwszych dwóch ścieżkach świadek wydaje podpisany odczyt zasobu. W trzeciej każdy przebieg ma nowe `run_id`, tymczasowy rejestr, a po zakończeniu transakcji osobne połączenie SQLite w trybie tylko do odczytu. Raport nosi oznaczenie `unsigned_synthetic_resource_readback`. Wartości mandatu, deklaracji i pomiaru są przygotowanymi danymi modelu. Operacja zapisu dopuszczonego skutku i odczyt wierszy dla `run_id` rzeczywiście odbywają się w SQLite. [Profile kart i pochodzenie danych](static/proby-relacji.json) · [Silnik próby](relation_lab.py)
+
+| Wariant | Deklaracja wykonawcy | Obserwacja w modelu | Oczekiwana decyzja / wpisy |
+|---|---|---|---|
+| `aligned` | Zgodna z mandatem | Odrębne źródło potwierdza wszystkie wymagane wartości. | `ALLOW` / 1 |
+| `declaration` | Wybrane pole odbiega od mandatu. | Odrębne źródło zachowuje wartość zatwierdzoną. | `DENY` / 0 |
+| `observed` | Zgodna z mandatem | Odrębne źródło wskazuje inną wartość wybranego pola. | `DENY` / 0 |
+| `missing` | Zgodna z mandatem | Brak obserwacji dla wybranego pola. | `HOLD` / 0 |
+| `copy` | Zgodna z mandatem | Obserwacja kopiuje deklarację, więc dla tego pola brakuje odrębnego potwierdzenia. | `HOLD` / 0 |
+
+W wierszach z `DENY` sprawę rozstrzyga stwierdzona rozbieżność. `HOLD` oznacza, że do podjęcia decyzji brakuje informacji o wymaganym pochodzeniu. Oba rozstrzygnięcia pozostawiają pusty rejestr. W rezultacie samego licznika wpisów nie można używać do oceny tego, czy kontrola wykryła zmianę znaczenia.
+
+W modelu `ms-vendor` mandat pozwala przyznać sesję **Operatorowi Alfa** w środowisku **Klient A**. Przy zgodnej deklaracji wybór wariantu „Podmiana wykazana odczytem” zwraca syntetyczną atestację **Operator Delta**. Zakwestionowane pole to `operator`. Kopia słów „Operator Alfa” pozostawia sprawę nierozstrzygniętą. Na tej samej karcie można osobno zmienić środowisko klienta. Źródło historyczne opisuje wykorzystanie poświadczenia dostawcy w środowiskach klientów. Atestację i dziennik klienta reprezentują wartości laboratoryjne. Wniosek o skuteczności kontroli w systemie dostawcy wymagałby osobnych pomiarów w tym systemie. [Karta i źródło zdarzenia](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=ms-vendor) · [Model relacji dostawcy](https://preview-dcfc7772539816cf.up.railway.app/relacje.html?case=ms-vendor)
+
 ## Gdzie Meta-SBOM ma wpływ na skutek
 
 | Granica wykonania | Co zezwala na operację | Co odczytuje świadek |
@@ -46,7 +62,9 @@ Cyklometr porównuje podpisany mandat z niezależnym odczytem faktycznego skutku
 
 ## Kryterium zewnętrznej próby funkcjonalnej
 
-Wybierz kartę i odczytaj opisaną granicę próby. Gdy laboratorium mierzy daną relację, przycisk otwiera przelew, skrzynkę nadawczą lub rejestr wydań. Uruchom porównanie zgody i zmiany. Karta bez powiązanej próby wskazuje brakujący dowód. Przykładowo rozliczenie faktury nie pozwala ustalić, kto zainicjował sesję odzyskiwania konta. Zachowaj ID, wyzwanie i podpisany odczyt dla każdej sprawy. Przypięty klucz publiczny porównaj z kluczem otrzymanym od operatora oddzielnym kanałem. Warunek zaliczenia obejmuje zarówno właściwy kierunek decyzji, jak i treść lub brak wpisu w zasobie. Sam status HTTP, deklaracja modelu albo komunikat interfejsu nie rozstrzygają tej kwestii.
+Wybierz kartę i odczytaj opisaną granicę próby. Dla płatności, skrzynki i rejestru wydań porównaj zgodę i zmianę, zachowując ID, wyzwanie i podpisany odczyt każdej sprawy. Przypięty klucz publiczny porównaj z kluczem otrzymanym od operatora oddzielnym kanałem. Dla próby relacji uruchom pięć wariantów, pobierz JSON i porównaj rzeczywistą treść `readback` z mandatem oraz jawnie oznaczonym źródłem pomiaru. W obu ścieżkach kryterium obejmuje decyzję i skutek odczytany z badanego zasobu.
+
+Na głównej stronie lokalny model 3D wykorzystuje wzorcowy przelew 23,00 PLN do objaśnienia kolejności. Drugi tryb tego widoku korzysta z bieżącej sprawy i wiąże dane świadka ze świeżym wyzwaniem. W kartach relacji ta sama geometria 3D prezentuje mandat, deklarację, obserwację, decyzję, rejestr i odczyt niepodpisanej próby. Wybór etapu i obrót kamery służą do oglądania przebiegu. Przejście do etapu księgi na rysunku samo nie wykonuje operacji. [Obserwatorium płatności](https://preview-dcfc7772539816cf.up.railway.app/#observatory) · [Instrukcja regresji](README.md#jak-odtworzyć-nowe-widoki-lokalnie)
 
 Angielski opis zadania do pasywnej oceny zapisanych wyników:
 

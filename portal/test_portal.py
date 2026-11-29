@@ -1,4 +1,5 @@
 """HTTP regressions for the synthetic transfer portal, using a fresh ledger per test."""
+import base64
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from copy import deepcopy
@@ -7,6 +8,8 @@ import sqlite3
 import tempfile
 import unittest
 
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from fastapi.testclient import TestClient
 
 from portal.server import create_app
@@ -44,6 +47,19 @@ class PortalTests(unittest.TestCase):
                 "SELECT id,source,target,amount FROM transactions "
                 "WHERE json_extract(payload,'$.op')=? ORDER BY id", (case["id"],)
             ).fetchall()
+
+    def test_readback_signature_covers_exact_bytes_including_assessment(self):
+        case = self.create()
+        response = self.client.get(f"/api/cases/{case['id']}/evidence", headers=self.auth(case),
+                                   params={"challenge": "31" * 24})
+        self.assertEqual(response.status_code, 200)
+        key = Ed25519PublicKey.from_public_bytes((self.state / "observer.pub").read_bytes())
+        signature = base64.b64decode(response.headers["X-MetaBOM-Readback-Signature"], validate=True)
+        domain = b"meta-bom/portal-http-readback/1\x00"
+        key.verify(signature, domain + response.content)
+        self.assertIn(b'"verdict":"UNKNOWN"', response.content)
+        with self.assertRaises(InvalidSignature):
+            key.verify(signature, domain + response.content.replace(b'"verdict":"UNKNOWN"', b'"verdict":"BLOCKED"'))
 
     def test_short_page_links_keep_the_selected_case_and_query(self):
         query = "?case=ch-klienci-it&tag=a%2Fb&tag=b%2Bc&empty="

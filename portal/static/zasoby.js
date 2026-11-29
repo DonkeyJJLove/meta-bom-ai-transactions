@@ -134,6 +134,14 @@ function renderResult(kind, variant) {
     return;
   }
   const {evidence, verdict} = run;
+  const save = node("button", run.unverified ? "Pobierz odczyt JSON do niezależnej weryfikacji" : "Pobierz dowód JSON", "secondary");
+  save.type = "button";
+  save.setAttribute("aria-label", save.textContent + " — " + fixtures[variant]);
+  save.addEventListener("click", () => download(run));
+  if (run.unverified) {
+    panel.append(node("p", "Odczyt bez weryfikacji. " + run.unverified, "detail-note"), save);
+    return;
+  }
   const top = node("div", undefined, "result-top");
   top.append(node("strong", verdicts[verdict], matchesTrial(variant, run) ? "good" : "bad"),
     node("span", "Wpisy · " + evidence.entries.length));
@@ -158,10 +166,6 @@ function renderResult(kind, variant) {
   } else {
     panel.append(node("p", "Świadek odczytał zero wpisów w obu zasobach dla tej sprawy.", "detail-note"));
   }
-  const save = node("button", "Pobierz dowód JSON", "secondary");
-  save.type = "button";
-  save.setAttribute("aria-label", "Pobierz dowód JSON — " + fixtures[variant]);
-  save.addEventListener("click", () => download(run));
   panel.append(comparison(evidence), save);
 }
 
@@ -247,7 +251,8 @@ async function measure(variant) {
     const bytes = await response.arrayBuffer();
     const data = JSON.parse(new TextDecoder().decode(bytes));
     const evidence = validateReadback(data, variant, challenge);
-    const run = {bytes, evidence, verdict: data.verdict};
+    const unverified = await MetaReadback.verifyBytes(bytes, response.headers.get("X-MetaBOM-Readback-Signature"));
+    const run = {bytes, evidence, verdict: unverified ? null : data.verdict, unverified};
     runs.set(variant, run);
     return run;
   } catch (error) {
@@ -257,6 +262,7 @@ async function measure(variant) {
 }
 
 function observed(run) {
+  if (run.unverified) return "odczyt bez weryfikacji";
   const count = run.evidence.entries.length;
   return verdicts[run.verdict] + " (wpisy: " + count + ")";
 }
@@ -284,6 +290,10 @@ async function runTrial(kind) {
     if (kind === "both") {
       const baseline = runs.get(control);
       const change = runs.get(variant);
+      if (baseline.unverified || change.unverified) {
+        el("run-status").textContent = "Otrzymano odczyty. Potwierdzenie porównania wymaga weryfikacji podpisów.";
+        return;
+      }
       const distinct = baseline.evidence.case !== change.evidence.case;
       const expected = distinct && matchesTrial(control, baseline) && matchesTrial(variant, change);
       el("run-status").textContent = (expected ? "Porównanie zakończone. " : "Rozbieżność w wynikach porównania. ") +
@@ -291,7 +301,7 @@ async function runTrial(kind) {
         (distinct ? "" : " Odczyty wskazują ten sam identyfikator sprawy.");
     } else {
       const run = runs.get(sequence[0]);
-      el("run-status").textContent = (matchesTrial(sequence[0], run) ? "" : "Rozbieżność w wyniku próby. ") +
+      el("run-status").textContent = (run.unverified || matchesTrial(sequence[0], run) ? "" : "Rozbieżność w wyniku próby. ") +
         fixtures[sequence[0]] + " — " + observed(run) + ".";
     }
   } finally {

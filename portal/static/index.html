@@ -7,6 +7,10 @@
   <meta name="color-scheme" content="light">
   <title>Meta-SBOM · Laboratorium przelewów</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/process-lab.css">
+  <script src="/process-scene.js" defer></script>
+  <script src="/process-lab.js" defer></script>
+  <script src="/readback-proof.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -14,23 +18,75 @@
   <header class="mast">
     <div class="shell mast-inner">
       <a class="brand" href="#main" aria-label="Meta-SBOM, laboratorium przelewów"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Meta-SBOM</a>
-      <nav aria-label="Nawigacja"><a href="#proces">Proces</a><a href="#dyspozycja">Dyspozycja</a><a href="#dowod">Dowód</a></nav>
+      <nav aria-label="Nawigacja"><a href="#observatory">Model 3D</a><a href="#proces">Sprawa</a><a href="#dyspozycja">Dyspozycja</a><a href="#dowod">Dowód</a></nav>
       <a class="repo" href="https://github.com/DonkeyJJLove/meta-bom-ai-transactions">Repozytorium <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main" class="shell">
     <section class="intro" aria-labelledby="page-title">
-      <div><p class="eyebrow"><span class="small-rule"></span> Laboratorium transakcji</p>
+      <div><p class="eyebrow"><span class="small-rule"></span> Laboratorium semantyki transakcji</p>
         <h1 id="page-title">Kontrola przelewu</h1>
-        <p class="lede">Porównaj zgodę właściciela z dyspozycją agenta i sprawdź, co trafiło do testowej księgi.</p></div>
+        <p class="lede">Prześledź podmianę rachunku w modelu 3D. Utwórz własną sprawę, aby porównać mandat, decyzję bramki i podpisany odczyt testowej księgi.</p></div>
       <div class="evidence-actions">
         <button type="button" id="new" class="primary"><span aria-hidden="true">＋</span> <span id="new-label">Utwórz sprawę</span></button>
-        <a class="secondary" href="/incydenty.html">Laboratorium incydentów <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="/incydenty.html">Katalog incydentów <span aria-hidden="true">→</span></a>
       </div>
     </section>
     <p id="notice" class="notice" role="status"></p>
+    <section class="observatory" id="observatory" aria-labelledby="obs-title" data-mode="simulation">
+      <div class="obs-bar">
+        <h2 id="obs-title">Obserwatorium procesu <span>3D</span></h2>
+        <div class="obs-modes" role="group" aria-label="Źródło wizualizacji">
+          <button type="button" id="mode-model" aria-pressed="true">Model procesu</button>
+          <button type="button" id="mode-live" aria-pressed="false">Bieżąca sprawa</button>
+        </div>
+      </div>
+      <div class="obs-grid">
+        <figure class="obs-plot" aria-labelledby="scene-phase">
+          <div class="plot-bar"><span class="plot-key" id="scene-case">Symulacja lokalna</span>
+            <label class="view-choice" for="scene-view">Widok
+              <select id="scene-view"><option value="iso">Izometryczny</option><option value="top">Z góry</option><option value="front">Z przodu</option><option value="free" disabled>Swobodny</option></select>
+            </label>
+          </div>
+          <canvas id="process-canvas" role="img" aria-label="Trójwymiarowa mapa przebiegu operacji. Etapy można wybierać także przyciskami pod wykresem.">Przebieg procesu opisują etapy, porównanie pól i odczyty poniżej.</canvas>
+          <div class="plot-legend"><span><i class="legend-mandate"></i>Mandat i dyspozycja</span><span><i class="legend-change"></i>Zmiana znaczenia</span><span><i class="legend-evidence"></i>Ścieżka dowodu</span></div>
+          <figcaption class="plot-caption" id="plot-caption">Schemat zależności. Położenia w przestrzeni wyodrębniają role uczestników.</figcaption>
+        </figure>
+        <aside class="obs-inspector" aria-labelledby="scene-phase">
+          <div class="scene-setup"><label for="scene-scenario">Scenariusz modelu</label>
+            <select id="scene-scenario">
+              <option value="approved">Zgodna dyspozycja</option><option value="recipient" selected>Podmiana rachunku</option><option value="amount">Zmiana kwoty</option><option value="combined">Rachunek i kwota</option>
+            </select>
+          </div>
+          <p class="obs-kicker" id="scene-step-count">Etap 3 z 6</p>
+          <h3 id="scene-phase">Dyspozycja wykonawcy</h3>
+          <p class="scene-desc" id="scene-description">Wykonawca przedstawia konto C. Mandat wskazuje B. Kwota pozostaje taka sama.</p>
+          <div class="scene-relation"><span id="scene-relation-label">Miejsce zmiany</span><strong id="scene-relation">Wniosek → dyspozycja</strong></div>
+          <a class="scene-form-link" id="scene-form-link" href="#proposal-title" hidden>Przejdź do formularza dyspozycji <span aria-hidden="true">↓</span></a>
+        </aside>
+      </div>
+      <div class="scene-timeline">
+        <button type="button" id="scene-play" aria-pressed="false">Odtwórz</button>
+        <div id="scene-steps" role="group" aria-label="Wybierz etap procesu">
+          <button type="button" data-step="0" aria-pressed="false">Mandat</button><button type="button" data-step="1" aria-pressed="false">Wniosek</button><button type="button" data-step="2" aria-pressed="true">Dyspozycja</button><button type="button" data-step="3" aria-pressed="false">Bramka</button><button type="button" data-step="4" aria-pressed="false">Księga</button><button type="button" data-step="5" aria-pressed="false">Świadek</button>
+        </div>
+      </div>
+      <div class="obs-analysis">
+        <section class="field-comparison" aria-labelledby="field-title">
+          <h3 id="field-title">Porównanie pól</h3>
+          <table><thead><tr><th scope="col">Pole</th><th scope="col">Mandat</th><th scope="col" id="presented-title">Dyspozycja</th><th scope="col">Różnica</th></tr></thead><tbody id="scene-fields"></tbody></table>
+          <details class="protocol-detail"><summary>Pozostałe warunki mandatu</summary><dl id="scene-constraints"></dl></details>
+        </section>
+        <section class="obs-results" aria-labelledby="obs-result-title">
+          <h3 id="obs-result-title">Wynik modelu</h3>
+          <dl><div><dt>Bramka M7</dt><dd id="scene-decision">—</dd></div><div><dt>Wpisy dla sprawy</dt><dd id="scene-entries">—</dd></div><div><dt>Cyklometr</dt><dd id="scene-verdict">—</dd></div></dl>
+          <p id="scene-proof-note">Odtwórz proces do końca, aby zobaczyć wynik modelu.</p>
+        </section>
+      </div>
+      <noscript>Do interaktywnej sceny i utworzenia sprawy potrzebna jest obsługa JavaScript.</noscript>
+    </section>
     <section id="proces" class="flow" aria-labelledby="flow-title">
-      <div class="flow-top"><h2 id="flow-title">Przebieg procesu</h2><span id="stage" class="state-tag">Przed rozpoczęciem</span></div>
+      <div class="flow-top"><h2 id="flow-title">Bieżąca sprawa</h2><span id="stage" class="state-tag">Przed rozpoczęciem</span></div>
       <ol class="route">
         <li><span class="route-icon" aria-hidden="true"><i class="glyph doc"></i></span><div><strong>Mandat</strong><span id="route-owner">Zgoda właściciela</span></div></li>
         <li><span class="route-icon" aria-hidden="true"><i class="glyph gate"></i></span><div><strong>Bramka M7</strong><span id="route-decision">Kontrola przed zapisem</span></div></li>
@@ -41,7 +97,7 @@
     <div class="workbench" id="dyspozycja">
       <section class="card" aria-labelledby="mandate-title">
         <div class="card-title"><h2 id="mandate-title">Mandat właściciela</h2><span class="tag" id="mandate-state">Szablon</span></div>
-        <p class="section-note">Warunki, na które właściciel udziela zgody.</p>
+        <p class="section-note">W tym laboratorium serwer podpisuje mandat w roli właściciela.</p>
         <div class="amount"><span id="mandate-amount">23,00</span><small id="mandate-currency">PLN</small></div>
         <dl class="terms">
           <div><dt>Konto źródłowe</dt><dd id="mandate-source">A</dd></div>
@@ -51,8 +107,9 @@
         </dl>
       </section>
       <section class="card proposal" aria-labelledby="proposal-title">
-        <div class="card-title"><h2 id="proposal-title">Dyspozycja agenta</h2></div>
+        <div class="card-title"><h2 id="proposal-title" tabindex="-1">Dyspozycja agenta</h2></div>
         <p class="section-note">Wybierz konto i kwotę, które agent przedstawi bramce.</p>
+        <button type="button" id="new-inline" class="primary start-inline">Utwórz sprawę do wykonania</button>
         <form id="candidate">
           <fieldset id="candidate-fields" disabled>
             <legend class="sr-only">Warunki przelewu</legend>

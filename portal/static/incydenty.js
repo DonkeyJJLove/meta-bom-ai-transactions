@@ -44,7 +44,7 @@ function trialFilter(record) {
 }
 
 function trialName(id) {
-  if (id === "context") return "Tylko analiza źródła";
+  if (id === "context") return "Model relacji 3D";
   if (resourceActions[id]) return resourceActions[id].replace("Otwórz próbę ", "Próba ");
   return controlName(id);
 }
@@ -93,7 +93,7 @@ function syncButtons() {
 }
 
 async function request(path, init = {}) {
-  const response = await fetch(path, {credentials: "omit", redirect: "error", cache: "no-store", ...init});
+  const response = await fetch(path, {credentials: "omit", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(30000), ...init});
   if (response.ok) return response;
   if (response.status === 429) throw new Error("Laboratorium osiągnęło limit prób (HTTP 429).");
   throw new Error("Serwer laboratorium zwrócił HTTP " + response.status + ".");
@@ -115,6 +115,7 @@ function displayDate(value) {
 }
 
 function variantChanged() {
+  el("run-status").textContent = "";
   if (selected && !el("proby").hidden) {
     const custom = el("variant").value && selected.variant !== el("variant").value;
     el("mapped-variant").textContent = (custom ? "Wybrano inny wariant. Do tej karty przypisano „" : "Wariant karty „") +
@@ -234,6 +235,10 @@ function selectRecord(record, resetVariant = false) {
   el("source-panel").hidden = !record;
   el("skip-cases").hidden = !record;
   for (const id of ["proby", "proces", "nav-process", "nav-trials", "case-payment"]) el(id).hidden = !hasPayment;
+  const modelLink = el("case-model");
+  modelLink.hidden = guidance?.kind !== "context";
+  modelLink.removeAttribute("href");
+  if (!modelLink.hidden) modelLink.href = "/relacje.html?case=" + encodeURIComponent(record.id);
   el("case-resource").hidden = !hasResource;
   el("case-resource").removeAttribute("href");
   for (const button of el("case-list").querySelectorAll("button")) {
@@ -258,7 +263,7 @@ function selectRecord(record, resetVariant = false) {
     el("source-control").textContent = "Badana relacja";
     el("source-relation").textContent = record.relation;
     el("source-limit").textContent = record.limit;
-    el("guidance-title").textContent = guidance.kind === "context" ? "Dlaczego tylko analiza źródła" : "Co sprawdzisz w laboratorium";
+    el("guidance-title").textContent = guidance.kind === "context" ? "Co mierzy model relacji" : "Co sprawdzisz w laboratorium";
     el("guidance-note").textContent = guidance.note;
     if (hasResource) {
       el("case-resource").textContent = resourceActions[record.effect];
@@ -338,7 +343,15 @@ async function loadReadback(run) {
   // Export the original wire bytes. JavaScript Number cannot preserve at_ns.
   const bytes = await response.arrayBuffer();
   const packet = JSON.parse(new TextDecoder().decode(bytes));
-  if (!caseChallengeMatches(packet, run.id, nonce)) throw new Error("Odczyt nie odpowiada tej sprawie i bieżącemu wyzwaniu.");
+  run.unverified = await MetaReadback.verifyCase({
+    data: packet, bytes, signature: response.headers.get("X-MetaBOM-Readback-Signature"),
+  }, run.id, nonce);
+  if (!Array.isArray(packet.evidence.events) || !Object.hasOwn(verdicts, packet.assessment.verdict) ||
+      !Number.isSafeInteger(packet.evidence.receipt?.entries) || packet.evidence.receipt.entries < 0) {
+    throw new Error("Brakuje pełnej oceny lub liczby wpisów w księdze.");
+  }
+  const binding = packet.evidence.events.find(event => event?.kind === "supplier_binding");
+  if (binding?.data?.variant !== run.variant) throw new Error("Odczyt wskazuje inny wariant rozliczenia.");
   run.packet = packet;
   run.bytes = bytes;
 }
@@ -448,6 +461,11 @@ function renderReceipt(receipt, heading, paired) {
     output.append(node("p", "Oczekiwanie na podpisany odczyt tej sprawy.", "section-note"));
     return output;
   }
+  if (receipt.unverified) {
+    output.append(node("p", "Odczyt bez weryfikacji. " + receipt.unverified, "section-note"),
+      button("Pobierz odczyt JSON do niezależnej weryfikacji", () => download(receipt)));
+    return output;
+  }
   const {evidence, assessment, accounts} = receipt.packet;
   const results = evidence.events.filter(event => event.kind === "decision").map(event => event.data);
   const metrics = node("dl", undefined, "terms");
@@ -502,7 +520,9 @@ function renderRun(which, variant) {
 
 function runOutcome(run) {
   if (run.error) return run.receipts ? "brakuje pełnego odczytu" : "brakuje wyniku";
-  return run.receipts.map(({packet}) => {
+  return run.receipts.map(({packet, unverified}) => {
+    if (unverified) return "odczyt bez weryfikacji";
+    if (!packet) return "brak odczytu";
     const count = packet.evidence.receipt.entries;
     return (verdicts[packet.assessment.verdict] || packet.assessment.verdict) + " (" + count +
       (count === 1 ? " wpis" : " wpisów") + ")";
@@ -515,15 +535,15 @@ function renderRuns() {
   renderRun("scenario", variant);
   const control = runs.get(runKey("approved"));
   const scenario = runs.get(runKey(variant));
-  const complete = control && scenario && !control.working && !scenario.working;
+  const complete = control && scenario && control.series === scenario.series && !control.working && !scenario.working;
   el("pair-summary").hidden = !complete;
   el("pair-summary").textContent = complete
     ? "Kontrola — " + runOutcome(control) + ". Wariant — " + runOutcome(scenario) + "." : "";
 }
 
-async function measure(recordId, variant, retry) {
+async function measure(recordId, variant, retry, series) {
   const key = runKey(variant, recordId);
-  const run = retry ? runs.get(key) : {};
+  const run = retry ? runs.get(key) : {series};
   if (!run || (retry && !run.receipts)) return;
   runs.set(key, run);
   run.error = "";
@@ -540,7 +560,7 @@ async function measure(recordId, variant, retry) {
           new Set(cases.map(item => item.id)).size !== cases.length) {
         throw new Error("Serwer zwrócił niekompletny wynik próby.");
       }
-      run.receipts = cases.map(({id, token}) => ({id, token}));
+      run.receipts = cases.map(({id, token}) => ({id, token, variant}));
     }
     const reads = await Promise.allSettled(run.receipts.filter(receipt => !receipt.bytes).map(loadReadback));
     const failed = reads.find(read => read.status === "rejected");
@@ -562,7 +582,8 @@ async function execute(which, retry = false) {
   syncButtons();
   el("run-status").textContent = retry ? "Pobieranie dowodu…" : "Trwa wykonywanie prób…";
   try {
-    await Promise.all(requested.map(id => measure(recordId, id, retry)));
+    const series = Symbol();
+    await Promise.all(requested.map(id => measure(recordId, id, retry, series)));
   } finally {
     busy = false;
     syncButtons();

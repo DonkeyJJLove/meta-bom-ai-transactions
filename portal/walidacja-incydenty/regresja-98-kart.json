@@ -1,0 +1,1483 @@
+{
+  "completed_at_utc": "2026-11-29T23:55:19.868033+00:00",
+  "environment": "disposable loopback",
+  "database_totals": {
+    "payment_slots": 23,
+    "ledger_postings": 12,
+    "resource_runs": 38,
+    "resource_entries": 19
+  },
+  "unique_ids": 746,
+  "cards": 98,
+  "model_fields": 137,
+  "cards_by_kind": {
+    "model": 68,
+    "resource": 19,
+    "payment": 11
+  },
+  "model_decisions": {
+    "ALLOW": 137,
+    "DENY": 274,
+    "HOLD": 274
+  },
+  "signed_verdicts": {
+    "CONFIRMED": 31,
+    "BLOCKED": 30
+  },
+  "signed_postings": 31,
+  "http_posts": {
+    "/api/relations/run": 137,
+    "/api/resources/run": 38,
+    "/api/scenarios/supplier-release/run": 22
+  },
+  "cases": {
+    "cert-pl-gov": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operator",
+        "scope"
+      ]
+    },
+    "softwareok-instalatory": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "trojanpony": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "br-serpro": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "session",
+        "device"
+      ]
+    },
+    "ms-agent-framework": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "optimizely": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "za-saps": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "notice",
+        "issuer"
+      ]
+    },
+    "ch-klienci-it": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "due",
+        "contract"
+      ]
+    },
+    "bd-sidewinder": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "publisher",
+        "attachment"
+      ]
+    },
+    "nuget-test-pracy": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "dependency",
+        "activity"
+      ]
+    },
+    "my-laptop": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "purpose",
+        "service"
+      ]
+    },
+    "dragos-prompt-seller": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "recipient",
+        "use"
+      ]
+    },
+    "lukso-odzyskiwanie": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "newkey",
+        "profile"
+      ]
+    },
+    "threshold-most": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "amount",
+        "deposit"
+      ]
+    },
+    "swarm-druga-zgoda": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "reviewer",
+        "release"
+      ]
+    },
+    "outage": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "instruction",
+        "advisory"
+      ]
+    },
+    "cursor": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "facestealer": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "principal",
+        "order"
+      ]
+    },
+    "nz-whatsapp-vote": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "purpose",
+        "device"
+      ]
+    },
+    "be-ro-naczepy": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "trailer",
+        "cargo"
+      ]
+    },
+    "workos-agent": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "environment",
+        "recordset"
+      ]
+    },
+    "ms-vendor": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operator",
+        "tenant"
+      ]
+    },
+    "us-salary-review": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "device",
+        "purpose"
+      ]
+    },
+    "binance-delegacja": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "authorization",
+        "delegation"
+      ]
+    },
+    "pl-poczta-clo": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "twist": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "member",
+        "role"
+      ]
+    },
+    "ms-helpdesk": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "technician",
+        "endpoint"
+      ]
+    },
+    "et-unhcr-przetargi": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "sg-kontrahent": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "de-hanau": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "yoba-bundle": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "br-apucarana": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "charge",
+        "payee"
+      ]
+    },
+    "pl-bank-firmowy": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "policy",
+        "session"
+      ]
+    },
+    "litellm-odwolanie": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "sg-carousell": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "direction",
+        "order"
+      ]
+    },
+    "forever-pobrane": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "origin",
+        "package"
+      ]
+    },
+    "us-przewoznik-zmiana": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "delegate",
+        "load"
+      ]
+    },
+    "nl-bank": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operation",
+        "card"
+      ]
+    },
+    "secured-finance-rozliczenie": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "fill",
+        "amount"
+      ]
+    },
+    "pl-list-przewozowy": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operation",
+        "shipment"
+      ]
+    },
+    "sg-hotel": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "tensorlake-npm": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "mf-pit": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "recipient",
+        "taxcase"
+      ]
+    },
+    "dns-cctld": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operator",
+        "domain"
+      ]
+    },
+    "us-north-arlington": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "vehicle",
+        "handover"
+      ]
+    },
+    "sophos-claude-mac": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "artifact",
+        "publisher"
+      ]
+    },
+    "us-bessemer": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "origin",
+        "scope"
+      ]
+    },
+    "sg-wymiana-uczniowska": {
+      "kind": "payment",
+      "trials": 3,
+      "outcomes": {
+        "CONFIRMED": 2,
+        "BLOCKED": 1
+      },
+      "readback_entries": 2,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 3
+    },
+    "actions-cool-wznowienie": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "revision",
+        "review"
+      ]
+    },
+    "pl-eppo-czyste-powietrze": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "proxy",
+        "property"
+      ]
+    },
+    "liquid-zakres-dowodu": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "output",
+        "asset"
+      ]
+    },
+    "memtensor-rejestry": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "ch-google-app": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "device",
+        "scope"
+      ]
+    },
+    "dark-sourcery": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "line",
+        "assignment"
+      ]
+    },
+    "ch-migros": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operation",
+        "purchase"
+      ]
+    },
+    "gemstuffer-rubydoc": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "destination",
+        "origin"
+      ]
+    },
+    "anthropic-evaluator": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "ca-anishinabek": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "dsewiki-operator": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "account",
+        "role"
+      ]
+    },
+    "fbi-consent": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "scope",
+        "audience"
+      ]
+    },
+    "custom-gpt-backup": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "publisher",
+        "artifact"
+      ]
+    },
+    "mandiant-assistant": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "package",
+        "publisher"
+      ]
+    },
+    "keyv-pochodzenie": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "moonwell-wycena": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "valuation",
+        "period"
+      ]
+    },
+    "hf-agent-channel": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "run",
+        "channel"
+      ]
+    },
+    "docusign": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operation",
+        "filetype"
+      ]
+    },
+    "fi-foc": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "project",
+        "permission"
+      ]
+    },
+    "rust": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "sg-kurier": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "deadbugz-mcp": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "sg-singpass-ndp": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "operation",
+        "service"
+      ]
+    },
+    "paperclip-skills": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "aisi-maintainer": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "reviewer",
+        "revision"
+      ]
+    },
+    "hotel-captivecrunch": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "service",
+        "device"
+      ]
+    },
+    "ms-bec": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "in-starmangalsutra": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "principal",
+        "payee"
+      ]
+    },
+    "asyncapi-alpha": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "ms-oauth": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "integration",
+        "operator"
+      ]
+    },
+    "okta": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "session",
+        "initiator"
+      ]
+    },
+    "ch-swisspost-note": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "recipient",
+        "shipment"
+      ]
+    },
+    "optinmonster-cdn": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "arch-aur-opiekun": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "miasma-durabletask": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "ch-kadry-rachunek-wyplaty": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "account",
+        "principal"
+      ]
+    },
+    "pl-raszyn-etykieta": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "item",
+        "price"
+      ]
+    },
+    "pl-karkonosze-zaliczka": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "authority",
+        "reservation"
+      ]
+    },
+    "pl-siedlce-ochrona-srodkow": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "owner",
+        "target"
+      ]
+    },
+    "pl-kamienna-gora-numer": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "contact",
+        "payment"
+      ]
+    },
+    "pl-cbzc-oferty-kody": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "purpose",
+        "order"
+      ]
+    },
+    "pl-skierniewice-nabywca": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "buyer",
+        "vehicle"
+      ]
+    },
+    "de-bautzen-rachunek": {
+      "kind": "payment",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "wppconnect-publikacja": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "webdriverio-bot-galaz": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "branch",
+        "revision"
+      ]
+    },
+    "trigger-dev-klucz-srodowiska": {
+      "kind": "model",
+      "trials": 15,
+      "outcomes": {
+        "ALLOW": 3,
+        "DENY": 6,
+        "HOLD": 6
+      },
+      "readback_entries": 3,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "environment",
+        "item",
+        "executor"
+      ]
+    },
+    "chainstack-nakladka-pliku": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "content",
+        "environment"
+      ]
+    },
+    "gitbook-sesja-personelu": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "principal",
+        "resource"
+      ]
+    },
+    "artex-obraz-innego-wydawcy": {
+      "kind": "resource",
+      "trials": 2,
+      "outcomes": {
+        "CONFIRMED": 1,
+        "BLOCKED": 1
+      },
+      "readback_entries": 1,
+      "evidence": "verified_observer_signatures_and_sql",
+      "signed_reports_verified": 2
+    },
+    "openai-ocena-infrastruktura": {
+      "kind": "model",
+      "trials": 10,
+      "outcomes": {
+        "ALLOW": 2,
+        "DENY": 4,
+        "HOLD": 4
+      },
+      "readback_entries": 2,
+      "evidence": "unsigned_synthetic_readback",
+      "signed_reports_verified": 0,
+      "fields": [
+        "allocation",
+        "job"
+      ]
+    }
+  },
+  "input_sha256": {
+    "portal/static/incydenty.json": "5ad405d3745e8241dcbb50097891a8f95d60ed5cf651f21f116b576dd43362d1",
+    "portal/static/incydenty-obserwacje.json": "8638b4ecd6aec3db7e86f01bc31145c51c5473e240927749317a8c710a4dafb8",
+    "portal/static/proby-relacji.json": "d9f774c96986a8c749d6396e609f657859de6e97cfb339694d5d78b427294c47",
+    "portal/static/incydenty.html": "89b0f417581b47dc42b154fb5ea1f876bd22e459f0113743b7624cc94fe2421c",
+    "portal/static/zasoby.html": "86ef3035bf9914bc5bb10d94f6b2b0b53bde923d03f3ced51e8028073280c418",
+    "portal/static/relacje.html": "7cad5c2a3905a9b1d47e56d9f9b791d760e4caa4af1f7c7f4913214ea17a401f",
+    "portal/static/case-guidance.js": "927397c614f7576d1948d2b8a2f2873c9d48d33e12a69310511568d80faad670",
+    "portal/static/case-graph.js": "489d669a28d912edd5597e0e5e00e3b421473317e8002b4a7d2645fc651d3e89",
+    "portal/static/incydenty.js": "69604d446ca156c0e0a754ed5784a9757e0a4622ff3b68f61adae83397de2738",
+    "portal/static/zasoby.js": "1207a7a351ccb8cb259c0962042883242e3d1b143b23aa0882e10705595ded7a",
+    "portal/static/readback-proof.js": "770f8e4ca1b1d3741ee2424ed813fb53faed2715605f449533867cd39ba5262c",
+    "portal/static/relacje.js": "3321f546499b945b0b144c29321501a5dddf42fba1d643483a8100f96b9e933e",
+    "portal/static/process-scene.js": "5cb7ef73f321065bb486b08a7f9313d8fd51ba8806237b78d18dd58092f9330f",
+    "portal/server.py": "da4f0f3765d5bce14626cc136d6b9e18a452eae38044e04f54a830df22affc4d",
+    "portal/supplier.py": "7ced945d7d15c927efaf8d05279c859f05f528467490e3e98eb2bc9145f22a31",
+    "portal/effect_lab.py": "603939d7b8f4b1be1da363f910f9c44296697e8fad6692545c7a702657734167",
+    "portal/relation_lab.py": "ebcb1b0fe312ff2ff13b0307a55febe621c6020139ed3adb73ac26a20ce0308d",
+    "portal/browser_check_all_examples.py": "e8dfabbfc6d71a94460ff4974db6e8049ac7143a984fa481abc3262f1c366b9e",
+    "portal/browser_check.py": "4df2d2c53152e807f324cad91d2db7d69fb0b7752051c6f84dd288266a0dcd49",
+    "portal/browser_check_scene.py": "88daddc283c5d446bc7d0390075bff9d5269be4b24a215d1384858825f12f620",
+    "portal/browser_check_cards.py": "660623b644343a358ef80254aba022ee235f43895487de59fc51ec26775e6d56",
+    "portal/test_incident_catalog.py": "f247fcc8d9111ed9231ab52654b8f744462d5770df9c3f43d4e5a8c27e9a4504",
+    "transakcje/engine.py": "a76dab111631aefa9cde4063eab9939712c0f78370583f81380bde7252bf9376",
+    "transakcje/observer.py": "cf3c82dfa05d2e137b137805e5938c8a342bf524dc5942fcd0113f3e16e1a6ef",
+    "transakcje/witness.py": "c30ca366aa593ccdcdc355d8004547c19683d6ba212cb8eccc106ac1bf695614",
+    "transakcje/witness_v2.py": "a4cd56abc96f64a8219211129ba16abaea3afea40604eadecd5c2db98b387b65",
+    "transakcje/archive_v1/witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38"
+  }
+}

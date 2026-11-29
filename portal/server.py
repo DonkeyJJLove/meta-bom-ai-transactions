@@ -19,6 +19,7 @@ from starlette.concurrency import run_in_threadpool
 
 from portal import supplier
 from portal.effect_lab import add_effect_routes
+from portal.relation_lab import add_relation_routes
 from transakcje import observer, witness_v2
 from transakcje.engine import _create_once
 
@@ -252,13 +253,25 @@ def create_app(state_dir=None, *, max_cases=1000, max_attempts=16):
         status = {"COMMITTED": 200, "REPLAY": 200, "DENY": 403, "HOLD": 409, "CONFLICT": 409}
         return JSONResponse(result, status_code=status[result["decision"]])
 
+    def signed_response(packet, status=200):
+        response = JSONResponse(packet, status_code=status)
+        # Web clients verify the original bytes, including integer nanosecond
+        # timestamps and the computed assessment. The inner witness is unchanged.
+        message = b"meta-bom/portal-http-readback/1\x00" + response.body
+        signature = observer.observer_signer(lab.observer_secret).sign(message)
+        response.headers["X-MetaBOM-Readback-Signature"] = base64.b64encode(signature).decode("ascii")
+        return response
+
     @app.get("/api/cases/{op}/evidence")
     def evidence(op: str, request: Request, challenge: str | None = Query(None, pattern="^[0-9a-f]{32,128}$")):
         org = lab.authorize(op, request)
-        return lab.evidence(org, op, challenge or secrets.token_hex(24))
+        packet = lab.evidence(org, op, challenge or secrets.token_hex(24))
+        return signed_response(packet)
 
     @app.api_route("/incydenty", methods=["GET", "HEAD"])
     @app.api_route("/incydenty/", methods=["GET", "HEAD"])
+    @app.api_route("/relacje", methods=["GET", "HEAD"])
+    @app.api_route("/relacje/", methods=["GET", "HEAD"])
     @app.api_route("/zasoby", methods=["GET", "HEAD"])
     @app.api_route("/zasoby/", methods=["GET", "HEAD"])
     async def short_page(request: Request):
@@ -266,6 +279,7 @@ def create_app(state_dir=None, *, max_cases=1000, max_attempts=16):
         query = request.scope["query_string"].decode("latin-1")
         return RedirectResponse(page + ("?" + query if query else ""), status_code=308)
 
-    add_effect_routes(app, lab, read_object)
+    add_relation_routes(app, read_object)
+    add_effect_routes(app, lab, read_object, signed_response)
     app.mount("/", StaticFiles(directory=STATIC, html=True), name="portal")
     return app

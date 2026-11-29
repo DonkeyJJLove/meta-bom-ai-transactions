@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Próba relacji 3D · Meta-SBOM</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/relacje.css">
+  <script src="/case-guidance.js" defer></script><script src="/case-graph.js" defer></script>
+  <script src="/process-scene.js" defer></script><script src="/relacje.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do próby</a>
+<header class="mast"><div class="shell mast-inner"><a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Meta-SBOM</a><a id="rel-back" class="repo" href="/incydenty">← Katalog przypadków</a></div></header>
+<main id="main" class="shell">
+  <p class="eyebrow">Laboratorium semantyki · Model relacji</p>
+  <h1 id="rel-title">Próba relacji 3D</h1>
+  <p id="rel-lede">Odczytuję definicję przykładu…</p>
+  <p id="rel-error" role="alert" hidden></p>
+  <div id="rel-work" hidden>
+    <section class="rel-stage" aria-labelledby="rel-stage-title">
+      <div class="rel-stage-head"><div><span>Model przestrzenny</span><h2 id="rel-stage-title">Od mandatu do skutku</h2></div><label>Widok <select id="rel-view"><option value="iso">Aksonometria</option><option value="top">Z góry</option><option value="front">Z przodu</option></select></label></div>
+      <canvas id="rel-canvas" width="1000" height="420" aria-label="Przestrzenny diagram etapów. Wybierz etap również przyciskami poniżej."></canvas>
+      <div id="rel-timeline" role="group" aria-label="Etap procesu"></div>
+      <p id="rel-stage-text" aria-live="polite"></p>
+    </section>
+    <div class="rel-controls">
+      <section class="card"><h2>Warunki eksperymentu</h2><p id="rel-limit"></p>
+        <label>Badana relacja <select id="rel-field"></select></label>
+        <label>Wariant <select id="rel-variant"><option value="aligned">Zgodny mandat i odczyt</option><option value="declaration">Zmieniona deklaracja</option><option value="observed" selected>Podmiana wykazana odczytem</option><option value="missing">Brak obserwacji</option><option value="copy">Odczyt kopiuje deklarację</option></select></label>
+        <div class="actions"><button id="rel-run" class="primary" type="button">Wykonaj próbę</button><button id="rel-all" class="secondary" type="button">Porównaj 5 wariantów</button></div>
+      </section>
+      <section class="card"><h2>Odczyt z rejestru</h2><p>Syntetyczne sygnały wejściowe. Zapis testowej operacji i odczyt z osobnego połączenia SQLite wykonuje serwer. Raport tej próby jest niepodpisany.</p><p id="rel-status" role="status"></p><div id="rel-runs" role="group" aria-label="Wyniki prób"></div><p id="rel-verdict"></p><button id="rel-download" type="button" class="secondary" disabled>Pobierz wyniki JSON</button></section>
+    </div>
+    <section class="card rel-data"><h2>Porównanie wartości</h2><p id="rel-table-note"></p><div class="rel-scroll"><table><thead><tr><th scope="col">Relacja</th><th scope="col">Mandat</th><th scope="col">Deklaracja</th><th scope="col">Odczyt i pochodzenie</th></tr></thead><tbody id="rel-table"></tbody></table></div></section>
+  </div>
+</main></body></html>

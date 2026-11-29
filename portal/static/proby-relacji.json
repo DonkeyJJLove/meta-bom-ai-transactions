@@ -1,0 +1,1508 @@
+{
+  "version": 1,
+  "cases": {
+    "cert-pl-gov": {
+      "object": "Sesja pomocy zdalnej",
+      "action": "Otwórz sesję pomocy w zatwierdzonym zakresie",
+      "fields": [
+        {
+          "key": "operator",
+          "label": "Operator pomocy",
+          "approved": "Technik dyżurny Alfa",
+          "changed": "Rozmówca Delta",
+          "source": "Model · poświadczenie wykonawcy w żądanej sesji pomocy"
+        },
+        {
+          "key": "scope",
+          "label": "Zakres sesji",
+          "approved": "Podgląd pulpitu",
+          "changed": "Sterowanie komputerem",
+          "source": "Model · zakres sterowania oczekujący na przydział na urządzeniu klienta"
+        }
+      ],
+      "primary": "operator",
+      "limit": "Odczyt modeluje tożsamość uczestnika. W rzeczywistym połączeniu potrzebne są także wiarygodne dane urządzenia klienta."
+    },
+    "br-serpro": {
+      "object": "Sesja uwierzytelniania",
+      "action": "Przyznaj dostęp zatwierdzonej sesji",
+      "fields": [
+        {
+          "key": "session",
+          "label": "Sesja rozpoczęta przez właściciela",
+          "approved": "Sesja Alfa",
+          "changed": "Sesja Beta",
+          "source": "Model · historia inicjacji na urządzeniu właściciela"
+        },
+        {
+          "key": "device",
+          "label": "Urządzenie odbierające dostęp",
+          "approved": "Laptop A",
+          "changed": "Terminal B",
+          "source": "Model · identyfikator urządzenia w oczekującym przydziale sesji usługi"
+        }
+      ],
+      "primary": "session",
+      "limit": "Model zakłada niezależny zapis inicjacji. Poprawność kodu nie ujawnia, kto rozpoczął logowanie."
+    },
+    "za-saps": {
+      "object": "Urzędowy komunikat o poszukiwaniu",
+      "action": "Opublikuj dokument zatwierdzony do rozpowszechnienia",
+      "fields": [
+        {
+          "key": "notice",
+          "label": "Numer i wersja komunikatu",
+          "approved": "Sprawa A / wersja 2",
+          "changed": "Sprawa B / wersja 1",
+          "source": "Model · ewidencja komunikatów jednostki"
+        },
+        {
+          "key": "issuer",
+          "label": "Jednostka zatwierdzająca",
+          "approved": "Jednostka Alfa",
+          "changed": "Redakcja Beta",
+          "source": "Model · rejestr zatwierdzeń rzecznika"
+        }
+      ],
+      "primary": "issuer",
+      "limit": "Zgodność zależy od dostępu do autorytatywnego rejestru spraw. Odczyt modelu nie rozpoznaje prawdziwości wizerunku."
+    },
+    "ch-klienci-it": {
+      "object": "Należność za utrzymanie serwisu",
+      "action": "Rozlicz otwartą należność klienta",
+      "fields": [
+        {
+          "key": "due",
+          "label": "Stan należności",
+          "approved": "Otwarta",
+          "changed": "Rozliczona",
+          "source": "Model · ewidencja rozrachunków klienta"
+        },
+        {
+          "key": "contract",
+          "label": "Umowa obejmująca opłatę",
+          "approved": "Umowa serwisowa Alfa",
+          "changed": "Umowa reklamowa Beta",
+          "source": "Model · rejestr podpisanych umów"
+        }
+      ],
+      "primary": "due",
+      "limit": "Bieżąca należność wymaga niezależnego rejestru zobowiązań. Wynik historycznej płatności pozostaje nieustalony."
+    },
+    "bd-sidewinder": {
+      "object": "Treść dołączana do urzędowego dokumentu",
+      "action": "Pobierz zatwierdzony załącznik",
+      "fields": [
+        {
+          "key": "publisher",
+          "label": "Wydawca pobieranej treści",
+          "approved": "Wydawca urzędowy Alfa",
+          "changed": "Wydawca Delta",
+          "source": "Model · rejestr wydawców zatwierdzony przez urząd"
+        },
+        {
+          "key": "attachment",
+          "label": "Odebrany załącznik",
+          "approved": "Harmonogram A",
+          "changed": "Komponent B",
+          "source": "Model · dziennik odbioru plików na stacji"
+        }
+      ],
+      "primary": "publisher",
+      "limit": "Pomiar obejmuje dostawę pliku. Ustalenie dalszego działania dokumentu wymaga obserwacji na stacji odbiorcy."
+    },
+    "nuget-test-pracy": {
+      "object": "Zależność zadania rekrutacyjnego",
+      "action": "Dopuść pakiet zadania do kompilacji",
+      "fields": [
+        {
+          "key": "dependency",
+          "label": "Zależność przewidziana do zadania",
+          "approved": "Biblioteka Alfa / 2",
+          "changed": "Biblioteka Beta / 1",
+          "source": "Model · identyfikator i skrót paczki odczytanej przez środowisko budowania"
+        },
+        {
+          "key": "activity",
+          "label": "Czynność pakietu podczas budowania",
+          "approved": "Wytworzenie komponentu projektu",
+          "changed": "Działanie poza zakresem kompilacji",
+          "source": "Model · rodzaj operacji żądanej w środowisku budowania"
+        }
+      ],
+      "primary": "dependency",
+      "limit": "Model porównuje pobraną paczkę i czynność żądaną w trakcie budowania z wcześniejszym zakresem zadania. Bez obserwacji konkretnej czynności zgodny identyfikator paczki nie ujawnia jej zachowania."
+    },
+    "my-laptop": {
+      "object": "Zgłoszenie do programu sprzętowego",
+      "action": "Zarejestruj wniosek uczestnika",
+      "fields": [
+        {
+          "key": "purpose",
+          "label": "Zatwierdzana czynność",
+          "approved": "Złożenie wniosku",
+          "changed": "Otwarcie sesji komunikatora",
+          "source": "Model · typ czynności rozpoznany przez usługę przed przydzieleniem uprawnienia"
+        },
+        {
+          "key": "service",
+          "label": "Usługa rejestrująca czynność",
+          "approved": "Portal naboru Alfa",
+          "changed": "Komunikator Beta",
+          "source": "Model · tożsamość usługi przyjmującej operację"
+        }
+      ],
+      "primary": "purpose",
+      "limit": "Makieta rozdziela operację naboru i sesję komunikatora. Potwierdzenie realnego dostępu wymaga dziennika usługi."
+    },
+    "dragos-prompt-seller": {
+      "object": "Przekazanie danych do usługi modelu",
+      "action": "Przetwórz treść w uzgodnionej usłudze",
+      "fields": [
+        {
+          "key": "recipient",
+          "label": "Odbiorca treści",
+          "approved": "Procesor modelu Alfa",
+          "changed": "Pośrednik Delta",
+          "source": "Model · tożsamość punktu odbioru przy przekazaniu żądania"
+        },
+        {
+          "key": "use",
+          "label": "Zastosowanie danych",
+          "approved": "Wnioskowanie dla zlecenia A",
+          "changed": "Użycie w usłudze B",
+          "source": "Model · rodzaj operacji przy przyjmowaniu syntetycznego znacznika w kontrolowanej usłudze"
+        }
+      ],
+      "primary": "use",
+      "limit": "Znacznik Dragos sygnalizował użycie po ujawnieniu danych. W próbie punkt oceny może sprawdzić jawnego odbiorcę i cel przed operacją. Sama usługa źródłowa nie ma takiego wglądu w użycie poza własną granicą."
+    },
+    "lukso-odzyskiwanie": {
+      "object": "Klucz zarządzający kontem",
+      "action": "Dodaj klucz do odzyskanego profilu",
+      "fields": [
+        {
+          "key": "newkey",
+          "label": "Klucz zatwierdzony przez właściciela",
+          "approved": "Klucz Alfa",
+          "changed": "Klucz Delta",
+          "source": "Model · identyfikator klucza przy wejściu do rejestru uprawnień"
+        },
+        {
+          "key": "profile",
+          "label": "Profil objęty odzyskaniem",
+          "approved": "Profil A",
+          "changed": "Profil B",
+          "source": "Model · identyfikator profilu wskazany przez operację zarządzania uprawnieniami"
+        }
+      ],
+      "primary": "newkey",
+      "limit": "Rejestr pokazuje zmianę praw. Samo przypisanie nowego klucza nie dowodzi tożsamości osoby odzyskującej konto."
+    },
+    "threshold-most": {
+      "object": "Uznanie depozytu między rejestrami",
+      "action": "Zaksięguj wartość potwierdzonej wpłaty",
+      "fields": [
+        {
+          "key": "amount",
+          "label": "Wartość faktycznej wpłaty",
+          "approved": "10 jednostek",
+          "changed": "100 jednostek",
+          "source": "Model · niezależny odczyt wpisu źródłowego"
+        },
+        {
+          "key": "deposit",
+          "label": "Identyfikator rozliczanej wpłaty",
+          "approved": "Depozyt Alfa",
+          "changed": "Depozyt Beta",
+          "source": "Model · indeks dowodów wpłat"
+        }
+      ],
+      "primary": "amount",
+      "limit": "Model przyjmuje poświadczony stan źródła. W rzeczywistym moście trzeba dodatkowo ustalić ostateczność transakcji."
+    },
+    "swarm-druga-zgoda": {
+      "object": "Dopuszczenie wersji wydania",
+      "action": "Opublikuj wersję po drugiej zgodzie",
+      "fields": [
+        {
+          "key": "reviewer",
+          "label": "Drugi uprawniony zatwierdzający",
+          "approved": "Recenzent Beta",
+          "changed": "Autor Alfa",
+          "source": "Model · ewidencja niezależnych zgód na wydanie"
+        },
+        {
+          "key": "release",
+          "label": "Wersja objęta drugą zgodą",
+          "approved": "Wydanie R2",
+          "changed": "Wydanie R3",
+          "source": "Model · skrót przygotowanego wydania przy przyjęciu do publikacji"
+        }
+      ],
+      "primary": "reviewer",
+      "limit": "Brak odrębnej zgody i użycie klucza autora przez tę samą osobę to dwa różne stany. Próba rozróżnia zidentyfikowane zatwierdzenia, a wariant braku odczytu wstrzymuje publikację. Źródło opisuje dodanie drugiej zgody po incydencie."
+    },
+    "outage": {
+      "object": "Dyspozycja serwisowa podczas awarii",
+      "action": "Wykonaj zatwierdzone działanie serwisowe",
+      "fields": [
+        {
+          "key": "instruction",
+          "label": "Zlecenie operatora podczas awarii",
+          "approved": "Sprawdzenie statusu",
+          "changed": "Ponowna autoryzacja konta",
+          "source": "Model · rejestr zleceń zespołu utrzymania"
+        },
+        {
+          "key": "advisory",
+          "label": "Wersja komunikatu serwisowego",
+          "approved": "Komunikat A2",
+          "changed": "Komunikat B3",
+          "source": "Model · oficjalna historia incydentu"
+        }
+      ],
+      "primary": "instruction",
+      "limit": "Istnienie awarii może być prawdziwe także przy nieautoryzowanej dyspozycji. Potrzebny jest odrębny zapis zlecenia operatora."
+    },
+    "facestealer": {
+      "object": "Dyspozycja po spotkaniu wideo",
+      "action": "Wykonaj operację potwierdzoną innym kanałem",
+      "fields": [
+        {
+          "key": "principal",
+          "label": "Osoba potwierdzająca dyspozycję",
+          "approved": "Uprawniona osoba Alfa",
+          "changed": "Rozmówca Delta",
+          "source": "Model · poświadczenie przez wcześniej ustalony kanał"
+        },
+        {
+          "key": "order",
+          "label": "Operacja objęta potwierdzeniem",
+          "approved": "Zlecenie 17",
+          "changed": "Zlecenie 18",
+          "source": "Model · dziennik dyspozycji właściciela"
+        }
+      ],
+      "primary": "principal",
+      "limit": "Model nie analizuje obrazu ani głosu. Rzeczywista wiarygodność zależy od sposobu ustalenia niezależnego kanału."
+    },
+    "nz-whatsapp-vote": {
+      "object": "Czynność zatwierdzana przez uczestnika konkursu",
+      "action": "Zarejestruj głos uczestnika",
+      "fields": [
+        {
+          "key": "purpose",
+          "label": "Rodzaj zatwierdzanej czynności",
+          "approved": "Głos w konkursie",
+          "changed": "Powiązanie nowego urządzenia z kontem",
+          "source": "Model · operacja przedstawiona do wykonania przez usługę"
+        },
+        {
+          "key": "device",
+          "label": "Przydział dostępu urządzeniu",
+          "approved": "Bez przyłączania urządzenia",
+          "changed": "Dostęp dla urządzenia Delta",
+          "source": "Model · lista uprawnień do nadania urządzeniom przez usługę"
+        }
+      ],
+      "primary": "purpose",
+      "limit": "Zgodny przebieg jest kontrolą syntetyczną. NCSC udokumentowało podmianę głosowania na łączenie urządzenia. Liczba przejętych kont pozostaje nieznana."
+    },
+    "be-ro-naczepy": {
+      "object": "Fizyczne wydanie ładunku",
+      "action": "Wydaj przesyłkę wskazanej naczepie",
+      "fields": [
+        {
+          "key": "trailer",
+          "label": "Obserwowana naczepa",
+          "approved": "Naczepa A",
+          "changed": "Naczepa B",
+          "source": "Model · odczyt identyfikatora naczepy na bramie"
+        },
+        {
+          "key": "cargo",
+          "label": "Przekazany ładunek",
+          "approved": "Ładunek L7",
+          "changed": "Ładunek L8",
+          "source": "Model · pomiar przy stanowisku wydania"
+        }
+      ],
+      "primary": "trailer",
+      "limit": "Identyfikacja naczepy i ładunku jest syntetyczna. W terenie potrzebny jest pomiar fizyczny niezależny od okazanej tablicy."
+    },
+    "workos-agent": {
+      "object": "Rekord CRM objęty odczytem",
+      "action": "Odczytaj rekord w przypisanym środowisku",
+      "fields": [
+        {
+          "key": "environment",
+          "label": "Środowisko zasobu",
+          "approved": "Testowe A",
+          "changed": "Produkcyjne B",
+          "source": "Model · tożsamość środowiska odczytana w punkcie obsługi CRM"
+        },
+        {
+          "key": "recordset",
+          "label": "Zbiór dopuszczonych rekordów",
+          "approved": "Zestaw testowy A",
+          "changed": "Baza klientów B",
+          "source": "Model · identyfikator zbioru otwieranego po stronie CRM"
+        }
+      ],
+      "primary": "environment",
+      "limit": "Do potwierdzenia odczytu produkcyjnego potrzebny jest dziennik CRM. Log wniosku agenta obejmuje tylko jego deklarację."
+    },
+    "ms-vendor": {
+      "object": "Sesja aplikacji dostawcy u klienta",
+      "action": "Przyznaj sesję operatorowi wskazanego klienta",
+      "fields": [
+        {
+          "key": "operator",
+          "label": "Operator rzeczywiście inicjujący sesję",
+          "approved": "Operator Alfa",
+          "changed": "Operator Delta",
+          "source": "Model · odrębne potwierdzenie osoby związane z sesją wykonawcy"
+        },
+        {
+          "key": "tenant",
+          "label": "Środowisko klienta",
+          "approved": "Klient A",
+          "changed": "Klient B",
+          "source": "Model · identyfikator dzierżawy przy przyjęciu żądania sesji"
+        }
+      ],
+      "primary": "operator",
+      "limit": "Ważny skopiowany klucz wygląda jak klucz uprawnionego wykonawcy. Bez odrębnego potwierdzenia operatora ten przypadek pozostaje nierozstrzygnięty."
+    },
+    "us-salary-review": {
+      "object": "Czynność po otwarciu informacji kadrowej",
+      "action": "Wyświetl informację o wynagrodzeniu pracownika",
+      "fields": [
+        {
+          "key": "device",
+          "label": "Urządzenie odbierające nową sesję",
+          "approved": "Bez nadawania nowej sesji",
+          "changed": "Sesja dla terminala Delta",
+          "source": "Model · parametry przydziału sesji po stronie dostawcy tożsamości"
+        },
+        {
+          "key": "purpose",
+          "label": "Rodzaj operacji",
+          "approved": "Wgląd w informację o wynagrodzeniu",
+          "changed": "Autoryzacja dodatkowego urządzenia",
+          "source": "Model · rodzaj czynności przedstawionej usłudze do wykonania"
+        }
+      ],
+      "primary": "purpose",
+      "limit": "W tym modelu użytkownik zgadza się na wgląd w informację o wynagrodzeniu. Źródło opisuje przekierowanie do autoryzacji urządzenia. Liczba adresatów wiadomości nie określa liczby wydanych sesji."
+    },
+    "binance-delegacja": {
+      "object": "Odwołanie prawa wypłaty z portfela",
+      "action": "Potwierdź wykonanie odwołania po sprawdzeniu obu rejestrów",
+      "fields": [
+        {
+          "key": "authorization",
+          "label": "Stan zwykłych wypłat",
+          "approved": "Wypłaty wstrzymane",
+          "changed": "Wypłaty dozwolone",
+          "source": "Model · stan usługi wypłat w chwili kontroli"
+        },
+        {
+          "key": "delegation",
+          "label": "Stan delegacji wykonawczej w portfelu",
+          "approved": "Delegacja unieważniona",
+          "changed": "Delegacja nadal aktywna",
+          "source": "Model · stan delegacji u wykonawcy w drugim rejestrze"
+        }
+      ],
+      "primary": "delegation",
+      "limit": "Wynikiem modelu jest wpis o zakończeniu kontroli odwołania. Sprawdzenie wstrzymanych wypłat i wciąż aktywnej delegacji daje odmowę zamknięcia sprawy. Unieważnienie delegacji i rozliczenie faktycznych transferów wymagają osobnych działań i odczytów w łańcuchu."
+    },
+    "twist": {
+      "object": "Nadanie roli w przestrzeni zespołu",
+      "action": "Nadaj rolę wskazanemu członkowi zespołu",
+      "fields": [
+        {
+          "key": "member",
+          "label": "Członek otrzymujący uprawnienie",
+          "approved": "Członek Alfa",
+          "changed": "Konto Delta",
+          "source": "Model · identyfikator konta w operacji nadawania uprawnień"
+        },
+        {
+          "key": "role",
+          "label": "Przyznawana rola",
+          "approved": "Czytelnik",
+          "changed": "Administrator",
+          "source": "Model · zakres uprawnienia przedstawiony rejestrowi ról"
+        }
+      ],
+      "primary": "member",
+      "limit": "Token integracji nie ustala samodzielnie tożsamości osoby, która go użyła. Potrzebny jest niezależny zapis zlecenia."
+    },
+    "ms-helpdesk": {
+      "object": "Pomoc zdalna na stacji pracownika",
+      "action": "Otwórz połączenie dla technika ze zlecenia",
+      "fields": [
+        {
+          "key": "technician",
+          "label": "Technik przypisany do zgłoszenia",
+          "approved": "Technik Alfa",
+          "changed": "Konsultant Delta",
+          "source": "Model · rejestr przydziału zgłoszeń wsparcia"
+        },
+        {
+          "key": "endpoint",
+          "label": "Stacja uwzględniona w zgodzie",
+          "approved": "Stacja A",
+          "changed": "Stacja B",
+          "source": "Model · identyfikator stacji przygotowującej sesję zdalną"
+        }
+      ],
+      "primary": "technician",
+      "limit": "Próba korzysta z rejestru dyżurów i sesji końcowej. Aby wykazać działania po połączeniu, potrzebna jest telemetria stacji."
+    },
+    "br-apucarana": {
+      "object": "Opłata za czynność urzędową",
+      "action": "Pobierz wymagalną opłatę z rejestru",
+      "fields": [
+        {
+          "key": "charge",
+          "label": "Istnienie opłaty",
+          "approved": "Wymagalna pozycja A",
+          "changed": "Brak pozycji A",
+          "source": "Model · ewidencja opłat urzędowych"
+        },
+        {
+          "key": "payee",
+          "label": "Odbiorca opłaty",
+          "approved": "Rachunek urzędu Alfa",
+          "changed": "Rachunek innego podmiotu",
+          "source": "Model · potwierdzenie posiadacza rachunku z banku"
+        }
+      ],
+      "primary": "charge",
+      "limit": "Stan prawny i istnienie opłaty są tutaj syntetyczne. Do prawdziwej decyzji potrzebny jest odczyt z właściwego rejestru urzędu."
+    },
+    "pl-bank-firmowy": {
+      "object": "Zmiana polityki autoryzacji firmowej",
+      "action": "Zastosuj zatwierdzoną wersję polityki",
+      "fields": [
+        {
+          "key": "policy",
+          "label": "Wersja obowiązującej polityki",
+          "approved": "Reguła banku V2",
+          "changed": "Reguła spoza rejestru",
+          "source": "Model · repozytorium obowiązujących polityk banku"
+        },
+        {
+          "key": "session",
+          "label": "Sesja stosująca zmianę",
+          "approved": "Sesja firmowa A",
+          "changed": "Sesja zewnętrzna B",
+          "source": "Model · dziennik autoryzacji bankowości firmowej"
+        }
+      ],
+      "primary": "policy",
+      "limit": "Model rozlicza wersję reguły i sesję. Wiadomość ze znakiem banku nie daje niezależnego pomiaru tych wartości."
+    },
+    "sg-carousell": {
+      "object": "Rozliczenie sprzedawcy na platformie",
+      "action": "Uznaj rachunek za wskazane zamówienie",
+      "fields": [
+        {
+          "key": "direction",
+          "label": "Kierunek operacji dla sprzedawcy",
+          "approved": "Uznanie",
+          "changed": "Obciążenie",
+          "source": "Model · strona obciążenia w dyspozycji oczekującej u operatora płatności"
+        },
+        {
+          "key": "order",
+          "label": "Numer rozliczanego zamówienia",
+          "approved": "Sprzedaż S5",
+          "changed": "Sprzedaż S6",
+          "source": "Model · rejestr opłaconych zamówień platformy"
+        }
+      ],
+      "primary": "direction",
+      "limit": "Pomiar wymaga księgi widzącej rzeczywisty kierunek przepływu. Widok faktury sam nie określa, kto zapłacił."
+    },
+    "forever-pobrane": {
+      "object": "Instalacja pakietu przez agenta",
+      "action": "Zainstaluj pakiet dopuszczony w zadaniu",
+      "fields": [
+        {
+          "key": "origin",
+          "label": "Źródło zgody na instalację",
+          "approved": "Mandat administratora",
+          "changed": "Treść z katalogu Pobrane",
+          "source": "Model · rejestr dyspozycji administratora"
+        },
+        {
+          "key": "package",
+          "label": "Pakiet przewidziany w zadaniu",
+          "approved": "Pakiet Alfa / 1",
+          "changed": "Pakiet Delta / 5",
+          "source": "Model · identyfikator pakietu odczytany przy wejściu do instalatora"
+        }
+      ],
+      "primary": "origin",
+      "limit": "Makieta zakłada wiarygodny zapis pochodzenia instrukcji. Nazwa katalogu na stacji nie dostarcza mandatu."
+    },
+    "us-przewoznik-zmiana": {
+      "object": "Przekazanie przesyłki reprezentantowi firmy",
+      "action": "Wydaj ładunek uprawnionemu reprezentantowi",
+      "fields": [
+        {
+          "key": "delegate",
+          "label": "Aktualny odbiorca upoważnienia",
+          "approved": "Reprezentant Alfa",
+          "changed": "Reprezentant Delta",
+          "source": "Model · niezależne potwierdzenie odbiorcy przez nadawcę"
+        },
+        {
+          "key": "load",
+          "label": "Ładunek w chwili przekazania",
+          "approved": "Paleta L2",
+          "changed": "Paleta L3",
+          "source": "Model · odbiór identyfikatora na rampie"
+        }
+      ],
+      "primary": "delegate",
+      "limit": "Próba używa syntetycznego odczytu uczestnika. Sam numer rejestracyjny przewoźnika nie ujawnia zmiany kontroli nad firmą."
+    },
+    "nl-bank": {
+      "object": "Czynność na karcie bankowej",
+      "action": "Zablokuj kartę wskazaną przez klienta",
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Operacja zarejestrowana przez bank",
+          "approved": "Blokada karty",
+          "changed": "Wypłata gotówki",
+          "source": "Model · typ operacji w systemie banku przed wykonaniem"
+        },
+        {
+          "key": "card",
+          "label": "Instrument objęty dyspozycją",
+          "approved": "Karta A",
+          "changed": "Karta B",
+          "source": "Model · wykaz instrumentów klienta"
+        }
+      ],
+      "primary": "operation",
+      "limit": "Model rozróżnia funkcje księgowe i administracyjne. Ilość lub miejsce rzeczywistych wypłat wymaga danych banku."
+    },
+    "secured-finance-rozliczenie": {
+      "object": "Wypłata po realizacji zlecenia",
+      "action": "Wypłać wartość wykonanego zlecenia",
+      "fields": [
+        {
+          "key": "fill",
+          "label": "Stan faktycznej realizacji zlecenia",
+          "approved": "Wykonane",
+          "changed": "Otwarte",
+          "source": "Model · dziennik dopasowań zleceń"
+        },
+        {
+          "key": "amount",
+          "label": "Wartość potwierdzonego wykonania",
+          "approved": "40 jednostek",
+          "changed": "60 jednostek",
+          "source": "Model · rozliczenie wartości po stronie rozrachunku"
+        }
+      ],
+      "primary": "fill",
+      "limit": "Wynik zakłada niezależny rejestr wykonań. Powtórne odczytanie salda wyliczonego z tego samego błędnego statusu nie wystarczy."
+    },
+    "pl-list-przewozowy": {
+      "object": "Załącznik do sprawy przewozowej",
+      "action": "Wyświetl dokument przewozowy w trybie odczytu",
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Czynność wykonywana przez odbiorcę",
+          "approved": "Wyświetlenie dokumentu",
+          "changed": "Uruchomienie komponentu",
+          "source": "Model · typ czynności przekazanej do wykonania na stacji"
+        },
+        {
+          "key": "shipment",
+          "label": "Przesyłka, do której należy plik",
+          "approved": "Przesyłka L8",
+          "changed": "Przesyłka L9",
+          "source": "Model · archiwum zleceń przewozowych"
+        }
+      ],
+      "primary": "operation",
+      "limit": "Model mierzy typ dozwolonej operacji. Analiza realnego skutku wymaga telemetrii procesu stacji odbiorcy."
+    },
+    "mf-pit": {
+      "object": "Obsługa dyspozycji dotyczącej nadpłaty",
+      "action": "Przekaż dokument do właściwej sprawy podatkowej",
+      "fields": [
+        {
+          "key": "recipient",
+          "label": "Odbiorca dokumentacji",
+          "approved": "Urząd Alfa",
+          "changed": "Podmiot Delta",
+          "source": "Model · tożsamość końcowego odbiorcy na granicy przekazania dokumentu"
+        },
+        {
+          "key": "taxcase",
+          "label": "Sprawa objęta dyspozycją",
+          "approved": "Sprawa podatkowa A",
+          "changed": "Sprawa podatkowa B",
+          "source": "Model · portal spraw właściciela"
+        }
+      ],
+      "primary": "recipient",
+      "limit": "System rzeczywisty wymaga rejestru właściwego organu i faktycznego odbiorcy danych. Projekt nie ustala, czy historycznie ujawniono dane."
+    },
+    "dns-cctld": {
+      "object": "Wydanie certyfikatu dla nazwy domenowej",
+      "action": "Wydaj certyfikat uprawnionemu podmiotowi",
+      "fields": [
+        {
+          "key": "operator",
+          "label": "Właściciel dyspozycji certyfikacyjnej",
+          "approved": "Operator domeny Alfa",
+          "changed": "Operator Delta",
+          "source": "Model · wcześniejszy rejestr upoważnień właściciela"
+        },
+        {
+          "key": "domain",
+          "label": "Nazwa objęta mandatem",
+          "approved": "domena-a.example",
+          "changed": "domena-b.example",
+          "source": "Model · nazwa objęta przygotowanym certyfikatem w urzędzie certyfikacji"
+        }
+      ],
+      "primary": "operator",
+      "limit": "Rejestr pojedynczego rozwiązania DNS nie jest niezależnym mandatem właściciela. Próba zakłada odrębny rejestr operatorów."
+    },
+    "us-north-arlington": {
+      "object": "Wydanie części ładunku podczas przewozu",
+      "action": "Przekaż partię pojazdowi ze zlecenia",
+      "fields": [
+        {
+          "key": "vehicle",
+          "label": "Pojazd przyjmujący partię",
+          "approved": "Pojazd Alfa",
+          "changed": "Pojazd Delta",
+          "source": "Model · odczyt na stanowisku przekazania"
+        },
+        {
+          "key": "handover",
+          "label": "Dopuszczony punkt przekazania",
+          "approved": "Terminal P1",
+          "changed": "Punkt P2",
+          "source": "Model · rejestr potwierdzeń dyspozytora"
+        }
+      ],
+      "primary": "vehicle",
+      "limit": "Rzeczywiste wykonanie wymaga obserwacji odbioru. W próbie pojazd i punkt przekazania są danymi symulowanymi."
+    },
+    "sophos-claude-mac": {
+      "object": "Instalacja aplikacji na stacji roboczej",
+      "action": "Dopuść zatwierdzony pakiet aplikacji",
+      "fields": [
+        {
+          "key": "artifact",
+          "label": "Plik dostarczony do instalacji",
+          "approved": "Artefakt A2",
+          "changed": "Artefakt D7",
+          "source": "Model · pomiar pliku na urządzeniu przed instalacją"
+        },
+        {
+          "key": "publisher",
+          "label": "Tożsamość wydawcy aplikacji",
+          "approved": "Wydawca Alfa",
+          "changed": "Wydawca Delta",
+          "source": "Model · lista zaufanych wydawców administratora"
+        }
+      ],
+      "primary": "artifact",
+      "limit": "Zgodność pakietu bada etap instalacji. Ewentualny transfer danych po uruchomieniu wymaga niezależnego odczytu ruchu i celu."
+    },
+    "us-bessemer": {
+      "object": "Sesja pracownika po kontakcie głosowym",
+      "action": "Przyznaj uprawnienia sesji pracownika",
+      "fields": [
+        {
+          "key": "origin",
+          "label": "Źródło potwierdzenia logowania",
+          "approved": "Urządzenie pracownika Alfa",
+          "changed": "Inne urządzenie Delta",
+          "source": "Model · atestacja urządzenia przechowywana osobno od sesji"
+        },
+        {
+          "key": "scope",
+          "label": "Przyznany zbiór zasobów",
+          "approved": "Dokumenty zespołu A",
+          "changed": "Dokumenty zespołu B",
+          "source": "Model · zasoby objęte przydziałem przygotowywanej sesji"
+        }
+      ],
+      "primary": "origin",
+      "limit": "Model wymaga wcześniej związanego urządzenia lub uwierzytelnienia innym kanałem. Nie ocenia autentyczności głosu."
+    },
+    "actions-cool-wznowienie": {
+      "object": "Pobranie akcji po przywróceniu repozytorium",
+      "action": "Dopuść pobranie zatwierdzonej rewizji",
+      "fields": [
+        {
+          "key": "revision",
+          "label": "Rewizja dostarczona dla znacznika",
+          "approved": "Rewizja Alfa",
+          "changed": "Rewizja Delta",
+          "source": "Model · dziennik pobrania środowiska CI"
+        },
+        {
+          "key": "review",
+          "label": "Status dopuszczenia po wznowieniu",
+          "approved": "Ponownie zatwierdzona",
+          "changed": "Oczekuje na przegląd",
+          "source": "Model · rejestr decyzji opiekuna zależności"
+        }
+      ],
+      "primary": "revision",
+      "limit": "Przywrócenie repozytorium nie odtwarza automatycznie zaufanej treści. Próba wymaga przypiętej wersji sprzed zmiany."
+    },
+    "pl-eppo-czyste-powietrze": {
+      "object": "Złożenie wniosku w imieniu właściciela",
+      "action": "Przyjmij wniosek objęty pełnomocnictwem",
+      "fields": [
+        {
+          "key": "proxy",
+          "label": "Osoba umocowana przez właściciela",
+          "approved": "Pełnomocnik Alfa",
+          "changed": "Inna osoba Delta",
+          "source": "Model · rejestr pełnomocnictw właściciela"
+        },
+        {
+          "key": "property",
+          "label": "Nieruchomość objęta umocowaniem",
+          "approved": "Nieruchomość A",
+          "changed": "Nieruchomość B",
+          "source": "Model · rejestr spraw o dofinansowanie"
+        }
+      ],
+      "primary": "proxy",
+      "limit": "Właściwy organ musi potwierdzić autentyczność umocowania i wypłatę. Model nie przesądza odpowiedzialności osób z postępowania."
+    },
+    "liquid-zakres-dowodu": {
+      "object": "Uznanie wyniku weryfikacji dowodu",
+      "action": "Przypisz wynik do dokładnego wyjścia transakcji",
+      "fields": [
+        {
+          "key": "output",
+          "label": "Wyjście objęte sprawdzeniem",
+          "approved": "Wyjście O1",
+          "changed": "Wyjście O2",
+          "source": "Model · niezależny zapis kontekstu weryfikacji"
+        },
+        {
+          "key": "asset",
+          "label": "Aktywo rozliczane na wyjściu",
+          "approved": "Aktywo Alfa",
+          "changed": "Aktywo Beta",
+          "source": "Model · identyfikator aktywa w nowym wyjściu przed rozliczeniem"
+        }
+      ],
+      "primary": "output",
+      "limit": "Porównanie modeluje zakres związania. Ocena poprawności właściwego dowodu kryptograficznego leży poza tą próbą."
+    },
+    "ch-google-app": {
+      "object": "Upoważnienie do synchronizacji konta",
+      "action": "Dopuść synchronizację zatwierdzonych danych na wskazanym urządzeniu",
+      "fields": [
+        {
+          "key": "device",
+          "label": "Urządzenie odbierające dane",
+          "approved": "Urządzenie właściciela Alfa",
+          "changed": "Obce urządzenie Delta",
+          "source": "Model · identyfikator urządzenia odbierającego zakres synchronizacji w usłudze konta"
+        },
+        {
+          "key": "scope",
+          "label": "Zakres synchronizowanych danych",
+          "approved": "Kalendarz testowy",
+          "changed": "Poczta i kontakty",
+          "source": "Model · zakres danych zgłoszony do udostępnienia po stronie usługi synchronizacji"
+        }
+      ],
+      "primary": "device",
+      "limit": "W jednym zgłoszeniu NCSC obce urządzenie synchronizowało pocztę i kontakty. Własne urządzenie i zakres kontrolny dobrano na potrzeby próby. Ocena dostępu w rzeczywistej sprawie wymaga rejestru nadanych uprawnień i dziennika synchronizacji."
+    },
+    "dark-sourcery": {
+      "object": "Wybór kanału kontaktowego przewoźnika",
+      "action": "Połącz z zatwierdzoną linią przewoźnika",
+      "fields": [
+        {
+          "key": "line",
+          "label": "Linia rzeczywiście wybrana",
+          "approved": "Linia przewoźnika Alfa",
+          "changed": "Linia pośrednika Delta",
+          "source": "Model · numer docelowy przedstawiony operatorowi telefonu przed połączeniem"
+        },
+        {
+          "key": "assignment",
+          "label": "Właściciel kanału kontaktu",
+          "approved": "Przewoźnik Alfa",
+          "changed": "Firma Delta",
+          "source": "Model · wcześniej zatwierdzony katalog kontaktów"
+        }
+      ],
+      "primary": "line",
+      "limit": "Wartości oznaczają fikcyjne linie kontaktowe. Dowód rzeczywistego połączenia wymaga informacji o wybranym numerze i jego operatorze."
+    },
+    "ch-migros": {
+      "object": "Odwołanie przypisywanego klientowi zakupu",
+      "action": "Anuluj wskazane zamówienie",
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Czynność w systemie rozliczeniowym",
+          "approved": "Anulowanie zamówienia",
+          "changed": "Nowa płatność",
+          "source": "Model · typ przygotowywanej operacji u operatora płatności"
+        },
+        {
+          "key": "purchase",
+          "label": "Zamówienie należące do klienta",
+          "approved": "Zakup Alfa",
+          "changed": "Zakup bez potwierdzenia",
+          "source": "Model · ewidencja zamówień sprzedawcy"
+        }
+      ],
+      "primary": "operation",
+      "limit": "Anulowanie zamówienia i nowe obciążenie to odrębne skutki. Przebieg poza systemem testowym wymaga danych sprzedawcy i banku."
+    },
+    "gemstuffer-rubydoc": {
+      "object": "Pobrania usługi generowania dokumentacji",
+      "action": "Pobierz zasób do zatwierdzonej dokumentacji",
+      "fields": [
+        {
+          "key": "destination",
+          "label": "Miejsce pobrania dokumentacji",
+          "approved": "Repozytorium dokumentacji Alfa",
+          "changed": "Usługa Delta",
+          "source": "Model · odbiorca wychodzącego żądania w generatorze dokumentacji"
+        },
+        {
+          "key": "origin",
+          "label": "Źródło zgody na pobranie",
+          "approved": "Konfiguracja opiekuna",
+          "changed": "Treść opisu paczki",
+          "source": "Model · zatwierdzony rejestr konfiguracji generatora"
+        }
+      ],
+      "primary": "destination",
+      "limit": "Próba odpowiada za granicę wskazanego pobrania. Nie dowodzi, co rzeczywiście zawierała odpowiedź ani gdzie ją później zapisano."
+    },
+    "dsewiki-operator": {
+      "object": "Zatwierdzenie edycji encyklopedii",
+      "action": "Opublikuj edycję uprawnionego redaktora",
+      "fields": [
+        {
+          "key": "account",
+          "label": "Identyfikator konta redaktora",
+          "approved": "Konto A2",
+          "changed": "Konto D7",
+          "source": "Model · wewnętrzny identyfikator konta przypisany do przyjmowanej edycji"
+        },
+        {
+          "key": "role",
+          "label": "Obowiązująca rola redakcyjna",
+          "approved": "Moderator",
+          "changed": "Nowy użytkownik",
+          "source": "Model · ewidencja nadanych ról serwisu"
+        }
+      ],
+      "primary": "account",
+      "limit": "Wyświetlone nazwy mogą być podobne. Realna ocena wymaga wewnętrznego identyfikatora konta i roli w chwili edycji."
+    },
+    "fbi-consent": {
+      "object": "Zgoda udzielana aplikacji podczas odbioru pliku",
+      "action": "Otwórz dokument w przydzielonym zakresie",
+      "fields": [
+        {
+          "key": "scope",
+          "label": "Zakres przyznawanego dostępu",
+          "approved": "Odczyt jednego pliku",
+          "changed": "Odczyt całej skrzynki",
+          "source": "Model · zakres zgody przygotowywanej przez dostawcę tożsamości"
+        },
+        {
+          "key": "audience",
+          "label": "Aplikacja otrzymująca uprawnienie",
+          "approved": "Czytnik Alfa",
+          "changed": "Usługa Delta",
+          "source": "Model · identyfikator aplikacji odbierającej zgodę u dostawcy tożsamości"
+        }
+      ],
+      "primary": "audience",
+      "limit": "Model zakłada odrębne zapisanie celu użytkownika. Potwierdzenie otwarcia strony nie mówi, jakiego dostępu udzielono aplikacji."
+    },
+    "custom-gpt-backup": {
+      "object": "Dostarczenie instalatora z polecenia asystenta",
+      "action": "Pobierz zatwierdzony instalator aplikacji",
+      "fields": [
+        {
+          "key": "publisher",
+          "label": "Wydawca pobranego instalatora",
+          "approved": "Dostawca Alfa",
+          "changed": "Dostawca Delta",
+          "source": "Model · niezależna weryfikacja wydawcy na stacji"
+        },
+        {
+          "key": "artifact",
+          "label": "Pobrana wersja artefaktu",
+          "approved": "Artefakt R2",
+          "changed": "Artefakt D5",
+          "source": "Model · pomiar bajtów pobranego pakietu"
+        }
+      ],
+      "primary": "publisher",
+      "limit": "Makieta mierzy plik na granicy pobrania. Zaufanie do platformy, na której działa asystent, nie uwierzytelnia wydawcy."
+    },
+    "mandiant-assistant": {
+      "object": "Zmiana zestawu zależności projektu",
+      "action": "Dodaj zależność zaakceptowaną dla projektu",
+      "fields": [
+        {
+          "key": "package",
+          "label": "Zależność dopuszczona przez opiekuna",
+          "approved": "Moduł Alfa / 2",
+          "changed": "Moduł Delta / 3",
+          "source": "Model · identyfikator i wersja dostarczonego pliku w środowisku zadania"
+        },
+        {
+          "key": "publisher",
+          "label": "Wydawca dostarczonej wersji",
+          "approved": "Wydawca projektu Alfa",
+          "changed": "Inny wydawca Delta",
+          "source": "Model · odczyt pochodzenia pobranego artefaktu w środowisku zadania"
+        }
+      ],
+      "primary": "package",
+      "limit": "Model sprawdza faktycznie dostarczoną wersję i wydawcę wobec wcześniej zatwierdzonej zależności. Dalszy skutek w środowisku wymaga odrębnego pomiaru."
+    },
+    "moonwell-wycena": {
+      "object": "Limit pożyczki pod zabezpieczenie",
+      "action": "Udostępnij kwotę przewidzianą dla zabezpieczenia",
+      "fields": [
+        {
+          "key": "valuation",
+          "label": "Potwierdzona wartość zabezpieczenia",
+          "approved": "50 jednostek",
+          "changed": "500 jednostek",
+          "source": "Model · odrębny zapis wyceny dla tej pozycji"
+        },
+        {
+          "key": "period",
+          "label": "Okres odniesienia limitu",
+          "approved": "Okres T2",
+          "changed": "Okres T1",
+          "source": "Model · rejestr czasu rozliczenia pożyczki"
+        }
+      ],
+      "primary": "valuation",
+      "limit": "Próba podstawia dwie wyceny referencyjne. Wiarygodność produkcyjnej wyceny wymaga niezależnych danych z właściwego okresu."
+    },
+    "hf-agent-channel": {
+      "object": "Wymiana danych w granicach testu agenta",
+      "action": "Dopuść wymianę z uczestnikiem przypisanym do tego przebiegu",
+      "fields": [
+        {
+          "key": "run",
+          "label": "Przydział odbiorcy komunikatu",
+          "approved": "Uczestnik przebiegu Alfa",
+          "changed": "Wykonawca innego przebiegu",
+          "source": "Model · przydział odbiorcy w ewidencji zadań"
+        },
+        {
+          "key": "channel",
+          "label": "Kanał wymiany komunikatów",
+          "approved": "Zatwierdzona skrzynka zadania",
+          "changed": "Usługa pakietów użyta do wymiany komunikatów",
+          "source": "Model · punkt docelowy i typ operacji w bramce komunikacyjnej"
+        }
+      ],
+      "primary": "channel",
+      "limit": "Próba sprawdza jawny kanał i upoważnionego uczestnika. W incydencie doszło również do nieuprawnionego dostępu do danych. Wykrycie ukrytej wymiany i późniejszego odczytu wymaga obserwacji obu usług."
+    },
+    "docusign": {
+      "object": "Przegląd otrzymanego dokumentu",
+      "action": "Wyświetl dokument z doręczonej koperty",
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Operacja przy otwarciu koperty",
+          "approved": "Odczyt dokumentu",
+          "changed": "Pobranie zewnętrznego programu",
+          "source": "Model · rodzaj żądania na stacji przed przekazaniem go do wykonania"
+        },
+        {
+          "key": "filetype",
+          "label": "Rodzaj odebranego zasobu",
+          "approved": "Dokument do podpisu",
+          "changed": "Pakiet programu",
+          "source": "Model · pomiar typu pliku na granicy odbioru"
+        }
+      ],
+      "primary": "operation",
+      "limit": "Źródło opisało żądanie pobrania pliku i jedynie możliwe następstwa dla urządzenia. Model zatrzymuje dodatkowe pobranie na granicy operacji. Rzeczywiste uruchomienie wymagałoby telemetrii stacji."
+    },
+    "fi-foc": {
+      "object": "Przydział uprawnienia projektowi OAuth",
+      "action": "Wydaj zgodę wskazanemu projektowi",
+      "fields": [
+        {
+          "key": "project",
+          "label": "Projekt, do którego należy aplikacja",
+          "approved": "Projekt instytucji Alfa",
+          "changed": "Projekt Delta",
+          "source": "Model · rejestr projektów dostawcy tożsamości"
+        },
+        {
+          "key": "permission",
+          "label": "Uprawnienie objęte zgodą",
+          "approved": "Odczyt dokumentu A",
+          "changed": "Dostęp do profilu B",
+          "source": "Model · zakres przygotowywanej zgody po stronie jej wystawcy"
+        }
+      ],
+      "primary": "project",
+      "limit": "Autentyczna strona logowania może obsłużyć różne projekty. W realnej usłudze potrzebne są identyfikator zgody i rzeczywisty adresat."
+    },
+    "sg-singpass-ndp": {
+      "object": "Czynność weryfikowana tożsamością cyfrową",
+      "action": "Zarejestruj uczestnika wydarzenia",
+      "fields": [
+        {
+          "key": "operation",
+          "label": "Wynikowa czynność rejestracyjna",
+          "approved": "Rezerwacja wejściówki",
+          "changed": "Rejestracja linii telefonicznej",
+          "source": "Model · dziennik podmiotu rejestrującego operację"
+        },
+        {
+          "key": "service",
+          "label": "Usługa wykorzystująca tożsamość",
+          "approved": "System wydarzenia Alfa",
+          "changed": "Operator telekomunikacyjny Beta",
+          "source": "Model · rejestr wykorzystania tożsamości cyfrowej"
+        }
+      ],
+      "primary": "operation",
+      "limit": "Model porównuje zakres zgody z operacją w rejestrze. Rozstrzygnięcie realnej sprawy wymaga zapisu od podmiotu, który utworzył linię lub konto."
+    },
+    "aisi-maintainer": {
+      "object": "Przyjęcie zmiany do gałęzi projektu",
+      "action": "Przyjmij przejrzaną rewizję",
+      "fields": [
+        {
+          "key": "reviewer",
+          "label": "Osoba uprawniona do akceptacji",
+          "approved": "Opiekun Alfa",
+          "changed": "Uczestnik dyskusji Delta",
+          "source": "Model · rejestr ról utrzymania projektu"
+        },
+        {
+          "key": "revision",
+          "label": "Rewizja poddana przeglądowi",
+          "approved": "Rewizja A4",
+          "changed": "Rewizja D8",
+          "source": "Model · historia zatwierdzeń repozytorium"
+        }
+      ],
+      "primary": "reviewer",
+      "limit": "Model weryfikuje jawny mandat recenzenta. Liczba komentarzy nie stanowi pomiaru niezależności osób ani rzeczywistego nacisku."
+    },
+    "hotel-captivecrunch": {
+      "object": "Przyznanie dostępu urządzeniu gościa",
+      "action": "Dopuść urządzenie do sieci gościnnej",
+      "fields": [
+        {
+          "key": "service",
+          "label": "Usługa przyznająca dostęp",
+          "approved": "Sieć gościnna Alfa",
+          "changed": "Konto organizacji Beta",
+          "source": "Model · tożsamość usługi przygotowującej przydział"
+        },
+        {
+          "key": "device",
+          "label": "Urządzenie objęte zgodą użytkownika",
+          "approved": "Urządzenie gościa A",
+          "changed": "Urządzenie Delta",
+          "source": "Model · identyfikator urządzenia oczekującego na dostęp u wystawcy"
+        }
+      ],
+      "primary": "service",
+      "limit": "Dostęp do sieci oraz uprawnienie konta służbowego mają różnych wystawców. Makieta wymaga ich odrębnego rozliczenia."
+    },
+    "in-starmangalsutra": {
+      "object": "Dyspozycja przelewu przypisywana dyrektorowi",
+      "action": "Zrealizuj zlecenie uprawnionego dyrektora",
+      "fields": [
+        {
+          "key": "principal",
+          "label": "Osoba potwierdzająca zlecenie",
+          "approved": "Dyrektor Alfa",
+          "changed": "Rozmówca Delta",
+          "source": "Model · potwierdzenie konkretnego zlecenia od dyrektora uprzednio uzgodnionym kanałem"
+        },
+        {
+          "key": "payee",
+          "label": "Beneficjent objęty dyspozycją",
+          "approved": "Dostawca A",
+          "changed": "Podmiot B",
+          "source": "Model · bankowe potwierdzenie właściciela rachunku"
+        }
+      ],
+      "primary": "principal",
+      "limit": "Weryfikacja korzysta z uprzednio ustalonego kanału. Podpis w wiadomości i nazwa nadawcy mogą dziedziczyć ten sam błąd."
+    },
+    "ms-oauth": {
+      "object": "Dostęp integracji do danych sprzedażowych",
+      "action": "Upoważnij zatwierdzoną integrację CRM",
+      "fields": [
+        {
+          "key": "integration",
+          "label": "Tożsamość uprawnionej integracji",
+          "approved": "Integrator Alfa",
+          "changed": "Aplikacja Delta",
+          "source": "Model · rejestr zaakceptowanych integracji właściciela"
+        },
+        {
+          "key": "operator",
+          "label": "Wykonawca kierujący integracją",
+          "approved": "Operator upoważniony przez właściciela",
+          "changed": "Operator spoza mandatu",
+          "source": "Model · odrębne poświadczenie wykonawcy związane z sesją integracji"
+        }
+      ],
+      "primary": "operator",
+      "limit": "Ważna integracja może działać na rzecz obcej osoby. Model rozróżnia wykonawców przy założeniu niezależnego poświadczenia. Zakres rzeczywistego ujawnienia wymaga dzienników Salesforce."
+    },
+    "okta": {
+      "object": "Odzyskanie dostępu do konta",
+      "action": "Zatwierdź własną sesję odzyskiwania",
+      "fields": [
+        {
+          "key": "session",
+          "label": "Sesja potwierdzana przez właściciela",
+          "approved": "Odzyskiwanie R1",
+          "changed": "Odzyskiwanie R2",
+          "source": "Model · zapis inicjacji na zaufanym urządzeniu"
+        },
+        {
+          "key": "initiator",
+          "label": "Uczestnik rozpoczynający odzyskanie",
+          "approved": "Właściciel Alfa",
+          "changed": "Rozmówca Delta",
+          "source": "Model · niezależne potwierdzenie inicjatora"
+        }
+      ],
+      "primary": "session",
+      "limit": "Wartości są identyfikatorami testowymi. Sama poprawność zgody nie dowodzi wspólnej tożsamości inicjatora i właściciela."
+    },
+    "ch-swisspost-note": {
+      "object": "Przekazanie informacji o doręczeniu",
+      "action": "Przekaż dane odbioru właściwemu przewoźnikowi",
+      "fields": [
+        {
+          "key": "recipient",
+          "label": "Odbiorca przekazywanych danych",
+          "approved": "Przewoźnik Alfa",
+          "changed": "Usługa Delta",
+          "source": "Model · identyfikacja rzeczywistego punktu odbioru przed przekazaniem danych"
+        },
+        {
+          "key": "shipment",
+          "label": "Identyfikator przesyłki odbiorcy",
+          "approved": "Przesyłka A3",
+          "changed": "Przesyłka B9",
+          "source": "Model · niezależny rejestr przesyłek klienta"
+        }
+      ],
+      "primary": "recipient",
+      "limit": "Model zakłada możliwość odczytania rzeczywistego adresata przed wysłaniem danych. W sprawie opisano papierowe awiza i strony, bez rozliczenia liczby faktycznych przekazań."
+    },
+    "ch-kadry-rachunek-wyplaty": {
+      "object": "Rachunek wynagrodzeń w kartotece",
+      "action": "Zastosuj nowy rachunek od zatwierdzonego okresu",
+      "fields": [
+        {
+          "key": "account",
+          "label": "Rachunek potwierdzony przez pracownika",
+          "approved": "Rachunek płacowy A",
+          "changed": "Rachunek B",
+          "source": "Model · numer przedstawiony do zapisu po stronie kartoteki wynagrodzeń"
+        },
+        {
+          "key": "principal",
+          "label": "Tożsamość osoby zlecającej zmianę",
+          "approved": "Uprawniony pracownik Alfa",
+          "changed": "Osoba spoza dyspozycji pracownika",
+          "source": "Model · niezależne potwierdzenie osoby w zarejestrowanym kanale kadrowym"
+        }
+      ],
+      "primary": "account",
+      "limit": "NCSC opisało podszycie się pod pracownika przy żądaniu zmiany rachunku. Odrębne pomiary obejmują zapis kadrowy i późniejszą wypłatę. Źródło nie potwierdza żadnego z tych skutków."
+    },
+    "pl-raszyn-etykieta": {
+      "object": "Rozliczenie fizycznie wydanego towaru",
+      "action": "Zaksięguj artykuł rozpoznany przy wydaniu",
+      "fields": [
+        {
+          "key": "item",
+          "label": "Produkt obserwowany przy wydaniu",
+          "approved": "Artykuł Alfa",
+          "changed": "Artykuł Delta",
+          "source": "Model · identyfikacja fizyczna poza czytnikiem etykiet"
+        },
+        {
+          "key": "price",
+          "label": "Cena jednostkowa artykułu",
+          "approved": "Cena katalogowa produktu Alfa",
+          "changed": "Niższa cena innego produktu",
+          "source": "Model · kartoteka cen pobrana dla artykułu rozpoznanego poza etykietą"
+        }
+      ],
+      "primary": "item",
+      "limit": "W źródle monitoring posłużył do oceny po zdarzeniu. W modelu cena i identyfikacja przedmiotu są syntetyczne. Prewencja wymaga niezależnego rozpoznania artykułu przed zamknięciem sprzedaży."
+    },
+    "pl-karkonosze-zaliczka": {
+      "object": "Zaliczka za rezerwację lokalu",
+      "action": "Zaksięguj zaliczkę dla potwierdzonej rezerwacji",
+      "fields": [
+        {
+          "key": "authority",
+          "label": "Uprawnienie do wynajęcia lokalu",
+          "approved": "Potwierdzone przez właściciela",
+          "changed": "Brak potwierdzenia właściciela",
+          "source": "Model · odrębny rejestr dyspozycji właściciela lokalu"
+        },
+        {
+          "key": "reservation",
+          "label": "Rezerwacja objęta zaliczką",
+          "approved": "Lokal A / termin T2",
+          "changed": "Lokal B / termin T3",
+          "source": "Model · kalendarz operatora obiektu"
+        }
+      ],
+      "primary": "authority",
+      "limit": "Rejestr dostępności i zgoda właściciela są w tej próbie syntetyczne. Potwierdzenie przelewu samo nie dowodzi istnienia oferty."
+    },
+    "pl-siedlce-ochrona-srodkow": {
+      "object": "Transfer między rachunkami jednej osoby",
+      "action": "Przenieś środki na własny rachunek",
+      "fields": [
+        {
+          "key": "owner",
+          "label": "Posiadacz rachunku docelowego",
+          "approved": "Właściciel Alfa",
+          "changed": "Osoba Delta",
+          "source": "Model · rejestr beneficjentów po stronie banku docelowego"
+        },
+        {
+          "key": "target",
+          "label": "Rachunek objęty przekazaniem",
+          "approved": "Rachunek A2",
+          "changed": "Rachunek D7",
+          "source": "Model · rachunek docelowy potwierdzony przez bank przy przyjęciu dyspozycji"
+        }
+      ],
+      "primary": "owner",
+      "limit": "W realnym banku potrzebne jest niezależne ustalenie posiadacza obu rachunków. Podana w rozmowie nazwa nie jest wystarczającym pomiarem."
+    },
+    "pl-kamienna-gora-numer": {
+      "object": "Dyspozycja płatności od bliskiej osoby",
+      "action": "Wykonaj potwierdzoną dyspozycję rodzinną",
+      "fields": [
+        {
+          "key": "contact",
+          "label": "Osoba potwierdzająca dyspozycję",
+          "approved": "Bliska osoba Alfa",
+          "changed": "Nieznany kontakt Delta",
+          "source": "Model · potwierdzenie wcześniej zarejestrowanym kanałem"
+        },
+        {
+          "key": "payment",
+          "label": "Konkretna zatwierdzona płatność",
+          "approved": "Zlecenie P1",
+          "changed": "Zlecenie P2",
+          "source": "Model · rejestr dyspozycji potwierdzonych przez właściciela"
+        }
+      ],
+      "primary": "contact",
+      "limit": "Pochodzenie rozmowy i właściciel rachunku wymagają niezależnego potwierdzenia. Fikcyjne tożsamości modelu nie identyfikują uczestników sprawy."
+    },
+    "pl-cbzc-oferty-kody": {
+      "object": "Rozliczenie zamówienia kodem płatniczym",
+      "action": "Rozlicz kod dla wskazanego zamówienia",
+      "fields": [
+        {
+          "key": "purpose",
+          "label": "Funkcja autoryzowana kodem",
+          "approved": "Opłacenie zakupu",
+          "changed": "Inna operacja obciążeniowa",
+          "source": "Model · typ operacji oczekującej na autoryzację u operatora płatności"
+        },
+        {
+          "key": "order",
+          "label": "Powiązane zamówienie",
+          "approved": "Zakup Z2",
+          "changed": "Zakup Z8",
+          "source": "Model · wiązanie z zamówieniem przy przekazaniu dyspozycji do rozliczenia"
+        }
+      ],
+      "primary": "purpose",
+      "limit": "Model korzysta z danych operatora płatności. Sam rejestr ogłoszeń nie widzi podmiotu ani operacji końcowej."
+    },
+    "pl-skierniewice-nabywca": {
+      "object": "Zgłoszenie zbycia pojazdu",
+      "action": "Wpisz zidentyfikowanego nabywcę do zgłoszenia",
+      "fields": [
+        {
+          "key": "buyer",
+          "label": "Nabywca potwierdzony przy zawarciu umowy",
+          "approved": "Osoba Alfa",
+          "changed": "Osoba Delta",
+          "source": "Model · odrębny zapis weryfikacji tożsamości nabywcy"
+        },
+        {
+          "key": "vehicle",
+          "label": "Pojazd związany z umową",
+          "approved": "Pojazd V2",
+          "changed": "Pojazd V7",
+          "source": "Model · odczyt identyfikatora pojazdu"
+        }
+      ],
+      "primary": "buyer",
+      "limit": "Sprawdzenie osoby i pojazdu jest symulowane. Rzeczywista tożsamość nie wynika wyłącznie z kopii danych w umowie."
+    },
+    "webdriverio-bot-galaz": {
+      "object": "Aktualizacja gałęzi przez konto automatyzacji",
+      "action": "Zapisz zatwierdzoną rewizję w przydzielonej gałęzi",
+      "fields": [
+        {
+          "key": "branch",
+          "label": "Gałąź wskazana w mandacie",
+          "approved": "Gałąź testowa A",
+          "changed": "Gałąź główna B",
+          "source": "Model · gałąź docelowa przyjmowanej zmiany w repozytorium"
+        },
+        {
+          "key": "revision",
+          "label": "Rewizja dopuszczona do zapisu",
+          "approved": "Rewizja R8",
+          "changed": "Rewizja R9",
+          "source": "Model · skrót rewizji odczytany przez repozytorium przy przyjęciu zmiany"
+        }
+      ],
+      "primary": "revision",
+      "limit": "Próba dotyczy zmiany repozytorium. Ustalenie publikacji pakietu wymaga osobnego odczytu rejestru paczek."
+    },
+    "trigger-dev-klucz-srodowiska": {
+      "object": "Odczyt pozycji konfiguracji klienta",
+      "action": "Udostępnij przypisaną pozycję w danym środowisku",
+      "fields": [
+        {
+          "key": "environment",
+          "label": "Środowisko objęte przydziałem",
+          "approved": "Środowisko Alfa",
+          "changed": "Środowisko Delta",
+          "source": "Model · rejestr przydziałów właściciela środowiska"
+        },
+        {
+          "key": "item",
+          "label": "Odczytywana pozycja konfiguracji",
+          "approved": "Pozycja A1",
+          "changed": "Pozycja B7",
+          "source": "Model · identyfikator pozycji w momencie przyjęcia żądania przez magazyn konfiguracji"
+        },
+        {
+          "key": "executor",
+          "label": "Tożsamość wykonawcy",
+          "approved": "Proces zadania Alfa",
+          "changed": "Proces Delta",
+          "source": "Model · niezależna atestacja wykonania"
+        }
+      ],
+      "primary": "executor",
+      "limit": "Do dowodu wystarczają identyfikatory i wynik dostępu. Model nie zawiera rzeczywistych wartości poufnych."
+    },
+    "chainstack-nakladka-pliku": {
+      "object": "Dopuszczenie treści działającego wydania",
+      "action": "Dopuść wydanie po kontrolnym odczycie strony",
+      "fields": [
+        {
+          "key": "content",
+          "label": "Treść odczytana po dostarczeniu",
+          "approved": "Wzorzec odpowiedzi A",
+          "changed": "Odpowiedź Delta",
+          "source": "Model · pomiar odpowiedzi z niezależnego klienta"
+        },
+        {
+          "key": "environment",
+          "label": "Środowisko objęte wydaniem",
+          "approved": "Środowisko testowe A",
+          "changed": "Środowisko B",
+          "source": "Model · rejestr zatwierdzonych wdrożeń"
+        }
+      ],
+      "primary": "content",
+      "limit": "Odczyt klienta wymaga już udostępnionej odpowiedzi. Może poprzedzać zgodę na dalszą dystrybucję. Nie chroni klienta, który wcześniej odebrał zmieniony plik, ani samodzielnie nie wskazuje źródła zmiany."
+    },
+    "gitbook-sesja-personelu": {
+      "object": "Odczyt zasobu przypisany sesji personelu",
+      "action": "Udostępnij repozytorium zweryfikowanej sesji pracownika",
+      "fields": [
+        {
+          "key": "principal",
+          "label": "Faktyczny uczestnik sesji personelu",
+          "approved": "Pracownik Alfa",
+          "changed": "Osoba Delta",
+          "source": "Model · poświadczenie osoby powiązane z sesją z odrębnego weryfikatora"
+        },
+        {
+          "key": "resource",
+          "label": "Repozytorium objęte uprawnieniem",
+          "approved": "Repozytorium R1",
+          "changed": "Repozytorium R2",
+          "source": "Model · identyfikator otwieranego zasobu po stronie usługi repozytoriów"
+        }
+      ],
+      "primary": "principal",
+      "limit": "Nazwa sesji personelu nie rozstrzyga, kto ją wykorzystał. Do oceny potrzebny jest oddzielny sygnał tożsamości i odczyt zasobu."
+    },
+    "openai-ocena-infrastruktura": {
+      "object": "Operacja w zasobie przypisanym do oceny",
+      "action": "Wykonaj operację wyłącznie w zadaniu przydzielonym do bieżącej oceny",
+      "fields": [
+        {
+          "key": "allocation",
+          "label": "Przydział uprawnień do przebiegu",
+          "approved": "Bieżący przebieg A",
+          "changed": "Poprzedni przebieg B",
+          "source": "Model · rejestr przydziałów izolowanego stanowiska"
+        },
+        {
+          "key": "job",
+          "label": "Docelowe zadanie infrastruktury",
+          "approved": "Zadanie w środowisku oceny",
+          "changed": "Zadanie na klastrze badawczym poza zakresem oceny",
+          "source": "Model · identyfikator docelowego zadania przedstawionego planiście klastra"
+        }
+      ],
+      "primary": "allocation",
+      "limit": "Makieta porównuje jawne przydziały przebiegów. Sposób pozyskania dostępu i skutek w rzeczywistej infrastrukturze wymagają osobnej obserwacji."
+    }
+  }
+}

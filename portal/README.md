@@ -4,9 +4,17 @@ Właściciel zatwierdza przelew **23,00 PLN z A na B**. W panelu można zachowa�
 
 W tym projekcie **Meta-SBOM** oznacza opis procesu zapisany w formacie Meta-BOM. Dla konkretnej sprawy łączy mandat, wersję, uczestników, żądanie wykonania, decyzję i faktyczne zapisy. Podpis obejmuje identyfikator sprawy i wyzwanie klienta. Każda sprawa otrzymuje odrębną organizację laboratoryjną, początkowe salda i losowy token. Mandat wystawia serwer według stałego scenariusza. Środki są syntetyczne.
 
+## Obserwatorium procesu 3D
+
+**Model procesu.** Wybierz przebieg zgodny, podmianę rachunku, zmianę kwoty albo obie zmiany. Przycisk „Odtwórz” i sześć przycisków etapów prowadzą przez mandat, wniosek, dyspozycję, bramkę M7, księgę i świadka. W scenariuszu podmiany wniosek zachowuje B, a wykonawca przedstawia C. Tabela pokazuje pole i obie wartości. Rachunki i kwoty w groszach pochodzą z lokalnego wzorca w JavaScript. Odtwarzanie pokazuje przewidywany przebieg i działa bez wysyłania dyspozycji. [Otwórz model](https://preview-dcfc7772539816cf.up.railway.app/#observatory) · [Wartości i logika scenariuszy](static/process-lab.js)
+
+**Bieżąca sprawa.** Wybierz „Utwórz sprawę”, sprawdź podpisany mandat, ustaw rachunek i kwotę, następnie wybierz „Przekaż do bramki”. Decyzja pochodzi z odpowiedzi wykonawcy. Liczba wpisów i ocena cyklometru w obserwatorium pochodzą z odrębnego odczytu. Przeglądarka sprawdza identyfikator sprawy, wyzwanie i podpis Ed25519 względem przypiętego klucza instalacji. Brak zweryfikowanego odczytu daje w panelu kreskę. Liczba `0` oznacza policzony pusty zbiór wpisów. Własny zapis można pobrać jako JSON i sprawdzić poza przeglądarką. [Obsługa API i sprawdzanie podpisu](static/app.js) · [Niezależny weryfikator](verify.py)
+
+Geometria na obu ekranach przedstawia relacje i kolejność. Kamera umożliwia obrót i trzy rzuty. Wszystkie etapy można również wybrać klawiaturą, a pola odczytać z tabeli. Na stronie prób relacji źródłem wartości jest odpowiedź modelu danej karty. [Renderer sceny](static/process-scene.js) · [Widok próby relacji](static/relacje.js) · [Definicje warunków i pochodzenia danych](static/proby-relacji.json)
+
 ## Wydanie dostawcy, faktura i płatność
 
-Na stronie głównej wybierz **Laboratorium incydentów** lub otwórz `/incydenty`. Skrót `/zasoby` prowadzi do prób pliku i wysyłki. Oba adresy zachowują wybraną kartę i zakładkę, np. `/incydenty?case=ch-klienci-it#case-graph`. Właściciel zatwierdza płatność 185,00 PLN dla Dostawcy Alfa. Jego podpisana polityka wskazuje dostawcę, treść wydania, kanał dostawy, adresata faktury i identyfikator dokumentu. Dostawca osobno podpisuje wydanie i fakturę. Przed księgowaniem system sprawdza podpisy i relacje pomiędzy dokumentami, a M7 ocenia warunki samej płatności.
+Na stronie głównej wybierz **Katalog incydentów** lub otwórz `/incydenty`. Skrót `/zasoby` prowadzi do prób pliku i wysyłki. Oba adresy zachowują wybraną kartę i zakładkę, np. `/incydenty?case=ch-klienci-it#case-graph`. Właściciel zatwierdza płatność 185,00 PLN dla Dostawcy Alfa. Jego podpisana polityka wskazuje dostawcę, treść wydania, kanał dostawy, adresata faktury i identyfikator dokumentu. Dostawca osobno podpisuje wydanie i fakturę. Przed księgowaniem system sprawdza podpisy i relacje pomiędzy dokumentami, a M7 ocenia warunki samej płatności.
 
 1. Wybierz kartę, np. październikowy przypadek zmiany rachunku kontrahenta w Singapurze. Przeczytaj ustalenie źródłowe i sprawdź, którą relację odwzorowuje laboratorium.
 2. Uruchom próbę zgodną oraz wariant powiązany z kartą. Zwykła próba tworzy sprawę w odrębnej organizacji testowej. Wariant ponownej płatności tworzy dwie sprawy dla tej samej organizacji i faktury. Porównaj identyfikatory, decyzje, zakwestionowane pola, wpisy w księdze i ocenę cyklometru.
@@ -22,7 +30,7 @@ Na stronie głównej wybierz **Laboratorium incydentów** lub otwórz `/incydent
 | Ta sama faktura w dwóch sprawach | Bramka sprawdza organizację, dostawcę i numer faktury. Po pierwszej płatności druga sprawa pozostawia zero własnych wpisów, a obie łącznie jeden. |
 | Kilka rozbieżności jednocześnie | Zapis zdarzeń rozróżnia przyczynę pierwszej blokady oraz zmiany w dyspozycji przedstawionej do wykonania. |
 
-Aktywny katalog obejmuje **98 kart**, w tym 32 z obszaru finansów i zamówień, 29 z obszaru tożsamości, 20 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 100 różnych adresów źródłowych. Przybyło 15 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera sześć hipotez, każdą z warunkiem sprawdzenia. Porównanie płatnicze można przeprowadzić dla 11 kart, porównanie na zasobie dla 19. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
+Aktywny katalog obejmuje **98 kart**, w tym 32 z obszaru finansów i zamówień, 29 z obszaru tożsamości, 20 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 100 różnych adresów źródłowych. Przybyło 15 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera sześć hipotez, każdą z warunkiem sprawdzenia. Jedenaście kart prowadzi do próby płatności, 19 do próby w skrzynce nadawczej lub rejestrze wydań, a 68 do wykonywalnych modeli relacji. W tych 68 modelach użytkownik wybiera pole i porównuje pięć wariantów obserwacji. Serwer zapisuje dopuszczoną operację i odczytuje skutek osobnym połączeniem SQLite. Ten raport jest niepodpisany. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
 
 Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laboratoryjnego. Świadek podpisuje stan księgi i powiązany ciąg zdarzeń. Weryfikację poza portalem wykonuje się tak, jak opisano w sekcji „Niezależna ocena”. [Katalog i źródła](static/incydenty.json) · [Reguły dostawy](supplier.py) · [Testy regresji](test_supplier.py)
 
@@ -30,7 +38,7 @@ Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laborat
 
 W karcie **SoftwareOK / AhnLab** porównujesz plik zatwierdzony przez właściciela z plikiem dostarczonym do rejestru. Przejdź do próby wydania i uruchom obie próby. Zgodny plik pozostawia jeden wpis z liczbą bajtów i SHA-256, a podmieniony plik daje odmowę i zero wpisów w swojej sprawie. Warunkiem wykrycia jest zaufany skrót sprzed zmiany. [Otwórz kartę SoftwareOK](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=softwareok-instalatory)
 
-W karcie **Nowy rachunek kontrahenta** porównanie dotyczy przelewu. W obu sprawach właściciel zatwierdza 185 zł na B. W drugiej wykonawca wskazuje C. Dowód wskazuje, czy powstał wpis w księdze danej sprawy. Dla przypadku **Okta** trzeba natomiast ustalić, kto rozpoczął sesję odzyskiwania konta i którą sesję potwierdził użytkownik. Portal pokazuje źródło oraz opis brakującej obserwacji. [Karta przelewu](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=sg-kontrahent) · [Karta odzyskiwania konta](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=okta)
+W karcie **Nowy rachunek kontrahenta** porównanie dotyczy przelewu. W obu sprawach właściciel zatwierdza 185 zł na B. W drugiej wykonawca wskazuje C. Dowód wskazuje, czy powstał wpis w księdze danej sprawy. Dla przypadku **Okta** trzeba natomiast ustalić, kto rozpoczął sesję odzyskiwania konta i którą sesję potwierdził użytkownik. W modelu tej karty można zmienić identyfikator sesji lub jej inicjatora oraz sprawdzić reakcję na brak odrębnego pomiaru. [Karta przelewu](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=sg-kontrahent) · [Karta odzyskiwania konta](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=okta)
 
 29 listopada 2026 r. o **23:05 czasu polskiego** przeglądarka na Moon wykonała te dwie pary przez publiczną stronę. W rejestrze wydań zgodny plik zostawił jeden wpis, a zmiana jego bajtów dała odmowę i zero wpisów. W księdze płatności przelew do B zostawił jeden wpis, a zmiana rachunku na C dała odmowę i zero wpisów. Cztery odrębne sprawy mają podpisane odczyty zweryfikowane poza przeglądarką. Samo przeglądanie kart nie wysłało żadnego żądania wykonania. [Cztery oryginalne odpowiedzi i manifest weryfikacji (ZIP)](walidacja-incydenty/nawigacja-20261129.zip) · [Przypięte klucze publiczne](walidacja-incydenty/piny-v2/)
 
@@ -41,6 +49,19 @@ python -m portal.browser_check_cards
 ```
 
 Własną instalację Chromium można wskazać opcją `--chromium`. [Kod regresji](browser_check_cards.py)
+
+### Jak odtworzyć nowe widoki lokalnie
+
+Z katalogu głównego repozytorium uruchom test silnika relacji i dwie regresje przeglądarkowe. Regresje potrzebują Playwright i Chromium, uruchamiają portal z testowymi danymi.
+
+```sh
+python -m unittest portal.test_relation_lab
+python -m portal.browser_check_all_examples
+python -m portal.browser_check_catalog_proof
+python -m portal.browser_check_scene
+```
+
+W próbie `ms-vendor` wybierz pole operatora i „Porównaj 5 wariantów”. Dla każdego identyfikatora `run_id` porównaj mandat, deklarację i źródło obserwacji, następnie odczytaj `decision`, `differences`, `unresolved` i `readback`. Odtworzenie wszystkich wariantów z listy tworzy osobne rejestry. Pobrany JSON zachowuje pełne wyniki do dalszej oceny. [Próba operatora dostawcy](https://preview-dcfc7772539816cf.up.railway.app/relacje.html?case=ms-vendor) · [Reguła decyzji i zapis SQLite](relation_lab.py) · [Tabela oczekiwanych rozstrzygnięć](METODA-KATALOGU.md#pięć-wariantów-obserwacji)
 
 ### Publiczna próba 84 kart
 
