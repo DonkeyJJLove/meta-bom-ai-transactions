@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" role="img" aria-labelledby="title desc" xml:lang="pl">
+<title id="title">Dwa pomiary na Moon</title>
+<desc id="desc">Godzinny pomiar M7 objął 8 788 096 pełnych spraw z podpisanym odczytem. Zatrzymano 7 140 328 niedozwolonych i wykonano 1 647 768 dozwolonych. W osobnym pomiarze komparator wykonał 2 miliardy porównań, wskazując zmiany dla 1 125 000 000 indeksów.</desc>
+<rect width="1200" height="770" fill="#f8f6ee"/>
+<text x="52" y="49" font-family="Open Sans, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="1.9" fill="#167458">MOON  /  14:43–15:43 CET</text>
+<text x="1148" y="49" font-family="Open Sans, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="end" letter-spacing="0" fill="#506370">29.11.2026</text>
+<path d="M52,68 H1148" fill="none" stroke="#b6c4be" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="138" font-family="Open Sans, Arial, sans-serif" font-size="55" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">Dwa pomiary, dwie jednostki</text>
+<text x="53" y="187" font-family="Open Sans, Arial, sans-serif" font-size="32" font-weight="650" text-anchor="start" letter-spacing="0" fill="#102b3e">Pełna ścieżka M7</text>
+<text x="50" y="272" font-family="Open Sans, Arial, sans-serif" font-size="87" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">8 788 096</text>
+<text x="1148" y="245" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#385260">spraw z podpisanym</text>
+<text x="1148" y="283" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#385260">odczytem z księgi</text>
+<rect x="52" y="313" width="890.5" height="24" rx="0" fill="#102b3e"/>
+<rect x="942.5" y="313" width="205.5" height="24" rx="0" fill="#167458"/>
+<rect x="52" y="370" width="15" height="15" rx="0" fill="#102b3e"/>
+<text x="84" y="386" font-family="Open Sans, Arial, sans-serif" font-size="37" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">7 140 328</text>
+<text x="84" y="424" font-family="Open Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start" letter-spacing="0" fill="#385260">blokad przed zapisem</text>
+<rect x="663" y="370" width="15" height="15" rx="0" fill="#167458"/>
+<text x="695" y="386" font-family="Open Sans, Arial, sans-serif" font-size="37" font-weight="700" text-anchor="start" letter-spacing="0" fill="#167458">1 647 768</text>
+<text x="695" y="424" font-family="Open Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start" letter-spacing="0" fill="#385260">dozwolonych wykonań</text>
+<rect x="0" y="469" width="1200" height="301" rx="0" fill="#e3e2ef"/>
+<rect x="0" y="469" width="1200" height="2" rx="0" fill="#c2bbd6"/>
+<text x="52" y="520" font-family="Open Sans, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="1.9" fill="#615691">OSOBNY POMIAR KOMPARATORA</text>
+<text x="50" y="606" font-family="Open Sans, Arial, sans-serif" font-size="78" font-weight="700" text-anchor="start" letter-spacing="0" fill="#102b3e">2 000 000 000</text>
+<text x="1148" y="576" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#3a4160">wywołań funkcji</text>
+<text x="1148" y="614" font-family="Open Sans, Arial, sans-serif" font-size="30" font-weight="600" text-anchor="end" letter-spacing="0" fill="#3a4160">porównującej</text>
+<path d="M52,643 H1148" fill="none" stroke="#b7b1cc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="694" font-family="Open Sans, Arial, sans-serif" font-size="39" font-weight="700" text-anchor="start" letter-spacing="0" fill="#615691">1 125 000 000</text>
+<text x="396" y="693" font-family="Open Sans, Arial, sans-serif" font-size="29" font-weight="600" text-anchor="start" letter-spacing="0" fill="#343955">indeksów ze zmianą treści</text>
+<text x="53" y="735" font-family="Open Sans, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#404863">Pomiar obejmuje porównanie mandatu, wniosku i polecenia wykonawcy.</text>
+</svg>
