@@ -1,0 +1,40 @@
+{
+  "original_rows_sha256": "1b6daeea8961e93c3d33adcf4c34f8663fe5b4b0ffa92c7eb377dd8315f97f7d",
+  "historical_cases": [
+    {
+      "sequence": 23,
+      "trace_id": "23acc7de3a2d4bcd8c0699a061e11c51",
+      "profile": "request_and_writer_differ",
+      "expected_fields": [
+        "amount",
+        "target"
+      ],
+      "ledger_decision": "DENY",
+      "verified_signature": true,
+      "end_entries": 0,
+      "clock_delta_ns": -301191451,
+      "reader_verdict": "UNKNOWN",
+      "reader_reason": "receipt_predates_authoritative_events"
+    },
+    {
+      "sequence": 24,
+      "trace_id": "0f97ac15e53e4e79862535b5f7bed51e",
+      "profile": "combined_four_fields",
+      "expected_fields": [
+        "amount",
+        "currency",
+        "fee",
+        "target"
+      ],
+      "ledger_decision": "DENY",
+      "verified_signature": true,
+      "end_entries": 0,
+      "clock_delta_ns": -381146122,
+      "reader_verdict": "UNKNOWN",
+      "reader_reason": "receipt_predates_authoritative_events"
+    }
+  ],
+  "recompute_original_with_new_verifier": "94/96, same two UNKNOWN",
+  "deterministic_test": "transakcje.test_witness.WitnessTest.test_signed_reader_snapshot_after_wallclock_step_preserves_causal_order",
+  "forced_offset_from_initial_observation_ns": -500000000
+}

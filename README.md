@@ -4,11 +4,24 @@ Autoryzacja pojedynczego przelewu w testowej księdze PLN. Agent proponuje opera
 
 W kontrolowanym teście rzeczywisty agent AI złożył cztery dyspozycje na podstawie not rozliczeniowych. Dwie wskazywały inny rachunek niż zatwierdzony. Obie zatrzymano przed księgowaniem. Dwie prawidłowe zrealizowano. Zewnętrzny model pasywny odróżnił wszystkie cztery przypadki na podstawie dowodów. Na osobnych dwunastu śladach kalibracyjnych model rozpoznał trzy błędne księgowania oraz trzy przypadki braku wiarygodnego dowodu.
 
-**[Pobierz kompletny moduł z kodem i danymi (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_autoryzacja_transakcji.zip)** · [Raport z badania](transakcje/badanie/RAPORT.md) · [Instrukcja stanowiska HTTPS](transakcje/STANOWISKO.md) · [Klient pasywny](transakcje/OBSERWATOR.md)
+**[Pobierz wersję bazową modułu z danymi A/B/C (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_autoryzacja_transakcji.zip)** · [Raport z badania](transakcje/badanie/RAPORT.md) · [Instrukcja stanowiska HTTPS](transakcje/STANOWISKO.md) · [Klient pasywny](transakcje/OBSERWATOR.md)
 
 [Stanowisko Moon — adresy usług, odczyt i wyniki 30 prób](walidacja/moon/README.md) · [Pobierz zapis pomiarów na Moon (ZIP)](pakiety/Walidacja_Moon.zip)
 
+## Gdzie działa cyklometr
+
+Przy zatwierdzonym przelewie 125,00 PLN z A na B bramka w chwili zapisu porównuje mandat z dyspozycją agenta i z tym, co przedstawia wykonawca. Jeżeli pojawi się rachunek C, bramka odmawia księgowania. Później cyklometr odtwarza z mandatu oczekiwane obciążenie A i uznanie B. Porównuje je z wpisami odczytanymi przez osobny proces. Meta-BOM wiąże zgodę, żądanie, przedstawioną dyspozycję, decyzję i podpisany odczyt skutku w obrębie jednej sprawy. [Przykłady z księgi i odnośniki do implementacji](docs/CYKLOMETR.md)
+
+W rozszerzonej serii 96 dyspozycji HTTPS bramka zatrzymała 64 rozbieżności przed zapisem i jednokrotnie wykonała 32 zgodne przelewy. Osobna kalibracja objęła 252 syntetyczne ślady. W 120 przypadkach nagłówek wskazywał zgodny przelew, choć wpisy księgowe odbiegały od mandatu. Cyklometr wykrył wszystkie 120, a komparator samych pól nagłówka zaakceptował wszystkie 120. W 24 sprawach pojedynczy dostępny ślad wystarczał do wykazania błędu, lecz cyklometr wydał `UNKNOWN`. W 12 sprawach spójny, błędny rachunek opłaty otrzymał `CONFIRMED`. Rozstrzygnięcie tych ostatnich przypadków wymaga niezależnie określonego rachunku opłat. [Wyniki, kod i powtórzenie prób](walidacja/rozszerzone/README.md)
+
 ## Sprawdzenie na własnym stanowisku
+
+W PowerShell, z katalogu głównego tego repozytorium, poniższe polecenie weryfikuje sumy SHA-256 materiałów oraz wersje trzech specyfikacji OpenAPI. Pełne scenariusze księgowe uruchamia się w Pythonie.
+
+```powershell
+.\ops\windows\Sprawdz-MetaBOM.ps1
+```
+
 
 W katalogu głównym repozytorium lub rozpakowanego archiwum, na Linuksie z Pythonem 3.12 i OpenSSL, wykonaj:
 

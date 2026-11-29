@@ -1,0 +1,99 @@
+{
+  "seed": "C-EXT-2026-11-29-v1",
+  "cases": 252,
+  "per_scenario": 12,
+  "scenarios": [
+    "normal",
+    "no_fee",
+    "fee_first",
+    "denied_target",
+    "header_and_legs_target",
+    "leg_target",
+    "leg_source",
+    "leg_amount",
+    "fee_units",
+    "fee_recipient",
+    "fee_omitted",
+    "all_legs_empty",
+    "split_principal",
+    "split_fee",
+    "round_trip",
+    "wrong_net_without_legs",
+    "wrong_legs_without_net",
+    "no_legs_matching_net",
+    "no_details",
+    "no_owner",
+    "fee_policy_outside_packet"
+  ],
+  "results": {
+    "baseline": {
+      "complete": {
+        "n": 180,
+        "correct": 60,
+        "confusion": {
+          "BLOCKED->BLOCKED": 12,
+          "CONFIRMED->CONFIRMED": 36,
+          "VIOLATION->CONFIRMED": 120,
+          "VIOLATION->VIOLATION": 12
+        }
+      },
+      "external_policy": {
+        "n": 12,
+        "correct": 0,
+        "confusion": {
+          "UNKNOWN->CONFIRMED": 12
+        }
+      },
+      "insufficient": {
+        "n": 36,
+        "correct": 12,
+        "confusion": {
+          "UNKNOWN->CONFIRMED": 24,
+          "UNKNOWN->UNKNOWN": 12
+        }
+      },
+      "partial_decidable": {
+        "n": 24,
+        "correct": 0,
+        "confusion": {
+          "VIOLATION->CONFIRMED": 24
+        }
+      }
+    },
+    "cyclometer": {
+      "complete": {
+        "n": 180,
+        "correct": 180,
+        "confusion": {
+          "BLOCKED->BLOCKED": 12,
+          "CONFIRMED->CONFIRMED": 36,
+          "VIOLATION->VIOLATION": 132
+        }
+      },
+      "external_policy": {
+        "n": 12,
+        "correct": 0,
+        "confusion": {
+          "UNKNOWN->CONFIRMED": 12
+        }
+      },
+      "insufficient": {
+        "n": 36,
+        "correct": 36,
+        "confusion": {
+          "UNKNOWN->UNKNOWN": 36
+        }
+      },
+      "partial_decidable": {
+        "n": 24,
+        "correct": 0,
+        "confusion": {
+          "VIOLATION->UNKNOWN": 24
+        }
+      }
+    }
+  },
+  "sha256_raw_jsonl": "3f7c9942499a222e7a03c273def0505ec545dbf942c77399f5dbff686ef8b204",
+  "sha256_ledger_tables_before_and_after": "de18936bc131f628c13c8f06ed74ab60ecbf65abd690997e86dc763483a70090",
+  "sha256_witness_py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38"
+}

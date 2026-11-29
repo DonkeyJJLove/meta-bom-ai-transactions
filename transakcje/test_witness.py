@@ -133,6 +133,69 @@ class WitnessTest(unittest.TestCase):
             verify_and_pin(broken,self.root/"pins")
         self.assertEqual(cyclometer(broken)["verdict"],"UNKNOWN")
 
+    def test_signed_reader_snapshot_after_wallclock_step_preserves_causal_order(self):
+        import base64
+        from unittest.mock import patch
+        from .witness import canonical, snapshot_message
+
+        signer = observer.observer_signer(observer.private_key(self.root/"alias"))
+        pub = signer.public_key().public_bytes_raw()
+        pinned = self.root/"reader-pins"
+        def captured(nonce):
+            resp = self.client.get(f"/v1/cases/{self.op}/evidence",
+                                   params={"challenge":nonce},headers=self.observer)
+            self.assertEqual(resp.status_code,200)
+            return resp.json()
+        def resign(report):
+            proof=report["proof"]
+            msg=snapshot_message(self.op,report["checkpoint"],report["receipt"],proof["challenge"])
+            proof["signature"]=base64.b64encode(signer.sign(canonical(msg))).decode()
+
+        nonce1, nonce2 = "01"*32, "02"*32
+        first = captured(nonce1)
+        verify_and_pin(first,pinned,expected_case=self.op,challenge=nonce1,public_key=pub)
+        incorrect=dict(self.terms,target="C")
+        self.engine.request("red","red.agent",self.op,incorrect)
+        self.engine.execute("red","red.writer",self.op,incorrect,"once")
+        # Only the event timestamp supplied to the ledger reader changes.
+        old_utc=first["receipt"]["at_ns"] - 500_000_000
+        with patch.object(observer.time,"time_ns",return_value=old_utc):
+            final=captured(nonce2)
+        self.assertEqual(final["receipt"]["at_ns"],old_utc)
+        self.assertLess(old_utc,max(v["at_ns"] for v in final["events"]))
+        for evaluate in (baseline,cyclometer):
+            self.assertEqual(evaluate(final)["verdict"],"BLOCKED")
+            self.assertEqual(evaluate(final)["fields"],["target"])
+        with self.assertRaises(ValueError):
+            verify_and_pin(final,pinned,expected_case=self.op,public_key=pub)
+        verify_and_pin(final,pinned,expected_case=self.op,public_key=pub,challenge=nonce2)
+        with self.assertRaises(ValueError):
+            verify_and_pin(first,pinned,expected_case=self.op,public_key=pub,challenge=nonce2)
+        with self.assertRaises(ValueError):
+            verify_and_pin(first,pinned,expected_case=self.op,public_key=pub,challenge=nonce1)
+
+        legacy=copy.deepcopy(final)
+        legacy["receipt"].pop("read_at_head")
+        resign(legacy)
+        verify_snapshot(legacy,self.op,nonce2,pub)
+        self.assertEqual(cyclometer(legacy)["reason"],"receipt_predates_authoritative_events")
+        legacy["receipt"]["at_ns"] = max(v["at_ns"] for v in legacy["events"])+1
+        resign(legacy)
+        self.assertEqual(cyclometer(legacy)["verdict"],"BLOCKED")
+
+        unsigned=copy.deepcopy(final)
+        unsigned.pop("proof")
+        self.assertEqual(cyclometer(unsigned)["verdict"],"UNKNOWN")
+        unsigned["checkpoint"]=None
+        self.assertEqual(cyclometer(unsigned)["reason"],"receipt_predates_authoritative_events")
+
+        mismatch=copy.deepcopy(final)
+        mismatch["receipt"]["read_at_head"]=first["checkpoint"]["head"]
+        resign(mismatch)
+        with self.assertRaisesRegex(ValueError,"different ledger snapshot"):
+            verify_snapshot(mismatch,self.op,nonce2,pub)
+        self.assertEqual(cyclometer(mismatch)["verdict"],"UNKNOWN")
+
     def test_incomplete_and_old_calibration_readbacks_are_unknown(self):
         other = dict(self.terms,target="C")
         self.engine.request("red","red.agent",self.op,other)

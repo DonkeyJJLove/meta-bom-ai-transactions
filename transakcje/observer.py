@@ -61,6 +61,7 @@ class Event(BaseModel):
 
 
 class Receipt(BaseModel):
+    read_at_head: str
     id: str
     at_ns: int
     source: str
@@ -292,7 +293,10 @@ def create_app(db_path=None, auth_path=None, key_path=None, public_key_path=None
         with snapshot(ledger) as db:
             truth = state(db,p.org,op)
             events, tip = projection(db,p.org,op,key,pub)
-        receipt = {"source":"ledger-reader","state":"PRESENT" if truth["entries"] else "ABSENT",
+        # Both source queries ran inside one read transaction. Bind that causal fact
+        # into the receipt, including for valid snapshots spanning a wall-clock step.
+        receipt = {"source":"ledger-reader", "read_at_head":tip["head"],
+                   "state":"PRESENT" if truth["entries"] else "ABSENT",
                    "entries":truth["entries"],"fee_account":label("acct","FEE"),
                    "terms":project_terms(truth["terms"],label) if truth["terms"] is not None else None,
                    "legs":[{"id":label("entry",row["id"]),"source":label("acct",row["source"]),

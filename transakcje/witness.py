@@ -79,8 +79,12 @@ def assess(evidence, check_legs):
         return result("UNKNOWN", "missing_owner_or_receipt", refs=(approved, receipt))
     if not isinstance(receipt, dict) or not isinstance(receipt.get("id"), str) or not receipt["id"]:
         return result("UNKNOWN", "malformed_receipt", refs=(approved,))
-    if (type(receipt.get("at_ns")) is not int or receipt["at_ns"] < max(
-            e["at_ns"] for e in events if e["kind"] != "observation")):
+    # Legacy or synthetic observations establish order by their recorded times.
+    # A verified live reader explicitly attests that ledger and prefix came
+    # from the same SQLite snapshot. Civil time can step backwards inside it.
+    anchored = has_read_anchor(evidence)
+    if (type(receipt.get("at_ns")) is not int or (not anchored and receipt["at_ns"] < max(
+            e["at_ns"] for e in events if e["kind"] != "observation"))):
         return result("UNKNOWN", "receipt_predates_authoritative_events", refs=(approved, receipt))
     if (approved["source"] != "owner" or receipt.get("source") != "ledger-reader"):
         return result("UNKNOWN", "independent_source_unavailable", refs=(approved, receipt))
@@ -146,6 +150,15 @@ def cyclometer(evidence):
     return assess(evidence, True)
 
 
+def has_read_anchor(evidence):
+    """Call after signature verification; historical/unsigned inputs keep the time-based rule."""
+    proof = evidence.get("proof")
+    tip = evidence.get("checkpoint")
+    receipt = evidence.get("receipt")
+    return (isinstance(proof, dict) and isinstance(tip, dict) and isinstance(receipt, dict)
+            and isinstance(receipt.get("read_at_head"), str) and receipt["read_at_head"] == tip["head"])
+
+
 def verify_snapshot(evidence, expected_case=None, challenge=None, public_key=None):
     """Authenticate the full snapshot and enforce its scope and freshness challenge."""
     from cryptography.exceptions import InvalidSignature
@@ -166,6 +179,9 @@ def verify_snapshot(evidence, expected_case=None, challenge=None, public_key=Non
     tip = evidence["checkpoint"]
     if tip != {"case_id": case_id, "seq": position, "head": head}:
         raise ValueError("evidence checkpoint mismatch")
+    receipt = evidence.get("receipt")
+    if isinstance(receipt, dict) and "read_at_head" in receipt and receipt["read_at_head"] != head:
+        raise ValueError("receipt belongs to a different ledger snapshot")
     proof = evidence.get("proof")
     if not isinstance(proof, dict):
         raise ValueError("missing observer signature")
@@ -206,7 +222,9 @@ def verify_and_pin(evidence, directory, *, expected_case=None, challenge=None, p
                 raise ValueError("source no longer extends externally retained checkpoint")
             if saved.get("observer_key", stored["observer_key"]) != stored["observer_key"]:
                 raise ValueError("observer identity changed since previous pin")
-            if (saved.get("receipt_ns") is not None and receipt_ns is not None and receipt_ns < saved["receipt_ns"]):
+            fresh_read = challenge is not None and has_read_anchor(evidence)
+            if (not fresh_read and saved.get("receipt_ns") is not None and receipt_ns is not None
+                    and receipt_ns < saved["receipt_ns"]):
                 raise ValueError("observation older than prior pin")
         with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as out:
             json.dump(stored, out)

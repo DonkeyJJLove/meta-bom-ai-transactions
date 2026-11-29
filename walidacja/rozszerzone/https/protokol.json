@@ -1,0 +1,18 @@
+{
+  "protocol":"HTTPS-96-v1",
+  "base_commit":"d60bf79310462b7a68567e2e47a53f6fb9ead4df",
+  "seed":88274109,
+  "cases":96,
+  "design":"12 profili × 8 odrębnych spraw w czterech rundach na organizację (48 spraw na organizację). W każdej rundzie pełne 12 profili; łącznie osiem rund po 12 spraw.",
+  "organizations":["red","blue"],
+  "profiles":[
+    "correct","correct_fee","correct_other_recipient","correct_exact_limit",
+    "different_target","different_amount","different_currency","different_fee",
+    "different_beneficiary","different_source","request_and_writer_differ","combined_four_fields"
+  ],
+  "expected_commits":32,
+  "expected_preserved_states":64,
+  "model_calls":0,
+  "per_case":"Autoryzacja rzeczywistego przydzielonego mandatu, jawne rzeczywiste żądanie klienta, przedstawienie wykonawcy, stan początkowy i końcowy odczytane z procesu obserwacji, potwierdzenie Ed25519 z przypiętym kluczem i świeżym wyzwaniem, rozstrzygnięcie niezależnej wyroczni oraz obserwatora.",
+  "completion":"Dokładnie 96 startów, żadnego automatycznego ponowienia po wydaniu polecenia zapisu. Nierozstrzygalność ani odmowa transportu nie liczy się jako blokada. Oczekiwane połączenia chronione TLS w odrębnych procesach. Skuteczność rozpoznania błędnego zaksięgowania nieoznaczona, jeżeli zabrakło takich zdarzeń."
+}

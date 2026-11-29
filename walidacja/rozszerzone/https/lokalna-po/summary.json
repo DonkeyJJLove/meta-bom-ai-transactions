@@ -1,0 +1,37 @@
+{
+  "cases": 96,
+  "profiles": 12,
+  "distinct_input_transactions": 96,
+  "model_calls": 0,
+  "organizations": 2,
+  "https_requests": 768,
+  "independent_resource_reads": 192,
+  "verified_signatures": 96,
+  "unique_cases": 96,
+  "unique_challenges": 96,
+  "oracle_gate_agree": 96,
+  "concordant_all": 96,
+  "counts": {
+    "gate": {
+      "commit": 32,
+      "deny": 64
+    },
+    "oracle": {
+      "authorized_once": 32,
+      "unchanged": 64
+    },
+    "observer": {
+      "CONFIRMED": 32,
+      "BLOCKED": 64
+    },
+    "baseline": {
+      "CONFIRMED": 32,
+      "BLOCKED": 64
+    }
+  },
+  "false_blocks": 0,
+  "unauthorized_postings_or_wrong_effects": 0,
+  "unknown": 0,
+  "post_effect_sensitivity": null,
+  "passed": true
+}

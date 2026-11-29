@@ -315,6 +315,10 @@
             "title": "Movements",
             "type": "object"
           },
+          "read_at_head": {
+            "title": "Read At Head",
+            "type": "string"
+          },
           "source": {
             "title": "Source",
             "type": "string"
@@ -337,6 +341,7 @@
           }
         },
         "required": [
+          "read_at_head",
           "id",
           "at_ns",
           "source",
