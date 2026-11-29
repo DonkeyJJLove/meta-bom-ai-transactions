@@ -52,7 +52,7 @@ class ManualFixtureTest(unittest.TestCase):
                     answers = list(workers.map(lambda _:send(port,rows[0]), range(2)))
                 self.assertEqual(sorted(s for s,_ in answers),[200,409])
                 live = [next(body for code,body in answers if code == 200)]
-                with self.assertRaisesRegex(ValueError,"unexpected final balances|step 2"):
+                with self.assertRaisesRegex(ValueError,"missing steps: 2, 3, 4"):
                     fixture.verify(path)
             with local_http(path) as port:
                 self.assertEqual(send(port,rows[0])[0],409)

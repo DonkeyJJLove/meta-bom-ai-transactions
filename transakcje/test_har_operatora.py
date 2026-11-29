@@ -67,7 +67,7 @@ class ManualHarTests(unittest.TestCase):
 
     def test_wrong_status_body_reused_receipt_or_missing_case(self):
         entries = self.recorded()
-        for change in ("status", "request", "receipt", "duplicate", "missing", "template_id", "wrong_target"):
+        for change in ("status", "request", "receipt", "duplicate", "missing", "template_id", "duplicate_json", "wrong_target"):
             with self.subTest(change=change):
                 attempt = deepcopy(entries)
                 if change == "status":
@@ -80,6 +80,9 @@ class ManualHarTests(unittest.TestCase):
                     attempt.append(attempt[0])
                 elif change == "missing":
                     attempt.pop()
+                elif change == "duplicate_json":
+                    text = attempt[0]["request"]["postData"]["text"]
+                    attempt[0]["request"]["postData"]["text"] = '{"key":"different",' + text[1:]
                 elif change == "template_id":
                     attempt[0]["_artexExchangeId"] = har.template_id(self.plan[0])
                 else:

@@ -49,7 +49,7 @@ def select_case(entry, origin):
     return match.group(1) if match else None
 
 
-def parse_body(content):
+def parse_body(content, *, object_pairs_hook=None):
     text = content.get("text")
     if not isinstance(text, str):
         raise ValueError("body unavailable")
@@ -64,7 +64,7 @@ def parse_body(content):
         raise ValueError("unsupported HAR encoding")
     if len(raw) > MAX_BODY_BYTES:
         raise ValueError("body exceeds limit")
-    return json.loads(raw.decode("utf-8"))
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=object_pairs_hook)
 
 
 def policy_index(envelopes):

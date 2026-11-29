@@ -12,7 +12,8 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from .har_read import MAX_HAR_BYTES, load_bounded, parse_body
-from .proba_operatora import load_plan, receipt_message
+from .observer import snapshot
+from .proba_operatora import ORG, load_plan, receipt_message
 from .witness import canonical, verify_snapshot
 from .witness_v2 import cyclometer
 
@@ -24,6 +25,12 @@ STEPS = ((200, "posted"), (403, "semantic_mismatch"), (403, "writer_quarantined"
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def unique_keys(pairs):
+    values = dict(pairs)
+    require(len(values) == len(pairs), "ambiguous JSON object with duplicate keys")
+    return values
 
 
 def read_plan(directory):
@@ -68,6 +75,14 @@ def signed_results(requests, directory):
     evidence = json.loads(load_bounded(directory / "evidence.json", MAX_HAR_BYTES))
     require(len(key) == 32 and evidence["format"] == "meta-bom/manual-operator-evidence/1"
             and hashlib.sha256(key).hexdigest() == evidence["observer_pin_sha256"], "wrong local observer identity")
+    with snapshot(directory / "ledger.sqlite") as db:
+        source = {}
+        for record in db.execute("SELECT org,op,kind,actor,at_ns,previous,payload FROM tx_events "
+                                 "WHERE org=? AND kind='decision'", (ORG,)):
+            item = dict(record)
+            item["payload"] = json.loads(item["payload"])
+            require(item["op"] not in source, "ambiguous decision in the ledger")
+            source[item["op"]] = item
     output = []
     for req, row, (http, reason) in zip(requests, evidence["steps"], STEPS, strict=True):
         case = req["case_id"]
@@ -77,6 +92,10 @@ def signed_results(requests, directory):
         require(isinstance(row["challenge"], str) and bool(row["challenge"]), "missing local challenge")
         verify_snapshot(doc, expected_case=case, public_key=key, challenge=row["challenge"])
         decision, = [event for event in doc["events"] if event["kind"] == "decision"]
+        original = source[case]
+        require(hashlib.sha256(canonical(original)).hexdigest() == decision["resource_commitment"]
+                and canonical(original["payload"]) == canonical({k:v for k,v in response.items() if k != "receipt_id"}),
+                "HTTP response differs from the signed ledger commitment")
         signed = decision["data"]
         require(all(response[k] == signed[k] for k in ("decision", "reason", "fields"))
                 and signed["reason"] == reason, "different signed decision")
@@ -100,12 +119,13 @@ def signed_results(requests, directory):
 def correlate(directory, exported):
     requests = read_plan(directory)
     series = signed_results(requests, directory)
-    har = json.loads(load_bounded(exported, MAX_HAR_BYTES))
+    har = json.loads(load_bounded(exported, MAX_HAR_BYTES), object_pairs_hook=unique_keys)
     log = har["log"]
     require(log["version"] == "1.2" and isinstance(log["entries"], list), "expected a HAR 1.2 export")
     by_url = {DOCKER + urlsplit(req["url"]).path: i for i, req in enumerate(requests)}
     counts = [Counter() for _ in requests]
     for entry in log["entries"]:
+        require(isinstance(entry, dict), "malformed HAR entry")
         req = entry.get("request", {})
         url = req.get("url") if isinstance(req, dict) else None
         if not isinstance(url, str) or url not in by_url:
@@ -122,8 +142,8 @@ def correlate(directory, exported):
         try:
             require(entry.get("_artexExchangeId") != template_id(requests[i]), "unsent template ID")
             require(res.get("status") == STEPS[i][0], "wrong outcome")
-            require(canonical(parse_body(req["postData"])) == canonical(requests[i]["body"]), "wrong body")
-            require(canonical(parse_body(res["content"])) == canonical(series[i][0]), "wrong receipt")
+            require(canonical(parse_body(req["postData"], object_pairs_hook=unique_keys)) == canonical(requests[i]["body"]), "wrong body")
+            require(canonical(parse_body(res["content"], object_pairs_hook=unique_keys)) == canonical(series[i][0]), "wrong receipt")
         except (KeyError, ValueError, TypeError, AttributeError, RecursionError):
             c["conflicting"] += 1
         else:

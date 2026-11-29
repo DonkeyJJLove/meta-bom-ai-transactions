@@ -39,4 +39,6 @@ Warunek zaliczenia jest konkretny. Obie odmowy muszą mieć po zero wpisów i ze
 
 Operator, który sam kliknął **Send** i zachował eksport z tej sesji, może opisać udział ręcznego klienta ARTEX. Sam przenośny plik HAR nie uwierzytelnia programu nadawcy. W tym stanowisku dedykowany odbiornik mapuje jednorazowe żądania na dwie testowe tożsamości wykonawców. Pomiar dotyczy wyłącznie tych czterech przypadków.
 
+W próbie kontrolnej zwykły klient HTTP przesłał te same cztery dyspozycje. Weryfikator zestawił cztery odebrane odpowiedzi z czterema podpisanymi odczytami. W pliku zapisano źródło ruchu, wynik każdego kroku oraz końcowe salda. [Podpisane wyniki kontroli lokalnej](../walidacja/reczna-proba/kontrola-lokalna.json)
+
 [Kod ręcznego Replay w ARTEX](https://github.com/BaaRai/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/traffic/replay.go) · [Import i eksport HAR w ARTEX](https://github.com/BaaRai/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docs/traffic-har.md) · [Cyklometr, mandat i odczyt księgi](CYKLOMETR.md)

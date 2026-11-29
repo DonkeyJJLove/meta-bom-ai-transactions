@@ -173,14 +173,16 @@ def verify(directory):
     require(signer.public_key().public_bytes_raw() == pin, "observer key changed")
     results = []
     with tempfile.TemporaryDirectory() as d, observer.snapshot(ledger) as db:
+        completed = dict(db.execute("SELECT op,count(*) FROM tx_events WHERE org=? AND kind='decision' GROUP BY op", (ORG,)))
+        missing = [str(row["step"]) for row in rows if completed.get(row["case_id"], 0) == 0]
+        require(not missing, "incomplete; missing steps: " + ", ".join(missing))
+        require(completed == {row["case_id"]:1 for row in rows}, "unexpected or duplicate decision")
         authdb = Path(d) / "verification.sqlite"
         _, token = auth.issue(authdb, ORG, "observer", ttl=300, cases=[r["case_id"] for r in rows])
         app = observer.create_app(ledger, authdb, directory / "observer.key", directory / "mandate.key.pub")
         with TestClient(app) as reader:
             for step, row in enumerate(rows, 1):
                 cid = row["case_id"]
-                require(db.execute("SELECT count(*) FROM tx_events WHERE org=? AND op=? AND kind='decision'",
-                                   (ORG, cid)).fetchone()[0] == 1, f"step {step} lacks one unique decision")
                 code, response = http_result(db, cid, signer)
                 allowed = step in (1,4)
                 expected_fields = ["target"] if step == 2 else []
