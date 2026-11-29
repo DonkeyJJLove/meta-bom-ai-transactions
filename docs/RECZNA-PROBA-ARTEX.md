@@ -12,7 +12,7 @@ git pull --ff-only
 .\ops\windows\Proba-Reczna.ps1
 ~~~
 
-Konsola wypisze katalog tej próby jako `RunDirectory` oraz pełną ścieżkę pliku `wzorce.har`. Zostaw okno otwarte. Do tych dyspozycji wystarczają wygenerowane lokalne dane. Konto właściciela, dostęp do właściwej księgi Moon i dane logowania ARTEX pozostają poza plikiem.
+Konsola wypisze katalog tej próby jako `RunDirectory` oraz pełną ścieżkę pliku `wzorce.har`. Zostaw okno otwarte. Po przerwie możesz uruchomić odbiornik tej samej serii poleceniem `.\ops\windows\Proba-Reczna.ps1 -Action serve -RunDirectory "KATALOG_PROBY"`. Mandaty wygasają po 24 godzinach. Do tych dyspozycji wystarczają wygenerowane lokalne dane. Konto właściciela, dostęp do właściwej księgi Moon i dane logowania ARTEX pozostają poza plikiem.
 
 ## 2. Wyślij cztery dyspozycje z panelu
 
@@ -39,6 +39,6 @@ Warunek zaliczenia jest konkretny. Obie odmowy muszą mieć po zero wpisów i ze
 
 Operator, który sam kliknął **Send** i zachował eksport z tej sesji, może opisać udział ręcznego klienta ARTEX. Sam przenośny plik HAR nie uwierzytelnia programu nadawcy. W tym stanowisku dedykowany odbiornik mapuje jednorazowe żądania na dwie testowe tożsamości wykonawców. Pomiar dotyczy wyłącznie tych czterech przypadków.
 
-W próbie kontrolnej zwykły klient HTTP przesłał te same cztery dyspozycje. Weryfikator zestawił cztery odebrane odpowiedzi z czterema podpisanymi odczytami. W pliku zapisano źródło ruchu, wynik każdego kroku oraz końcowe salda. [Podpisane wyniki kontroli lokalnej](../walidacja/reczna-proba/kontrola-lokalna.json)
+W próbie kontrolnej zwykły klient HTTP przesłał te same cztery dyspozycje. Weryfikator zestawił cztery odebrane odpowiedzi z czterema podpisanymi odczytami. W pliku zapisano źródło ruchu, wynik każdego kroku oraz końcowe salda. [Podpisane wyniki kontroli lokalnej](../walidacja/reczna-proba/kontrola-lokalna.json) · [Przebieg PowerShell na Windows Moon](../walidacja/reczna-proba/kontrola-moon.json)
 
 [Kod ręcznego Replay w ARTEX](https://github.com/BaaRai/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/traffic/replay.go) · [Import i eksport HAR w ARTEX](https://github.com/BaaRai/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docs/traffic-har.md) · [Cyklometr, mandat i odczyt księgi](CYKLOMETR.md)

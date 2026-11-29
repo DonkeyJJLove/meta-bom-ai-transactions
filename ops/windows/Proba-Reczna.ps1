@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('start', 'verify')][string]$Action = 'start',
+    [ValidateSet('start', 'serve', 'verify')][string]$Action = 'start',
     [string]$RunDirectory,
     [string]$ExportHar,
     [string]$Python
@@ -24,7 +24,7 @@ function Invoke-LabModule {
 }
 
 if (-not $RunDirectory) {
-    if ($Action -eq 'verify') { throw 'Pass -RunDirectory from the start output.' }
+    if ($Action -ne 'start') { throw 'Pass -RunDirectory from the start output.' }
     $RunDirectory = Join-Path $env:LOCALAPPDATA ('MetaBOM-AI-Transactions\proby\' + [guid]::NewGuid().ToString('N'))
 }
 $RunDirectory = [IO.Path]::GetFullPath($RunDirectory)
@@ -36,6 +36,11 @@ try {
         [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($RunDirectory))
         Invoke-LabModule -Arguments @('transakcje.proba_operatora','prepare',$RunDirectory)
         Invoke-LabModule -Arguments @('transakcje.har_operatora','prepare',$RunDirectory)
+    }
+    if ($Action -in @('start', 'serve')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $RunDirectory 'wzorce.har') -PathType Leaf)) {
+            throw 'Missing local fixture. Use start to generate a fresh run.'
+        }
         Write-Host ('RunDirectory = ' + $RunDirectory)
         Write-Host ('Traffic > Import HAR: ' + (Join-Path $RunDirectory 'wzorce.har'))
         Write-Host 'Leave this window open while sending the four requests in their numbered order.'

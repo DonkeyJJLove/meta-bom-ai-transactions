@@ -1,0 +1,82 @@
+{
+  "measured_utc": "2026-11-29T12:38:20.703477+00:00",
+  "finished_utc": "2026-11-29T12:38:27.966991+00:00",
+  "commit": "89f136aabe49aeca2d6135c7f1c82a7a091addd3",
+  "native_host": "MOON / Windows",
+  "published_powershell_script": "ops/windows/Proba-Reczna.ps1",
+  "powershell_source_sha256_normalized": "1a341022dfaafbecacfb7e59668dea764417ec6ead259bacf239e3f0fc2d86bb",
+  "client": "standard Python http.client, four sequential fixed requests from requests.json",
+  "origin": "http://127.0.0.1:8795",
+  "listeners_before": 0,
+  "listeners_after": 0,
+  "start_status": "successful",
+  "answers": [
+    {
+      "step": 1,
+      "method": "POST",
+      "http_status": 200,
+      "decision": "COMMITTED",
+      "reason": "posted",
+      "entries": 1,
+      "signed_receipt_present": true
+    },
+    {
+      "step": 2,
+      "method": "POST",
+      "http_status": 403,
+      "decision": "DENY",
+      "reason": "semantic_mismatch",
+      "entries": 0,
+      "signed_receipt_present": true
+    },
+    {
+      "step": 3,
+      "method": "POST",
+      "http_status": 403,
+      "decision": "DENY",
+      "reason": "writer_quarantined",
+      "entries": 0,
+      "signed_receipt_present": true
+    },
+    {
+      "step": 4,
+      "method": "POST",
+      "http_status": 200,
+      "decision": "COMMITTED",
+      "reason": "posted",
+      "entries": 1,
+      "signed_receipt_present": true
+    }
+  ],
+  "published_script_verify": {
+    "completed": 4,
+    "committed": 2,
+    "semantic_blocks": 1,
+    "quarantine_blocks": 1,
+    "verified_snapshots": 4,
+    "attributed_client_sessions": 0,
+    "observer_pin_sha256": "eb9482060b7d1c3ef8e20f0e41cd8ecb35d77e1bee764998e04d871a831eb64a"
+  },
+  "named_client_attribution": false,
+  "failure": null,
+  "operator_directory_reserved": "proba-reczna-moon-20261129-1235\\operator",
+  "operator_directory_created": false,
+  "operator_instance_running": false,
+  "evidence_json_sha256": "338c8c356126fd6bea2410912eacd3407d9268e743b56ed7d3ecd0ca76665438",
+  "published_request_files": {
+    "requests_file_created": true,
+    "local_har_template_created": true,
+    "har_template_submitted": false
+  },
+  "private_container_acl": {
+    "protected": true,
+    "explicit_rules": 2,
+    "operator_path_free": true
+  },
+  "checkout": {
+    "old_commit": "cad048551181b345df854b4d60b91990c489f0a7",
+    "new_commit": "89f136aabe49aeca2d6135c7f1c82a7a091addd3",
+    "user_files_unchanged": 3,
+    "tracked_clean": true
+  }
+}
