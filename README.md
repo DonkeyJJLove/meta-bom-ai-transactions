@@ -2,7 +2,7 @@
 
 Autoryzacja pojedynczego przelewu w testowej księdze PLN. Agent proponuje operację, właściciel zatwierdza jej dokładną treść na swoim kliencie, a księga ponownie sprawdza mandat w chwili zapisu. Osobny obserwator odczytuje rzeczywiste obciążenie i uznanie, identyfikuje rozbieżne pola i może przekazać ocenę do oddzielnego kolektora.
 
-**[Pobierz komplet kodu, dokumentacji i danych w ZIP](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/refs/heads/main.zip)** · [Jak przetestować rozwiązanie na Moon](docs/TEST-NA-MOON.md) · [Aktywny profil i faktyczne wersje modeli](docs/STAN-MOON.md)
+**[Pobierz komplet kodu, dokumentacji i danych w ZIP](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/refs/heads/main.zip)** · [Jak przetestować rozwiązanie na Moon](docs/TEST-NA-MOON.md) · [Aktywny profil i faktyczne wersje modeli](docs/STAN-MOON.md) · [ZIP dokładnej wersji użytej w raporcie z 29 listopada](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/cad048551181b345df854b4d60b91990c489f0a7.zip)
 
 Na Moon produkcyjny komparator wykrył wszystkie **1 500 000** zmienionych dyspozycji i zaakceptował do dalszej kontroli wszystkie **500 000** zgodnych. W podpróbie z zapisem M7 każda ze 192 zmienionych operacji pozostawiła księgę bez nowego wpisu, a wszystkie 64 poprawne zaksięgowano. Osobna seria rzeczywistych wywołań lokalnych modeli rozpoczęła ocenę miliona wspólnych spraw przez trzy modele. [Wyniki, zakres i pliki źródłowe obu kampanii](walidacja/miliony/README.md)
 
