@@ -1,0 +1,57 @@
+{
+  "host": "MOON",
+  "archive_sha256": "1a429d1ab78dcb38ef5ff43856e5ece1506131c068a919b9ce669135a143966b",
+  "cohorts": {
+    "m7/full-v3-stop/": {
+      "verified_closed_records": 14336,
+      "verified_closed_signatures": 14336,
+      "verified_open_signatures": 332,
+      "full_retention": true
+    },
+    "m7/sampling-v1/": {
+      "verified_closed_records": 15360,
+      "verified_closed_signatures": 16,
+      "verified_open_signatures": 772,
+      "full_retention": false
+    },
+    "piloty/full/pilot-kodek/": {
+      "verified_closed_records": 1024,
+      "verified_closed_signatures": 1024,
+      "verified_open_signatures": 0,
+      "full_retention": true
+    },
+    "piloty/full/pilot/": {
+      "verified_closed_records": 1024,
+      "verified_closed_signatures": 1024,
+      "verified_open_signatures": 0,
+      "full_retention": true
+    },
+    "piloty/full/pomiar-4/": {
+      "verified_closed_records": 2048,
+      "verified_closed_signatures": 2048,
+      "verified_open_signatures": 0,
+      "full_retention": true
+    },
+    "piloty/full/pomiar-8/": {
+      "verified_closed_records": 0,
+      "verified_closed_signatures": 0,
+      "verified_open_signatures": 302,
+      "full_retention": true
+    },
+    "piloty/sampling/pilot-v2/": {
+      "verified_closed_records": 64,
+      "verified_closed_signatures": 16,
+      "verified_open_signatures": 0,
+      "full_retention": false
+    },
+    "piloty/sampling/pilot/": {
+      "verified_closed_records": 32,
+      "verified_closed_signatures": 16,
+      "verified_open_signatures": 0,
+      "full_retention": false
+    }
+  },
+  "verified_members": 107,
+  "verified_model_snapshots": 3,
+  "completed_utc": "2026-11-29T15:08:12.199344+00:00"
+}

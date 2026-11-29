@@ -175,7 +175,9 @@ class TestAssessmentAPI(unittest.TestCase):
         self.fixed_fee_measurement()
 
     def test_operator_checks_own_inputs_and_separation_of_keys(self):
-        context=self.context().json()
+        response=self.context()
+        self.assertEqual(response.status_code,200,response.text)
+        context=response.json()
         args=[self.signer,context,self.reader_key,'red',self.op,self.red['digest'],'FEE',self.nonce]
         for k,other in ((3,'wrong-org'),(4,self.blue['id']),(5,'0'*64),(6,'B'),(7,'b2'*24)):
             altered=list(args)

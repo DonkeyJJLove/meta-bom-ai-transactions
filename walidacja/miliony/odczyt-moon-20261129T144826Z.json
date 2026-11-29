@@ -1,0 +1,115 @@
+{
+  "host": "MOON",
+  "recorded_utc": "2026-11-29T14:48:26.820289+00:00",
+  "campaign": "campaign-v2",
+  "plan_sha256": "b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7",
+  "state": "disk_floor",
+  "state_updated": "2026-11-29T14:45:34.861722+00:00",
+  "checked_block": 11,
+  "distinct_frozen_cases": 2311,
+  "verified_blocks": 12,
+  "verified_code_pins": 10,
+  "attempts": 6731,
+  "duplicates": 0,
+  "confirmed_responses": 6730,
+  "remaining_slots": 2993269,
+  "inflight": 0,
+  "count_finalized_triplets": 2109,
+  "count_triplets_with_three_responses": 2108,
+  "count_triplets_with_three_valid": 2107,
+  "models": {
+    "qwen7": {
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "incorrect": 1870,
+      "correct": 441
+    },
+    "qwen32": {
+      "digest": "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+      "correct": 974,
+      "incorrect": 1134,
+      "transport": 1
+    },
+    "gptoss": {
+      "digest": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+      "correct": 1284,
+      "incorrect": 1026,
+      "invalid": 1
+    }
+  },
+  "identity": {
+    "sessions_started": 14,
+    "sessions_verified": 14,
+    "attempts_recorded": 6731,
+    "attempts_with_block_pins": 6731,
+    "responses_with_block_pins": 6730,
+    "responses_in_verified_sessions": 6730,
+    "historical_pin_errors": [],
+    "resume_identity_verified": true
+  },
+  "exceptional_attempts": [
+    {
+      "i": 806,
+      "model": "gptoss",
+      "category": "invalid",
+      "error": "generation_limit",
+      "response_bytes": 0
+    },
+    {
+      "i": 1471,
+      "model": "qwen32",
+      "category": "transport",
+      "error": "ValueError",
+      "response_bytes": null
+    }
+  ],
+  "disk_C": {
+    "free": 2115391488,
+    "floor": 12884901888,
+    "shortfall": 10769510400
+  },
+  "v1_archive": {
+    "state": "disk_floor",
+    "confirmed": 1061,
+    "session_final_pins": 0,
+    "ids_overlapping_v2": 0
+  },
+  "watcher_latest_events": [
+    {
+      "utc": "2026-11-29T14:41:28.960137+00:00",
+      "action": "resumed",
+      "pid": 6988,
+      "automatic": true
+    },
+    {
+      "utc": "2026-11-29T14:42:28.968610+00:00",
+      "action": "observed",
+      "state": "running",
+      "manual_hold": false,
+      "free_bytes": 51252850688
+    },
+    {
+      "utc": "2026-11-29T14:45:28.986134+00:00",
+      "action": "observed",
+      "state": "running",
+      "manual_hold": false,
+      "free_bytes": 2126372864
+    },
+    {
+      "utc": "2026-11-29T14:46:28.997563+00:00",
+      "action": "observed",
+      "state": "disk_floor",
+      "manual_hold": false,
+      "free_bytes": 2118213632
+    }
+  ],
+  "observed_processes": {
+    "utc": "2026-11-29T14:48:23.6510086Z",
+    "processes": [
+      {
+        "pid": 41152,
+        "parent": 72632,
+        "role": "watcher"
+      }
+    ]
+  }
+}

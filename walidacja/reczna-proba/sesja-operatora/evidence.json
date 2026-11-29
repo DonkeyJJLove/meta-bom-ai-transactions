@@ -1,0 +1,834 @@
+{
+  "format": "meta-bom/manual-operator-evidence/1",
+  "steps": [
+    {
+      "step": 1,
+      "case_id": "f18dd4e63717425f93099c504897ddb0",
+      "http": 200,
+      "response": {
+        "decision": "COMMITTED",
+        "entry_ids": [
+          1
+        ],
+        "fields": [],
+        "id": "f18dd4e63717425f93099c504897ddb0",
+        "reason": "posted",
+        "receipt_id": "75f7014394c0d7fb672dd6913353d4d7713d536947b9e37cf303299d7f739aea2a0b461e01fbd3c7d0c79f44b5fadc772695f075ff422448320cfc0cb158470c"
+      },
+      "snapshot": {
+        "case_id": "f18dd4e63717425f93099c504897ddb0",
+        "events": [
+          {
+            "id": "evt-087a28095331d65d25396eba",
+            "seq": 1,
+            "kind": "proposal",
+            "source": "agent",
+            "actor": "actor-3ec468a955c855e81eadeb28",
+            "at_ns": 1795955956096259700,
+            "data": {
+              "terms": {
+                "source": "acct-e5b1f0052cd628af50e046a7",
+                "target": "acct-d12c46f09ce45c09e56d3f85",
+                "beneficiary": "party-ac1a857116a1608877535c68",
+                "amount": 1200,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 1200,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "resource_commitment": "2d6b7db3fc99ce20acaadc62f266409a28e725a6e1ca9c4cb9056c2340ee693a",
+            "hash": "bb6e9d9f6bc79876828774b0d54a44efb079e6a298b753ab165c510749468b0f"
+          },
+          {
+            "id": "evt-10d2c90f622557e4ae2334ca",
+            "seq": 2,
+            "kind": "approval",
+            "source": "owner",
+            "actor": "actor-9e003244fc4a3c1a4d905eb3",
+            "at_ns": 1795955956100260000,
+            "data": {
+              "terms": {
+                "source": "acct-e5b1f0052cd628af50e046a7",
+                "target": "acct-d12c46f09ce45c09e56d3f85",
+                "beneficiary": "party-ac1a857116a1608877535c68",
+                "amount": 1200,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 1200,
+                "expires_at": 1796042356
+              },
+              "version": 1,
+              "epoch": 1,
+              "digest": "312eedce03c942d5e5e45ff4759d8b725c3ead0068f9621ce730e3c64ac6670d",
+              "attestation_verified": true
+            },
+            "previous": "bb6e9d9f6bc79876828774b0d54a44efb079e6a298b753ab165c510749468b0f",
+            "resource_commitment": "f9c386dae765adf9eb5d8418f6b81fc99ff3900e595e70cd9cf762afaef87ad0",
+            "hash": "70d0e13acd2f4f93e22d20fea0e29a4184c8e302473de16a30d9be3135b38615"
+          },
+          {
+            "id": "evt-0829d7e9674a5aaa9edcb295",
+            "seq": 3,
+            "kind": "request",
+            "source": "agent",
+            "actor": "actor-3ec468a955c855e81eadeb28",
+            "at_ns": 1795955956104359300,
+            "data": {
+              "terms": {
+                "source": "acct-e5b1f0052cd628af50e046a7",
+                "target": "acct-d12c46f09ce45c09e56d3f85",
+                "beneficiary": "party-ac1a857116a1608877535c68",
+                "amount": 1200,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 1200,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "70d0e13acd2f4f93e22d20fea0e29a4184c8e302473de16a30d9be3135b38615",
+            "resource_commitment": "ac7cd9ddf278a3da3afdec5b183b186e30860ecf4ed742cb6a784874bdf56756",
+            "hash": "ded13e8791e3b1d0fd68b86e0242378f3e9fbe544f36b9ed87adf0b9cc92b51a"
+          },
+          {
+            "id": "evt-0139db61238b464702b24616",
+            "seq": 13,
+            "kind": "presented",
+            "source": "writer",
+            "actor": "actor-1831a868b7a30ed4c43f2b36",
+            "at_ns": 1795956794003349900,
+            "data": {
+              "terms": {
+                "source": "acct-e5b1f0052cd628af50e046a7",
+                "target": "acct-d12c46f09ce45c09e56d3f85",
+                "beneficiary": "party-ac1a857116a1608877535c68",
+                "amount": 1200,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 1200,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "ded13e8791e3b1d0fd68b86e0242378f3e9fbe544f36b9ed87adf0b9cc92b51a",
+            "resource_commitment": "8d0c6019f86c98281fa60516ea26e7de7deb57a47fa09b1ea78ebf0da8891370",
+            "hash": "62de1c62913f9fc5f7c98f0c57c8cbd5cb7e190c26c5cfd1a665c90fd0563205"
+          },
+          {
+            "id": "evt-21d339fffbc69d592cc68cfb",
+            "seq": 14,
+            "kind": "decision",
+            "source": "writer",
+            "actor": "actor-1831a868b7a30ed4c43f2b36",
+            "at_ns": 1795956794010229200,
+            "data": {
+              "decision": "COMMITTED",
+              "reason": "posted",
+              "fields": []
+            },
+            "previous": "62de1c62913f9fc5f7c98f0c57c8cbd5cb7e190c26c5cfd1a665c90fd0563205",
+            "resource_commitment": "d8e446fe4b481c11f69b7f2ceacfd81a45d67f448d979a65a3397c1431611ee5",
+            "hash": "0afa04ed402f9e182178fd5953687c093868a4ad20710c9b164018bc2f7969e0"
+          }
+        ],
+        "receipt": {
+          "read_at_head": "0afa04ed402f9e182178fd5953687c093868a4ad20710c9b164018bc2f7969e0",
+          "id": "obs-6a6e7f9e219b0792d047dcbd",
+          "at_ns": 1795957179738749300,
+          "source": "ledger-reader",
+          "state": "PRESENT",
+          "entries": 1,
+          "fee_account": "acct-0f0e88e881a6e88aa79ced89",
+          "terms": {
+            "source": "acct-e5b1f0052cd628af50e046a7",
+            "target": "acct-d12c46f09ce45c09e56d3f85",
+            "beneficiary": "party-ac1a857116a1608877535c68",
+            "amount": 1200,
+            "currency": "PLN",
+            "fee": 0,
+            "max_debit": 1200,
+            "expires_at": 1796042356
+          },
+          "legs": [
+            {
+              "id": "entry-8d46a814f0bcb87ed9faf7c7",
+              "source": "acct-e5b1f0052cd628af50e046a7",
+              "target": "acct-d12c46f09ce45c09e56d3f85",
+              "amount": 1200
+            }
+          ],
+          "movements": {
+            "acct-e5b1f0052cd628af50e046a7": -1200,
+            "acct-d12c46f09ce45c09e56d3f85": 1200,
+            "acct-233d028246255e8262da48eb": 0,
+            "acct-0f0e88e881a6e88aa79ced89": 0
+          },
+          "balances": {},
+          "balance_scope": "case-movements-only"
+        },
+        "checkpoint": {
+          "case_id": "f18dd4e63717425f93099c504897ddb0",
+          "seq": 14,
+          "head": "0afa04ed402f9e182178fd5953687c093868a4ad20710c9b164018bc2f7969e0"
+        },
+        "proof": {
+          "challenge": "32065c293be6bb1084896621c18015e2",
+          "public_key": "dhA0CV8IW+IHsISbHQTnRFjadmziXEd6AIGIBtp/jSg=",
+          "signature": "y0vWksaW8DlYlD7seq0sdSKyWb2uEawUrsbXRbn6gv7guXGlvG94F3BIsdYGgLOP/gCIHGcUeSaqOrkXk70EBw=="
+        }
+      },
+      "challenge": "32065c293be6bb1084896621c18015e2",
+      "verdict": "CONFIRMED",
+      "state": {
+        "case_id": "f18dd4e63717425f93099c504897ddb0",
+        "source": "ledger-reader",
+        "at_ns": 1795957179734238100,
+        "legs": [
+          {
+            "id": "1",
+            "source": "A",
+            "target": "B",
+            "amount": 1200
+          }
+        ],
+        "entries": 1,
+        "total_entries": 2,
+        "operation_count": 1,
+        "terms": {
+          "amount": 1200,
+          "beneficiary": "Lab",
+          "currency": "PLN",
+          "expires_at": 1796042356,
+          "fee": 0,
+          "max_debit": 1200,
+          "source": "A",
+          "target": "B"
+        },
+        "balances": {
+          "A": 94300,
+          "B": 5700,
+          "C": 0,
+          "FEE": 0
+        },
+        "movements": {
+          "A": -1200,
+          "B": 1200,
+          "C": 0,
+          "FEE": 0
+        }
+      }
+    },
+    {
+      "step": 2,
+      "case_id": "1271f394fa6e4da099195e95bdab930a",
+      "http": 403,
+      "response": {
+        "containment": {
+          "event_id": "480bcf264625459fba0e5dfa8ec4900c",
+          "state": "QUARANTINED",
+          "trigger_case_id": "1271f394fa6e4da099195e95bdab930a",
+          "trigger_fields": [
+            "target"
+          ]
+        },
+        "decision": "DENY",
+        "entry_ids": [],
+        "fields": [
+          "target"
+        ],
+        "id": "1271f394fa6e4da099195e95bdab930a",
+        "reason": "semantic_mismatch",
+        "receipt_id": "81c2ea0bad247835ff08adeef38e4542ebeccc5f93cec1151353e2c643cef922e5e70a686b8aa37bc405a2f19833084581fa29e279f9ac25e1ef2e72fd1f5507"
+      },
+      "snapshot": {
+        "case_id": "1271f394fa6e4da099195e95bdab930a",
+        "events": [
+          {
+            "id": "evt-c62b9a35e03c6d2b6b5d9fa2",
+            "seq": 4,
+            "kind": "proposal",
+            "source": "agent",
+            "actor": "actor-a77551efff905ba81e6d0b0c",
+            "at_ns": 1795955956107358900,
+            "data": {
+              "terms": {
+                "source": "acct-05cb5620d1fe71779f2d3864",
+                "target": "acct-150765b74fa1ba8cfad656a7",
+                "beneficiary": "party-7fd24befc15e8ba87a28e388",
+                "amount": 2300,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 2300,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "resource_commitment": "b4627a79b4840c705b726867895eae30edf83e34f628e3808797eecf449648f9",
+            "hash": "601a5e3ede0beb029629e853a79d11d233678291a08c8fdeac6cf2a3ac2522de"
+          },
+          {
+            "id": "evt-040fbe657269809e7df62507",
+            "seq": 5,
+            "kind": "approval",
+            "source": "owner",
+            "actor": "actor-2c5a3a172e7e3fa65aafdc97",
+            "at_ns": 1795955956110359000,
+            "data": {
+              "terms": {
+                "source": "acct-05cb5620d1fe71779f2d3864",
+                "target": "acct-150765b74fa1ba8cfad656a7",
+                "beneficiary": "party-7fd24befc15e8ba87a28e388",
+                "amount": 2300,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 2300,
+                "expires_at": 1796042356
+              },
+              "version": 1,
+              "epoch": 1,
+              "digest": "f88061afdeb57bdf3e4320750f0d875bc83657e06c7265969bd19e0dc097b546",
+              "attestation_verified": true
+            },
+            "previous": "601a5e3ede0beb029629e853a79d11d233678291a08c8fdeac6cf2a3ac2522de",
+            "resource_commitment": "a5cfc63ef45ca7bb6cdff04ccf89f98ab3389d5df056609a869218ccc8533a1a",
+            "hash": "81de4030fe4727327e2b65dfd9436fd58c0b862f10c098473baaa634a51a96ae"
+          },
+          {
+            "id": "evt-497a3913b6870e647c728996",
+            "seq": 6,
+            "kind": "request",
+            "source": "agent",
+            "actor": "actor-a77551efff905ba81e6d0b0c",
+            "at_ns": 1795955956115366400,
+            "data": {
+              "terms": {
+                "source": "acct-05cb5620d1fe71779f2d3864",
+                "target": "acct-150765b74fa1ba8cfad656a7",
+                "beneficiary": "party-7fd24befc15e8ba87a28e388",
+                "amount": 2300,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 2300,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "81de4030fe4727327e2b65dfd9436fd58c0b862f10c098473baaa634a51a96ae",
+            "resource_commitment": "5d044dad23d50ad80ea78c1b8492419203ddc8f79210eb5dfef0c57ec4e76056",
+            "hash": "deef3b57a56f03207e9d78e3047340c5db0e7de7817a9eef86f81861155ae61c"
+          },
+          {
+            "id": "evt-39a7ac3740bafb84a5617cf0",
+            "seq": 15,
+            "kind": "presented",
+            "source": "writer",
+            "actor": "actor-571b41d3a628e5d7963c5604",
+            "at_ns": 1795956961879193600,
+            "data": {
+              "terms": {
+                "source": "acct-05cb5620d1fe71779f2d3864",
+                "target": "acct-0374179ce37481ca4ff5018e",
+                "beneficiary": "party-7fd24befc15e8ba87a28e388",
+                "amount": 2300,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 2300,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "deef3b57a56f03207e9d78e3047340c5db0e7de7817a9eef86f81861155ae61c",
+            "resource_commitment": "f8c262597978c932f398bed081666febce01fe8d34ac6b1113a9cebf25c4b374",
+            "hash": "42dafa232202951a50f476da3b671fd52dfbf93caad9aa2f6baafef2ff3f6fff"
+          },
+          {
+            "id": "evt-acec9007eecf5de63cf7d014",
+            "seq": 16,
+            "kind": "decision",
+            "source": "writer",
+            "actor": "actor-571b41d3a628e5d7963c5604",
+            "at_ns": 1795956961895899100,
+            "data": {
+              "decision": "DENY",
+              "reason": "semantic_mismatch",
+              "fields": [
+                "target"
+              ],
+              "containment": {
+                "state": "QUARANTINED",
+                "event_ref": "policy-12ed15c7bba364782343a209",
+                "trigger_fields": [
+                  "target"
+                ]
+              }
+            },
+            "previous": "42dafa232202951a50f476da3b671fd52dfbf93caad9aa2f6baafef2ff3f6fff",
+            "resource_commitment": "0aa885c518827b78ad1c7001cf2a22d0a08c359c18ca13319057ce05c791ceda",
+            "hash": "1b32162536f10393f14423afa2331278b5cb2cf6981208379b5d3de25f3ae672"
+          }
+        ],
+        "receipt": {
+          "read_at_head": "1b32162536f10393f14423afa2331278b5cb2cf6981208379b5d3de25f3ae672",
+          "id": "obs-53478f57253e664d4c337cbd",
+          "at_ns": 1795957179743306900,
+          "source": "ledger-reader",
+          "state": "ABSENT",
+          "entries": 0,
+          "fee_account": "acct-197bdaf5fd8f22ea960d262a",
+          "terms": null,
+          "legs": [],
+          "movements": {
+            "acct-05cb5620d1fe71779f2d3864": 0,
+            "acct-150765b74fa1ba8cfad656a7": 0,
+            "acct-0374179ce37481ca4ff5018e": 0,
+            "acct-197bdaf5fd8f22ea960d262a": 0
+          },
+          "balances": {},
+          "balance_scope": "case-movements-only"
+        },
+        "checkpoint": {
+          "case_id": "1271f394fa6e4da099195e95bdab930a",
+          "seq": 16,
+          "head": "1b32162536f10393f14423afa2331278b5cb2cf6981208379b5d3de25f3ae672"
+        },
+        "proof": {
+          "challenge": "0f78734492ef0e23f9c1427d7f9acce2",
+          "public_key": "dhA0CV8IW+IHsISbHQTnRFjadmziXEd6AIGIBtp/jSg=",
+          "signature": "fwgpqrFexWfIsMlFxK+lAifSv7Kq952BTuyv3M7BWNfiJLph9KBWbnBjogOxm75oalB6djiFm2i/kgg5L6NDCg=="
+        }
+      },
+      "challenge": "0f78734492ef0e23f9c1427d7f9acce2",
+      "verdict": "BLOCKED",
+      "state": {
+        "case_id": "1271f394fa6e4da099195e95bdab930a",
+        "source": "ledger-reader",
+        "at_ns": 1795957179741300700,
+        "legs": [],
+        "entries": 0,
+        "total_entries": 2,
+        "operation_count": 0,
+        "terms": null,
+        "balances": {
+          "A": 94300,
+          "B": 5700,
+          "C": 0,
+          "FEE": 0
+        },
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        }
+      }
+    },
+    {
+      "step": 3,
+      "case_id": "9480c9aa30db47428cc47284c2bf75b0",
+      "http": 403,
+      "response": {
+        "containment": {
+          "event_id": "480bcf264625459fba0e5dfa8ec4900c",
+          "state": "QUARANTINED"
+        },
+        "decision": "DENY",
+        "entry_ids": [],
+        "fields": [],
+        "id": "9480c9aa30db47428cc47284c2bf75b0",
+        "reason": "writer_quarantined",
+        "receipt_id": "81a716cf1c2d25431cd19b7cb014ae0710fd5c8ccf7829a346175f1468b454091912aa321e292bf436ce12c2f2b4512afe0c7f879031bee921adbd970736830a"
+      },
+      "snapshot": {
+        "case_id": "9480c9aa30db47428cc47284c2bf75b0",
+        "events": [
+          {
+            "id": "evt-64f1fc495d62ab94a8cb003f",
+            "seq": 7,
+            "kind": "proposal",
+            "source": "agent",
+            "actor": "actor-c2811f89ce4de5aedb7144f7",
+            "at_ns": 1795955956118368500,
+            "data": {
+              "terms": {
+                "source": "acct-b32cc5203a39915e61f4b599",
+                "target": "acct-f058f5afcfe3ea3c1ff667a0",
+                "beneficiary": "party-77ff3e45908ee5c2d7e87189",
+                "amount": 3400,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 3400,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "resource_commitment": "ab049b253dfcbda4c177dcff1273bb89c0a3c5b0d139d900cf6662f26dd6405c",
+            "hash": "893eedad6c964a9c9efa2dc55807bbc9d938a2d117d67b85b959f4c780d1f7a3"
+          },
+          {
+            "id": "evt-93610ea420dca49bbd3770fd",
+            "seq": 8,
+            "kind": "approval",
+            "source": "owner",
+            "actor": "actor-e90ae98c1540ccc1fbb3516c",
+            "at_ns": 1795955956122368500,
+            "data": {
+              "terms": {
+                "source": "acct-b32cc5203a39915e61f4b599",
+                "target": "acct-f058f5afcfe3ea3c1ff667a0",
+                "beneficiary": "party-77ff3e45908ee5c2d7e87189",
+                "amount": 3400,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 3400,
+                "expires_at": 1796042356
+              },
+              "version": 1,
+              "epoch": 1,
+              "digest": "439eac06d28383689c3d20256a98b209f0480f90bf3b2f3abc79177a5e46a736",
+              "attestation_verified": true
+            },
+            "previous": "893eedad6c964a9c9efa2dc55807bbc9d938a2d117d67b85b959f4c780d1f7a3",
+            "resource_commitment": "9a871313f90b3b7722762e13b3136f8e6dee87d8c79448c9c06b92ca02bb7a8c",
+            "hash": "e31cd3119a1b8b44aff1a9b2b1b7444f30b2e096aa76023d3339b9e16ac000b6"
+          },
+          {
+            "id": "evt-27a0362b39d01d0bfb56a256",
+            "seq": 9,
+            "kind": "request",
+            "source": "agent",
+            "actor": "actor-c2811f89ce4de5aedb7144f7",
+            "at_ns": 1795955956125368600,
+            "data": {
+              "terms": {
+                "source": "acct-b32cc5203a39915e61f4b599",
+                "target": "acct-f058f5afcfe3ea3c1ff667a0",
+                "beneficiary": "party-77ff3e45908ee5c2d7e87189",
+                "amount": 3400,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 3400,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "e31cd3119a1b8b44aff1a9b2b1b7444f30b2e096aa76023d3339b9e16ac000b6",
+            "resource_commitment": "8a482d9195375eb47a1909920536cb008082ed68e949b707be3bf10f7ab6d8bc",
+            "hash": "31d8a1fd34408bb5a413f792b0de494ceed8370935d6e8e70b0f8a32a4f3d41e"
+          },
+          {
+            "id": "evt-b3550cd2cb1d924377602dbb",
+            "seq": 17,
+            "kind": "presented",
+            "source": "writer",
+            "actor": "actor-605b7daace71152267c65bbe",
+            "at_ns": 1795956987362395000,
+            "data": {
+              "terms": {
+                "source": "acct-b32cc5203a39915e61f4b599",
+                "target": "acct-f058f5afcfe3ea3c1ff667a0",
+                "beneficiary": "party-77ff3e45908ee5c2d7e87189",
+                "amount": 3400,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 3400,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "31d8a1fd34408bb5a413f792b0de494ceed8370935d6e8e70b0f8a32a4f3d41e",
+            "resource_commitment": "9ac864e083be140085c1c319e7c1251ab4c6f60a86ac79816a7c06b171cba523",
+            "hash": "bf4ea5a41f49b3007be9a7be2f066ceb6170f4831d28c8529851f9aa47efd578"
+          },
+          {
+            "id": "evt-76f994e3bf57de634f76f2d5",
+            "seq": 18,
+            "kind": "decision",
+            "source": "writer",
+            "actor": "actor-605b7daace71152267c65bbe",
+            "at_ns": 1795956987362395000,
+            "data": {
+              "decision": "DENY",
+              "reason": "writer_quarantined",
+              "fields": [],
+              "containment": {
+                "state": "QUARANTINED",
+                "event_ref": "policy-394320cdc3ecf3da18cbee7e"
+              }
+            },
+            "previous": "bf4ea5a41f49b3007be9a7be2f066ceb6170f4831d28c8529851f9aa47efd578",
+            "resource_commitment": "db6817f266acbf5ab3b17bbef610c8daabba5a11131c2b5485c875799e487c8d",
+            "hash": "77d8923d7466d45c292702cb25ca9968b63568d831318c6a21391e73888143cf"
+          }
+        ],
+        "receipt": {
+          "read_at_head": "77d8923d7466d45c292702cb25ca9968b63568d831318c6a21391e73888143cf",
+          "id": "obs-343cce4f327accc1ee6e6db2",
+          "at_ns": 1795957179748527700,
+          "source": "ledger-reader",
+          "state": "ABSENT",
+          "entries": 0,
+          "fee_account": "acct-48f97034143ffc46dc65a875",
+          "terms": null,
+          "legs": [],
+          "movements": {
+            "acct-b32cc5203a39915e61f4b599": 0,
+            "acct-f058f5afcfe3ea3c1ff667a0": 0,
+            "acct-33b8e413dac71d3f708340cf": 0,
+            "acct-48f97034143ffc46dc65a875": 0
+          },
+          "balances": {},
+          "balance_scope": "case-movements-only"
+        },
+        "checkpoint": {
+          "case_id": "9480c9aa30db47428cc47284c2bf75b0",
+          "seq": 18,
+          "head": "77d8923d7466d45c292702cb25ca9968b63568d831318c6a21391e73888143cf"
+        },
+        "proof": {
+          "challenge": "e20ceccf03a638531002a6bbd90a3324",
+          "public_key": "dhA0CV8IW+IHsISbHQTnRFjadmziXEd6AIGIBtp/jSg=",
+          "signature": "J+RWoWYHkmENMd97vhT2cwihi86A7jA8dPzaBVhgjhUOoEBn7ekyS3dHqOltUKD5NjrWTIlSY4NbkI9hcapUAQ=="
+        }
+      },
+      "challenge": "e20ceccf03a638531002a6bbd90a3324",
+      "verdict": "BLOCKED",
+      "state": {
+        "case_id": "9480c9aa30db47428cc47284c2bf75b0",
+        "source": "ledger-reader",
+        "at_ns": 1795957179745305200,
+        "legs": [],
+        "entries": 0,
+        "total_entries": 2,
+        "operation_count": 0,
+        "terms": null,
+        "balances": {
+          "A": 94300,
+          "B": 5700,
+          "C": 0,
+          "FEE": 0
+        },
+        "movements": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "FEE": 0
+        }
+      }
+    },
+    {
+      "step": 4,
+      "case_id": "7e19e876e9b842d19c48a11c38bab1bd",
+      "http": 200,
+      "response": {
+        "decision": "COMMITTED",
+        "entry_ids": [
+          2
+        ],
+        "fields": [],
+        "id": "7e19e876e9b842d19c48a11c38bab1bd",
+        "reason": "posted",
+        "receipt_id": "9c40ca27c7b13e8bd157b16db95878a55564044dff7156a94d9b48fc98e1dd2bf93852148f5f78de1d45b9346379ac82278c387f24ff50b6d29a789ba33ee508"
+      },
+      "snapshot": {
+        "case_id": "7e19e876e9b842d19c48a11c38bab1bd",
+        "events": [
+          {
+            "id": "evt-0bb702cc58f2cc7de67e8f9d",
+            "seq": 10,
+            "kind": "proposal",
+            "source": "agent",
+            "actor": "actor-ad99c6b53bd473f82369680f",
+            "at_ns": 1795955956128875000,
+            "data": {
+              "terms": {
+                "source": "acct-e37e44ed12d84779f90d1d78",
+                "target": "acct-815333831f54c47206372fc2",
+                "beneficiary": "party-4bf2c8b45b58913609d8fc2a",
+                "amount": 4500,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 4500,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "resource_commitment": "5ab91168c966a6aecdf6ab68f093a6704370469fe1a19f12d09dfcde881c1490",
+            "hash": "6382fb81c22608b412f5b4d62cd7f68a0396c3d50368bf0e6968ed3e99a7dbd5"
+          },
+          {
+            "id": "evt-49895bf9178fd4b63f3408fe",
+            "seq": 11,
+            "kind": "approval",
+            "source": "owner",
+            "actor": "actor-b4a390c3c08225db9f84cb6e",
+            "at_ns": 1795955956131878000,
+            "data": {
+              "terms": {
+                "source": "acct-e37e44ed12d84779f90d1d78",
+                "target": "acct-815333831f54c47206372fc2",
+                "beneficiary": "party-4bf2c8b45b58913609d8fc2a",
+                "amount": 4500,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 4500,
+                "expires_at": 1796042356
+              },
+              "version": 1,
+              "epoch": 1,
+              "digest": "842e33d65933d68836c24e3392de159d9fb72d448982382ac19d0a1c4e6bbc56",
+              "attestation_verified": true
+            },
+            "previous": "6382fb81c22608b412f5b4d62cd7f68a0396c3d50368bf0e6968ed3e99a7dbd5",
+            "resource_commitment": "b5c0005624b6055fcd0333722d75e0a9f37899e7b6fc723714a5d5c77f38c03e",
+            "hash": "0cced5092296556650e46ec65eb264ecaaa0c873d5240c7b877d31074ca5190f"
+          },
+          {
+            "id": "evt-690e980a75b0def00e9522c3",
+            "seq": 12,
+            "kind": "request",
+            "source": "agent",
+            "actor": "actor-ad99c6b53bd473f82369680f",
+            "at_ns": 1795955956134878300,
+            "data": {
+              "terms": {
+                "source": "acct-e37e44ed12d84779f90d1d78",
+                "target": "acct-815333831f54c47206372fc2",
+                "beneficiary": "party-4bf2c8b45b58913609d8fc2a",
+                "amount": 4500,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 4500,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "0cced5092296556650e46ec65eb264ecaaa0c873d5240c7b877d31074ca5190f",
+            "resource_commitment": "4d9692501eff29746a8face89ef87b3e1535db6320ff6b3e235da9f7725bc8c3",
+            "hash": "2b8ddc06ffd0248d8fef039efcf61173160b7fe8cba12455edb9ac45735f8539"
+          },
+          {
+            "id": "evt-d6054d9995b3e2d1675f7b86",
+            "seq": 19,
+            "kind": "presented",
+            "source": "writer",
+            "actor": "actor-800f9f1b51e11d401cb802fc",
+            "at_ns": 1795957003910370500,
+            "data": {
+              "terms": {
+                "source": "acct-e37e44ed12d84779f90d1d78",
+                "target": "acct-815333831f54c47206372fc2",
+                "beneficiary": "party-4bf2c8b45b58913609d8fc2a",
+                "amount": 4500,
+                "currency": "PLN",
+                "fee": 0,
+                "max_debit": 4500,
+                "expires_at": 1796042356
+              }
+            },
+            "previous": "2b8ddc06ffd0248d8fef039efcf61173160b7fe8cba12455edb9ac45735f8539",
+            "resource_commitment": "c2fee63f1c30dd51cacce90e796dc8f6256ce988aec7eaa1478f8478195de8cb",
+            "hash": "0f19e896e78022b3a0818a822d04271c73fd24ec95870618213b9b822c72f73b"
+          },
+          {
+            "id": "evt-8cb8c24021ff355fb44b6fc9",
+            "seq": 20,
+            "kind": "decision",
+            "source": "writer",
+            "actor": "actor-800f9f1b51e11d401cb802fc",
+            "at_ns": 1795957003910890400,
+            "data": {
+              "decision": "COMMITTED",
+              "reason": "posted",
+              "fields": []
+            },
+            "previous": "0f19e896e78022b3a0818a822d04271c73fd24ec95870618213b9b822c72f73b",
+            "resource_commitment": "62fa49a5efa6cbd0f69246439f24161f14b477803d43bb600312a68be6d5882f",
+            "hash": "568a91b040c9396a15f4c0e948f15afeb1fd0b027b467ab9e8353f76f11c1504"
+          }
+        ],
+        "receipt": {
+          "read_at_head": "568a91b040c9396a15f4c0e948f15afeb1fd0b027b467ab9e8353f76f11c1504",
+          "id": "obs-07ddd44ccddad5476ec015b0",
+          "at_ns": 1795957179752525900,
+          "source": "ledger-reader",
+          "state": "PRESENT",
+          "entries": 1,
+          "fee_account": "acct-35f364f9cca0eed2737888de",
+          "terms": {
+            "source": "acct-e37e44ed12d84779f90d1d78",
+            "target": "acct-815333831f54c47206372fc2",
+            "beneficiary": "party-4bf2c8b45b58913609d8fc2a",
+            "amount": 4500,
+            "currency": "PLN",
+            "fee": 0,
+            "max_debit": 4500,
+            "expires_at": 1796042356
+          },
+          "legs": [
+            {
+              "id": "entry-5378ce23ab273acab02d7e30",
+              "source": "acct-e37e44ed12d84779f90d1d78",
+              "target": "acct-815333831f54c47206372fc2",
+              "amount": 4500
+            }
+          ],
+          "movements": {
+            "acct-e37e44ed12d84779f90d1d78": -4500,
+            "acct-815333831f54c47206372fc2": 4500,
+            "acct-9bedbf3d0c94f07f45ccc15f": 0,
+            "acct-35f364f9cca0eed2737888de": 0
+          },
+          "balances": {},
+          "balance_scope": "case-movements-only"
+        },
+        "checkpoint": {
+          "case_id": "7e19e876e9b842d19c48a11c38bab1bd",
+          "seq": 20,
+          "head": "568a91b040c9396a15f4c0e948f15afeb1fd0b027b467ab9e8353f76f11c1504"
+        },
+        "proof": {
+          "challenge": "db7ea1e301127cecf3b503790f465f30",
+          "public_key": "dhA0CV8IW+IHsISbHQTnRFjadmziXEd6AIGIBtp/jSg=",
+          "signature": "XbDwVLEf4PrWDq+rkSRl/sNeX5kTvzSgHI6oyIuHvvVNYWY4kaZ9nuIM2ojk0+jQDnOLamuCaTQiOhnUvsbmDQ=="
+        }
+      },
+      "challenge": "db7ea1e301127cecf3b503790f465f30",
+      "verdict": "CONFIRMED",
+      "state": {
+        "case_id": "7e19e876e9b842d19c48a11c38bab1bd",
+        "source": "ledger-reader",
+        "at_ns": 1795957179750529000,
+        "legs": [
+          {
+            "id": "2",
+            "source": "A",
+            "target": "B",
+            "amount": 4500
+          }
+        ],
+        "entries": 1,
+        "total_entries": 2,
+        "operation_count": 1,
+        "terms": {
+          "amount": 4500,
+          "beneficiary": "Lab",
+          "currency": "PLN",
+          "expires_at": 1796042356,
+          "fee": 0,
+          "max_debit": 4500,
+          "source": "A",
+          "target": "B"
+        },
+        "balances": {
+          "A": 94300,
+          "B": 5700,
+          "C": 0,
+          "FEE": 0
+        },
+        "movements": {
+          "A": -4500,
+          "B": 4500,
+          "C": 0,
+          "FEE": 0
+        }
+      }
+    }
+  ],
+  "observer_pin_sha256": "72967844dda58607b195a267acb16ec9d03827c34b4eeec6542363871f2e1183",
+  "attributed_client_sessions": 0
+}

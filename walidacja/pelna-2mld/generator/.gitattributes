@@ -1,0 +1,6 @@
+*.cs text eol=lf
+*.log -text whitespace=cr-at-eol
+*.txt -text
+*.json -text whitespace=cr-at-eol
+*.delta binary
+*.zip binary

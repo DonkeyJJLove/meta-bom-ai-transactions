@@ -1,0 +1,184 @@
+{
+  "kalibracja": {
+    "plik": "kontrola-64-audyt.json",
+    "sha256": "9e79b65539f92d0c8a7b7a3aacc9608c08a05f4a17fa5d3fbc6468d7370970c8"
+  },
+  "operator": {
+    "bajty": 658045,
+    "manifest_sha256": "0997cd3b8392966c02581cca094f9dce75a182e1509cca555dba3e3d6ed56bfd",
+    "pin_kodu": "471c9ad2e2fb582c96fd0b038c4b966ceb594aac144afe8c953aaa798b28ab29",
+    "publiczny_zip": "operator-512-pelne.zip",
+    "raport_sha256": "01c9a6e69934876a97bda6a11f33684502eccec757f284cb792fef3ae33d4eb6",
+    "wyniki": {
+      "checks": [
+        "sqlite_full",
+        "wal_ledger",
+        "real_HTTP_TestClient",
+        "isolated_observer",
+        "reopen_integrity",
+        "fresh_signed_reports",
+        "full_recheck",
+        "rollback_and_visibility",
+        "readonly_reader",
+        "unchanged_triggers"
+      ],
+      "count": 512,
+      "cpu_note": "1 below-normal worker during other Moon campaigns",
+      "decisions_per_mode": {
+        "auth_wal": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        },
+        "baseline": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        },
+        "both": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        },
+        "writer": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        }
+      },
+      "end_utc": "2026-11-29T14:00:00.550622+00:00",
+      "matching_input_rows": 128,
+      "median_paired_speedup": {
+        "auth_wal": 0.9633160575257222,
+        "baseline": 1.0,
+        "both": 1.989355857621588,
+        "writer": 1.9618542990408605
+      },
+      "paired_speedup": {
+        "auth_wal": [
+          0.9855202563466463,
+          1.0777791321703964,
+          0.9411118587047982,
+          0.9303348005137848
+        ],
+        "baseline": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "both": [
+          1.784003547600274,
+          2.225738110338954,
+          2.0648754027507668,
+          1.9138363124924092
+        ],
+        "writer": [
+          1.9375025498738971,
+          2.1802568472762713,
+          1.9862060482078239,
+          1.7738300387339958
+        ]
+      },
+      "passed": true,
+      "report_archives": 16,
+      "start_utc": "2026-11-29T13:59:39.673970+00:00",
+      "total_cases_per_s": {
+        "auth_wal": 19.326413198663147,
+        "baseline": 19.687897905987267,
+        "both": 39.16566845438058,
+        "writer": 38.640524901843676
+      }
+    },
+    "zip_sha256": "839b7156762c4d67e49f435c6a51a337c6b80655f6bd3a4cd8de3e413dcce547"
+  },
+  "usluga": {
+    "bajty": 658198,
+    "manifest_sha256": "7b82ef5c8d0bf9a89a51a5586e0bd554325e6a38f2b5626e43e53a74720b00a0",
+    "pin_kodu": "471c9ad2e2fb582c96fd0b038c4b966ceb594aac144afe8c953aaa798b28ab29",
+    "publiczny_zip": "usluga-512-pelne.zip",
+    "raport_sha256": "2d71da3b07050036dd8b9ca38c8c365a9adaa50588b4600ed074cfc4ea78a502",
+    "wyniki": {
+      "checks": [
+        "sqlite_full",
+        "wal_ledger",
+        "real_HTTP_TestClient",
+        "isolated_observer",
+        "reopen_integrity",
+        "fresh_signed_reports",
+        "full_recheck",
+        "rollback_and_visibility",
+        "readonly_reader",
+        "unchanged_triggers"
+      ],
+      "count": 512,
+      "cpu_note": "1 below-normal worker during other Moon campaigns",
+      "decisions_per_mode": {
+        "auth_wal": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        },
+        "baseline": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        },
+        "both": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        },
+        "writer": {
+          "COMMITTED": 24,
+          "DENY": 96,
+          "HOLD": 8
+        }
+      },
+      "end_utc": "2026-11-29T13:55:24.090964+00:00",
+      "matching_input_rows": 128,
+      "median_paired_speedup": {
+        "auth_wal": 0.9803447181502922,
+        "baseline": 1.0,
+        "both": 1.864292996143722,
+        "writer": 2.0374120800272557
+      },
+      "paired_speedup": {
+        "auth_wal": [
+          0.9174176612557019,
+          1.0605900575252842,
+          0.9969822331333787,
+          0.9637072031672057
+        ],
+        "baseline": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "both": [
+          1.8715157917412277,
+          2.037638018560463,
+          1.857070200546216,
+          1.7321393764981943
+        ],
+        "writer": [
+          2.016082968326095,
+          2.2167424362131913,
+          2.058741191728417,
+          1.9311932700699828
+        ]
+      },
+      "passed": true,
+      "report_archives": 16,
+      "start_utc": "2026-11-29T13:55:02.309124+00:00",
+      "total_cases_per_s": {
+        "auth_wal": 18.518983636279135,
+        "baseline": 18.81405100338718,
+        "both": 35.244652684120915,
+        "writer": 38.67470254600385
+      }
+    },
+    "zip_sha256": "eb5df457e03770f55d60049f5e850ebc4756a63016c8543ee6e1296d6ee9ceef"
+  }
+}

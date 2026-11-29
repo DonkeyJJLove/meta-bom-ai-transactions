@@ -21,3 +21,39 @@ walidacja/duze-modele/inwentarz-ollama-po-dodaniu.json -text whitespace=cr-at-eo
 walidacja/autoryzacja-prowizji/**/*.json -text whitespace=cr-at-eol
 transakcje/autoryzacja_prowizji.py text eol=lf
 transakcje/engine.py text eol=lf
+transakcje/auth.py text eol=lf
+transakcje/test_http.py text eol=lf
+transakcje/test_witness.py text eol=lf
+transakcje/test_observer_v2.py text eol=lf
+transakcje/test_million_passive.py text eol=lf
+walidacja/pelna-2mld/regresja/*.json -text
+walidacja/pelna-2mld/regresja/*.py.txt -text
+walidacja/reczna-proba/sesja-operatora/** -text
+walidacja/pelna-2mld/generator/** -text
+walidacja/pelna-2mld/**/*.json -text
+walidacja/pelna-2mld/*.json -text
+walidacja/pelna-2mld/**/*.py text eol=lf
+walidacja/pelna-2mld/*.py text eol=lf
+transakcje/kampania_pelna.py text eol=lf
+ops/windows/Nadzor-Pelnej-Kampanii.py text eol=lf
+walidacja/godzina/** -text
+walidacja/pelna-2mld/komparator/** -text
+transakcje/kampania_godzinna.py text eol=lf
+transakcje/obserwator_lokalny.py text eol=lf
+transakcje/kampania_godzinna_wal.py text eol=lf
+transakcje/sqlite_pisarz_trwaly.py text eol=lf
+walidacja/pelna-2mld/pilot-dysk-moon/README.md text eol=lf
+walidacja/pelna-2mld/pilot-dysk-moon/SHA256SUMS.txt text eol=lf
+transakcje/porownanie_dyspozycji.py text eol=lf
+walidacja/godzina/komparator-python/*.py text eol=lf
+walidacja/godzina/komparator-python/*.json -text
+
+# Windows evidence retains its original CRLF bytes and recorded SHA-256.
+walidacja/godzina/**/*.json -text whitespace=cr-at-eol
+walidacja/godzina/**/*.csv -text whitespace=cr-at-eol
+walidacja/godzina/**/*.jsonl -text whitespace=cr-at-eol
+walidacja/pelna-2mld/**/*.json -text whitespace=cr-at-eol
+walidacja/pelna-2mld/**/*.log -text whitespace=cr-at-eol
+walidacja/pelna-2mld/**/*.tsv -text whitespace=cr-at-eol
+walidacja/reczna-proba/sesja-operatora/**/*.json -text whitespace=cr-at-eol
+walidacja/wydanie-20261129/*.json -text whitespace=cr-at-eol

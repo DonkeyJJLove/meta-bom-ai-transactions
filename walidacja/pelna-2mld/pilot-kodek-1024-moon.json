@@ -1,0 +1,120 @@
+{
+  "host": "MOON",
+  "pilot": {
+    "start_utc": "2026-11-29T13:27:34.0513821Z",
+    "end_utc": "2026-11-29T13:28:11.7468877Z",
+    "elapsed_seconds": 37.6875643,
+    "report": {
+      "at_utc": "2026-11-29T13:28:11.698741+00:00",
+      "completed": 1024,
+      "cases": 1024,
+      "finished": true,
+      "manifest_sha256": "72078fb29d44395d759e1be296f3b52ca0eec56be636232def5d1ea08d6911f0",
+      "free_bytes": 1518972530688,
+      "lanes": [
+        {
+          "lane": 0,
+          "cursor": 1024,
+          "completed": 1024
+        }
+      ],
+      "failures": [],
+      "stop": false
+    }
+  },
+  "audit": {
+    "by_profile": {
+      "0": 64,
+      "1": 64,
+      "2": 64,
+      "3": 64,
+      "4": 64,
+      "5": 64,
+      "6": 64,
+      "7": 64,
+      "8": 64,
+      "9": 64,
+      "10": 64,
+      "11": 64,
+      "12": 64,
+      "13": 64,
+      "14": 64,
+      "15": 64
+    },
+    "checked": 1024,
+    "counts": {
+      "blocks": 4,
+      "checked": 1024,
+      "commits": 192,
+      "entries": 256,
+      "prevented": 832
+    },
+    "inspected_range": [
+      0,
+      1024
+    ],
+    "manifest_file_sha256": "72078fb29d44395d759e1be296f3b52ca0eec56be636232def5d1ea08d6911f0",
+    "ordered_block_digest": "9799fffe1e39dd158791c274560e6dd6ea75fd7edeb749c8eafbe520d844c5e1",
+    "ordered_full_report_digest": "d11cd7cf4024c19c70879532cbf35b8d03932881f731ab6da2c24accd92ee717",
+    "uncompleted_in_range": 0,
+    "verified_full_reports": 1024
+  },
+  "storage": {
+    "block_sizes": [
+      [
+        0,
+        256,
+        116437,
+        15218,
+        22680
+      ],
+      [
+        256,
+        512,
+        115298,
+        15071,
+        10
+      ],
+      [
+        512,
+        768,
+        115501,
+        15067,
+        10
+      ],
+      [
+        768,
+        1024,
+        115563,
+        15060,
+        10
+      ]
+    ],
+    "per_full_report": 451.9521484375,
+    "per_case_with_compact": 533.1298828125,
+    "journal": 581632,
+    "per_case_sqlite": 568,
+    "free": 1518973952000
+  },
+  "native_tests": {
+    "modules": [
+      "transakcje.test_engine",
+      "transakcje.test_engine_wal",
+      "transakcje.test_witness",
+      "transakcje.test_witness_v2",
+      "transakcje.test_autoryzacji_prowizji",
+      "transakcje.test_observer_v2",
+      "transakcje.test_proba_operatora",
+      "transakcje.test_http",
+      "transakcje.test_kampania_pelna",
+      "transakcje.test_pelne_archiwum",
+      "transakcje.test_million_passive"
+    ],
+    "code": 0,
+    "utc_end": "2026-11-29T13:28:03.5413800Z",
+    "log_digest": "D74F60EBF017DD3268D273745B3F39166E07E285B8A27169933E135D08E86003",
+    "utc_start": "2026-11-29T13:27:55.9118180Z",
+    "count": 66,
+    "verdict": "OK"
+  }
+}

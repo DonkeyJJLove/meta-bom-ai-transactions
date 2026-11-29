@@ -1,0 +1,55 @@
+{
+  "utc": "2026-11-29T13:16:12.282755+00:00",
+  "frozen_manifest": "a232b4587e8b963d7bfa9406602bf6ed7470a38dfed6043a1851504630791a8c",
+  "hostname": "MOON",
+  "completed_by_lane": {
+    "0": 512,
+    "1": 512,
+    "2": 512,
+    "3": 512
+  },
+  "attempts_in_snapshot": {
+    "completed": 8,
+    "running": 4
+  },
+  "blocks": 8,
+  "all_sealed_blocks_audit": {
+    "inspected_range": [
+      0,
+      2048
+    ],
+    "checked": 2048,
+    "uncompleted_in_range": 0,
+    "counts": {
+      "verified_samples": 16,
+      "entries": 512,
+      "commits": 384,
+      "prevented": 1664,
+      "blocks": 8,
+      "checked": 2048
+    },
+    "by_profile": {
+      "0": 128,
+      "1": 128,
+      "2": 128,
+      "3": 128,
+      "4": 128,
+      "5": 128,
+      "6": 128,
+      "7": 128,
+      "8": 128,
+      "9": 128,
+      "10": 128,
+      "11": 128,
+      "12": 128,
+      "13": 128,
+      "14": 128,
+      "15": 128
+    },
+    "ordered_block_digest": "886c142c0f71081baf84fb816b5a9cf99dbfa2d09504037ba0f4a7bfd0b1db53"
+  },
+  "first_1024_ordered_digest": "66391d8613d068f0f95655994fded38f0ebb3cfb686a9fc45d7f9662620afa68",
+  "free_bytes": 1519137693696,
+  "min_free_gib": 12,
+  "observed_failures": 0
+}

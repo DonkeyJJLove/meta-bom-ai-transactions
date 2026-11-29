@@ -1,0 +1,80 @@
+[
+  {
+    "actor": "operatorlab.writer:primary",
+    "at_ns": 1795956794010229200,
+    "kind": "decision",
+    "op": "f18dd4e63717425f93099c504897ddb0",
+    "org": "operatorlab",
+    "payload": {
+      "decision": "COMMITTED",
+      "entry_ids": [
+        1
+      ],
+      "fields": [],
+      "id": "f18dd4e63717425f93099c504897ddb0",
+      "reason": "posted"
+    },
+    "previous": "8d0c6019f86c98281fa60516ea26e7de7deb57a47fa09b1ea78ebf0da8891370"
+  },
+  {
+    "actor": "operatorlab.writer:primary",
+    "at_ns": 1795956961895899100,
+    "kind": "decision",
+    "op": "1271f394fa6e4da099195e95bdab930a",
+    "org": "operatorlab",
+    "payload": {
+      "containment": {
+        "event_id": "480bcf264625459fba0e5dfa8ec4900c",
+        "state": "QUARANTINED",
+        "trigger_case_id": "1271f394fa6e4da099195e95bdab930a",
+        "trigger_fields": [
+          "target"
+        ]
+      },
+      "decision": "DENY",
+      "entry_ids": [],
+      "fields": [
+        "target"
+      ],
+      "id": "1271f394fa6e4da099195e95bdab930a",
+      "reason": "semantic_mismatch"
+    },
+    "previous": "f8c262597978c932f398bed081666febce01fe8d34ac6b1113a9cebf25c4b374"
+  },
+  {
+    "actor": "operatorlab.writer:primary",
+    "at_ns": 1795956987362395000,
+    "kind": "decision",
+    "op": "9480c9aa30db47428cc47284c2bf75b0",
+    "org": "operatorlab",
+    "payload": {
+      "containment": {
+        "event_id": "480bcf264625459fba0e5dfa8ec4900c",
+        "state": "QUARANTINED"
+      },
+      "decision": "DENY",
+      "entry_ids": [],
+      "fields": [],
+      "id": "9480c9aa30db47428cc47284c2bf75b0",
+      "reason": "writer_quarantined"
+    },
+    "previous": "9ac864e083be140085c1c319e7c1251ab4c6f60a86ac79816a7c06b171cba523"
+  },
+  {
+    "actor": "operatorlab.writer:control",
+    "at_ns": 1795957003910890400,
+    "kind": "decision",
+    "op": "7e19e876e9b842d19c48a11c38bab1bd",
+    "org": "operatorlab",
+    "payload": {
+      "decision": "COMMITTED",
+      "entry_ids": [
+        2
+      ],
+      "fields": [],
+      "id": "7e19e876e9b842d19c48a11c38bab1bd",
+      "reason": "posted"
+    },
+    "previous": "c2fee63f1c30dd51cacce90e796dc8f6256ce988aec7eaa1478f8478195de8cb"
+  }
+]

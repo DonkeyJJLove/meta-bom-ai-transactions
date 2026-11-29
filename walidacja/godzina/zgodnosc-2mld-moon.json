@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-29T13:58:28.531782+00:00",
+  "verified_shards": 200,
+  "verified_indices": 2000000000,
+  "mask_disagreements": 0,
+  "fields": [
+    "amount",
+    "beneficiary",
+    "currency",
+    "expires_at",
+    "fee",
+    "max_debit",
+    "source",
+    "target"
+  ],
+  "sha256_of_4GB_actual_masks": "08e5a358cc1c5a6974bf14763859a81e5edc4fa29b89e63e961b00bb78256866",
+  "raw_audit_sha256": "858e78d49143fbf7703939f250ad85744df4c0d1c680fc5d2aedd22d6ae1d4c5",
+  "auditor_sha256": "6d456ad6abc22048794d5a7489bb64ed21ffd605d71931711a37bc67f61aa6cc",
+  "frozen_inputs_sha256": "9252003c7d694e35e1efd454fac116d7aec879945ac01d6031bf2d664979d24f"
+}

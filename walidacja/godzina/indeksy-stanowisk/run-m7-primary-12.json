@@ -1,0 +1,257 @@
+{
+  "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+  "counts": {
+    "accepted": {
+      "assigned": 6415808,
+      "blocks": 100247,
+      "materialized": 6415808
+    },
+    "late": {
+      "assigned": 640,
+      "blocks": 10,
+      "materialized": 317
+    },
+    "stopped": {
+      "assigned": 128,
+      "blocks": 2,
+      "materialized": 0
+    }
+  },
+  "finish_sha256": "74d572df5a06f3ea0a74fa67951ea1dc118bffceff716907b4f8c56339215307",
+  "format": "moon-hourly-release/1",
+  "manifest_sha256": "84b1036cff680751c4b4eb2b78ae99e3d6531dd4c930736e76f8fe765de635a0",
+  "parts": [
+    {
+      "file": "journal-0000.bin",
+      "length": 268435456,
+      "offset": 0,
+      "sha256": "e7404ea9471d30d82f0b71ffe7ad2b315bf32d3d0bbb8232f910f9090343dcaa"
+    },
+    {
+      "file": "journal-0001.bin",
+      "length": 268435456,
+      "offset": 268435456,
+      "sha256": "18b71e780cda467b384098fbe1c000b0380f17bf343e77a6c5074bd9b1659ce5"
+    },
+    {
+      "file": "journal-0002.bin",
+      "length": 268435456,
+      "offset": 536870912,
+      "sha256": "8e64403804fa05b31bccec901e78c53e926f04dfbd1791b47595d71471ae5a09"
+    },
+    {
+      "file": "journal-0003.bin",
+      "length": 268435456,
+      "offset": 805306368,
+      "sha256": "9b47d1ebd15cabb2fff9fccbfcf551ecb507477e3c625c71ffa8b47cfc0daeac"
+    },
+    {
+      "file": "journal-0004.bin",
+      "length": 268435456,
+      "offset": 1073741824,
+      "sha256": "b2798e865e69dc89a5126751702b3fca173f49db74800427f4e1a4ea029c0e28"
+    },
+    {
+      "file": "journal-0005.bin",
+      "length": 268435456,
+      "offset": 1342177280,
+      "sha256": "6f1bc7a185fd85a125e80d2b34182776cbed6ccd7d15ba04a97d47278a6d8deb"
+    },
+    {
+      "file": "journal-0006.bin",
+      "length": 268435456,
+      "offset": 1610612736,
+      "sha256": "dc8b0bedcd1541b878b2c2a6b965c5039e705df9ac050450b78fd37c1066cd1b"
+    },
+    {
+      "file": "journal-0007.bin",
+      "length": 268435456,
+      "offset": 1879048192,
+      "sha256": "db6ae2c3874dd2e384dcb5ff0a8459041effd544b94d34b6bd3eeb701abd5cee"
+    },
+    {
+      "file": "journal-0008.bin",
+      "length": 268435456,
+      "offset": 2147483648,
+      "sha256": "b982f9ca9483ec5b5b1575e8550ca723daddb11c488046b470aed170bdd25e3f"
+    },
+    {
+      "file": "journal-0009.bin",
+      "length": 268435456,
+      "offset": 2415919104,
+      "sha256": "ab92f921243099a21a62b0a44d4771cbf874267344e1f70118ec019d48c81586"
+    },
+    {
+      "file": "journal-0010.bin",
+      "length": 268435456,
+      "offset": 2684354560,
+      "sha256": "8f78d3f4bf253c934113ea34ceae47c1185f25ad936ef3146d174da765c55d06"
+    },
+    {
+      "file": "journal-0011.bin",
+      "length": 268435456,
+      "offset": 2952790016,
+      "sha256": "695be8d9d47807ba4aa463093007b24432f39e3f17aa2425acb1f4f3fc69490e"
+    },
+    {
+      "file": "journal-0012.bin",
+      "length": 268435456,
+      "offset": 3221225472,
+      "sha256": "dc4bf90a253c49fb4209c6c31999ad03c5741e08396eb30c52842c7bb922b408"
+    },
+    {
+      "file": "journal-0013.bin",
+      "length": 268435456,
+      "offset": 3489660928,
+      "sha256": "44a05083d1d270031723f27180b8b829ad80b456eda4ab2c6e8adde6c1ff7c10"
+    },
+    {
+      "file": "journal-0014.bin",
+      "length": 268435456,
+      "offset": 3758096384,
+      "sha256": "26977b67132810aecbc019adf4ac93775fe74b13d27fe8de15ba9a5c6f13f7e9"
+    },
+    {
+      "file": "journal-0015.bin",
+      "length": 268435456,
+      "offset": 4026531840,
+      "sha256": "596bb3935ba4a756ae6d2ab260dbb832be0281b71466d0658f44892e441fa210"
+    },
+    {
+      "file": "journal-0016.bin",
+      "length": 268435456,
+      "offset": 4294967296,
+      "sha256": "12bb0acb3042e1ff83961922929fd8951ac5c93f3890d9203f1f441fe8159018"
+    },
+    {
+      "file": "journal-0017.bin",
+      "length": 268435456,
+      "offset": 4563402752,
+      "sha256": "825dc71e44680f4cf9625c5daece2382b510ed2a95bdcbaff617658e95262f15"
+    },
+    {
+      "file": "journal-0018.bin",
+      "length": 268435456,
+      "offset": 4831838208,
+      "sha256": "da94753e2e2e1a5753020edede5dc645426b1b6dc488c2764fdbb5a552ea2152"
+    },
+    {
+      "file": "journal-0019.bin",
+      "length": 268435456,
+      "offset": 5100273664,
+      "sha256": "f743da8945cc4111fc20506a5f75809513c6f8241494b2a0fea4419d76a2f5e0"
+    },
+    {
+      "file": "journal-0020.bin",
+      "length": 268435456,
+      "offset": 5368709120,
+      "sha256": "066862b2d9760fe4bb8f3af5178e902cad07e7e530ba442b937e5142a1fd14ff"
+    },
+    {
+      "file": "journal-0021.bin",
+      "length": 268435456,
+      "offset": 5637144576,
+      "sha256": "1637760bb8c3e47726e3072a14566591fedba2695b7c27347c266f2dad48e4ec"
+    },
+    {
+      "file": "journal-0022.bin",
+      "length": 268435456,
+      "offset": 5905580032,
+      "sha256": "ab6173777156e4956b8afcbc82ce6c60333e175970d6521fc3f529c0790893c5"
+    },
+    {
+      "file": "journal-0023.bin",
+      "length": 268435456,
+      "offset": 6174015488,
+      "sha256": "0e4ad3c64eb63b4a43fbf4f44988956fdb1acbd51a6872cefd1d34e1e0aa7c1a"
+    },
+    {
+      "file": "journal-0024.bin",
+      "length": 268435456,
+      "offset": 6442450944,
+      "sha256": "b5a7e72170f9bca33fae824c5e4fe878d88947d5365b023b7c3f2446c56d6d27"
+    },
+    {
+      "file": "journal-0025.bin",
+      "length": 268435456,
+      "offset": 6710886400,
+      "sha256": "b2129b617096d989be14e3861e90b232be1f778757c28eef7014de6c50d2350e"
+    },
+    {
+      "file": "journal-0026.bin",
+      "length": 268435456,
+      "offset": 6979321856,
+      "sha256": "a1ec3c1a91eb4162be4501de4f204e482682ed5a5b4baf80c506bc1bc4bd9de2"
+    },
+    {
+      "file": "journal-0027.bin",
+      "length": 268435456,
+      "offset": 7247757312,
+      "sha256": "f79ebdfcbae721040d9a880d3f8c673d54f0ca7ea364c58701db2a599d2ee1ba"
+    },
+    {
+      "file": "journal-0028.bin",
+      "length": 268435456,
+      "offset": 7516192768,
+      "sha256": "bed99b4f820c1ba5d7ad096d47d07e3a2cfab781dbe0b5c791a6761f3da37149"
+    },
+    {
+      "file": "journal-0029.bin",
+      "length": 268435456,
+      "offset": 7784628224,
+      "sha256": "ff79a5bebd25625713ba562b28ff3984ed5959f19f6f953f7869a5b2fb58140f"
+    },
+    {
+      "file": "journal-0030.bin",
+      "length": 268435456,
+      "offset": 8053063680,
+      "sha256": "6e768490db94f9550b4aada3566c450fc2596a3cc67f4e0f8db25507fbd32eee"
+    },
+    {
+      "file": "journal-0031.bin",
+      "length": 268435456,
+      "offset": 8321499136,
+      "sha256": "06ba52fda34c9775d86a76c723ba786cf3e8fdf77ada7df4518870c35ffb832f"
+    },
+    {
+      "file": "journal-0032.bin",
+      "length": 268435456,
+      "offset": 8589934592,
+      "sha256": "f7d7616ed5f0a5fc4c2f3276ca517c78ed1d89d193be73359f45ffec9b2c0a2f"
+    },
+    {
+      "file": "journal-0033.bin",
+      "length": 268435456,
+      "offset": 8858370048,
+      "sha256": "1452e2bfe10dfa13d06f778bcfe2fa17c6c1013e3cff70abc16712745bda7e02"
+    },
+    {
+      "file": "journal-0034.bin",
+      "length": 246157312,
+      "offset": 9126805504,
+      "sha256": "5654ea6160aa40ab3660b8628425841739125ef7c99e902fff10bf1351ea34ff"
+    }
+  ],
+  "run": "run-m7-primary-12",
+  "sqlite_backup_used": true,
+  "sqlite_image_bytes": 9372962816,
+  "sqlite_image_sha256": "fe134061aa9d43e2a1cb1ab1548ac8173bc10105407a17911d82b475d62b7df8",
+  "working_evidence": [
+    {
+      "count": 21,
+      "file": "tail-7416320-reports.z",
+      "sha256": "06b94528baaf6cf1e94160cd3f9343a39c317610fac89c2d7052e1400feb3bf1",
+      "start": 7416320,
+      "status": "stopped",
+      "uncompressed_sha256": "ab1087496f9992a6051ab002ff29c3dab4e299854218a6cac706b69210a072e8"
+    },
+    {
+      "count": 62,
+      "file": "tail-7415872-reports.z",
+      "sha256": "8ac8ce7972eaae2098adcc69c1ae0f6108e5fd433370c9caafc4dd5604d055b9",
+      "start": 7415872,
+      "status": "stopped",
+      "uncompressed_sha256": "e3dc3fb6e6ff2aea854252dc6228bed71215adf5f7d5a41fdae4f7d648143e7b"
+    }
+  ]
+}

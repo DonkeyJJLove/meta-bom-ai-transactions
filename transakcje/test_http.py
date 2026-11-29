@@ -9,7 +9,6 @@ import ipaddress
 import json
 import os
 from pathlib import Path
-import pty
 import re
 import select
 import socket
@@ -26,7 +25,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
-from .auth import AuthError, authenticate, issue, revoke
+from .auth import AuthError, _private_file, authenticate, issue, revoke
 from .client import Client, endpoint, review
 from .engine import Engine
 
@@ -49,6 +48,16 @@ def tls_material(root):
 
 
 def operator_terminal(env, case, confirmation):
+    if os.name == "nt":
+        # Windows has no POSIX PTY. Exercise the real CLI and HTTPS server
+        # through its documented stdin/stdout interface using a fixed encoding.
+        result = subprocess.run(
+            [sys.executable, "-m", "transakcje.client", "review", case],
+            input=confirmation + "\n", capture_output=True, encoding="utf-8",
+            timeout=12, env={**env, "PYTHONIOENCODING": "utf-8"},
+        )
+        return result.returncode, result.stdout + result.stderr
+    import pty
     master, slave = pty.openpty()
     proc = subprocess.Popen([sys.executable, "-m", "transakcje.client", "review", case],
                             stdin=slave, stdout=slave, stderr=slave, env=env)
@@ -79,6 +88,25 @@ def operator_terminal(env, case, confirmation):
             proc.wait()
         os.close(master)
     return proc.returncode, transcript.decode("utf-8", "strict")
+
+
+class CredentialStoreTests(unittest.TestCase):
+    def test_provisioning_preserves_trailing_control_z_and_earlier_principal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "auth.sqlite"
+            # This test credential's SHA-256 ends in 0x1a. With the original
+            # SQLite schema this is also the last byte in the new database.
+            with patch("transakcje.auth.secrets.token_urlsafe", return_value="regression-130"):
+                _, owner = issue(path, "red", "owner", identity="fixture")
+            self.assertEqual(hashlib.sha256(owner.encode("ascii")).digest()[-1], 0x1a)
+            before = path.read_bytes()
+            _private_file(path)
+            self.assertEqual(path.read_bytes(), before)
+            _, observer = issue(path, "red", "observer", identity="reader")
+            with closing(sqlite3.connect(path)) as con:
+                self.assertEqual(con.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
+            self.assertEqual(authenticate(path, owner, "owner").subject, "red.owner:fixture")
+            self.assertEqual(authenticate(path, observer, "observer").subject, "red.observer:reader")
 
 
 class ExternalChannelTests(unittest.TestCase):

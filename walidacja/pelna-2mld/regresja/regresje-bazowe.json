@@ -1,0 +1,88 @@
+{
+  "windows": {
+    "host": "MOON",
+    "utc": "2026-11-29T13:19:09.135182+00:00",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "sqlite": "3.49.1",
+    "command": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "transakcje",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "files": {
+      "transakcje/auth.py": "7884beb5c5e1b2f6135ed352422642d97af8bd9537419d8ae34ec8677eb636c3",
+      "transakcje/test_http.py": "9af3aa3157dcb6db304cbfc08bccf956400ffc8e92c9f7b38b411c4a561413af",
+      "transakcje/test_observer_v2.py": "3d6b879aaf84754c942d621182a37f2579803b5a94f15905ff3171b36de93c12",
+      "transakcje/test_witness.py": "cacba476351dfa4f4c752ad6b205c9c29510ef651dda0aa98fa47e84a491c95c",
+      "transakcje/test_million_passive.py": "9bc1e15d2c4ad67ea623f41b83d65f5cdde3312260576f817419b891df27edba",
+      "transakcje/archive_v1/witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+      "transakcje/archive_v1/extended_calibration.py": "2c9294280e158f6bbc03acf4cf7a10f833342b0d92a73c562d519f7abdd850e0",
+      "transakcje/million_pin_guard.py": "8766dda6a08844c5d2cd561a49e364d546b64550ec592b450bbb6ae4c52ccea9"
+    },
+    "results": [
+      {
+        "started_utc": "2026-11-29T13:18:28.608621+00:00",
+        "elapsed_s": 20.3207,
+        "exit_code": 0,
+        "summary": "Ran 113 tests in 19.725s\n\nOK",
+        "ok_lines": 113,
+        "log_sha256": "47d763ffcbf38c9f29c12f0d102600b9f6363b2162e4c9a74863298057fef236"
+      },
+      {
+        "started_utc": "2026-11-29T13:18:48.929492+00:00",
+        "elapsed_s": 20.1724,
+        "exit_code": 0,
+        "summary": "Ran 113 tests in 19.520s\n\nOK",
+        "ok_lines": 113,
+        "log_sha256": "5db09e4ea93eb348b65eb93a34f81d249860cc57494eae4048c6d87bec1d766e"
+      }
+    ]
+  },
+  "wsl": {
+    "host": "MOON",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "started_utc": "2026-11-29T13:18:36.413420+00:00",
+    "elapsed_s": 30.3637,
+    "exit_code": 0,
+    "command": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "transakcje",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "ok_lines": 113,
+    "sha256": "6fac706b66e29aea559189d08591e1ae6c41a5bc38c039fa1ab9aa2bbb008d46",
+    "auth_before": "7884beb5c5e1b2f6135ed352422642d97af8bd9537419d8ae34ec8677eb636c3",
+    "auth_after": "7884beb5c5e1b2f6135ed352422642d97af8bd9537419d8ae34ec8677eb636c3",
+    "summary": "Ran 113 tests in 29.101s\n\nOK"
+  },
+  "clock_fault_fixture": {
+    "entries": 16,
+    "fixture_start_equals_end": 11,
+    "no_effect_from_setting_after_to_start": 8,
+    "post_strictly_before_response_end": 5,
+    "rejected_resume": 5,
+    "journal_results_sha256": "4d2d89309726050a444c44c477bfa87ed5225d0500b8cd9a70f422b9668e6e42"
+  },
+  "real_passive_campaign_readonly_snapshot": {
+    "host": "MOON",
+    "source": "campaign-v2/progress.sqlite",
+    "latest_attempt_ended_utc": "2026-11-29T13:13:05.287095+00:00",
+    "attempt_rows": 2321,
+    "actual_raw_responses": 2321,
+    "raw_started_equals_ended": 0,
+    "raw_ended_before_started": 0,
+    "scope": "one historical read transaction; no session verification claim"
+  }
+}

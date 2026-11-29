@@ -1,0 +1,86 @@
+{
+  "host": "MOON",
+  "name": "full-journal-zlib-pilot",
+  "started": "2026-11-29T13:22:22.8318360Z",
+  "finished": "2026-11-29T13:22:58.8691421Z",
+  "manifest_sha256": "f4a02b9d4a2a31f6ea179e16413933bb92d77dba3d86505e890ebf9d161f39fc",
+  "result": {
+    "at_utc": "2026-11-29T13:22:58.868539+00:00",
+    "completed": 1024,
+    "cases": 1024,
+    "finished": true,
+    "manifest_sha256": "f4a02b9d4a2a31f6ea179e16413933bb92d77dba3d86505e890ebf9d161f39fc",
+    "free_bytes": 1519069483008,
+    "lanes": [
+      {
+        "lane": 0,
+        "cursor": 1024,
+        "completed": 1024
+      }
+    ],
+    "failures": [],
+    "stop": false
+  },
+  "audit": {
+    "at": "2026-11-29T13:23:30.2025263Z",
+    "hash": "13f3a6c4dda09fd987b9698b3a2701e1d3d54fefa96bec7153a315ee3c343861",
+    "audit": {
+      "by_profile": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64,
+        "4": 64,
+        "5": 64,
+        "6": 64,
+        "7": 64,
+        "8": 64,
+        "9": 64,
+        "10": 64,
+        "11": 64,
+        "12": 64,
+        "13": 64,
+        "14": 64,
+        "15": 64
+      },
+      "checked": 1024,
+      "counts": {
+        "blocks": 4,
+        "checked": 1024,
+        "commits": 192,
+        "entries": 256,
+        "prevented": 832
+      },
+      "inspected_range": [
+        0,
+        1024
+      ],
+      "manifest_file_sha256": "f4a02b9d4a2a31f6ea179e16413933bb92d77dba3d86505e890ebf9d161f39fc",
+      "ordered_block_digest": "c031d33f1c3698bbc0dc548c149874c65512282727fcf3e79b03e70ad1bd1604",
+      "ordered_full_report_digest": "ca852388e9c7e11cf5f9bd0169d373f24e0160f881172279fa55eeb45c0adb42",
+      "uncompleted_in_range": 0,
+      "verified_full_reports": 1024
+    }
+  },
+  "native": {
+    "modules": [
+      "transakcje.test_engine",
+      "transakcje.test_engine_wal",
+      "transakcje.test_witness",
+      "transakcje.test_witness_v2",
+      "transakcje.test_autoryzacji_prowizji",
+      "transakcje.test_observer_v2",
+      "transakcje.test_proba_operatora",
+      "transakcje.test_http",
+      "transakcje.test_kampania_pelna",
+      "transakcje.test_pelne_archiwum",
+      "transakcje.test_million_passive"
+    ],
+    "code": 0,
+    "utc_end": "2026-11-29T13:23:04.6941566Z",
+    "log_digest": "664B07649E58773D8E7C0F05BCA74FFE6AA661441E5BF0B002092383EF6578AE",
+    "utc_start": "2026-11-29T13:22:57.3662402Z",
+    "tests": 64,
+    "result": "OK"
+  }
+}

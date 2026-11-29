@@ -1,0 +1,59 @@
+{
+  "observed_utc": "2026-11-29T12:59:39.791069+00:00",
+  "export_sha256": "735803581c7dd2b7f6286249f16cec06f8ee79ae94b285746c0431bfcbb0d3eb",
+  "checked_against_prior_observer_pin": true,
+  "exchange_ids_unique": 11,
+  "steps": [
+    [
+      1,
+      200,
+      "posted",
+      1
+    ],
+    [
+      2,
+      403,
+      "semantic_mismatch",
+      0
+    ],
+    [
+      3,
+      403,
+      "writer_quarantined",
+      0
+    ],
+    [
+      4,
+      200,
+      "posted",
+      1
+    ]
+  ],
+  "balances_grosze": {
+    "A": 94300,
+    "B": 5700,
+    "C": 0,
+    "FEE": 0
+  },
+  "signed_snapshots": 4,
+  "unsent_templates": 4,
+  "additional_409": [
+    [
+      4,
+      "out_of_order"
+    ],
+    [
+      3,
+      "out_of_order"
+    ],
+    [
+      1,
+      "already_exercised"
+    ]
+  ],
+  "original_strict_all_four_correlated": false,
+  "matching_signed_responses": 4,
+  "unexplained_records": 0,
+  "operator_origin_authenticated_by_har": false,
+  "autonomous_sessions_attributed": 0
+}

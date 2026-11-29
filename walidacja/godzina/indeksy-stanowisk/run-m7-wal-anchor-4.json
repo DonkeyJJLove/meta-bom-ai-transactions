@@ -1,0 +1,43 @@
+{
+  "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+  "counts": {
+    "accepted": {
+      "assigned": 358528,
+      "blocks": 11204,
+      "materialized": 358528
+    },
+    "late": {
+      "assigned": 128,
+      "blocks": 4,
+      "materialized": 44
+    }
+  },
+  "finish_sha256": "d9c103b93d4e54d06aed008346f0f9045bd9532f7b7021b666b93be0a5aa2d54",
+  "format": "moon-hourly-release/1",
+  "manifest_sha256": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+  "parts": [
+    {
+      "file": "journal-0000.bin",
+      "length": 268435456,
+      "offset": 0,
+      "sha256": "45d2720b4a9c9f92c148a64d55db237cf1237acae3cd1a4adc33f352bf2db7fe"
+    },
+    {
+      "file": "journal-0001.bin",
+      "length": 268435456,
+      "offset": 268435456,
+      "sha256": "d49c6dc4794f18a9f3c95b87023a8d25656f7887ccefe2de17bc2c27c41efab6"
+    },
+    {
+      "file": "journal-0002.bin",
+      "length": 15622144,
+      "offset": 536870912,
+      "sha256": "ff418fbc905eb816e4a2d6d0555b5c554e17d4085173a2f0625e4cc0c796ba58"
+    }
+  ],
+  "run": "run-m7-wal-anchor-4",
+  "sqlite_backup_used": true,
+  "sqlite_image_bytes": 552493056,
+  "sqlite_image_sha256": "eab817ff7b112dd831a19a0446340f584a123e0ef95e5abeab72cdc3047875b5",
+  "working_evidence": []
+}

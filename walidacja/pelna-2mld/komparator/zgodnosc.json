@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-29T13:48:40.122159+00:00",
+  "host": "MOON",
+  "seed": 721304,
+  "cases": 13200,
+  "mismatches": 0,
+  "shards": 200,
+  "min_amount": 1,
+  "max_amount": 1000000,
+  "matching_row_transcript_sha256": "a7fe8774ea72e3e17904a0e1a6879f6d18d897ff1b0f530b476b13b3b07b2385",
+  "production_source": "E:\\MetaBOM\\pelna-2mld-20261129\\src",
+  "production_fixture_module_sha256": "ae233ee9e5b697b46e1628505325b8f48b3e93122bfd5495c060d9ed3b3e64a1",
+  "production_comparator_sha256": "758a9903cc5c14d41e439ffc01597f2a8f2981bda44c3bfe9ee202af5e5c9da1"
+}

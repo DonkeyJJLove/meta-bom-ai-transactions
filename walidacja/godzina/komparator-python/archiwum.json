@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-29T13:57:55.499682+00:00",
+  "sha256": "a8d76ee64f3314d4071117c3e9c2fcd8d236ccfbb6b75c220678611ae23ae240",
+  "bytes": 26609435,
+  "original_file_bytes": 4005775656,
+  "full_result_bytes": 4000000000,
+  "verified_entries": 603,
+  "roundtrip_all_entries": true
+}

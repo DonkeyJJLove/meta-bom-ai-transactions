@@ -1,0 +1,8 @@
+# Preserve original Moon evidence bytes on both Windows and Unix.
+*.json -text whitespace=cr-at-eol
+*.har -text
+*.pub binary
+*.png binary
+*.py text eol=lf
+*.md text eol=lf
+SHA256SUMS.txt text eol=lf

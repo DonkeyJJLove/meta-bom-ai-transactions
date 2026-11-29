@@ -1,0 +1,32 @@
+{
+  "modules": [
+    "transakcje.test_engine",
+    "transakcje.test_engine_wal",
+    "transakcje.test_witness",
+    "transakcje.test_witness_v2",
+    "transakcje.test_autoryzacji_prowizji",
+    "transakcje.test_observer_v2",
+    "transakcje.test_proba_operatora"
+  ],
+  "code": 1,
+  "utc_end": "2026-11-29T13:05:26.7631669Z",
+  "log_digest": "CD27058912D700845725292CBF84E46D9AB114449AFD3B904AC9D7DA66237DBF",
+  "utc_start": "2026-11-29T13:05:22.8857148Z",
+  "expected_original_commit": "a74b8a00ad0bf4190e5d6ae26c88396bec0784ef",
+  "host": "Moon, native Windows",
+  "python": "3.12.10",
+  "tests": 39,
+  "errors": 4,
+  "issues": [
+    {
+      "errors": 3,
+      "code": "archive_v1.witness.verify_and_pin Linux fcntl unavailable",
+      "type": "ModuleNotFoundError"
+    },
+    {
+      "errors": 1,
+      "code": "test_operator_checks_own_inputs_and_separation_of_keys: returned context body omitted context key",
+      "type": "KeyError"
+    }
+  ]
+}

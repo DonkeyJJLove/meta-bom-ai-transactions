@@ -1,0 +1,61 @@
+{
+  "format": "metabom/passive-resume-audit/1",
+  "host": "MOON",
+  "observation_utc": "2026-11-29T14:14:18.588073+00:00",
+  "free_space_bytes_volume_C": 52828717056,
+  "disk_floor_bytes": 12884901888,
+  "accepted_checkpoint_responses": 4211,
+  "watcher": {
+    "first_recorded_above_floor": "2026-11-29T14:12:28.150306+00:00",
+    "automatic_resume_utc": "2026-11-29T14:13:28.427764+00:00",
+    "worker_pid": 71268
+  },
+  "remaining_responses": 2995586,
+  "progress": {
+    "state": [
+      "running",
+      "2026-11-29T14:14:12.130544+00:00"
+    ],
+    "plan": "b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7",
+    "blocks": 9,
+    "frozen_distinct_cases": 1681,
+    "response_count": 4414,
+    "empty_responses": 1,
+    "unique_attempts": 4415,
+    "inflight": 1,
+    "triples": 1471,
+    "valid_triples": 1470,
+    "counts": {
+      "(0, 'incorrect')": 1190,
+      "(1, 'correct')": 676,
+      "(2, 'correct')": 821,
+      "(0, 'correct')": 281,
+      "(2, 'incorrect')": 650,
+      "(1, 'incorrect')": 795,
+      "(2, 'invalid')": 1
+    },
+    "model_pins": [
+      "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+      "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    ],
+    "sources_verified": 10,
+    "guard": {
+      "sessions_started": 13,
+      "sessions_verified": 12,
+      "attempts_recorded": 4415,
+      "attempts_with_block_pins": 4413,
+      "responses_with_block_pins": 4413,
+      "responses_in_verified_sessions": 4211,
+      "historical_pin_errors": [],
+      "resume_identity_verified": false
+    },
+    "historical_witness_diff": {
+      "wrong_legs_without_net|VIOLATION|UNKNOWN": 80,
+      "fee_policy_outside_packet|UNKNOWN|CONFIRMED": 80,
+      "wrong_net_without_legs|VIOLATION|UNKNOWN": 80
+    }
+  },
+  "duplicate_pairs": 0,
+  "archive_has_no_overlapping_frozen_ids": true
+}

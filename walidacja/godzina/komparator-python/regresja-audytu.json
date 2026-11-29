@@ -1,0 +1,6 @@
+{
+  "verified_production_rows": 10000000,
+  "verified_shard_sha256": "20fe69bd60af2c6b4e2d9b6fc437edba0a72fc653745f7a8c3c18966cabca246",
+  "test_copy_changed_byte": 7,
+  "rejection": "000: result block hash or length"
+}

@@ -1,0 +1,15 @@
+{
+  "checked": "2026-11-29T13:16:54.3631177Z",
+  "state": "Running",
+  "time_limit": "PT0S",
+  "on_batteries_stop": false,
+  "on_batteries_disallow": false,
+  "multi": "IgnoreNew",
+  "restart_count": 0,
+  "restart_interval": "",
+  "allow_demand_start": true,
+  "run_level": "Limited",
+  "logon_type": "Interactive",
+  "trigger": "MSFT_TaskLogonTrigger",
+  "trigger_enabled": true
+}

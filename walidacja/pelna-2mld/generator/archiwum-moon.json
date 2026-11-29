@@ -1,0 +1,28 @@
+{
+  "format": "meta-bom/procedural-lossless-archive/1",
+  "host": "MOON",
+  "raw_bytes": 26000000000,
+  "raw_sha256": "4bf1cf03c06666071b026e56ab13fe8417b87249e2e12b53943a43e09a34edf4",
+  "sha256sums_sha256": "9252003c7d694e35e1efd454fac116d7aec879945ac01d6031bf2d664979d24f",
+  "delta_bytes": 56,
+  "delta_sha256": "4ca16c876e6e9775b9fa3483456a76429ac58b61785a67cdde568d21f5e35905",
+  "delta_literal_corrections": 0,
+  "codec_source_sha256": "99ae3aad152bb7547866a39d0273b5a58c0148b689b603d274230eff3e957118",
+  "codec_binary_sha256": "87b6a241b3f12c9ed7007132b291b08d263ccf52029a7a3b82a27983861ee463",
+  "pack": {
+    "start_utc": "2026-11-29T13:09:58.2805478Z",
+    "end_utc": "2026-11-29T13:10:40.1660987Z",
+    "duration_s": 41.886
+  },
+  "unpack": {
+    "start_utc": "2026-11-29T13:11:09.2668520Z",
+    "end_utc": "2026-11-29T13:11:49.9137168Z",
+    "duration_s": 40.647
+  },
+  "independent_unpacked_files_reread": 200,
+  "independent_unpacked_bytes_reread": 26000000000,
+  "independent_file_hashes_equal_original": 200,
+  "independent_check_s": 12.855,
+  "independent_check_finished_utc": "2026-11-29T13:12:31.144901+00:00",
+  "verification": "Re-read every reconstructed file after normal decoder close and match original SHA-256 of each of 200 files; raw originals remain on drive E."
+}

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-29T13:59:13.413763+00:00",
+  "controls": {
+    "accepted_commit_exactly_at_deadline": "window label contradicts independently observed clocks",
+    "equal_to_deadline_classified_as_late": {
+      "late": 32,
+      "accepted": 32
+    },
+    "rehashed_unsigned_effect": "InvalidSignature",
+    "verified_distinct_ids_single_control": 64,
+    "two_controls_with_overlapping_indices": "overlap rejected"
+  },
+  "pilot_manifest_sha256": "5ed1085b61da6bf5497975b5bb3f2c2355a0a7a8ee1b0f88e8a3d9fc3e40fa2e",
+  "source_unchanged": true
+}

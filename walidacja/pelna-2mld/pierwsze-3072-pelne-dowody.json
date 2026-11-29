@@ -1,0 +1,41 @@
+{
+  "at_utc": "2026-11-29T13:35:15.068585+00:00",
+  "auditor_sha256": "ca96d9da38e23c75c4f5c3a5ec1cae5372e4e17dfe67ae64c71501f73871ce95",
+  "audit": {
+    "by_profile": {
+      "0": 192,
+      "1": 192,
+      "2": 192,
+      "3": 192,
+      "4": 192,
+      "5": 192,
+      "6": 192,
+      "7": 192,
+      "8": 192,
+      "9": 192,
+      "10": 192,
+      "11": 192,
+      "12": 192,
+      "13": 192,
+      "14": 192,
+      "15": 192
+    },
+    "checked": 3072,
+    "counts": {
+      "blocks": 12,
+      "checked": 3072,
+      "commits": 576,
+      "entries": 768,
+      "prevented": 2496
+    },
+    "inspected_range": [
+      0,
+      3072
+    ],
+    "manifest_file_sha256": "a2baef43379bae52b2583f91bf793d6104ce9249c9d9659229b5d71d2adc9960",
+    "ordered_block_digest": "ab55f81623ee51f07d861efff368ddfcf43e536a0448f8f57b1bc845446ead71",
+    "ordered_full_report_digest": "ac4bf3c0ffd6b3ef11db09bdaea7c36843a464485e27310c87bb81b57ca9c463",
+    "uncompleted_in_range": 0,
+    "verified_full_reports": 3072
+  }
+}

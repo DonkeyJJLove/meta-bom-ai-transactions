@@ -3,6 +3,7 @@ import argparse
 from contextlib import closing
 from dataclasses import dataclass
 import hashlib
+import hmac
 import json
 import os
 from pathlib import Path
@@ -47,7 +48,12 @@ def signing_key_path():
 def _private_file(path):
     path = Path(path)
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o600)
+    # Only SQLite should reopen an existing database. On Windows a CRT text
+    # handle opened read/write can truncate a trailing 0x1a at open time.
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0), 0o600)
+    except FileExistsError:
+        return
     os.close(fd)
 
 
@@ -108,12 +114,16 @@ def revoke(db, token_id):
 def authenticate(db, token, roles, case_id=None):
     if not isinstance(token, str) or not token.startswith(("mbtx_", "mbtx2_")) or not token.isascii() or len(token) > 128:
         raise AuthError(401, "invalid or expired credential")
+    digest = _digest(token)
     with closing(sqlite3.connect(Path(db).resolve().as_uri() + "?mode=ro", uri=True, timeout=5)) as con:
         con.row_factory = sqlite3.Row
         # Read-only witnesses also work before the first local write migrates a legacy DB.
-        row = con.execute("SELECT * FROM credentials WHERE digest=? AND revoked=0 AND expires_at>?",
-                          (_digest(token), int(time.time()))).fetchone()
-    if row is None:
+        # The index locates a candidate. Load all fields from the table so an
+        # already damaged index cannot supply the value used for comparison.
+        row = con.execute("""SELECT * FROM credentials NOT INDEXED
+                             WHERE rowid=(SELECT rowid FROM credentials WHERE digest=?)
+                             AND revoked=0 AND expires_at>?""", (digest, int(time.time()))).fetchone()
+    if row is None or not isinstance(row["digest"], bytes) or not hmac.compare_digest(row["digest"], digest):
         raise AuthError(401, "invalid or expired credential")
     org, role, scope = row["org"], row["role"], row["cases"]
     subject = row["subject"] if "subject" in row.keys() else None

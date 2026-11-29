@@ -1,0 +1,107 @@
+{
+  "host": "MOON",
+  "python": "3.12.10",
+  "began": "2026-11-29T13:47:21.385684+00:00",
+  "ended": "2026-11-29T13:48:10.104609+00:00",
+  "audit_seconds": 48.71845509996638,
+  "compiled_log": [
+    "start 2026-11-29T13:44:34.7231069Z host MOON threads 2",
+    "end 2026-11-29T13:46:40.6438520Z seconds 125.921 cpu_seconds 247.313"
+  ],
+  "tested": 2000000000,
+  "distinct_index_range": [
+    0,
+    1999999999
+  ],
+  "source_manifest_sha256": "9252003c7d694e35e1efd454fac116d7aec879945ac01d6031bf2d664979d24f",
+  "physical_input_bytes": 26000000000,
+  "input_sha256": "4bf1cf03c06666071b026e56ab13fe8417b87249e2e12b53943a43e09a34edf4",
+  "raw_output_bytes": 4000000000,
+  "reader_output_sha256": "08e5a358cc1c5a6974bf14763859a81e5edc4fa29b89e63e961b00bb78256866",
+  "shards": 200,
+  "physical_deflate_bytes": 9708600,
+  "raw_format": "unsigned byte union, unsigned byte writer per consecutive input",
+  "nonempty_union": 1125000000,
+  "nonempty_writer": 1000000000,
+  "request_only": 125000000,
+  "identical_terms": 875000000,
+  "cases_per_profile": 125000000,
+  "oracle_mask_pairs_per_profile": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      128,
+      128
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      128,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "oracle_mismatches": 0,
+  "decoded_physical_bytes": 4000000000,
+  "archive_roundtrip_verified_bytes": 4000000000,
+  "unique_deflate_blobs": 1,
+  "zip_bytes": 11093,
+  "zip_sha256": "2d03e0d323b2458c30bf60a87aec09e157b75f76f6d4653a6d81045625ba8a56",
+  "mask_manifest_sha256": "58c92e2e0de626f44d595c620786107ee49016eb5f1a2191f18a94a5103065f3",
+  "comparator_cs_sha256": "727b7d7b3c949e8a6974f732ed1081fd904a3b20bf713bf5755c2fbaf984fcbd",
+  "binary_sha256": "5bd09080851d5ddfcea19759fe2479e5ade6c8e818c1bad34fb92ad309efc08c",
+  "oracle_script_sha256": "4808e1548fb69ab1d52369f00877fb17e9628862d8fd7afa2063a7f48194d671",
+  "output_dir": "E:\\MetaBOM\\godzina-m7-20261129\\komparator-natywny\\odtworzone-4GB",
+  "finished_free_bytes": 1514216960000
+}

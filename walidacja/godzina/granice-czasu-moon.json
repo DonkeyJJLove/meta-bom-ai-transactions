@@ -1,0 +1,329 @@
+{
+  "host": "MOON",
+  "recorded_utc": "2026-11-29T14:43:50.790875+00:00",
+  "clock": "2026-11-29T14:43:04.6900384Z",
+  "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+  "unit": "monotonic nanoseconds; UTC times rounded to microseconds",
+  "stations": {
+    "run-m7-primary-12": {
+      "manifest_sha256": "84b1036cff680751c4b4eb2b78ae99e3d6531dd4c930736e76f8fe765de635a0",
+      "clock_calibration_width_ns": 700,
+      "start_qpc_ns": 812354227491166,
+      "deadline_qpc_ns": 815954227491166,
+      "first_accepted_commit_block": {
+        "start": 1000000,
+        "stop": 1000064,
+        "signed_reports": 64,
+        "qpc_ns": {
+          "first_ns": 812728048235400,
+          "last_effect_ns": 812728354784500,
+          "postcheck_ns": 812728357137500,
+          "commit_ns": 812728363573600
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -3226179255766,
+          "last_effect_ns": -3225872706666,
+          "postcheck_ns": -3225870353666,
+          "commit_ns": -3225863917566
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T13:49:18.510782+00:00",
+          "last_effect_ns": "2026-11-29T13:49:18.817331+00:00",
+          "postcheck_ns": "2026-11-29T13:49:18.819684+00:00",
+          "commit_ns": "2026-11-29T13:49:18.826120+00:00"
+        }
+      },
+      "last_accepted_commit_block": {
+        "start": 7415808,
+        "stop": 7415872,
+        "signed_reports": 64,
+        "qpc_ns": {
+          "first_ns": 815953862418100,
+          "last_effect_ns": 815954205040600,
+          "postcheck_ns": 815954207299000,
+          "commit_ns": 815954213264000
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -365073066,
+          "last_effect_ns": -22450566,
+          "postcheck_ns": -20192166,
+          "commit_ns": -14227166
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:04.324965+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.667587+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.669846+00:00",
+          "commit_ns": "2026-11-29T14:43:04.675811+00:00"
+        }
+      },
+      "first_late_commit_block": {
+        "start": 7415744,
+        "stop": 7415808,
+        "signed_reports": 64,
+        "qpc_ns": {
+          "first_ns": 815953857246200,
+          "last_effect_ns": 815954219108700,
+          "postcheck_ns": 815954222320600,
+          "commit_ns": 815954228549100
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -370244966,
+          "last_effect_ns": -8382466,
+          "postcheck_ns": -5170566,
+          "commit_ns": 1057934
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:04.319793+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.681656+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.684867+00:00",
+          "commit_ns": "2026-11-29T14:43:04.691096+00:00"
+        }
+      },
+      "late_block_count": 10,
+      "late_blocks_with_last_effect_at_or_after_deadline": 1,
+      "late_blocks_with_last_postcheck_at_or_after_deadline": 9,
+      "complete_accepted_margin_larger_than_calibration_width": true,
+      "first_late_margin_larger_than_calibration_width": true
+    },
+    "run-m7-relief-4": {
+      "manifest_sha256": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+      "clock_calibration_width_ns": 1200,
+      "start_qpc_ns": 812354227944616,
+      "deadline_qpc_ns": 815954227944616,
+      "first_accepted_commit_block": {
+        "start": 900000000,
+        "stop": 900000064,
+        "signed_reports": 64,
+        "qpc_ns": {
+          "first_ns": 813248123479400,
+          "last_effect_ns": 813248391134900,
+          "postcheck_ns": 813248392798500,
+          "commit_ns": 813248399246100
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -2706104465216,
+          "last_effect_ns": -2705836809716,
+          "postcheck_ns": -2705835146116,
+          "commit_ns": -2705828698516
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T13:57:58.585573+00:00",
+          "last_effect_ns": "2026-11-29T13:57:58.853228+00:00",
+          "postcheck_ns": "2026-11-29T13:57:58.854892+00:00",
+          "commit_ns": "2026-11-29T13:57:58.861339+00:00"
+        }
+      },
+      "last_accepted_commit_block": {
+        "start": 901778176,
+        "stop": 901778240,
+        "signed_reports": 64,
+        "qpc_ns": {
+          "first_ns": 815953811838700,
+          "last_effect_ns": 815954173415200,
+          "postcheck_ns": 815954176004900,
+          "commit_ns": 815954182097000
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -416105916,
+          "last_effect_ns": -54529416,
+          "postcheck_ns": -51939716,
+          "commit_ns": -45847616
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:04.273932+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.635509+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.638098+00:00",
+          "commit_ns": "2026-11-29T14:43:04.644190+00:00"
+        }
+      },
+      "first_late_commit_block": {
+        "start": 901778432,
+        "stop": 901778441,
+        "signed_reports": 9,
+        "qpc_ns": {
+          "first_ns": 815954184023800,
+          "last_effect_ns": 815954226176200,
+          "postcheck_ns": 815954228965400,
+          "commit_ns": 815954232482700
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -43920816,
+          "last_effect_ns": -1768416,
+          "postcheck_ns": 1020784,
+          "commit_ns": 4538084
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:04.646117+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.688270+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.691059+00:00",
+          "commit_ns": "2026-11-29T14:43:04.694576+00:00"
+        }
+      },
+      "late_block_count": 4,
+      "late_blocks_with_last_effect_at_or_after_deadline": 2,
+      "late_blocks_with_last_postcheck_at_or_after_deadline": 4,
+      "complete_accepted_margin_larger_than_calibration_width": true,
+      "first_late_margin_larger_than_calibration_width": true
+    },
+    "run-m7-wal-4": {
+      "manifest_sha256": "bc6488fc3dea763b602bbdf4add8a01cab2b7c4d2b3edfaf42b77b7453f11c91",
+      "clock_calibration_width_ns": 600,
+      "start_qpc_ns": 812354227673916,
+      "deadline_qpc_ns": 815954227673916,
+      "first_accepted_commit_block": {
+        "start": 550000000,
+        "stop": 550000032,
+        "signed_reports": 32,
+        "qpc_ns": {
+          "first_ns": 812729441260100,
+          "last_effect_ns": 812730985147900,
+          "postcheck_ns": 812730996636100,
+          "commit_ns": 812731001948800
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -3224786413816,
+          "last_effect_ns": -3223242526016,
+          "postcheck_ns": -3223231037816,
+          "commit_ns": -3223225725116
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T13:49:19.903624+00:00",
+          "last_effect_ns": "2026-11-29T13:49:21.447512+00:00",
+          "postcheck_ns": "2026-11-29T13:49:21.459000+00:00",
+          "commit_ns": "2026-11-29T13:49:21.464313+00:00"
+        }
+      },
+      "last_accepted_commit_block": {
+        "start": 550235488,
+        "stop": 550235520,
+        "signed_reports": 32,
+        "qpc_ns": {
+          "first_ns": 815952291719200,
+          "last_effect_ns": 815954083301500,
+          "postcheck_ns": 815954098345700,
+          "commit_ns": 815954103838600
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -1935954716,
+          "last_effect_ns": -144372416,
+          "postcheck_ns": -129328216,
+          "commit_ns": -123835316
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:02.754083+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.545666+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.560710+00:00",
+          "commit_ns": "2026-11-29T14:43:04.566203+00:00"
+        }
+      },
+      "first_late_commit_block": {
+        "start": 550235552,
+        "stop": 550235571,
+        "signed_reports": 19,
+        "qpc_ns": {
+          "first_ns": 815953196642100,
+          "last_effect_ns": 815954217553800,
+          "postcheck_ns": 815954232352700,
+          "commit_ns": 815954237217700
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -1031031816,
+          "last_effect_ns": -10120116,
+          "postcheck_ns": 4678784,
+          "commit_ns": 9543784
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:03.659006+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.679918+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.694717+00:00",
+          "commit_ns": "2026-11-29T14:43:04.699582+00:00"
+        }
+      },
+      "late_block_count": 3,
+      "late_blocks_with_last_effect_at_or_after_deadline": 2,
+      "late_blocks_with_last_postcheck_at_or_after_deadline": 3,
+      "complete_accepted_margin_larger_than_calibration_width": true,
+      "first_late_margin_larger_than_calibration_width": true
+    },
+    "run-m7-wal-anchor-4": {
+      "manifest_sha256": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+      "clock_calibration_width_ns": 1200,
+      "start_qpc_ns": 812354227565316,
+      "deadline_qpc_ns": 815954227565316,
+      "first_accepted_commit_block": {
+        "start": 1200000032,
+        "stop": 1200000064,
+        "signed_reports": 32,
+        "qpc_ns": {
+          "first_ns": 813474147923500,
+          "last_effect_ns": 813475073907500,
+          "postcheck_ns": 813475089598700,
+          "commit_ns": 813475097951300
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -2480079641816,
+          "last_effect_ns": -2479153657816,
+          "postcheck_ns": -2479137966616,
+          "commit_ns": -2479129614016
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:01:44.610396+00:00",
+          "last_effect_ns": "2026-11-29T14:01:45.536380+00:00",
+          "postcheck_ns": "2026-11-29T14:01:45.552071+00:00",
+          "commit_ns": "2026-11-29T14:01:45.560424+00:00"
+        }
+      },
+      "last_accepted_commit_block": {
+        "start": 1200358496,
+        "stop": 1200358528,
+        "signed_reports": 32,
+        "qpc_ns": {
+          "first_ns": 815953271647000,
+          "last_effect_ns": 815954126357300,
+          "postcheck_ns": 815954141516100,
+          "commit_ns": 815954149555900
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -955918316,
+          "last_effect_ns": -101208016,
+          "postcheck_ns": -86049216,
+          "commit_ns": -78009416
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:03.734120+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.588830+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.603989+00:00",
+          "commit_ns": "2026-11-29T14:43:04.612029+00:00"
+        }
+      },
+      "first_late_commit_block": {
+        "start": 1200358624,
+        "stop": 1200358626,
+        "signed_reports": 2,
+        "qpc_ns": {
+          "first_ns": 815954151498900,
+          "last_effect_ns": 815954215927800,
+          "postcheck_ns": 815954232861600,
+          "commit_ns": 815954238609400
+        },
+        "ns_relative_to_exclusive_deadline": {
+          "first_ns": -76066416,
+          "last_effect_ns": -11637516,
+          "postcheck_ns": 5296284,
+          "commit_ns": 11044084
+        },
+        "utc_estimate_to_microsecond": {
+          "first_ns": "2026-11-29T14:43:04.613972+00:00",
+          "last_effect_ns": "2026-11-29T14:43:04.678400+00:00",
+          "postcheck_ns": "2026-11-29T14:43:04.695334+00:00",
+          "commit_ns": "2026-11-29T14:43:04.701082+00:00"
+        }
+      },
+      "late_block_count": 4,
+      "late_blocks_with_last_effect_at_or_after_deadline": 2,
+      "late_blocks_with_last_postcheck_at_or_after_deadline": 4,
+      "complete_accepted_margin_larger_than_calibration_width": true,
+      "first_late_margin_larger_than_calibration_width": true
+    }
+  }
+}

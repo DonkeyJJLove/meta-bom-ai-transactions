@@ -1,0 +1,45 @@
+{
+  "host": "MOON",
+  "stage": "pilot_pre_fix",
+  "utc_manifest": "2026-11-29T13:11:02.1532868Z",
+  "utc_audit": "2026-11-29T13:11:37.4208434Z",
+  "actual_file_audit_sha256": "8caab95cf121a8c9225cbb3a5cb9d8164f089da93a686368d528ccf21e4fe200",
+  "source_runner_sha256": "ae233ee9e5b697b46e1628505325b8f48b3e93122bfd5495c060d9ed3b3e64a1",
+  "auditor_sha256": "5a364edc5e8e1fc56e3fc785fa53c68a23972a91fcc0df2d26bba8273b8de480",
+  "result": {
+    "by_profile": {
+      "0": 2,
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 2,
+      "12": 2,
+      "13": 2,
+      "14": 2,
+      "15": 2
+    },
+    "checked": 32,
+    "counts": {
+      "blocks": 2,
+      "checked": 32,
+      "commits": 6,
+      "entries": 8,
+      "prevented": 26,
+      "verified_samples": 16
+    },
+    "inspected_range": [
+      0,
+      32
+    ],
+    "manifest_file_sha256": "440964addc3d6d6585d475733537ce1da4b3c344be985f8d4aa21cd8b1f3914e",
+    "ordered_block_digest": "bcab6def11b2f02837c23cdabde2d48e18b5ae732080437f01fc5d7ed63bc273",
+    "uncompleted_in_range": 0
+  }
+}

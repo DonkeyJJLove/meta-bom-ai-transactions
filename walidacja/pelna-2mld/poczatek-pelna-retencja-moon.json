@@ -1,0 +1,122 @@
+{
+  "host": "MOON",
+  "start": {
+    "utc": "2026-11-29T13:31:28.671392+00:00",
+    "event": "starting",
+    "cases": 2000000000,
+    "workers": 4,
+    "free_bytes": 1518950109184,
+    "retain_all_reports": true,
+    "report_codec": "mbom-semantic-v1"
+  },
+  "install_digest": "0e24b5ce52c983c30dd74eae10ea1ad06822586654e3db3b0f014a5fd53484c0",
+  "probe_first": {
+    "at_utc": "2026-11-29T13:33:32.082600+00:00",
+    "completed": 2048,
+    "cases": 2000000000,
+    "finished": false,
+    "manifest_sha256": "a2baef43379bae52b2583f91bf793d6104ce9249c9d9659229b5d71d2adc9960",
+    "free_bytes": 1518902337536,
+    "lanes": [
+      {
+        "lane": 0,
+        "cursor": 2048,
+        "completed": 512
+      },
+      {
+        "lane": 1,
+        "cursor": 2304,
+        "completed": 512
+      },
+      {
+        "lane": 2,
+        "cursor": 2560,
+        "completed": 512
+      },
+      {
+        "lane": 3,
+        "cursor": 2816,
+        "completed": 512
+      }
+    ],
+    "failures": [],
+    "stop": false
+  },
+  "probe_last": {
+    "at_utc": "2026-11-29T13:34:44.046544+00:00",
+    "completed": 3072,
+    "cases": 2000000000,
+    "finished": false,
+    "manifest_sha256": "a2baef43379bae52b2583f91bf793d6104ce9249c9d9659229b5d71d2adc9960",
+    "free_bytes": 1518893305856,
+    "lanes": [
+      {
+        "lane": 0,
+        "cursor": 3072,
+        "completed": 768
+      },
+      {
+        "lane": 1,
+        "cursor": 3328,
+        "completed": 768
+      },
+      {
+        "lane": 2,
+        "cursor": 3584,
+        "completed": 768
+      },
+      {
+        "lane": 3,
+        "cursor": 3840,
+        "completed": 768
+      }
+    ],
+    "failures": [],
+    "stop": false
+  },
+  "interval_seconds": 71.964,
+  "delta_committed": 1024,
+  "cases_per_second": 14.229336890667556,
+  "first_audit": {
+    "utc": "2026-11-29T13:33:44.2976041Z",
+    "sha256": "20bbc4d3787b237649ec0282a7cf306e29134c3f9724ec411fd4c60d9df8cb71",
+    "result": {
+      "by_profile": {
+        "0": 128,
+        "1": 128,
+        "2": 128,
+        "3": 128,
+        "4": 128,
+        "5": 128,
+        "6": 128,
+        "7": 128,
+        "8": 128,
+        "9": 128,
+        "10": 128,
+        "11": 128,
+        "12": 128,
+        "13": 128,
+        "14": 128,
+        "15": 128
+      },
+      "checked": 2048,
+      "counts": {
+        "blocks": 8,
+        "checked": 2048,
+        "commits": 384,
+        "entries": 512,
+        "prevented": 1664
+      },
+      "inspected_range": [
+        0,
+        2048
+      ],
+      "manifest_file_sha256": "a2baef43379bae52b2583f91bf793d6104ce9249c9d9659229b5d71d2adc9960",
+      "ordered_block_digest": "f4d0c2cfce05f10e9d6d0e0b0714b9242862b619c3379e147b9ccc6389e9e5f0",
+      "ordered_full_report_digest": "da75952d8eada608e418d872d11126b1edf0d37bb8c5a5736f36a97282e6fd5d",
+      "uncompleted_in_range": 0,
+      "verified_full_reports": 2048
+    }
+  },
+  "state": "Running"
+}

@@ -1,0 +1,82 @@
+{
+  "stage": "production_partial",
+  "host": "MOON",
+  "task": "Running",
+  "started": {
+    "utc": "2026-11-29T13:14:21.118367+00:00",
+    "event": "starting",
+    "cases": 2000000000,
+    "workers": 4,
+    "free_bytes": 1519161815040
+  },
+  "first": {
+    "at_utc": "2026-11-29T13:15:15.904167+00:00",
+    "completed": 1024,
+    "cases": 2000000000,
+    "finished": false,
+    "manifest_sha256": "a232b4587e8b963d7bfa9406602bf6ed7470a38dfed6043a1851504630791a8c",
+    "free_bytes": 1519140257792,
+    "lanes": [
+      {
+        "lane": 0,
+        "cursor": 1024,
+        "completed": 256
+      },
+      {
+        "lane": 1,
+        "cursor": 1280,
+        "completed": 256
+      },
+      {
+        "lane": 2,
+        "cursor": 1536,
+        "completed": 256
+      },
+      {
+        "lane": 3,
+        "cursor": 1792,
+        "completed": 256
+      }
+    ],
+    "failures": [],
+    "stop": false
+  },
+  "second": {
+    "at_utc": "2026-11-29T13:16:06.558135+00:00",
+    "completed": 2048,
+    "cases": 2000000000,
+    "finished": false,
+    "manifest_sha256": "a232b4587e8b963d7bfa9406602bf6ed7470a38dfed6043a1851504630791a8c",
+    "free_bytes": 1519138353152,
+    "lanes": [
+      {
+        "lane": 0,
+        "cursor": 2048,
+        "completed": 512
+      },
+      {
+        "lane": 1,
+        "cursor": 2304,
+        "completed": 512
+      },
+      {
+        "lane": 2,
+        "cursor": 2560,
+        "completed": 512
+      },
+      {
+        "lane": 3,
+        "cursor": 2816,
+        "completed": 512
+      }
+    ],
+    "failures": [],
+    "stop": false
+  },
+  "measurement": {
+    "delta_seconds": 50.654,
+    "delta_completed": 1024,
+    "cases_per_second": 20.215580210842184,
+    "interval_only": true
+  }
+}

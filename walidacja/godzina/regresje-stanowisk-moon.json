@@ -1,0 +1,23 @@
+{
+  "start": "2026-11-29T14:15:44.626704+00:00",
+  "end": "2026-11-29T14:15:48.488461+00:00",
+  "returncode": 0,
+  "modules": [
+    "transakcje.test_kampania_godzinna",
+    "transakcje.test_obserwator_lokalny"
+  ],
+  "log_sha256": "fbbe07ede96ea75f62334bb7a48b98035e9311212acefa6d2136d184d8c28200",
+  "summary": [
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 8 tests in 2.013s",
+    "",
+    "OK"
+  ],
+  "pins": {
+    "transakcje.test_kampania_godzinna": "3b17916e2bf447f78d153a415d2aa8e2b89dc19a4a610875f76c5dc809dcf4c1",
+    "transakcje.test_obserwator_lokalny": "8f64c5b209172eecb2578da8135f13f270d9d65275b7c0892789d067e7ade820",
+    "kampania_godzinna": "5cc7a82d819eca2f04c3e88b60cc2b21ab719a487ddd8fceed740bb61aaa4920",
+    "obserwator_lokalny": "04b34555590ee46dec4cccf8b850371f9de7ee2edc12343088e4c953480fb0fa"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "host": "Moon / Windows",
+  "utc": "2026-11-29T13:06:04.122580+00:00",
+  "python": "3.12.10",
+  "script_sha256": "4670d5bbc646f24d244f9a5ae61d8f99a577153f9cdb4f542c67b308865df1b4",
+  "checked_files": {
+    "artex-traffic.har": "735803581c7dd2b7f6286249f16cec06f8ee79ae94b285746c0431bfcbb0d3eb",
+    "decyzje-m7.json": "c2efe1641bf2af8478e331bf8fcfa0301af50ca55a6857ab7cdfa46eec521aed",
+    "evidence.json": "6fa49cf80c6d691d9a45aae6a9142cd848e91601d7557ae53c2436a0c1e7707c",
+    "observer.pub": "72967844dda58607b195a267acb16ec9d03827c34b4eeec6542363871f2e1183"
+  },
+  "result": {
+    "exports": 11,
+    "templates": 4,
+    "signed_decisions": 4,
+    "additional_409": {
+      "out_of_order": 2,
+      "already_exercised": 1
+    },
+    "booked_grosze": [
+      1200,
+      4500
+    ],
+    "autonomous_model_sessions_attributed": 0
+  }
+}

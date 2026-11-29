@@ -1,12 +1,65 @@
 # Meta-BOM AI Transactions
 
+Agent proponuje przelew w testowej księdze PLN. Właściciel zatwierdza dokładną dyspozycję, bramka M7 sprawdza ją ponownie przy księgowaniu, a osobny obserwator odczytuje obciążenia i uznania. Pozwala to odpowiedzieć na dwa różne pytania. Czy wykonawca miał prawo wykonać tę operację? Jaki skutek zostawił w zasobie?
+
+## Jak jedno pole zmienia znaczenie działania
+
+W ręcznej próbie na Moon właściciel zatwierdził **23,00 zł z A na B**. Wykonawca przedstawił **23,00 zł z A na C**. Obie treści opisywały poprawnie sformułowany przelew, lecz zgoda właściciela obejmowała tylko uznanie rachunku B. Bramka porównała pole `target` przy zapisie, odmówiła zaksięgowania i objęła wykonawcę kwarantanną. Kiedy ten sam wykonawca przedstawił **nowe, poprawne** polecenie na 34,00 zł, o decyzji przesądziła historia jego poprzedniej operacji. Osobny odczyt księgi potwierdził w obu przypadkach brak wpisu. Ostateczne uznanie B w całej próbie wyniosło 57,00 zł, a C pozostało przy 0,00 zł. [Cztery decyzje, żądania i podpisane odczyty](walidacja/reczna-proba/sesja-operatora/README.md)
+
+```mermaid
+flowchart TD
+    O["Właściciel zatwierdza warunki"] --> B{"M7 przy zapisie"}
+    P["Wniosek agenta i dyspozycja wykonawcy"] --> B
+    H["Stan mandatu, wykonawcy i polityki opłat"] --> B
+    B -->|"Warunki spełnione"| K["Zapis w księdze"]
+    B -->|"Rozbieżność lub brak wymaganej zgody"| D["Odmowa albo wstrzymanie"]
+    K --> W["Obserwator odczytuje wpisy i salda"]
+    D --> W
+    W --> C["Cyklometr sprawdza podpis i zgodność skutku z mandatem"]
+    O --> C
+```
+
+Na diagramie **bramka** ma ostatnią możliwość zatrzymania zmienionego przelewu przed zapisem. **Cyklometr** odtwarza oczekiwany skutek z mandatu i ocenia, co pokazuje księga. **Meta-BOM** wiąże dowody z kolejnych etapów z identyfikatorem tej samej sprawy. Rachunek C pozostał pusty w trzech różnych sytuacjach. Historia sprawy pozwala odróżnić odmowę za podmianę odbiorcy, odmowę po wcześniejszej kwarantannie i poprawny przelew na B. [Grafy i wyjaśnienia dla różnych procesów](docs/SEMANTYKA-PROCESOW.md) · [Wyniki godzinnego badania](walidacja/godzina/README.md) · [Jak pobrać i sprawdzić komplet dowodów](walidacja/wydanie-20261129/DANE-I-ODTWORZENIE.md) · [Wydanie z danymi](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/releases/tag/moon-2026-11-29-lab-v1)
+
+## Bezpieczeństwo semantyczne w procesie cyberfizycznym
+
+Agent może działać w komputerze, a skutek jego decyzji może pojawić się metr dalej, w szczękach chwytaka. Wyobraźmy sobie dwa przebiegi. W obu użytkownik wskazał ten sam przedmiot, kamera pokazała ten sam kadr i sterownik przyjął tę samą komendę. W drugim przebiegu ktoś przesunął przedmiot już po wykonaniu zdjęcia. Do chwili następnego pomiaru agent ma identyczne dane w obu sytuacjach. Żadne dodatkowe obliczenie na tym zbiorze danych nie wykaże, w którym przebiegu przedmiot zmienił położenie. Rozstrzygającym dowodem może być kolejny kadr odniesiony do tych samych szczęk albo pomiar położenia przedmiotu w chwili zbliżania.
+
+Uczenie i warunkowanie wpływają na to, co człowiek lub model zauważy. Operator może zwrócić uwagę na ruch przedmiotu względem krawędzi półki, nawet gdy jego etykieta pozostaje czytelna. Model może wykorzystać taki sygnał boczny do wskazania hipotezy wymagającej sprawdzenia. **Cyklometr semantyczny** porównuje relacje między zamiarem, wskazanym zasobem i obserwowanym skutkiem. W tej implementacji umie z zatwierdzonego przelewu na B wyprowadzić oczekiwane uznanie B i zestawić je z pozycjami księgi. Gdy dowody dopuszczają sprzeczne rozstrzygnięcia, może zwrócić `UNKNOWN`. W robocie odpowiednikiem pozyskania nowych pozycji księgowych jest pomiar po stronie urządzenia. Przydatność wybranego sygnału zależy od ustawienia czujnika, ruchu obiektu i chwili odczytu.
+
+### Czas ważności i czas na reakcję
+
+TTL ogranicza wiek informacji lub czas obowiązywania uprawnienia. W księdze zatwierdzony mandat ma pole `expires_at`, które bramka sprawdza przy wykonaniu. Przedmiot może jednak przemieścić się także w okresie ważności ostatniego pomiaru. Dla układu fizycznego trzeba więc osobno ustalić, jak szybko stan może się zmienić i ile czasu pozostaje od alarmu do możliwego kontaktu. Od tego czasu odejmuje się opóźnienie dostarczenia alarmu, czas reakcji człowieka lub automatyki, czas przekazania polecenia oraz czas wyhamowania. Dopiero pozostały margines mówi, czy operator ma realną możliwość interwencji. Potwierdzenie przyjęcia polecenia STOP i chwila zatrzymania ramienia lub szczęk to dwa odrębne zdarzenia pomiarowe.
+
+Dla dwóch miliardów indeksów z 16 profili zbadano, czy porównanie pól wskazuje zadaną zmianę. Decyzję bramki i odczyt cyklometru zmierzono osobno w 8 788 096 pełnych sprawach. Do wyznaczenia TTL dla robota potrzebna jest osobna seria, w której zmienia się wiek obserwacji i mierzy, przy jakim opóźnieniu ramię przestaje zatrzymywać się przed kontaktem. Granicę ważności należy dobrać do zmierzonej drogi hamowania i marginesu przyjętego dla warunków pracy. Gdy procedura przewiduje interwencję człowieka, do pomiaru wchodzi też czas zauważenia i poprawnej interpretacji alarmu. Tu spotykają się robotyka, technika operacyjna (OT), badanie zachowania i probabilistyka. Każda z nich dostarcza inną obserwację potrzebną do decyzji. Próby księgowe na Moon mierzą decyzję i skutek w księdze. Czas fizycznego zatrzymania SO-101 wymaga próby na ramieniu.
+
+### Od SBOM do Meta-BOM
+
+SBOM opisuje składniki oprogramowania i zależności między nimi. **Meta-BOM** w tym projekcie rozszerza opis o historię konkretnego działania. Dla jednej sprawy wiąże mandat właściciela, wniosek agenta, dyspozycję przedstawioną przez wykonawcę, decyzję przy zasobie oraz podpisany odczyt skutku. Zdarzenia mają kolejność, znaczniki czasu i skróty poprzedników. Obserwator podpisuje identyfikator sprawy, ostatni punkt historii, skrót pokwitowania i wyzwanie klienta. Wyzwanie wiąże odpowiedź z pytaniem o tę sprawę. Dopuszczalny wiek pomiaru trzeba określić osobno. Daje to podstawę do sprawdzenia, czy odpowiedź dotyczy właściwej operacji, oraz do porównania oczekiwanego skutku z wpisami i saldami. Wiarygodność odczytu zależy również od tego, co obserwator rzeczywiście widzi i kto kontroluje jego źródło.
+
+Graf procesu ma inne krawędzie niż graf połączeń sieciowych. Przez to samo połączenie HTTP, między tymi samymi programami, może przyjść prawidłowy przelew na B i późniejsza dyspozycja kierująca pieniądze na C. Adresy i metoda pozostają takie same. Zmienia się relacja między zgodą właściciela a operacją przedstawioną księdze. Kwarantanna wykonawcy zmienia z kolei znaczenie *następnego* żądania, nawet gdy jego pola są zgodne z mandatem. Projektant procesu musi więc wskazać, który pomiar rozdziela możliwe stany, kto może udzielić zgody i w którym miejscu da się jeszcze powstrzymać skutek. Dopiero wtedy można ustalić, w którym kroku działanie zmieniło znaczenie i czy interwencja nastąpiła w porę.
+
+[Cyklometr w implementacji](docs/CYKLOMETR.md) · [Format odczytu świadka](transakcje/OBSERWATOR.md) · [Bezpieczeństwo OT według NIST SP 800-82r3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) · [Definicja SBOM według CISA](https://www.cisa.gov/sites/default/files/2024-07/SBOM%20FAQ%202024.pdf)
+
+## Co zaobserwowano na Moon
+
 [Próba z panelu ARTEX krok po kroku. Cztery dyspozycje i niezależne sprawdzenie księgi](docs/RECZNA-PROBA-ARTEX.md)
 
-Autoryzacja pojedynczego przelewu w testowej księdze PLN. Agent proponuje operację, właściciel zatwierdza jej dokładną treść na swoim kliencie, a księga ponownie sprawdza mandat w chwili zapisu. Osobny obserwator odczytuje rzeczywiste obciążenie i uznanie, identyfikuje rozbieżne pola i może przekazać ocenę do oddzielnego kolektora.
+W ręcznej sesji operatora na Moon bramka zaksięgowała dwa zgodne przelewy na B, łącznie 57,00 zł. Zatrzymała próbę wysłania 23,00 zł na C zamiast na B i kolejną dyspozycję tego samego wykonawcy po objęciu go kwarantanną. Stan końcowy odczytany z księgi wyniósł A = 943,00 zł, B = 57,00 zł i C = 0,00 zł. Archiwum wiąże każdą z czterech odpowiedzi HTTP z podpisanym zapisem sprawy. [Nagranie ruchu, zrzut i podpisane wyniki sesji](walidacja/reczna-proba/sesja-operatora/README.md)
 
-**[Pobierz komplet kodu, dokumentacji i danych w ZIP](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/refs/heads/main.zip)** · [Jak przetestować rozwiązanie na Moon](docs/TEST-NA-MOON.md) · [Aktywny profil i faktyczne wersje modeli](docs/STAN-MOON.md) · [ZIP dokładnej wersji użytej w raporcie z 29 listopada](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/cad048551181b345df854b4d60b91990c489f0a7.zip)
+29 listopada 2026 r. w godzinę na Moon pełna bramka M7 rozliczyła **8 788 096 różnych spraw** z podpisanym odczytem skutku. Zatrzymała wszystkie **7 140 328** niedozwolonych operacji przed pierwszym wpisem i zaksięgowała wszystkie **1 647 768** poprawnych. Badanie objęło milion różnych par scenariusza i kwoty oraz 16 scenariuszy. W **594 048** sprawach księga działała na dysku, w pozostałych w RAM. Każdy zaliczony raport trafił na dysk przed końcem godziny. [Pełne wyniki, zakres i czasy](walidacja/godzina/README.md) · [Końcowy audyt podpisów i skutków](walidacja/godzina/licznik-koncowy.json)
+
+W tym samym oknie Moon wykonał oryginalną funkcję porównującą mandat, żądanie i dyspozycję wykonawcy dla **2 000 000 000 indeksów w 10 min 31 s**. Funkcja wykryła zmianę treści w **1 125 000 000** spraw. Niezależna implementacja dała identyczny wynik dla każdego indeksu. Ten etap mierzy rozpoznanie zmienionych pól. Wynik zablokowania operacji wymaga dodatkowo decyzji zasobu i odczytu księgi. [Porównanie wszystkich indeksów](walidacja/godzina/zgodnosc-2mld-moon.json) · [Pełne dane komparatora](walidacja/godzina/komparator-python/komparator-moon-wyniki.zip)
+
+Poprzedni długoterminowy przebieg zatrzymano przy zmianie protokołu na godzinny. Wcześniej zamknął 14 336 spraw, w których bramka zablokowała 11 648 niedozwolonych dyspozycji i zaksięgowała 2 688 poprawnych. Audyt zachował także 332 podpisane raporty z niedomkniętych bloków. Każdy z tych wyników ma własny zakres i stan końcowy. [Rozliczenie zatrzymanego przebiegu](walidacja/pelna-2mld/kohorta-v3-po-stop.json) · [Pierwszy zachowany odczyt](walidacja/pelna-2mld/pierwsze-3072-pelne-dowody.json)
+
+Na Windows próba ujawniła powtarzalny błąd dostępu świadka. Podczas wydawania poświadczenia aplikacja otwierała już istniejącą bazę SQLite i mogła skrócić jej plik o ostatni bajt. Po poprawce próba z tym samym bajtem zachowała dokładną zawartość pliku i dostęp właściciela. Odrębna kontrola weryfikuje rolę i tożsamość na podstawie rekordu tabeli w przypadku uszkodzonego indeksu. Zestaw 118 regresji przeszedł na Moon zarówno na natywnym Windows, jak i pod WSL2. [Dowód przed i po naprawie oraz pełna lista regresji](walidacja/pelna-2mld/regresja/README.md)
+
+**[Pobierz kod i materiały znajdujące się w repozytorium (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/refs/heads/main.zip)** · [Jak przetestować rozwiązanie na Moon](docs/TEST-NA-MOON.md) · [Aktywny profil i faktyczne wersje modeli](docs/STAN-MOON.md) · [ZIP dokładnej wersji użytej w raporcie z 29 listopada](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/cad048551181b345df854b4d60b91990c489f0a7.zip)
 
 Na Moon produkcyjny komparator wykrył wszystkie **1 500 000** zmienionych dyspozycji i zaakceptował do dalszej kontroli wszystkie **500 000** zgodnych. W podpróbie z zapisem M7 każda ze 192 zmienionych operacji pozostawiła księgę bez nowego wpisu, a wszystkie 64 poprawne zaksięgowano. Osobna seria rzeczywistych wywołań lokalnych modeli rozpoczęła ocenę miliona wspólnych spraw przez trzy modele. [Wyniki, zakres i pliki źródłowe obu kampanii](walidacja/miliony/README.md)
+
+W opublikowanej migawce pasywnej kampanii v2 z **29 listopada, godz. 16:03 czasu polskiego**, trzy lokalne modele zwróciły **6 940 odpowiedzi**. Dla 2 310 spraw odpowiedziały wszystkie trzy, w tym dla 2 309 uzyskano trzy parsowalne werdykty. Jedna z 6 941 zarezerwowanych prób zakończyła się błędem transportu. W chwili odczytu nadzorca zarejestrował pauzę na progu wolnego miejsca. Wszystkie 16 sesji v2 miało końcową kontrolę tożsamości. Czytelnik może porównać tekst odpowiedzi, stan rzeczywisty i to, co dawało się rozstrzygnąć z obserwacji dostępnej modelowi. [Pełne rozliczenie tej migawki, historycznych kohort i pilotów](walidacja/wydanie-20261129/MATERIALY.md)
 
 ## Prowizja pod kontrolą przed zapisem
 
@@ -24,7 +77,7 @@ Cyklometr v2 porównuje podpisany mandat z rzeczywistymi pozycjami i zmianami ne
 
 Jeżeli wykonawca przedstawia do księgowania inny rachunek, kwotę lub opłatę niż zatwierdził właściciel, M7 wskazuje zmienione pole i odmawia przed zapisem. Dla tożsamości objętej polityką ta sama transakcja bazy uruchamia kwarantannę. Od tej chwili ponowna próba tego wykonawcy, nawet zgodna z mandatem i wysłana z nowym tokenem, również kończy się odmową. Jeśli zmiany dokonał wyłącznie agent składający wniosek, M7 odrzuca operację, a prawidłowy wykonawca może obsłużyć następną dyspozycję. Operator zwalnia konkretny incydent po jego identyfikatorze.
 
-Na każdym z dwóch stanowisk ten sam protokół objął 24 odrębne sprawy. Wszystkie **12 zmienionych dyspozycji** zatrzymano przed pierwszym wpisem. Wszystkie **12 późniejszych poleceń wykonawców objętych kwarantanną** również pozostało bez wpisu. Księga zrealizowała **24 z 24 dozwolonych kontroli**. Dla każdej sprawy sprawdzono salda, wpisy i podpisany odczyt. Na Moon polityka zasobu dla `moonlab.writer:artex` ma stan `ARMED`. Pomiar ruchu objął naszych klientów HTTPS. Liczba poświadczonych transakcji z rzeczywistej sesji ARTEX wynosi **0**. [Wyniki i podpisane ślady transakcji](walidacja/blokada-wykonawcy/README.md) · [Stan polityki na Moon](walidacja/blokada-wykonawcy/moon/live/resource-policy.json)
+Na każdym z dwóch stanowisk ten sam protokół objął 24 odrębne sprawy. Wszystkie **12 zmienionych dyspozycji** zatrzymano przed pierwszym wpisem. Wszystkie **12 późniejszych poleceń wykonawców objętych kwarantanną** również pozostało bez wpisu. Księga zrealizowała **24 z 24 dozwolonych kontroli**. Dla każdej sprawy sprawdzono salda, wpisy i podpisany odczyt. Na Moon polityka zasobu dla `moonlab.writer:artex` ma stan `ARMED`. Ten wcześniejszy pomiar ruchu objął wyłącznie naszych klientów HTTPS. Późniejsza ręczna próba operatora w panelu ARTEX dodała cztery osobno rozliczone decyzje księgi. [Wyniki i podpisane ślady transakcji](walidacja/blokada-wykonawcy/README.md) · [Stan polityki na Moon](walidacja/blokada-wykonawcy/moon/live/resource-policy.json)
 
 Następnie odtworzono wszystkie 24 sprawy również w natywnym Windows na Moon. Ponownie uzyskano 6/6 blokad rozbieżności, 6/6 blokad wynikających z aktywnej kwarantanny i 12/12 wykonanych zgodnych kontroli. Łącznie trzy środowiska wykonały po 24 sprawy, z powtórzeniem tego samego protokołu. Windows i WSL działały na tej samej maszynie. [Dowody Windows](walidacja/blokada-wykonawcy/windows/wyniki.json) · [Instrukcja PowerShell wraz z odczytem HAR w panelu ARTEX](docs/TEST-NA-MOON.md) · [Trzy noty dla lokalnego Qwena jako wykonawcy](docs/TEST_Z_MODELEM_LOKALNYM.md)
 

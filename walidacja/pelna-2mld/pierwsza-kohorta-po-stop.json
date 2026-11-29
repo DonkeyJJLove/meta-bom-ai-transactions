@@ -1,0 +1,109 @@
+{
+  "stop_utc": "2026-11-29T13:32:04.2829439Z",
+  "exit_code": 76,
+  "private_backup": {
+    "utc": "2026-11-29T13:32:34.037486+00:00",
+    "campaign_files_verified": 35,
+    "campaign_bytes_verified": 25171754,
+    "campaign_pin": "a232b4587e8b963d7bfa9406602bf6ed7470a38dfed6043a1851504630791a8c",
+    "runtime_pin": "cefe5afc42cad9553943594d3e420f8f34eb273d26bd050471a529f0d8c42787"
+  },
+  "archive": {
+    "host": "MOON",
+    "utc": "2026-11-29T13:32:30.467583+00:00",
+    "manifest_sha256": "a232b4587e8b963d7bfa9406602bf6ed7470a38dfed6043a1851504630791a8c",
+    "journal_sha256": "6268f581d0228de4f797a7c37cc7f215cff1600939e2e951190296182267bde1",
+    "committed": 15360,
+    "committed_blocks": 60,
+    "committed_ranges": [
+      [
+        0,
+        15360
+      ]
+    ],
+    "attempts": {
+      "STOP": 4,
+      "completed": 60
+    },
+    "working_blocks": [
+      {
+        "lane": 0,
+        "start": 15360,
+        "limit": 15616,
+        "saved": 189,
+        "file": "otwarte-0-15360.jsonl.gz",
+        "sha256": "c884d8543e7920c2475c0b3d9fb26b019f1caa77c09a89fcfe2126380a2830eb"
+      },
+      {
+        "lane": 1,
+        "start": 15616,
+        "limit": 15872,
+        "saved": 188,
+        "file": "otwarte-1-15616.jsonl.gz",
+        "sha256": "b2872f56080c4d83fabb4778b5b129778bd513f0937cd2828c0a1882b641e512"
+      },
+      {
+        "lane": 2,
+        "start": 15872,
+        "limit": 16128,
+        "saved": 196,
+        "file": "otwarte-2-15872.jsonl.gz",
+        "sha256": "cb77878119ca9a999a8b42a4ee2ed46197630d81c328d5a3f8f3cf775d69772a"
+      },
+      {
+        "lane": 3,
+        "start": 16128,
+        "limit": 16384,
+        "saved": 199,
+        "file": "otwarte-3-16128.jsonl.gz",
+        "sha256": "61c23ddb683355d0c6cd1a0b52602ac330dd41fc6934f3646c79074aa05bcdb3"
+      }
+    ],
+    "counts": {
+      "full_reports_outside_committed_blocks": 772
+    }
+  },
+  "audit": {
+    "closed": {
+      "by_profile": {
+        "0": 960,
+        "1": 960,
+        "2": 960,
+        "3": 960,
+        "4": 960,
+        "5": 960,
+        "6": 960,
+        "7": 960,
+        "8": 960,
+        "9": 960,
+        "10": 960,
+        "11": 960,
+        "12": 960,
+        "13": 960,
+        "14": 960,
+        "15": 960
+      },
+      "checked": 15360,
+      "counts": {
+        "blocks": 60,
+        "checked": 15360,
+        "commits": 2880,
+        "entries": 3840,
+        "prevented": 12480,
+        "verified_samples": 16
+      },
+      "inspected_range": [
+        0,
+        15360
+      ],
+      "manifest_file_sha256": "a232b4587e8b963d7bfa9406602bf6ed7470a38dfed6043a1851504630791a8c",
+      "ordered_block_digest": "7c46dc1340bfee3352f468f859ff1393aba8eea45e4a861d35a8cfdf750b09c5",
+      "uncompleted_in_range": 0
+    },
+    "working": {
+      "utc": "2026-11-29T13:33:11.032737+00:00",
+      "verified_separately": 772,
+      "included_in_committed": false
+    }
+  }
+}

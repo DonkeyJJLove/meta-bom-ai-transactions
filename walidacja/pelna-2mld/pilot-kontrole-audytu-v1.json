@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-29T13:14:09.589841+00:00",
+  "host": "MOON",
+  "pilot_manifest_sha256": "440964addc3d6d6585d475733537ce1da4b3c344be985f8d4aa21cd8b1f3914e",
+  "verifier_sha256": "5a364edc5e8e1fc56e3fc785fa53c68a23972a91fcc0df2d26bba8273b8de480",
+  "controls": {
+    "unaltered": {
+      "accepted": true,
+      "checked": 32
+    },
+    "gate_reason": {
+      "rejected": true,
+      "reason": "wrong index, generation, admission, effects or witness at 0"
+    },
+    "signed_effect": {
+      "rejected": true,
+      "reason": "InvalidSignature"
+    },
+    "sample_omitted": {
+      "rejected": true,
+      "reason": "missing preselected signed sample"
+    },
+    "input_hash": {
+      "rejected": true,
+      "reason": "input consumption digest does not match planned bytes at 0"
+    },
+    "wrong_observer": {
+      "rejected": true,
+      "reason": "observer public key differs from frozen identity"
+    }
+  }
+}

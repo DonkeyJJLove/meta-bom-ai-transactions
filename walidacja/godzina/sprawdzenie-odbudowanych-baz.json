@@ -1,0 +1,107 @@
+{
+  "bytes": 12895125504,
+  "host": "MOON",
+  "parts": 50,
+  "runs": [
+    {
+      "bytes": 9372962816,
+      "counts": {
+        "accepted": {
+          "assigned": 6415808,
+          "blocks": 100247,
+          "materialized": 6415808
+        },
+        "late": {
+          "assigned": 640,
+          "blocks": 10,
+          "materialized": 317
+        },
+        "stopped": {
+          "assigned": 128,
+          "blocks": 2,
+          "materialized": 0
+        }
+      },
+      "end": "2026-11-29T14:45:50.767050+00:00",
+      "materialized_reports": 6416125,
+      "name": "run-m7-primary-12",
+      "parts": 35,
+      "sha256": "fe134061aa9d43e2a1cb1ab1548ac8173bc10105407a17911d82b475d62b7df8",
+      "sqlite_quick_check": "ok",
+      "start": "2026-11-29T14:44:52.978437+00:00"
+    },
+    {
+      "bytes": 2603724800,
+      "counts": {
+        "accepted": {
+          "assigned": 1778240,
+          "blocks": 27785,
+          "materialized": 1778240
+        },
+        "late": {
+          "assigned": 256,
+          "blocks": 4,
+          "materialized": 94
+        }
+      },
+      "end": "2026-11-29T14:45:57.271510+00:00",
+      "materialized_reports": 1778334,
+      "name": "run-m7-relief-4",
+      "parts": 10,
+      "sha256": "d9a32c179e1abe6e011235325add023ab964f5e5333af6c8d677cb53c34428dc",
+      "sqlite_quick_check": "ok",
+      "start": "2026-11-29T14:45:50.767050+00:00"
+    },
+    {
+      "bytes": 365944832,
+      "counts": {
+        "accepted": {
+          "assigned": 235520,
+          "blocks": 7360,
+          "materialized": 235520
+        },
+        "late": {
+          "assigned": 96,
+          "blocks": 3,
+          "materialized": 56
+        },
+        "stopped": {
+          "assigned": 32,
+          "blocks": 1,
+          "materialized": 0
+        }
+      },
+      "end": "2026-11-29T14:45:58.259850+00:00",
+      "materialized_reports": 235576,
+      "name": "run-m7-wal-4",
+      "parts": 2,
+      "sha256": "109fa3c25513e4908e29fbf5df0df27829957a44db70315946157f3b8c30b883",
+      "sqlite_quick_check": "ok",
+      "start": "2026-11-29T14:45:57.271510+00:00"
+    },
+    {
+      "bytes": 552493056,
+      "counts": {
+        "accepted": {
+          "assigned": 358528,
+          "blocks": 11204,
+          "materialized": 358528
+        },
+        "late": {
+          "assigned": 128,
+          "blocks": 4,
+          "materialized": 44
+        }
+      },
+      "end": "2026-11-29T14:45:59.730773+00:00",
+      "materialized_reports": 358572,
+      "name": "run-m7-wal-anchor-4",
+      "parts": 3,
+      "sha256": "eab817ff7b112dd831a19a0446340f584a123e0ef95e5abeab72cdc3047875b5",
+      "sqlite_quick_check": "ok",
+      "start": "2026-11-29T14:45:58.259850+00:00"
+    }
+  ],
+  "set_sha256": "82e7f380d867dc5c3fe1161b6ed07146804c4f697ac70bcb1b0013b68a4ab7ae",
+  "utc": "2026-11-29T14:45:59.730773+00:00"
+}

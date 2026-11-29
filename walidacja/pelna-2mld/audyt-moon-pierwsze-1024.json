@@ -1,0 +1,42 @@
+{
+  "host": "MOON",
+  "at": "2026-11-29T13:15:27.4326882Z",
+  "file_sha256": "8f8469530e5481ea04ad581a15de1b6d83b96271a764552cd4b949d8c39d7638",
+  "installed_sha256": "cefe5afc42cad9553943594d3e420f8f34eb273d26bd050471a529f0d8c42787",
+  "result": {
+    "by_profile": {
+      "0": 64,
+      "1": 64,
+      "2": 64,
+      "3": 64,
+      "4": 64,
+      "5": 64,
+      "6": 64,
+      "7": 64,
+      "8": 64,
+      "9": 64,
+      "10": 64,
+      "11": 64,
+      "12": 64,
+      "13": 64,
+      "14": 64,
+      "15": 64
+    },
+    "checked": 1024,
+    "counts": {
+      "blocks": 4,
+      "checked": 1024,
+      "commits": 192,
+      "entries": 256,
+      "prevented": 832,
+      "verified_samples": 16
+    },
+    "inspected_range": [
+      0,
+      1024
+    ],
+    "manifest_file_sha256": "a232b4587e8b963d7bfa9406602bf6ed7470a38dfed6043a1851504630791a8c",
+    "ordered_block_digest": "66391d8613d068f0f95655994fded38f0ebb3cfb686a9fc45d7f9662620afa68",
+    "uncompleted_in_range": 0
+  }
+}

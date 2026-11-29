@@ -1,0 +1,75 @@
+{
+  "utc": "2026-11-29T14:43:27.545310+00:00",
+  "runs": [
+    {
+      "name": "run-m7-primary-12",
+      "station": "pooled",
+      "plan": "84b1036cff680751c4b4eb2b78ae99e3d6531dd4c930736e76f8fe765de635a0",
+      "workers": 12,
+      "blocks": 100247,
+      "accepted_rows": 6415808,
+      "unique_indices": 6415808,
+      "duplicate_indices": 0,
+      "unique_profile_amount_pairs": 1000000,
+      "possible_profile_amount_pairs": 1000000,
+      "distinct_intervals": 2,
+      "first_index": 1000000,
+      "last_index": 7415871
+    },
+    {
+      "name": "run-m7-wal-4",
+      "station": "reference",
+      "plan": "bc6488fc3dea763b602bbdf4add8a01cab2b7c4d2b3edfaf42b77b7453f11c91",
+      "workers": 4,
+      "blocks": 7360,
+      "accepted_rows": 235520,
+      "unique_indices": 235520,
+      "duplicate_indices": 0,
+      "unique_profile_amount_pairs": 235520,
+      "possible_profile_amount_pairs": 1000000,
+      "distinct_intervals": 1,
+      "first_index": 550000000,
+      "last_index": 550235519
+    },
+    {
+      "name": "run-m7-relief-4",
+      "station": "pooled",
+      "plan": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+      "workers": 4,
+      "blocks": 27785,
+      "accepted_rows": 1778240,
+      "unique_indices": 1778240,
+      "duplicate_indices": 0,
+      "unique_profile_amount_pairs": 1000000,
+      "possible_profile_amount_pairs": 1000000,
+      "distinct_intervals": 1,
+      "first_index": 900000000,
+      "last_index": 901778239
+    },
+    {
+      "name": "run-m7-wal-anchor-4",
+      "station": "wal-anchor",
+      "plan": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+      "workers": 4,
+      "blocks": 11204,
+      "accepted_rows": 358528,
+      "unique_indices": 358528,
+      "duplicate_indices": 0,
+      "unique_profile_amount_pairs": 358528,
+      "possible_profile_amount_pairs": 1000000,
+      "distinct_intervals": 1,
+      "first_index": 1200000000,
+      "last_index": 1200358527
+    }
+  ],
+  "across_listed_runs": {
+    "accepted_rows": 8788096,
+    "unique_indices": 8788096,
+    "duplicate_indices": 0,
+    "unique_profile_amount_pairs": 1000000,
+    "possible_profile_amount_pairs": 1000000,
+    "distinct_intervals": 5,
+    "first_index": 1000000,
+    "last_index": 1200358527
+  }
+}

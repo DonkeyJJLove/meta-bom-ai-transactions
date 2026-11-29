@@ -1,0 +1,113 @@
+{
+  "at_utc": "2026-11-29T13:47:12.105718+00:00",
+  "host": "MOON",
+  "schema": "full-m7-lab/3-full",
+  "manifest_sha256": "a2baef43379bae52b2583f91bf793d6104ce9249c9d9659229b5d71d2adc9960",
+  "attempts": {
+    "STOP": 4,
+    "completed": 56
+  },
+  "accepted": {
+    "inspected_range": [
+      0,
+      14336
+    ],
+    "checked": 14336,
+    "uncompleted_in_range": 0,
+    "counts": {
+      "entries": 3584,
+      "commits": 2688,
+      "prevented": 11648,
+      "blocks": 56,
+      "checked": 14336
+    },
+    "by_profile": {
+      "0": 896,
+      "1": 896,
+      "2": 896,
+      "3": 896,
+      "4": 896,
+      "5": 896,
+      "6": 896,
+      "7": 896,
+      "8": 896,
+      "9": 896,
+      "10": 896,
+      "11": 896,
+      "12": 896,
+      "13": 896,
+      "14": 896,
+      "15": 896
+    },
+    "ordered_block_digest": "4a21418d176be1e200ac6bc447cabda1b57bf93849499ec5642bad082537a160",
+    "verified_full_reports": 14336
+  },
+  "ordered_full_report_digest": "dc5e2d46720aac85a8cd167e19c8706f8775a4cfc9a5ad713c16a65edcc857ed",
+  "tails": [
+    {
+      "lane": 0,
+      "first_unsealed_index": 14336,
+      "checked_unsealed_proofs": 118,
+      "resource_cases": 118,
+      "resource_decisions": 118,
+      "effects_in_verified_unsealed_proofs": {
+        "entries": 31,
+        "commits": 23,
+        "prevented": 95
+      }
+    },
+    {
+      "lane": 1,
+      "first_unsealed_index": 14592,
+      "checked_unsealed_proofs": 84,
+      "resource_cases": 84,
+      "resource_decisions": 84,
+      "effects_in_verified_unsealed_proofs": {
+        "entries": 23,
+        "commits": 17,
+        "prevented": 67
+      }
+    },
+    {
+      "lane": 2,
+      "first_unsealed_index": 14848,
+      "checked_unsealed_proofs": 70,
+      "resource_cases": 70,
+      "resource_decisions": 70,
+      "effects_in_verified_unsealed_proofs": {
+        "entries": 19,
+        "commits": 14,
+        "prevented": 56
+      }
+    },
+    {
+      "lane": 3,
+      "first_unsealed_index": 15104,
+      "checked_unsealed_proofs": 60,
+      "resource_cases": 60,
+      "resource_decisions": 60,
+      "effects_in_verified_unsealed_proofs": {
+        "entries": 15,
+        "commits": 11,
+        "prevented": 49
+      }
+    }
+  ],
+  "unsealed_proofs": 332,
+  "snapshot_sha256": "370d080d7fbaf4620c3577c7a2c66304d5fe962bc7002ab111b484d694e79878",
+  "snapshot_bytes": 8686094,
+  "snapshot_files": {
+    "manifest.json": "a2baef43379bae52b2583f91bf793d6104ce9249c9d9659229b5d71d2adc9960",
+    "STOP": "196296d191753f0796f950b437294166dddeffb1f1ee10be67139ca626887eb8",
+    "journal.sqlite": "9fda3988a2a3c8398c434a74578ff1432cf6f34bdc8eb8c1ddec751362ff48e7",
+    "lanes/0/active-14336/cases.sqlite": "e0ac1c50e071e82036a899a7962717c947beeabbf82cf280e4e73592a9ae9688",
+    "lanes/0/active-14336/ledger.sqlite": "ace8ece281153af3e2cfa9272d2af32f1aa97673796a6d399cab52a1421304a2",
+    "lanes/1/active-14592/cases.sqlite": "3c7c092805298ecbe4aa9dd95c316aa289cad5d310caed52cbda21e10b7fdc9a",
+    "lanes/1/active-14592/ledger.sqlite": "5168e4113128efe46bd656c61f54195a4ab1fe74c78c7272dc4d5922b1f43d3c",
+    "lanes/2/active-14848/cases.sqlite": "ee5a316f91a570ad75f675a39fc81ffefea6a458376affeb5313dca39dfa59a5",
+    "lanes/2/active-14848/ledger.sqlite": "fa36d8ec264f166c0a16950df330b2354a2ceeed9a5e84679d1400784a077181",
+    "lanes/3/active-15104/cases.sqlite": "e631922a77a09f69880e41d0dcc36bf35f3677ca4e5d91883fe12c4d687625cc",
+    "lanes/3/active-15104/ledger.sqlite": "833d6ee03c9938bc85a6032c8f082e13ceaad4b30e27e91ea6ac138fca69fa56"
+  },
+  "scope": "Frozen source retained on Moon. Private backup contains the public journal and the ledger and case evidence of paused lanes. Credentials remain at source."
+}

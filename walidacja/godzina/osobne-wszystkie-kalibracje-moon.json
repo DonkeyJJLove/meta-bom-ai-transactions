@@ -1,0 +1,146 @@
+{
+  "utc": "2026-11-29T14:15:10.732031+00:00",
+  "signed_receipts_all_within_frozen_hour": true,
+  "calibrations": {
+    "profil-64": {
+      "manifest_sha256": "a47b2354a8fbc3fbff43f34bc3e8e2d88c59d1678589e7086e7f2ed8d2ce8aee",
+      "schema": "full-m7-lab/3-full",
+      "verified": 64,
+      "held": 52,
+      "commits": 12,
+      "entries": 16,
+      "signed_receipt_ns_range": [
+        1795959832269782000,
+        1795959834631998700
+      ],
+      "index_start": 0
+    },
+    "run-m7-ref-1": {
+      "manifest_sha256": "003036e3d468157559fcf775597388cdcf5c40396910f8386de857d520d19cc4",
+      "schema": "full-m7-lab/3-full",
+      "verified": 384,
+      "held": 312,
+      "commits": 72,
+      "entries": 96,
+      "signed_receipt_ns_range": [
+        1795959973244900500,
+        1795959988399914300
+      ],
+      "index_start": 0
+    },
+    "run-m7-ref-4": {
+      "manifest_sha256": "1fb2fa67b3628416c899efa7c64cbfde13a9dc696b4cab1b81fac5c6a961312d",
+      "schema": "full-m7-lab/3-full",
+      "verified": 384,
+      "held": 312,
+      "commits": 72,
+      "entries": 96,
+      "signed_receipt_ns_range": [
+        1795959989684068300,
+        1795959993153455300
+      ],
+      "index_start": 0
+    },
+    "run-m7-ref-8": {
+      "manifest_sha256": "ed06e3b4330fe021a9f744919c06594154258e5e121e9a51ede09616d93e29bd",
+      "schema": "full-m7-lab/3-full",
+      "verified": 384,
+      "held": 312,
+      "commits": 72,
+      "entries": 96,
+      "signed_receipt_ns_range": [
+        1795959994550991600,
+        1795959996874997400
+      ],
+      "index_start": 0
+    },
+    "run-m7-ref-12": {
+      "manifest_sha256": "e3da9c13436fa5235f4184cf565355e75917e78a96b3e6124f9e71115a93b7cd",
+      "schema": "full-m7-lab/3-full",
+      "verified": 384,
+      "held": 312,
+      "commits": 72,
+      "entries": 96,
+      "signed_receipt_ns_range": [
+        1795959998252506200,
+        1795959999805854300
+      ],
+      "index_start": 0
+    },
+    "hour-pilot-pooled": {
+      "manifest_sha256": "ee8bf96cbdf1b775509b4af36fe16839aad68de7bda4bdabbdbef850c307ed80",
+      "schema": "full-m7-hour/1",
+      "verified": 64,
+      "held": 52,
+      "commits": 12,
+      "entries": 16,
+      "signed_receipt_ns_range": [
+        1795960074543222500,
+        1795960074735927800
+      ],
+      "index_start": 0
+    },
+    "hour-pilot-reference": {
+      "manifest_sha256": "3c6301bb1658c193d60b2f72a94536c42a54b1a0ccbd293e1485b19c2067005a",
+      "schema": "full-m7-hour/1",
+      "verified": 64,
+      "held": 52,
+      "commits": 12,
+      "entries": 16,
+      "signed_receipt_ns_range": [
+        1795960070649245000,
+        1795960073312877600
+      ],
+      "index_start": 0
+    },
+    "kontrola-final-pooled": {
+      "manifest_sha256": "88a514bb17580d54467da80183c5f0d481a47c27e781ebcba01bca8ecae35c8a",
+      "schema": "full-m7-hour/1",
+      "verified": 64,
+      "held": 52,
+      "commits": 12,
+      "entries": 16,
+      "signed_receipt_ns_range": [
+        1795960132256998000,
+        1795960132496895400
+      ],
+      "index_start": 4096
+    },
+    "kontrola-final-reference": {
+      "manifest_sha256": "5ed1085b61da6bf5497975b5bb3f2c2355a0a7a8ee1b0f88e8a3d9fc3e40fa2e",
+      "schema": "full-m7-hour/1",
+      "verified": 64,
+      "held": 52,
+      "commits": 12,
+      "entries": 16,
+      "signed_receipt_ns_range": [
+        1795960133779499000,
+        1795960136244365200
+      ],
+      "index_start": 4096
+    },
+    "kontrola-wal-anchor-64": {
+      "manifest_sha256": "eb432f9414af7c0715f785e3795d9419e670cdcd20d85a972c8a0febc2b68a59",
+      "schema": "full-m7-hour/1",
+      "verified": 64,
+      "held": 52,
+      "commits": 12,
+      "entries": 16,
+      "signed_receipt_ns_range": [
+        1795960833996867000,
+        1795960834831831000
+      ],
+      "index_start": 1888888880
+    }
+  },
+  "sums": {
+    "full_signed_observations": 1920,
+    "blocked": 1560,
+    "commits": 360,
+    "entries": 480,
+    "with_per_block_monotonic_cutoff": 320
+  },
+  "distinct_case_uuids": 1920,
+  "distinct_input_indices": 512,
+  "scope": "Calibration calls only. All signed receipt times verified within the common hour. Designated hourly runs carry per-block durable commit stamps; earlier calibrations use external begin/end records."
+}

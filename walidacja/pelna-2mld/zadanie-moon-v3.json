@@ -1,0 +1,15 @@
+{
+  "task": "MetaBOM-Pelne-Dowody-2mld-20261129",
+  "observed": "2026-11-29T13:35:47.0142697Z",
+  "state": "Running",
+  "time_limit": "PT0S",
+  "stop_on_battery": false,
+  "disallow_battery_start": false,
+  "instances": "IgnoreNew",
+  "restarts": 0,
+  "allow_demand": true,
+  "run_level": "Limited",
+  "logon": "Interactive",
+  "trigger": "MSFT_TaskLogonTrigger",
+  "trigger_enabled": true
+}

@@ -1,0 +1,317 @@
+{
+  "clock": {
+    "host": "MOON",
+    "start_utc": "2026-11-29T13:43:04.6900384Z",
+    "seconds": 3600,
+    "volume_floor_gib": 12,
+    "end_utc": "2026-11-29T14:43:04.6900384Z"
+  },
+  "calibration_timestamp_note": "The original per-calibration hour_begin field records the start of the four paired calibrations. The authoritative experiment window is clock.start_utc through clock.end_utc.",
+  "profile64": {
+    "start": "2026-11-29T13:43:52.180597+00:00",
+    "end": "2026-11-29T13:43:54.701189+00:00",
+    "total": 2.520592,
+    "count": 64,
+    "top_cum": [
+      {
+        "name": "~:0:<built-in method builtins.next>",
+        "calls": 2345,
+        "total": 0.001454,
+        "cum": 3.538364
+      },
+      {
+        "name": "contextlib.py:141:__exit__",
+        "calls": 755,
+        "total": 0.00086,
+        "cum": 2.625037
+      },
+      {
+        "name": "kampania_pelna.py:504:run_lane",
+        "calls": 1,
+        "total": 0.000063,
+        "cum": 2.520517
+      },
+      {
+        "name": "kampania_pelna.py:382:active_batch",
+        "calls": 1,
+        "total": 0.000242,
+        "cum": 2.514101
+      },
+      {
+        "name": "contextlib.py:567:__exit__",
+        "calls": 195,
+        "total": 0.000658,
+        "cum": 2.438461
+      },
+      {
+        "name": "contextlib.py:616:close",
+        "calls": 129,
+        "total": 0.000103,
+        "cum": 2.43845
+      },
+      {
+        "name": "~:0:<method 'acquire' of '_thread.lock' objects>",
+        "calls": 2023,
+        "total": 0.004601,
+        "cum": 2.436838
+      },
+      {
+        "name": "testclient.py:583:__exit__",
+        "calls": 1,
+        "total": 0.000007,
+        "cum": 2.436198
+      },
+      {
+        "name": "from_thread.py:606:start_blocking_portal",
+        "calls": 2,
+        "total": 0.000009,
+        "cum": 2.436192
+      },
+      {
+        "name": "threading.py:1117:join",
+        "calls": 1,
+        "total": 0.000004,
+        "cum": 2.436096
+      },
+      {
+        "name": "threading.py:1155:_wait_for_tstate_lock",
+        "calls": 1,
+        "total": 0.000006,
+        "cum": 2.43609
+      },
+      {
+        "name": "threading.py:1018:_bootstrap",
+        "calls": 2,
+        "total": 0.000004,
+        "cum": 2.435926
+      },
+      {
+        "name": "threading.py:1058:_bootstrap_inner",
+        "calls": 2,
+        "total": 0.000019,
+        "cum": 2.435923
+      },
+      {
+        "name": "threading.py:1001:run",
+        "calls": 1,
+        "total": 0.000003,
+        "cum": 2.435884
+      },
+      {
+        "name": "from_thread.py:636:run_blocking_portal",
+        "calls": 1,
+        "total": 0.000009,
+        "cum": 2.435881
+      },
+      {
+        "name": "_eventloop.py:38:run",
+        "calls": 1,
+        "total": 0.000039,
+        "cum": 2.417317
+      },
+      {
+        "name": "_asyncio.py:2589:run",
+        "calls": 1,
+        "total": 0.000029,
+        "cum": 2.399354
+      },
+      {
+        "name": "base_events.py:655:run_until_complete",
+        "calls": 3,
+        "total": 0.000017,
+        "cum": 2.376533
+      },
+      {
+        "name": "runners.py:86:run",
+        "calls": 1,
+        "total": 0.000003,
+        "cum": 2.376424
+      },
+      {
+        "name": "windows_events.py:318:run_forever",
+        "calls": 3,
+        "total": 0.00001,
+        "cum": 2.376332
+      }
+    ],
+    "top_self": [
+      {
+        "name": "~:0:<method 'execute' of 'sqlite3.Connection' objects>",
+        "calls": 4474,
+        "total": 1.413383,
+        "cum": 1.413973
+      },
+      {
+        "name": "~:0:<method '__exit__' of 'sqlite3.Connection' objects>",
+        "calls": 525,
+        "total": 0.319392,
+        "cum": 0.319392
+      },
+      {
+        "name": "~:0:<built-in method _sqlite3.connect>",
+        "calls": 588,
+        "total": 0.067742,
+        "cum": 0.073889
+      },
+      {
+        "name": "~:0:<method 'close' of 'sqlite3.Connection' objects>",
+        "calls": 588,
+        "total": 0.047976,
+        "cum": 0.047976
+      },
+      {
+        "name": "encoder.py:205:iterencode",
+        "calls": 9709,
+        "total": 0.03614,
+        "cum": 0.036141
+      },
+      {
+        "name": "~:0:<built-in method _overlapped.GetQueuedCompletionStatus>",
+        "calls": 3637,
+        "total": 0.022385,
+        "cum": 0.022385
+      },
+      {
+        "name": "~:0:<method 'verify' of 'cryptography.hazmat.bindings._rust.openssl.ed25519.Ed25519PublicKey' objects>",
+        "calls": 328,
+        "total": 0.02105,
+        "cum": 0.02105
+      },
+      {
+        "name": "~:0:<built-in method nt._getfinalpathname>",
+        "calls": 330,
+        "total": 0.013206,
+        "cum": 0.013206
+      },
+      {
+        "name": "~:0:<method 'compress' of '_lzma.LZMACompressor' objects>",
+        "calls": 1,
+        "total": 0.012754,
+        "cum": 0.012754
+      },
+      {
+        "name": "_asyncio.py:402:__new__",
+        "calls": 1418,
+        "total": 0.011484,
+        "cum": 0.011804
+      },
+      {
+        "name": "~:0:<method 'sub' of 're.Pattern' objects>",
+        "calls": 197,
+        "total": 0.009497,
+        "cum": 0.016788
+      },
+      {
+        "name": "base_events.py:1922:_run_once",
+        "calls": 2925,
+        "total": 0.009392,
+        "cum": 0.647112
+      },
+      {
+        "name": "~:0:<method 'send' of '_socket.socket' objects>",
+        "calls": 708,
+        "total": 0.008711,
+        "cum": 0.008578
+      },
+      {
+        "name": "~:0:<built-in method builtins.isinstance>",
+        "calls": 83990,
+        "total": 0.008253,
+        "cum": 0.010783
+      },
+      {
+        "name": "__init__.py:183:dumps",
+        "calls": 11469,
+        "total": 0.008101,
+        "cum": 0.0561
+      },
+      {
+        "name": "decoder.py:344:raw_decode",
+        "calls": 1076,
+        "total": 0.007528,
+        "cum": 0.007528
+      },
+      {
+        "name": "encoder.py:183:encode",
+        "calls": 11469,
+        "total": 0.00689,
+        "cum": 0.046258
+      },
+      {
+        "name": "~:0:<built-in method nt.stat>",
+        "calls": 536,
+        "total": 0.00669,
+        "cum": 0.012285
+      },
+      {
+        "name": "windows_events.py:761:_poll",
+        "calls": 2926,
+        "total": 0.006677,
+        "cum": 0.038887
+      },
+      {
+        "name": "~:0:<method 'sign' of 'cryptography.hazmat.bindings._rust.openssl.ed25519.Ed25519PrivateKey' objects>",
+        "calls": 152,
+        "total": 0.006115,
+        "cum": 0.006115
+      }
+    ]
+  },
+  "reference_calibration": [
+    {
+      "host": "MOON",
+      "begin": "2026-11-29T13:46:12.104660+00:00",
+      "end": "2026-11-29T13:46:28.531394+00:00",
+      "cases": 384,
+      "workers": 1,
+      "batch_size": 32,
+      "seconds": 16.42242050007917,
+      "cases_per_s": 23.3826676157847,
+      "manifest": "003036e3d468157559fcf775597388cdcf5c40396910f8386de857d520d19cc4",
+      "hour_begin": "2026-11-29T13:46:12.104660+00:00"
+    },
+    {
+      "host": "MOON",
+      "begin": "2026-11-29T13:46:37.057323+00:00",
+      "end": "2026-11-29T13:46:40.022485+00:00",
+      "cases": 384,
+      "workers": 12,
+      "batch_size": 32,
+      "seconds": 2.9604251000564545,
+      "cases_per_s": 129.7111012849733,
+      "manifest": "e3da9c13436fa5235f4184cf565355e75917e78a96b3e6124f9e71115a93b7cd",
+      "hour_begin": "2026-11-29T13:46:12.104660+00:00"
+    },
+    {
+      "host": "MOON",
+      "begin": "2026-11-29T13:46:28.531394+00:00",
+      "end": "2026-11-29T13:46:33.311968+00:00",
+      "cases": 384,
+      "workers": 4,
+      "batch_size": 32,
+      "seconds": 4.776045399950817,
+      "cases_per_s": 80.40124576788034,
+      "manifest": "1fb2fa67b3628416c899efa7c64cbfde13a9dc696b4cab1b81fac5c6a961312d",
+      "hour_begin": "2026-11-29T13:46:12.104660+00:00"
+    },
+    {
+      "host": "MOON",
+      "begin": "2026-11-29T13:46:33.312498+00:00",
+      "end": "2026-11-29T13:46:37.056315+00:00",
+      "cases": 384,
+      "workers": 8,
+      "batch_size": 32,
+      "seconds": 3.738755499944091,
+      "cases_per_s": 102.70797328301953,
+      "manifest": "ed06e3b4330fe021a9f744919c06594154258e5e121e9a51ede09616d93e29bd",
+      "hour_begin": "2026-11-29T13:46:12.104660+00:00"
+    }
+  ],
+  "chosen": {
+    "pooled_workers": 12,
+    "durable_ledger_workers": 4,
+    "windows_task_priority": 5,
+    "logical_processors": 32,
+    "physical_cores": 16
+  }
+}

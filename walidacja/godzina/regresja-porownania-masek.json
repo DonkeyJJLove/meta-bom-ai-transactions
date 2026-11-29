@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-11-29T13:46:54.293183+00:00",
+  "auditor_sha256": "6d456ad6abc22048794d5a7489bb64ed21ffd605d71931711a37bc67f61aa6cc",
+  "unequal_extent_ok": true,
+  "wrong_mask_at_7_detected": true,
+  "truncation_rejected": true
+}

@@ -1,0 +1,69 @@
+{
+  "archived-64": {
+    "source_file_sha256": "18e8e5167173c2a1ca252a43932dac72103dd43187768897747008bfcea8870b",
+    "restored_file_sha256": "18e8e5167173c2a1ca252a43932dac72103dd43187768897747008bfcea8870b",
+    "sealed_snapshot_sha256": "18e8e5167173c2a1ca252a43932dac72103dd43187768897747008bfcea8870b",
+    "source_and_restored_rows_identical": {
+      "done": 4,
+      "attempts": 4,
+      "progress": 2
+    },
+    "raw_bytes": 49152,
+    "stored_part_bytes": 29736,
+    "parts": 3,
+    "manifest_sha256": "0e766dc0b1ea98401013924a1403d8919fd55f8b47869947fde92a139b558a10",
+    "index_sha256": "9a275f87e722579c9f3cdb1e45b4f269b058c931d0bbca1ebf88f6cbce3bad63",
+    "inventory": {
+      "cases": 64,
+      "blocks": 4,
+      "progress_rows": 2,
+      "attempt_rows": 4,
+      "attempts_by_status": {
+        "completed": 4
+      },
+      "ordered_block_digest": "f736232fc12061a1474d72f81968fd8f2ecd4cfa6f6000cbe6703e4aa02da759",
+      "full_reports": 0,
+      "full_report_blocks": 0,
+      "ordered_full_report_digest": null
+    }
+  },
+  "all-1024": {
+    "source_file_sha256": "9555a6cc458511b338b36f9075a10142e2148902dfc5577d02c4266f3ef834aa",
+    "restored_file_sha256": "9555a6cc458511b338b36f9075a10142e2148902dfc5577d02c4266f3ef834aa",
+    "sealed_snapshot_sha256": "9555a6cc458511b338b36f9075a10142e2148902dfc5577d02c4266f3ef834aa",
+    "source_and_restored_rows_identical": {
+      "done": 4,
+      "raw_reports": 4,
+      "attempts": 4,
+      "progress": 1
+    },
+    "raw_bytes": 1310720,
+    "stored_part_bytes": 1282251,
+    "parts": 5,
+    "manifest_sha256": "f4a02b9d4a2a31f6ea179e16413933bb92d77dba3d86505e890ebf9d161f39fc",
+    "index_sha256": "0d634372d47067b2cdc095cc52f11672ec34ee7774e079ed95b6343b4c02df34",
+    "inventory": {
+      "cases": 1024,
+      "blocks": 4,
+      "progress_rows": 1,
+      "attempt_rows": 4,
+      "attempts_by_status": {
+        "completed": 4
+      },
+      "ordered_block_digest": "c031d33f1c3698bbc0dc548c149874c65512282727fcf3e79b03e70ad1bd1604",
+      "full_reports": 1024,
+      "full_report_blocks": 4,
+      "ordered_full_report_digest": "ca852388e9c7e11cf5f9bd0169d373f24e0160f881172279fa55eeb45c0adb42"
+    }
+  },
+  "controls": {
+    "altered_part": "rejected before destination became visible",
+    "early_full_mode": "rejected",
+    "unsigned_change_at_non_sample_index_63_and_updated_outer_hashes": "InvalidSignature",
+    "second_independent_audit_after_restore": "passed for all 1024"
+  },
+  "utc": "2026-11-29T13:24:40.604219+00:00",
+  "host": "MOON",
+  "packer_sha256": "f6eee6f07321b4ec77abcc02bd7ba6885321a66db064252c3ee28b092c6eef61",
+  "auditor_sha256": "a3249ef91d5b6f2bdb671f0372f8a7cc251cd65d3157a5fb39537a17a256e88d"
+}

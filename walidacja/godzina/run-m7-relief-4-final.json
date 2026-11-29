@@ -1,0 +1,101 @@
+{
+  "at_utc": "2026-11-29T14:43:21.944666+00:00",
+  "host": "MOON",
+  "station": "pooled",
+  "uuid": "109502c681df46279736edecfae3dc3f",
+  "manifest_sha256": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+  "clock": {
+    "deadline_utc": "2026-11-29T14:43:04.6900384Z",
+    "file_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+    "start_utc": "2026-11-29T13:43:04.6900384Z"
+  },
+  "first_timestamp_basis": "monotonic first_ns",
+  "clock_calibration_width_ns": 1200,
+  "boundary_close_blocks": 0,
+  "accepted_commit_bounds_ns": [
+    813248399246100,
+    815954182097000
+  ],
+  "awaiting_durable_commit_timestamp": 0,
+  "states": {
+    "accepted": 27785,
+    "late": 4
+  },
+  "assigned_indices": {
+    "accepted": 1778240,
+    "late": 256
+  },
+  "signed_reports_by_status": {
+    "accepted": 1778240,
+    "late": 94
+  },
+  "unfinished_inside_allocations": 162,
+  "failure_rows": 0,
+  "by_status": {
+    "accepted": {
+      "authorized_commits": 333420,
+      "before_execution": 1444820,
+      "entries": 444560,
+      "full_signed_reports": 1778240
+    },
+    "late": {
+      "authorized_commits": 21,
+      "before_execution": 73,
+      "entries": 28,
+      "full_signed_reports": 94
+    }
+  },
+  "profiles_by_status": {
+    "accepted": {
+      "0": 111140,
+      "1": 111140,
+      "2": 111140,
+      "3": 111140,
+      "4": 111140,
+      "5": 111140,
+      "6": 111140,
+      "7": 111140,
+      "8": 111140,
+      "9": 111140,
+      "10": 111140,
+      "11": 111140,
+      "12": 111140,
+      "13": 111140,
+      "14": 111140,
+      "15": 111140
+    },
+    "late": {
+      "0": 9,
+      "1": 7,
+      "2": 7,
+      "3": 6,
+      "4": 6,
+      "5": 6,
+      "6": 6,
+      "7": 6,
+      "8": 6,
+      "9": 5,
+      "10": 5,
+      "11": 5,
+      "12": 5,
+      "13": 5,
+      "14": 5,
+      "15": 5
+    }
+  },
+  "accepted_intervals": [
+    [
+      900000000,
+      901778240
+    ]
+  ],
+  "semantic_sha256_by_status": {
+    "accepted": "6daf364087a18039f3ae591569bda849147177170f00af98c7f5f44a4c2def7a",
+    "late": "b93049aa0eadfdf78c382dd8935f2a85f6f55faa690e5bff36e615ad6aa995df"
+  },
+  "record_and_reports_sha256_by_status": {
+    "accepted": "df55f5ea75fb7603944a53b9f28d7fd1896f70b83e5d6a278b60a4de99eebecd",
+    "late": "43b7ed7dbca06f1ea8f77f3e85539d33935f38c1d2be97237bd8833a2bd6c257"
+  },
+  "final_run": true
+}

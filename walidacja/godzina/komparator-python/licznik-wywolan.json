@@ -1,0 +1,7 @@
+{
+  "source_sha256": "758a9903cc5c14d41e439ffc01597f2a8f2981bda44c3bfe9ee202af5e5c9da1",
+  "method": "CPython sys.monitoring, local PY_START on production code object",
+  "calls_counted": 65536,
+  "rows_persisted": 65536,
+  "excluded_from_production_total": true
+}

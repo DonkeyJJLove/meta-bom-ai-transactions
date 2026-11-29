@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-29T14:17:49.1852784Z",
+  "host": "MOON",
+  "processor": {
+    "name": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "physical": 16,
+    "logical": 32
+  },
+  "os": {
+    "product": "Microsoft Windows 11 Pro",
+    "version": "10.0.26300",
+    "build": "26300",
+    "ram_visible_bytes": 66193330176
+  },
+  "disk": {
+    "drive": "E",
+    "bus": "NVMe",
+    "model": "WD Blue SN5000 2TB",
+    "bytes": 2000398934016,
+    "filesystem": "NTFS"
+  },
+  "power": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Zrównoważony)",
+  "runtime": {
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "sqlite": "3.49.1",
+    "zlib": "1.3.1",
+    "clock_implementation": "QueryPerformanceCounter()",
+    "clock_resolution_s": 1e-7,
+    "clock_monotonic": true,
+    "clock_adjustable": false,
+    "packages": {
+      "starlette": "1.10.0",
+      "fastapi": "0.141.1",
+      "httpx": "0.28.1",
+      "cryptography": "50.0.0",
+      "pydantic": "2.13.4"
+    }
+  }
+}

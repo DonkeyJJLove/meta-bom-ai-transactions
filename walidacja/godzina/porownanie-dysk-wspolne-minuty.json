@@ -1,0 +1,226 @@
+{
+  "at_utc": "2026-11-29T14:43:06.022228+00:00",
+  "reference_pin": "bc6488fc3dea763b602bbdf4add8a01cab2b7c4d2b3edfaf42b77b7453f11c91",
+  "writer_pin": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+  "clock": {
+    "deadline_utc": "2026-11-29T14:43:04.6900384Z",
+    "file_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+    "start_utc": "2026-11-29T13:43:04.6900384Z"
+  },
+  "workers_each": 4,
+  "block_size": 32,
+  "common_full_seconds": 2400,
+  "accepted_cases_in_common_minutes": {
+    "reference": 169088,
+    "writer": 347136
+  },
+  "common_cases_per_second": {
+    "reference": 70.45333333333333,
+    "writer": 144.64
+  },
+  "ratio": 2.052990158970477,
+  "median_minute_ratio": 2.046153846153846,
+  "per_complete_minute": [
+    {
+      "minute_from_window_start": 19,
+      "reference": 4384,
+      "writer": 8928
+    },
+    {
+      "minute_from_window_start": 20,
+      "reference": 4384,
+      "writer": 8960
+    },
+    {
+      "minute_from_window_start": 21,
+      "reference": 4384,
+      "writer": 8896
+    },
+    {
+      "minute_from_window_start": 22,
+      "reference": 4384,
+      "writer": 8928
+    },
+    {
+      "minute_from_window_start": 23,
+      "reference": 4288,
+      "writer": 8672
+    },
+    {
+      "minute_from_window_start": 24,
+      "reference": 4672,
+      "writer": 9408
+    },
+    {
+      "minute_from_window_start": 25,
+      "reference": 4672,
+      "writer": 9344
+    },
+    {
+      "minute_from_window_start": 26,
+      "reference": 4288,
+      "writer": 8832
+    },
+    {
+      "minute_from_window_start": 27,
+      "reference": 4352,
+      "writer": 8992
+    },
+    {
+      "minute_from_window_start": 28,
+      "reference": 4512,
+      "writer": 9184
+    },
+    {
+      "minute_from_window_start": 29,
+      "reference": 4544,
+      "writer": 9248
+    },
+    {
+      "minute_from_window_start": 30,
+      "reference": 4352,
+      "writer": 8768
+    },
+    {
+      "minute_from_window_start": 31,
+      "reference": 4096,
+      "writer": 8672
+    },
+    {
+      "minute_from_window_start": 32,
+      "reference": 4160,
+      "writer": 8576
+    },
+    {
+      "minute_from_window_start": 33,
+      "reference": 4192,
+      "writer": 8640
+    },
+    {
+      "minute_from_window_start": 34,
+      "reference": 3872,
+      "writer": 7808
+    },
+    {
+      "minute_from_window_start": 35,
+      "reference": 3968,
+      "writer": 8160
+    },
+    {
+      "minute_from_window_start": 36,
+      "reference": 4224,
+      "writer": 8800
+    },
+    {
+      "minute_from_window_start": 37,
+      "reference": 4160,
+      "writer": 8512
+    },
+    {
+      "minute_from_window_start": 38,
+      "reference": 4160,
+      "writer": 8448
+    },
+    {
+      "minute_from_window_start": 39,
+      "reference": 4000,
+      "writer": 8416
+    },
+    {
+      "minute_from_window_start": 40,
+      "reference": 4032,
+      "writer": 8480
+    },
+    {
+      "minute_from_window_start": 41,
+      "reference": 4128,
+      "writer": 8416
+    },
+    {
+      "minute_from_window_start": 42,
+      "reference": 3968,
+      "writer": 8448
+    },
+    {
+      "minute_from_window_start": 43,
+      "reference": 4192,
+      "writer": 8608
+    },
+    {
+      "minute_from_window_start": 44,
+      "reference": 4384,
+      "writer": 8960
+    },
+    {
+      "minute_from_window_start": 45,
+      "reference": 4032,
+      "writer": 8416
+    },
+    {
+      "minute_from_window_start": 46,
+      "reference": 4128,
+      "writer": 8480
+    },
+    {
+      "minute_from_window_start": 47,
+      "reference": 4064,
+      "writer": 8448
+    },
+    {
+      "minute_from_window_start": 48,
+      "reference": 4064,
+      "writer": 8544
+    },
+    {
+      "minute_from_window_start": 49,
+      "reference": 4160,
+      "writer": 8512
+    },
+    {
+      "minute_from_window_start": 50,
+      "reference": 4128,
+      "writer": 8512
+    },
+    {
+      "minute_from_window_start": 51,
+      "reference": 3904,
+      "writer": 8064
+    },
+    {
+      "minute_from_window_start": 52,
+      "reference": 4288,
+      "writer": 8640
+    },
+    {
+      "minute_from_window_start": 53,
+      "reference": 4192,
+      "writer": 8832
+    },
+    {
+      "minute_from_window_start": 54,
+      "reference": 4288,
+      "writer": 8768
+    },
+    {
+      "minute_from_window_start": 55,
+      "reference": 4320,
+      "writer": 8800
+    },
+    {
+      "minute_from_window_start": 56,
+      "reference": 4320,
+      "writer": 8800
+    },
+    {
+      "minute_from_window_start": 57,
+      "reference": 4384,
+      "writer": 8896
+    },
+    {
+      "minute_from_window_start": 58,
+      "reference": 4064,
+      "writer": 8320
+    }
+  ],
+  "source_sha256": "8d14e3cf5d3a84f3f17142324d7ea19c1c9702cad071466a0083e7a58508f957"
+}

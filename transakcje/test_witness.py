@@ -12,7 +12,8 @@ from fastapi.testclient import TestClient
 
 from . import auth, collector, observer
 from .engine import Engine
-from .archive_v1.witness import baseline, cyclometer, verify_and_pin, verify_snapshot
+from .archive_v1.witness import baseline, cyclometer
+from .witness import verify_and_pin, verify_snapshot
 
 
 class WitnessTest(unittest.TestCase):
@@ -88,14 +89,17 @@ class WitnessTest(unittest.TestCase):
         self.engine.execute("red","red.writer",self.op,self.terms,"once")
         later = self.read()
         pins = self.root/"outside"
-        verify_and_pin(earlier,pins)
-        verify_and_pin(later,pins)
+        trusted = observer.observer_signer((self.root/"alias").read_bytes()).public_key().public_bytes_raw()
+        def pin(report):
+            return verify_and_pin(report,pins,expected_case=self.op,public_key=trusted)
+        pin(earlier)
+        pin(later)
         with self.assertRaises(ValueError):
-            verify_and_pin(earlier,pins)
+            pin(earlier)
         malformed = copy.deepcopy(later)
         malformed["events"][0]["data"]["terms"]["amount"] = 0
         with self.assertRaises(ValueError):
-            verify_and_pin(malformed,pins)
+            pin(malformed)
         another = self.create_case("red")
         other_org = self.create_case("blue")
         restricted = self.token("red","observer",[self.op])
@@ -130,7 +134,7 @@ class WitnessTest(unittest.TestCase):
         broken = copy.deepcopy(live)
         broken.pop("proof")
         with self.assertRaises(ValueError):
-            verify_and_pin(broken,self.root/"pins")
+            verify_and_pin(broken,self.root/"pins",expected_case=self.op,challenge=nonce,public_key=trusted)
         self.assertEqual(cyclometer(broken)["verdict"],"UNKNOWN")
 
     def test_signed_reader_snapshot_after_wallclock_step_preserves_causal_order(self):

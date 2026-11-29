@@ -1,0 +1,85 @@
+{
+  "host": "MOON",
+  "campaign": "campaign-v2",
+  "observation": {
+    "utc": "2026-11-29T14:51:56.270790+00:00",
+    "state": [
+      "running",
+      "2026-11-29T14:51:34.628652+00:00"
+    ],
+    "attempts_responses_inflight": [
+      6756,
+      6754,
+      1
+    ],
+    "triples_finalized_confirmed_valid": [
+      2133,
+      2132,
+      2131
+    ],
+    "outcomes": [
+      [
+        null,
+        1
+      ],
+      [
+        "correct",
+        2713
+      ],
+      [
+        "incorrect",
+        4040
+      ],
+      [
+        "invalid",
+        1
+      ],
+      [
+        "transport",
+        1
+      ]
+    ],
+    "pins": {
+      "sessions_started": 15,
+      "sessions_verified": 14,
+      "attempts_recorded": 6756,
+      "attempts_with_block_pins": 6731,
+      "responses_with_block_pins": 6730,
+      "responses_in_verified_sessions": 6730,
+      "historical_pin_errors": [],
+      "resume_identity_verified": false
+    },
+    "free": 55495008256,
+    "tail": [
+      {
+        "utc": "2026-11-29T14:45:28.986134+00:00",
+        "action": "observed",
+        "state": "running",
+        "manual_hold": false,
+        "free_bytes": 2126372864
+      },
+      {
+        "utc": "2026-11-29T14:46:28.997563+00:00",
+        "action": "observed",
+        "state": "disk_floor",
+        "manual_hold": false,
+        "free_bytes": 2118213632
+      },
+      {
+        "utc": "2026-11-29T14:50:29.020119+00:00",
+        "action": "observed",
+        "state": "disk_floor",
+        "manual_hold": false,
+        "free_bytes": 53770362880
+      },
+      {
+        "utc": "2026-11-29T14:51:29.294275+00:00",
+        "action": "resumed",
+        "pid": 39136,
+        "automatic": true
+      }
+    ]
+  },
+  "previous_record": "odczyt-moon-20261129T144826Z.json",
+  "clock_zone": "UTC"
+}

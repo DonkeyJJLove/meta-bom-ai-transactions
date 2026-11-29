@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-29T13:29:40.741441+00:00",
+  "host": "MOON",
+  "pilot_manifest": "72078fb29d44395d759e1be296f3b52ca0eec56be636232def5d1ea08d6911f0",
+  "source_sha256": "66fd6fbb597f7ed0f04c824bab6b606204184b946530583fe36ae61064203b61",
+  "restore_sha256": "66fd6fbb597f7ed0f04c824bab6b606204184b946530583fe36ae61064203b61",
+  "index_sha256": "7130f60787426a2cdb83bdd87938b52e100b63eb347d33671dc8a2b6b55706b8",
+  "parts": 5,
+  "sqlite_bytes": 581632,
+  "compressed_part_bytes": 554104,
+  "rows_identical": {
+    "done": 4,
+    "raw_reports": 4,
+    "attempts": 4,
+    "progress": 1
+  },
+  "counts": {
+    "blocks": 4,
+    "checked": 1024,
+    "commits": 192,
+    "entries": 256,
+    "prevented": 832
+  },
+  "verified_full_reports": 1024,
+  "ordered_full_report_digest": "d11cd7cf4024c19c70879532cbf35b8d03932881f731ab6da2c24accd92ee717",
+  "packer_sha256": "2e52049f2196882ffe1f095ccbfa1e508a0ca780757b08ce817fd015852fcdbe",
+  "auditor_sha256": "ca96d9da38e23c75c4f5c3a5ec1cae5372e4e17dfe67ae64c71501f73871ce95",
+  "controls_rejected": [
+    "altered compressed part",
+    "premature final mode",
+    "substituted unsigned effect and recalculated outer hashes at index 63",
+    "wrong full evidence decoder pin"
+  ],
+  "spool_mode": "index-only, regenerate each part, verify and move to separate test directory, restore all"
+}

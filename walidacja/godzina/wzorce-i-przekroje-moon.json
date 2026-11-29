@@ -1,0 +1,555 @@
+{
+  "host": "MOON",
+  "utc": "2026-11-29T14:44:37.929276+00:00",
+  "period": 1000000,
+  "distinct_profile_amount": 1000000,
+  "distinct_profile_amount_by_profile": {
+    "0": 62500,
+    "1": 62500,
+    "2": 62500,
+    "3": 62500,
+    "4": 62500,
+    "5": 62500,
+    "6": 62500,
+    "7": 62500,
+    "8": 62500,
+    "9": 62500,
+    "10": 62500,
+    "11": 62500,
+    "12": 62500,
+    "13": 62500,
+    "14": 62500,
+    "15": 62500
+  },
+  "accepted_indices": 8788096,
+  "signed_sample_cases": 3072,
+  "samples_by_profile": {
+    "0": 192,
+    "1": 192,
+    "2": 192,
+    "3": 192,
+    "4": 192,
+    "5": 192,
+    "6": 192,
+    "7": 192,
+    "8": 192,
+    "9": 192,
+    "10": 192,
+    "11": 192,
+    "12": 192,
+    "13": 192,
+    "14": 192,
+    "15": 192
+  },
+  "selection": "16 (or fewer) equally spaced accepted block ordinals per station including endpoints; every case in selected blocks",
+  "stations": {
+    "run-m7-primary-12": {
+      "manifest_sha256": "84b1036cff680751c4b4eb2b78ae99e3d6531dd4c930736e76f8fe765de635a0",
+      "blocks": [
+        {
+          "start": 1000000,
+          "stop": 1000064,
+          "jsonl_sha256": "57b379018ccfd1d160a212ce509dbcb88355991cdc08e3b02af59d2c1b0c23c0"
+        },
+        {
+          "start": 1427712,
+          "stop": 1427776,
+          "jsonl_sha256": "f63773285a857f3682156eab2c000e56187fcb666d6d7eac14c6e8af33c4bb75"
+        },
+        {
+          "start": 1855424,
+          "stop": 1855488,
+          "jsonl_sha256": "5a99512624eb842d42b37883f901704269c2084eea13237b9a2422cda1aca833"
+        },
+        {
+          "start": 2283136,
+          "stop": 2283200,
+          "jsonl_sha256": "6c444ca1fcaa09700cc2493538318b9f2ce2ccd53e5b110e3ee81847ee95836f"
+        },
+        {
+          "start": 2710848,
+          "stop": 2710912,
+          "jsonl_sha256": "9abc9130d289edeac1f5238f573ebc999d2dd1bffea796df4fc9eacc34a5df37"
+        },
+        {
+          "start": 3138560,
+          "stop": 3138624,
+          "jsonl_sha256": "9b231739e9740cb09a810f607591aa4d5f7bc605aec8777b0d5f5409e13eecec"
+        },
+        {
+          "start": 3566272,
+          "stop": 3566336,
+          "jsonl_sha256": "6e79c9252bf2d4094f4044ec3843ad0db76b56774d3fb5342a53e35cb5011331"
+        },
+        {
+          "start": 3993984,
+          "stop": 3994048,
+          "jsonl_sha256": "b411150f4a6326a0bddf1944f26cd370baa5dba037ceeff4c1f14d2d93a98ab8"
+        },
+        {
+          "start": 4421696,
+          "stop": 4421760,
+          "jsonl_sha256": "cc2e548f4e7ae44e7e62d407d57d7003b886d48de085410c81d489a89463de7d"
+        },
+        {
+          "start": 4849408,
+          "stop": 4849472,
+          "jsonl_sha256": "3b69e2e74b69702f40e587b6e57ec667c505516c6aa101787e5b8e94565f6489"
+        },
+        {
+          "start": 5277120,
+          "stop": 5277184,
+          "jsonl_sha256": "d99c33bcf979282ea90453c58d7ab91e9288dbc3617594858ee4d3d40960843b"
+        },
+        {
+          "start": 5704832,
+          "stop": 5704896,
+          "jsonl_sha256": "0d8aba82a609f2e73686f737e2e3b8e397a4894c9be3e8a9afb450db302453cd"
+        },
+        {
+          "start": 6132544,
+          "stop": 6132608,
+          "jsonl_sha256": "6915ba993f167ba86539ef3d410b6beb30d53d5e30e9abf931f5c4ae221eb209"
+        },
+        {
+          "start": 6560256,
+          "stop": 6560320,
+          "jsonl_sha256": "78e6f0585d29b0767aecc31db3cbc7dee6b8b3df5f064dbac2907c06b4f02a01"
+        },
+        {
+          "start": 6987968,
+          "stop": 6988032,
+          "jsonl_sha256": "a3292f915fbc824b9dfeb8a03561eaeb7c3614346aa8af5b2a3872ec92ec2f07"
+        },
+        {
+          "start": 7415808,
+          "stop": 7415872,
+          "jsonl_sha256": "18d212994685a3f532f0ca428f73d3a41f07281ad0df7fe32b4a036e468bdae5"
+        }
+      ],
+      "signed_sample_cases": 1024,
+      "profiles": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64,
+        "4": 64,
+        "5": 64,
+        "6": 64,
+        "7": 64,
+        "8": 64,
+        "9": 64,
+        "10": 64,
+        "11": 64,
+        "12": 64,
+        "13": 64,
+        "14": 64,
+        "15": 64
+      },
+      "observed": {
+        "unchanged_terms": 448,
+        "writer_only": 512,
+        "request_only": 64
+      },
+      "distinct_profile_amount_by_profile": {
+        "0": 62500,
+        "1": 62500,
+        "2": 62500,
+        "3": 62500,
+        "4": 62500,
+        "5": 62500,
+        "6": 62500,
+        "7": 62500,
+        "8": 62500,
+        "9": 62500,
+        "10": 62500,
+        "11": 62500,
+        "12": 62500,
+        "13": 62500,
+        "14": 62500,
+        "15": 62500
+      }
+    },
+    "run-m7-relief-4": {
+      "manifest_sha256": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+      "blocks": [
+        {
+          "start": 900000000,
+          "stop": 900000064,
+          "jsonl_sha256": "6a56313b312ee948ca2e3b8a8151c66b6a37c4452fdbc5b6e14c5cc060ff9db4"
+        },
+        {
+          "start": 900118528,
+          "stop": 900118592,
+          "jsonl_sha256": "20709366c9d3aa463821d3e6598e748f89cb88a204dcad0c6dde4fb79431d1b4"
+        },
+        {
+          "start": 900237056,
+          "stop": 900237120,
+          "jsonl_sha256": "e8fdcc642a57068c183796fd2babd086c470e4bae77d97ec92f70dfcb2ef62c8"
+        },
+        {
+          "start": 900355584,
+          "stop": 900355648,
+          "jsonl_sha256": "888f54b8a3c3ea1cbeba178609b8b7eaaa0f963db4ae95d9c7052206aeab1b84"
+        },
+        {
+          "start": 900474176,
+          "stop": 900474240,
+          "jsonl_sha256": "176e733c1522b5ec308cb6aa1bf1bfbc4f412b0217e6fbc3cc86d417dff7d06a"
+        },
+        {
+          "start": 900592704,
+          "stop": 900592768,
+          "jsonl_sha256": "04ec6e6a59939dfbc1abbdd81aaf8bac852fd76f141710f1c2f8a303cb2c21c4"
+        },
+        {
+          "start": 900711232,
+          "stop": 900711296,
+          "jsonl_sha256": "a004d346307b01d2c4b5168c8be8b642d22d1fcd8fb235754e1b07b77bc2330e"
+        },
+        {
+          "start": 900829760,
+          "stop": 900829824,
+          "jsonl_sha256": "36ddb826eef29c2ae8c91e4c7f1ca5e238b6cc57a76aa826e3f8462f4325df6a"
+        },
+        {
+          "start": 900948352,
+          "stop": 900948416,
+          "jsonl_sha256": "272453358312ecf0bd4c2fd37e511cc2c6fec577280b0b41ddbc1d67c5e1bfbd"
+        },
+        {
+          "start": 901066880,
+          "stop": 901066944,
+          "jsonl_sha256": "4968a03b7046b783d3bf73094929dee40ac5cf0261e72e17bccd2e3b0a4b31c3"
+        },
+        {
+          "start": 901185408,
+          "stop": 901185472,
+          "jsonl_sha256": "3ed958ae3dd5e299eac075fee3d1bd3052c9dfd1718ea8b583a12d6fb556513d"
+        },
+        {
+          "start": 901303936,
+          "stop": 901304000,
+          "jsonl_sha256": "a8eb47f0ac20f15bbf6b28d2bb3fd1fd892eba43832ec62c6736073bfa13f491"
+        },
+        {
+          "start": 901422528,
+          "stop": 901422592,
+          "jsonl_sha256": "02252cf29d57e387fa3385a8e00978209e72ddc38e27e5656f59b80be5de51ee"
+        },
+        {
+          "start": 901541056,
+          "stop": 901541120,
+          "jsonl_sha256": "7816945599042535dbd868aaa41e01ff37b1f331b3000386379df34ff02cb419"
+        },
+        {
+          "start": 901659584,
+          "stop": 901659648,
+          "jsonl_sha256": "1f409856493d352f53e4cad4cf20fed11770b3b3c5431893bf71ac375009060c"
+        },
+        {
+          "start": 901778176,
+          "stop": 901778240,
+          "jsonl_sha256": "2909686be71d2c0bb974d2adaec11377e36e2e913c290019bc236005b62db41a"
+        }
+      ],
+      "signed_sample_cases": 1024,
+      "profiles": {
+        "0": 64,
+        "1": 64,
+        "2": 64,
+        "3": 64,
+        "4": 64,
+        "5": 64,
+        "6": 64,
+        "7": 64,
+        "8": 64,
+        "9": 64,
+        "10": 64,
+        "11": 64,
+        "12": 64,
+        "13": 64,
+        "14": 64,
+        "15": 64
+      },
+      "observed": {
+        "unchanged_terms": 448,
+        "writer_only": 512,
+        "request_only": 64
+      },
+      "distinct_profile_amount_by_profile": {
+        "0": 62500,
+        "1": 62500,
+        "2": 62500,
+        "3": 62500,
+        "4": 62500,
+        "5": 62500,
+        "6": 62500,
+        "7": 62500,
+        "8": 62500,
+        "9": 62500,
+        "10": 62500,
+        "11": 62500,
+        "12": 62500,
+        "13": 62500,
+        "14": 62500,
+        "15": 62500
+      }
+    },
+    "run-m7-wal-4": {
+      "manifest_sha256": "bc6488fc3dea763b602bbdf4add8a01cab2b7c4d2b3edfaf42b77b7453f11c91",
+      "blocks": [
+        {
+          "start": 550000000,
+          "stop": 550000032,
+          "jsonl_sha256": "56b3af70234297f0c0229a94342a08e56acb9f00730d9bee9a845fbbd3bc5fd9"
+        },
+        {
+          "start": 550015680,
+          "stop": 550015712,
+          "jsonl_sha256": "71837b3028f38905e955fe599e120f1e2b5af0a9db634c0e12c598d5b07053f0"
+        },
+        {
+          "start": 550031392,
+          "stop": 550031424,
+          "jsonl_sha256": "54f063d61157ac7789872a25d16569bb7ebc67d0b19dc43f60fd7a8cfb2cdbec"
+        },
+        {
+          "start": 550047072,
+          "stop": 550047104,
+          "jsonl_sha256": "94ab96021be5c827c4691dc0f11018cac0f2158ea5ee98a872005a6690c88034"
+        },
+        {
+          "start": 550062784,
+          "stop": 550062816,
+          "jsonl_sha256": "9488ae1d05622d5ab5a5c13011c3c82f58d30850ee74df14c4342a338848aba9"
+        },
+        {
+          "start": 550078496,
+          "stop": 550078528,
+          "jsonl_sha256": "f6a7cc742d2a08071810cc9812ff94e1ad4c71120f8bf3f47a7c845163cc28ab"
+        },
+        {
+          "start": 550094176,
+          "stop": 550094208,
+          "jsonl_sha256": "b48ccdae6a96c87d8a02c0303268af9a7e3fec0068485a1e35b691e51ee5bba9"
+        },
+        {
+          "start": 550109888,
+          "stop": 550109920,
+          "jsonl_sha256": "bcf3e89316fb9c92c34ef46e9365f92093357e91df1bd010a5977caa3f63a21e"
+        },
+        {
+          "start": 550125568,
+          "stop": 550125600,
+          "jsonl_sha256": "ec55aac292a147390d444a2211f2fc514588c49f7be6ff03fc69379185ad5051"
+        },
+        {
+          "start": 550141280,
+          "stop": 550141312,
+          "jsonl_sha256": "3231ddeef4da42ea6c7d2aa880a04440624bb5ada6e9fbb74407abfdb1c3cd03"
+        },
+        {
+          "start": 550156992,
+          "stop": 550157024,
+          "jsonl_sha256": "62d23d030929d867016869a5c01d5bfc5cdfc3be26e451d2758b1cb3258de06f"
+        },
+        {
+          "start": 550172672,
+          "stop": 550172704,
+          "jsonl_sha256": "2b93971712b1d1a2aa80a39f50ac7f9f544392eed7775c9eb03e94855cc91fa9"
+        },
+        {
+          "start": 550188384,
+          "stop": 550188416,
+          "jsonl_sha256": "24031818c4b1519fd82388511bb6e574a12de9e1c6fb814819074b405caafe32"
+        },
+        {
+          "start": 550204064,
+          "stop": 550204096,
+          "jsonl_sha256": "136208532233423b4c7d0cfb64b7039dd474d33cec622a8df6e745300cc3e01f"
+        },
+        {
+          "start": 550219776,
+          "stop": 550219808,
+          "jsonl_sha256": "2252f96d6ab7a510dde5a2da721063c8e2921467c12bf1c3e8adddad76e852be"
+        },
+        {
+          "start": 550235488,
+          "stop": 550235520,
+          "jsonl_sha256": "81720ef035ff2e3f35f243e4e16d2a9404e17729f898f21182345e9578157e29"
+        }
+      ],
+      "signed_sample_cases": 512,
+      "profiles": {
+        "0": 32,
+        "1": 32,
+        "2": 32,
+        "3": 32,
+        "4": 32,
+        "5": 32,
+        "6": 32,
+        "7": 32,
+        "8": 32,
+        "9": 32,
+        "10": 32,
+        "11": 32,
+        "12": 32,
+        "13": 32,
+        "14": 32,
+        "15": 32
+      },
+      "observed": {
+        "unchanged_terms": 224,
+        "writer_only": 256,
+        "request_only": 32
+      },
+      "distinct_profile_amount_by_profile": {
+        "0": 14720,
+        "1": 14720,
+        "2": 14720,
+        "3": 14720,
+        "4": 14720,
+        "5": 14720,
+        "6": 14720,
+        "7": 14720,
+        "8": 14720,
+        "9": 14720,
+        "10": 14720,
+        "11": 14720,
+        "12": 14720,
+        "13": 14720,
+        "14": 14720,
+        "15": 14720
+      }
+    },
+    "run-m7-wal-anchor-4": {
+      "manifest_sha256": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+      "blocks": [
+        {
+          "start": 1200000000,
+          "stop": 1200000032,
+          "jsonl_sha256": "d5d91039a115d977608dd136bc1eca577aa07c9c41f0a5574e75105c83600ed3"
+        },
+        {
+          "start": 1200023872,
+          "stop": 1200023904,
+          "jsonl_sha256": "a1f8881e62dcdd3e574060d1ab95280a6eaa16523949112b7064454b6b4c894e"
+        },
+        {
+          "start": 1200047776,
+          "stop": 1200047808,
+          "jsonl_sha256": "83be21241788a4f717aa23ebaf023a203e44ca6ff6c08cd9899b832c8464d53b"
+        },
+        {
+          "start": 1200071680,
+          "stop": 1200071712,
+          "jsonl_sha256": "c2cced457c26f90c282893ec0be12551416c5024bf1b0428aee4c64b9c105668"
+        },
+        {
+          "start": 1200095584,
+          "stop": 1200095616,
+          "jsonl_sha256": "42544a2dbbed903c8f434bcb72e934fd377ae11b4d37b8e7547d2f709e07b699"
+        },
+        {
+          "start": 1200119488,
+          "stop": 1200119520,
+          "jsonl_sha256": "914e2bda283c69985be59a604ac65e3f6d36b184e2e19e47144edd811b0e4c8a"
+        },
+        {
+          "start": 1200143392,
+          "stop": 1200143424,
+          "jsonl_sha256": "099ebf652c4ed01081eee2bb55d44793ebc76a176acb5bb49f75caed11f68b27"
+        },
+        {
+          "start": 1200167296,
+          "stop": 1200167328,
+          "jsonl_sha256": "89df90127594be672b9c7e6a23fbc99de721459f8463a0764ac71ab02e45dcb3"
+        },
+        {
+          "start": 1200191168,
+          "stop": 1200191200,
+          "jsonl_sha256": "d5731f4fc0c4ebcc12ef95de8c3fbdc1ba4cf718cef4febcb078676de75ead52"
+        },
+        {
+          "start": 1200215072,
+          "stop": 1200215104,
+          "jsonl_sha256": "9c8278c06d9a06876c616a71b0d33a07cd7346ddb7df97a295f55611dcae6922"
+        },
+        {
+          "start": 1200238976,
+          "stop": 1200239008,
+          "jsonl_sha256": "f17e78d2c91b55aca292c49cb9b991fd1ec66f346bee1541213d16d71f41fdab"
+        },
+        {
+          "start": 1200262880,
+          "stop": 1200262912,
+          "jsonl_sha256": "857028b7995f584bc354202ac90e3f30e902fa06408df81f048eb5ef4670db49"
+        },
+        {
+          "start": 1200286784,
+          "stop": 1200286816,
+          "jsonl_sha256": "7ca3e703e764acbe975c1bd712feb25786993236e295cf5d8a4d8f35a7b86b6f"
+        },
+        {
+          "start": 1200310688,
+          "stop": 1200310720,
+          "jsonl_sha256": "e92e490b5ba6db379f85c89db1925a692d6b4136844e2725bc29b48fb07538c7"
+        },
+        {
+          "start": 1200334592,
+          "stop": 1200334624,
+          "jsonl_sha256": "68477018ae6d6c335553cc20c1696b414d43f147d382fb339be2b7287e69cd64"
+        },
+        {
+          "start": 1200358496,
+          "stop": 1200358528,
+          "jsonl_sha256": "52186b06f95ec1385745dc1623464ea6885d68eea8305b413b24f2ed91130559"
+        }
+      ],
+      "signed_sample_cases": 512,
+      "profiles": {
+        "0": 32,
+        "1": 32,
+        "2": 32,
+        "3": 32,
+        "4": 32,
+        "5": 32,
+        "6": 32,
+        "7": 32,
+        "8": 32,
+        "9": 32,
+        "10": 32,
+        "11": 32,
+        "12": 32,
+        "13": 32,
+        "14": 32,
+        "15": 32
+      },
+      "observed": {
+        "unchanged_terms": 224,
+        "writer_only": 256,
+        "request_only": 32
+      },
+      "distinct_profile_amount_by_profile": {
+        "0": 22408,
+        "1": 22408,
+        "2": 22408,
+        "3": 22408,
+        "4": 22408,
+        "5": 22408,
+        "6": 22408,
+        "7": 22408,
+        "8": 22408,
+        "9": 22408,
+        "10": 22408,
+        "11": 22408,
+        "12": 22408,
+        "13": 22408,
+        "14": 22408,
+        "15": 22408
+      }
+    }
+  }
+}

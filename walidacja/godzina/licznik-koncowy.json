@@ -1,0 +1,157 @@
+{
+  "utc_independent_final": "2026-11-29T14:43:57.920724+00:00",
+  "clock": {
+    "deadline_utc": "2026-11-29T14:43:04.6900384Z",
+    "file_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+    "start_utc": "2026-11-29T13:43:04.6900384Z"
+  },
+  "stations": [
+    {
+      "name": "run-m7-primary-12",
+      "station": "pooled",
+      "run_uuid": "1dd8af822b2f475f90c601e89fb643a1",
+      "pin": "84b1036cff680751c4b4eb2b78ae99e3d6531dd4c930736e76f8fe765de635a0",
+      "by_status": {
+        "accepted": {
+          "authorized_commits": 1202964,
+          "before_execution": 5212844,
+          "entries": 1603952,
+          "full_signed_reports": 6415808
+        },
+        "late": {
+          "authorized_commits": 66,
+          "before_execution": 251,
+          "entries": 91,
+          "full_signed_reports": 317
+        }
+      },
+      "assigned": {
+        "accepted": 6415808,
+        "late": 640,
+        "stopped": 128
+      },
+      "not_materialized_in_assigned": 451,
+      "failures": 0
+    },
+    {
+      "name": "run-m7-relief-4",
+      "station": "pooled",
+      "run_uuid": "109502c681df46279736edecfae3dc3f",
+      "pin": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+      "by_status": {
+        "accepted": {
+          "authorized_commits": 333420,
+          "before_execution": 1444820,
+          "entries": 444560,
+          "full_signed_reports": 1778240
+        },
+        "late": {
+          "authorized_commits": 21,
+          "before_execution": 73,
+          "entries": 28,
+          "full_signed_reports": 94
+        }
+      },
+      "assigned": {
+        "accepted": 1778240,
+        "late": 256
+      },
+      "not_materialized_in_assigned": 162,
+      "failures": 0
+    },
+    {
+      "name": "run-m7-wal-4",
+      "station": "reference",
+      "run_uuid": "5310467d3042493584dbf71744aca88c",
+      "pin": "bc6488fc3dea763b602bbdf4add8a01cab2b7c4d2b3edfaf42b77b7453f11c91",
+      "by_status": {
+        "accepted": {
+          "authorized_commits": 44160,
+          "before_execution": 191360,
+          "entries": 58880,
+          "full_signed_reports": 235520
+        },
+        "late": {
+          "authorized_commits": 12,
+          "before_execution": 44,
+          "entries": 17,
+          "full_signed_reports": 56
+        }
+      },
+      "assigned": {
+        "accepted": 235520,
+        "late": 96,
+        "stopped": 32
+      },
+      "not_materialized_in_assigned": 72,
+      "failures": 0
+    },
+    {
+      "name": "run-m7-wal-anchor-4",
+      "station": "wal-anchor",
+      "run_uuid": "4913ae06db0e4ccbb4fcc2dd9f32bff8",
+      "pin": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+      "by_status": {
+        "accepted": {
+          "authorized_commits": 67224,
+          "before_execution": 291304,
+          "entries": 89632,
+          "full_signed_reports": 358528
+        },
+        "late": {
+          "authorized_commits": 12,
+          "before_execution": 32,
+          "entries": 17,
+          "full_signed_reports": 44
+        }
+      },
+      "assigned": {
+        "accepted": 358528,
+        "late": 128
+      },
+      "not_materialized_in_assigned": 84,
+      "failures": 0
+    }
+  ],
+  "accepted": {
+    "authorized_commits": 1647768,
+    "before_execution": 7140328,
+    "entries": 2197024,
+    "full_signed_reports": 8788096
+  },
+  "verified_by_status": {
+    "accepted": 8788096,
+    "late": 511
+  },
+  "distinct_accepted_indices": 8788096,
+  "distinct_accepted_case_uuids": 8788096,
+  "duplicates": 0,
+  "accepted_profiles": {
+    "0": 549256,
+    "1": 549256,
+    "2": 549256,
+    "3": 549256,
+    "4": 549256,
+    "5": 549256,
+    "6": 549256,
+    "7": 549256,
+    "8": 549256,
+    "9": 549256,
+    "10": 549256,
+    "11": 549256,
+    "12": 549256,
+    "13": 549256,
+    "14": 549256,
+    "15": 549256
+  },
+  "misclassified_among_complete_in_time": 0,
+  "audit_document_pins": {
+    "run-m7-primary-12": "3944d9f64ca5c753fd5fb9b5a8d52e37e3af5ae62fcb3fc98c2f939184e312ea",
+    "run-m7-relief-4": "e0eb0f877af9684d62741331c83f2d965d27373a48cc1fd85e47a7d89695bfb8",
+    "run-m7-wal-4": "cd5b15357ada82f253d13be3079e3e63697adbda24b202ed631ad6f842b8fb34",
+    "run-m7-wal-anchor-4": "e813efe15c7841d29fc1447830e2a17189e77e99338654c8ff7a7f60546fd435"
+  },
+  "postdeadline_recount_started_utc": "2026-11-29T14:43:07.706022+00:00",
+  "independent_live_verifier_finished_utc": "2026-11-29T14:43:05.715816+00:00",
+  "controls_sha256": "0ba42dc467b737e2912b93c20f777eea140989ab2e9c237824774661a521bd7a"
+}

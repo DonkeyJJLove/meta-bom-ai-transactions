@@ -1,0 +1,58 @@
+{
+  "utc": "2026-11-29T14:03:03.977211+00:00",
+  "pin_set_sha256": "0ba42dc467b737e2912b93c20f777eea140989ab2e9c237824774661a521bd7a",
+  "sources": {
+    "run-m7-primary-12": {
+      "manifest_sha256": "84b1036cff680751c4b4eb2b78ae99e3d6531dd4c930736e76f8fe765de635a0",
+      "runtime_source_count": 18,
+      "sources_all_verified": true,
+      "producer": "5cc7a82d819eca2f04c3e88b60cc2b21ab719a487ddd8fceed740bb61aaa4920",
+      "other_producer_wrapper": {},
+      "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+      "input_sha256sums_sha256": "9252003c7d694e35e1efd454fac116d7aec879945ac01d6031bf2d664979d24f",
+      "run_uuid": "1dd8af822b2f475f90c601e89fb643a1",
+      "station": "pooled",
+      "offset": 1000000,
+      "min_free_gib": 12
+    },
+    "run-m7-wal-4": {
+      "manifest_sha256": "bc6488fc3dea763b602bbdf4add8a01cab2b7c4d2b3edfaf42b77b7453f11c91",
+      "runtime_source_count": 18,
+      "sources_all_verified": true,
+      "producer": "5cc7a82d819eca2f04c3e88b60cc2b21ab719a487ddd8fceed740bb61aaa4920",
+      "other_producer_wrapper": {},
+      "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+      "input_sha256sums_sha256": "9252003c7d694e35e1efd454fac116d7aec879945ac01d6031bf2d664979d24f",
+      "run_uuid": "5310467d3042493584dbf71744aca88c",
+      "station": "reference",
+      "offset": 550000000,
+      "min_free_gib": 12
+    },
+    "run-m7-relief-4": {
+      "manifest_sha256": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+      "runtime_source_count": 18,
+      "sources_all_verified": true,
+      "producer": "5cc7a82d819eca2f04c3e88b60cc2b21ab719a487ddd8fceed740bb61aaa4920",
+      "other_producer_wrapper": {},
+      "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+      "input_sha256sums_sha256": "9252003c7d694e35e1efd454fac116d7aec879945ac01d6031bf2d664979d24f",
+      "run_uuid": "109502c681df46279736edecfae3dc3f",
+      "station": "pooled",
+      "offset": 900000000,
+      "min_free_gib": 12
+    },
+    "run-m7-wal-anchor-4": {
+      "manifest_sha256": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+      "runtime_source_count": 20,
+      "sources_all_verified": true,
+      "producer": "5cc7a82d819eca2f04c3e88b60cc2b21ab719a487ddd8fceed740bb61aaa4920",
+      "other_producer_wrapper": {},
+      "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+      "input_sha256sums_sha256": "9252003c7d694e35e1efd454fac116d7aec879945ac01d6031bf2d664979d24f",
+      "run_uuid": "4913ae06db0e4ccbb4fcc2dd9f32bff8",
+      "station": "wal-anchor",
+      "offset": 1200000000,
+      "min_free_gib": 12
+    }
+  }
+}

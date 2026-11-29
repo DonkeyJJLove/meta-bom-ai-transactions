@@ -1,0 +1,22 @@
+{
+  "host": "MOON",
+  "utc": "2026-11-29T13:46:14.071724+00:00",
+  "production_source": "E:\\MetaBOM\\pelna-2mld-20261129\\src\\transakcje\\porownanie_dyspozycji.py",
+  "sha256_production_compare": "758a9903cc5c14d41e439ffc01597f2a8f2981bda44c3bfe9ee202af5e5c9da1",
+  "compiled_binary_sha256": "5bd09080851d5ddfcea19759fe2479e5ade6c8e818c1bad34fb92ad309efc08c",
+  "fixture_sha256": "f5bb85b87dc9262591014ba2e6080ac98445df43738b9f3f4e5ce109463479b4",
+  "seed": 8468213,
+  "field_order": [
+    "amount",
+    "beneficiary",
+    "currency",
+    "expires_at",
+    "fee",
+    "max_debit",
+    "source",
+    "target"
+  ],
+  "comparisons": 65536,
+  "result": "matched 65536",
+  "python": "3.12.10"
+}

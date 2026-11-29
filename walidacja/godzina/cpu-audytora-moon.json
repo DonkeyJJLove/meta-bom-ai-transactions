@@ -1,0 +1,40 @@
+{
+    "start_utc":  "2026-11-29T14:08:22.3419029+00:00",
+    "end_utc":  "2026-11-29T14:08:27.4596794+00:00",
+    "clock_seconds":  5.0116251,
+    "core_equivalents":  1.2065697013130532,
+    "system_percent":  3.7705303166032911,
+    "logical_processors":  32,
+    "processes":  [
+                      {
+                          "id":  45872,
+                          "priority":  "Normal",
+                          "cpu_seconds":  0
+                      },
+                      {
+                          "id":  56268,
+                          "priority":  "BelowNormal",
+                          "cpu_seconds":  0.5
+                      },
+                      {
+                          "id":  11808,
+                          "priority":  "BelowNormal",
+                          "cpu_seconds":  1.296875
+                      },
+                      {
+                          "id":  71144,
+                          "priority":  "BelowNormal",
+                          "cpu_seconds":  1.296875
+                      },
+                      {
+                          "id":  70456,
+                          "priority":  "BelowNormal",
+                          "cpu_seconds":  1.546875
+                      },
+                      {
+                          "id":  11728,
+                          "priority":  "BelowNormal",
+                          "cpu_seconds":  1.40625
+                      }
+                  ]
+}

@@ -1,0 +1,24 @@
+{
+  "host": "MOON",
+  "original_input_builder_sha256": "ae233ee9e5b697b46e1628505325b8f48b3e93122bfd5495c060d9ed3b3e64a1",
+  "comparator_source_sha256": "758a9903cc5c14d41e439ffc01597f2a8f2981bda44c3bfe9ee202af5e5c9da1",
+  "matched_complete_triples": 64,
+  "ranges": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1234560
+    ],
+    [
+      72,
+      5670000
+    ],
+    [
+      199,
+      9999984
+    ]
+  ]
+}

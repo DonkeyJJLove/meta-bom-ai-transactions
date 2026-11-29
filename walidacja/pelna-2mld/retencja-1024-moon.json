@@ -1,0 +1,62 @@
+{
+  "host": "MOON",
+  "at": "2026-11-29T13:24:29.404583+00:00",
+  "pin": "f4a02b9d4a2a31f6ea179e16413933bb92d77dba3d86505e890ebf9d161f39fc",
+  "blocks": [
+    {
+      "start": 0,
+      "stop": 256,
+      "compressed": 299414,
+      "raw_jsonl": 1335622,
+      "plus_compact": 337359
+    },
+    {
+      "start": 256,
+      "stop": 512,
+      "compressed": 299552,
+      "raw_jsonl": 1336449,
+      "plus_compact": 314631
+    },
+    {
+      "start": 512,
+      "stop": 768,
+      "compressed": 299189,
+      "raw_jsonl": 1336421,
+      "plus_compact": 314263
+    },
+    {
+      "start": 768,
+      "stop": 1024,
+      "compressed": 299514,
+      "raw_jsonl": 1336651,
+      "plus_compact": 314586
+    }
+  ],
+  "summary": {
+    "raw_jsonl": {
+      "min_block": 1335622,
+      "median_block": 1336435,
+      "max_block": 1336651,
+      "bytes_per_case": 5219.8662109375,
+      "projected_bytes_2B": 10439732421875
+    },
+    "compressed": {
+      "min_block": 299189,
+      "median_block": 299464,
+      "max_block": 299552,
+      "bytes_per_case": 1169.5986328125,
+      "projected_bytes_2B": 2339197265625
+    },
+    "plus_compact": {
+      "min_block": 314263,
+      "median_block": 314608.5,
+      "max_block": 337359,
+      "bytes_per_case": 1250.8193359375,
+      "projected_bytes_2B": 2501638671875
+    }
+  },
+  "journal_including_indexes_bytes": 1310720,
+  "journal_B_per_case": 1280,
+  "E_free_bytes": 1519052754944,
+  "floor_bytes": 12884901888
+}

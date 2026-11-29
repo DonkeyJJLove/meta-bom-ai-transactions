@@ -1,0 +1,166 @@
+{
+  "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+  "format": "moon-hourly-release-set/1",
+  "runs": [
+    {
+      "accepted_and_other_states": {
+        "accepted": {
+          "assigned": 6415808,
+          "blocks": 100247,
+          "materialized": 6415808
+        },
+        "late": {
+          "assigned": 640,
+          "blocks": 10,
+          "materialized": 317
+        },
+        "stopped": {
+          "assigned": 128,
+          "blocks": 2,
+          "materialized": 0
+        }
+      },
+      "archive_bytes": 9372962816,
+      "directory": "run-m7-primary-12",
+      "index_sha256": "57b7daf69f83d078f25a2a3fda6b3deb3a43dba1ea04a75505dcefe88e423b27",
+      "journal_sha256": "fe134061aa9d43e2a1cb1ab1548ac8173bc10105407a17911d82b475d62b7df8",
+      "manifest_sha256": "84b1036cff680751c4b4eb2b78ae99e3d6531dd4c930736e76f8fe765de635a0",
+      "parts": 35,
+      "verified": {
+        "bytes_verified": 9372962816,
+        "parts": 35,
+        "reassembled": false,
+        "run": "run-m7-primary-12",
+        "sqlite_image_sha256": "fe134061aa9d43e2a1cb1ab1548ac8173bc10105407a17911d82b475d62b7df8",
+        "working_entries": 2
+      },
+      "working_evidence": [
+        {
+          "count": 21,
+          "file": "tail-7416320-reports.z",
+          "sha256": "06b94528baaf6cf1e94160cd3f9343a39c317610fac89c2d7052e1400feb3bf1",
+          "start": 7416320,
+          "status": "stopped",
+          "uncompressed_sha256": "ab1087496f9992a6051ab002ff29c3dab4e299854218a6cac706b69210a072e8"
+        },
+        {
+          "count": 62,
+          "file": "tail-7415872-reports.z",
+          "sha256": "8ac8ce7972eaae2098adcc69c1ae0f6108e5fd433370c9caafc4dd5604d055b9",
+          "start": 7415872,
+          "status": "stopped",
+          "uncompressed_sha256": "e3dc3fb6e6ff2aea854252dc6228bed71215adf5f7d5a41fdae4f7d648143e7b"
+        }
+      ]
+    },
+    {
+      "accepted_and_other_states": {
+        "accepted": {
+          "assigned": 1778240,
+          "blocks": 27785,
+          "materialized": 1778240
+        },
+        "late": {
+          "assigned": 256,
+          "blocks": 4,
+          "materialized": 94
+        }
+      },
+      "archive_bytes": 2603724800,
+      "directory": "run-m7-relief-4",
+      "index_sha256": "6895f0582d68469c434d96e73382e9a68f58c7ff9d10eecb7bc704c8e4c8b370",
+      "journal_sha256": "d9a32c179e1abe6e011235325add023ab964f5e5333af6c8d677cb53c34428dc",
+      "manifest_sha256": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+      "parts": 10,
+      "verified": {
+        "bytes_verified": 2603724800,
+        "parts": 10,
+        "reassembled": false,
+        "run": "run-m7-relief-4",
+        "sqlite_image_sha256": "d9a32c179e1abe6e011235325add023ab964f5e5333af6c8d677cb53c34428dc",
+        "working_entries": 0
+      },
+      "working_evidence": []
+    },
+    {
+      "accepted_and_other_states": {
+        "accepted": {
+          "assigned": 235520,
+          "blocks": 7360,
+          "materialized": 235520
+        },
+        "late": {
+          "assigned": 96,
+          "blocks": 3,
+          "materialized": 56
+        },
+        "stopped": {
+          "assigned": 32,
+          "blocks": 1,
+          "materialized": 0
+        }
+      },
+      "archive_bytes": 365944832,
+      "directory": "run-m7-wal-4",
+      "index_sha256": "3663582ad08b6f9605aef13b24b11eca12e6ed8dac9679052b7bac949fac6bee",
+      "journal_sha256": "109fa3c25513e4908e29fbf5df0df27829957a44db70315946157f3b8c30b883",
+      "manifest_sha256": "bc6488fc3dea763b602bbdf4add8a01cab2b7c4d2b3edfaf42b77b7453f11c91",
+      "parts": 2,
+      "verified": {
+        "bytes_verified": 365944832,
+        "parts": 2,
+        "reassembled": false,
+        "run": "run-m7-wal-4",
+        "sqlite_image_sha256": "109fa3c25513e4908e29fbf5df0df27829957a44db70315946157f3b8c30b883",
+        "working_entries": 1
+      },
+      "working_evidence": [
+        {
+          "count": 3,
+          "file": "tail-550235616-reports.z",
+          "sha256": "c3a4b6d1f1b328382305b001a76d97bac5232c8714d63c9bb22a1274b6b36ec0",
+          "start": 550235616,
+          "status": "stopped",
+          "uncompressed_sha256": "caaf755bd4bfec0d7574da00bef57ed8b0e4112f5666e0093a17edbd7ccf9ad1"
+        }
+      ]
+    },
+    {
+      "accepted_and_other_states": {
+        "accepted": {
+          "assigned": 358528,
+          "blocks": 11204,
+          "materialized": 358528
+        },
+        "late": {
+          "assigned": 128,
+          "blocks": 4,
+          "materialized": 44
+        }
+      },
+      "archive_bytes": 552493056,
+      "directory": "run-m7-wal-anchor-4",
+      "index_sha256": "2a761c71c392f975ef3eab0dcf7c543738bf062514694c13da0931bbd5a04f08",
+      "journal_sha256": "eab817ff7b112dd831a19a0446340f584a123e0ef95e5abeab72cdc3047875b5",
+      "manifest_sha256": "90e5a196e8bd36ecfe7d7c9aea805639039024905eb554bf5498061d61b5eb79",
+      "parts": 3,
+      "verified": {
+        "bytes_verified": 552493056,
+        "parts": 3,
+        "reassembled": false,
+        "run": "run-m7-wal-anchor-4",
+        "sqlite_image_sha256": "eab817ff7b112dd831a19a0446340f584a123e0ef95e5abeab72cdc3047875b5",
+        "working_entries": 0
+      },
+      "working_evidence": []
+    }
+  ],
+  "total_sqlite_bytes": 12895125504,
+  "window": {
+    "end_utc": "2026-11-29T14:43:04.6900384Z",
+    "host": "MOON",
+    "seconds": 3600,
+    "start_utc": "2026-11-29T13:43:04.6900384Z",
+    "volume_floor_gib": 12
+  }
+}

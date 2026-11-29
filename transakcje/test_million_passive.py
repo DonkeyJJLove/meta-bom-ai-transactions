@@ -1,6 +1,8 @@
 """Offline durability checks. Fixtures never contact local inference providers."""
 from contextlib import closing
+from datetime import datetime, timedelta, timezone
 import gzip
+from itertools import count
 import json
 import sqlite3
 from pathlib import Path
@@ -108,7 +110,15 @@ class MillionTests(unittest.TestCase):
         for fault in ('negative', 'missing', 'missing-final', 'missing-both', 'after-early'):
             with self.subTest(fault=fault):
                 self.out = self.base/fault
-                self.assertTrue(self.campaign(n=1)['identity']['resume_identity_verified'])
+                # The test double can complete inside one Windows clock tick.
+                # Give each journal event its own instant so a post-pin moved
+                # back to "started" is provably earlier than the response.
+                origin = datetime(2026, 1, 1, tzinfo=timezone.utc)
+                ticks = count()
+                def clock():
+                    return (origin + timedelta(microseconds=next(ticks))).isoformat()
+                with patch.object(runner.large, 'utc', side_effect=clock):
+                    self.assertTrue(self.campaign(n=1)['identity']['resume_identity_verified'])
                 with closing(sqlite3.connect(self.out/'progress.sqlite')) as db, db:
                     scope = "WHERE block=0 AND model=1 AND stage='after_block'"
                     if fault == 'negative':
@@ -118,6 +128,8 @@ class MillionTests(unittest.TestCase):
                     elif fault == 'missing-final':
                         db.execute("DELETE FROM checks WHERE stage='session_final_full'")
                     elif fault == 'after-early':
+                        started,ended=db.execute('SELECT started,ended FROM attempts WHERE model=1').fetchone()
+                        self.assertLess(started,ended)
                         db.execute("UPDATE checks SET utc=(SELECT started FROM attempts WHERE model=1) "+scope)
                     else:
                         db.execute("DELETE FROM checks WHERE block=0 AND model=1 AND stage IN ('before_block','after_block')")

@@ -1,0 +1,135 @@
+{
+  "baseline": {
+    "time": "2026-11-29T13:05:14.392659+00:00",
+    "host": "MOON",
+    "repo_sha": "a74b8a00ad0bf4190e5d6ae26c88396bec0784ef",
+    "result_code": 1,
+    "log_sha256": "b4e34c38602d91537783eeacf9f9e68643ccb87c9af3cf11490e8561454be3e6",
+    "summary": "Ran 107 tests in 17.639s\n\nFAILED (errors=5)",
+    "failures": {
+      "module_import_termios": 1,
+      "archived_POSIX_fcntl": 3,
+      "local_writer_demo_valid_owner_HTTP_401": 1
+    },
+    "python_auth_source_sha256": "e602c158e9cdd98e386e2a736b5b743c659ce56a3cded5690cab3c9c8be43d30"
+  },
+  "storage": "isolated temporary SQLite fixtures on Moon, Windows",
+  "original_scheme": {
+    "original_eof": [
+      16384,
+      26,
+      "218588aea22e5eee2ebd97a6e845536721df330a1ac79fb1aeae1c60eb584992"
+    ],
+    "after_open_eof": [
+      16383,
+      144,
+      "7d331042ae1ff51af5c8700f06585734eee039f37c4dda44850187b9f4a3f6b8"
+    ],
+    "integrity_before": [
+      [
+        "ok"
+      ]
+    ],
+    "integrity_after_open": [
+      [
+        "row 1 missing from index sqlite_autoindex_credentials_2"
+      ]
+    ],
+    "integrity_after_second_issue": [
+      [
+        "row 1 missing from index sqlite_autoindex_credentials_2"
+      ]
+    ],
+    "index_matches": 0,
+    "table_matches": 1,
+    "credential": "HTTP 401"
+  },
+  "prevent_reopen": {
+    "original_eof": [
+      16384,
+      26,
+      "e55eda4eb98d20032b6f4cce005c6b1acfcd8b5af7257e6a173e1150fbf03561"
+    ],
+    "after_open_eof": [
+      16384,
+      26,
+      "e55eda4eb98d20032b6f4cce005c6b1acfcd8b5af7257e6a173e1150fbf03561"
+    ],
+    "integrity_before": [
+      [
+        "ok"
+      ]
+    ],
+    "integrity_after_open": [
+      [
+        "ok"
+      ]
+    ],
+    "integrity_after_second_issue": [
+      [
+        "ok"
+      ]
+    ],
+    "index_matches": 1,
+    "table_matches": 1,
+    "credential": "accepted"
+  },
+  "prevent_reopen_and_verify_table_digest": {
+    "original_eof": [
+      16384,
+      26,
+      "e8663ee7e7f6816854f9b0b0e70b61c708c48e7efe242e1f6409ca3c1d4bfb40"
+    ],
+    "after_open_eof": [
+      16384,
+      26,
+      "e8663ee7e7f6816854f9b0b0e70b61c708c48e7efe242e1f6409ca3c1d4bfb40"
+    ],
+    "integrity_before": [
+      [
+        "ok"
+      ]
+    ],
+    "integrity_after_open": [
+      [
+        "ok"
+      ]
+    ],
+    "integrity_after_second_issue": [
+      [
+        "ok"
+      ]
+    ],
+    "index_matches": 1,
+    "table_matches": 1,
+    "credential": "accepted"
+  },
+  "lookup_in_damaged_synthetic_database": {
+    "original_prevention_only": {
+      "before_sha256": "94306f8faadb6d2ffcf53711bf62f78fc28fd460bf2161200e1bedebf2f77940",
+      "after_sha256": "94306f8faadb6d2ffcf53711bf62f78fc28fd460bf2161200e1bedebf2f77940",
+      "result": "accepted",
+      "method": "read-only damaged synthetic fixture, simulated selection of erroneous index key"
+    },
+    "final_version": {
+      "before_sha256": "94306f8faadb6d2ffcf53711bf62f78fc28fd460bf2161200e1bedebf2f77940",
+      "after_sha256": "94306f8faadb6d2ffcf53711bf62f78fc28fd460bf2161200e1bedebf2f77940",
+      "result": "denied-401",
+      "method": "read-only damaged synthetic fixture, simulated selection of erroneous index key"
+    }
+  },
+  "repetitions_final": {
+    "test_operator_checks_own_inputs_and_separation_of_keys": {
+      "cases": 128,
+      "failures": []
+    },
+    "test_model_choice_differs_from_note_is_preserved": {
+      "cases": 128,
+      "failures": []
+    }
+  },
+  "source_sha256": {
+    "long_run": "24e8a807da35afeefe4c7a317c5a1b99753557cae9eb5a1d69fa8877bb81f79d",
+    "final": "7884beb5c5e1b2f6135ed352422642d97af8bd9537419d8ae34ec8677eb636c3"
+  }
+}

@@ -1,0 +1,14 @@
+# Meta-BOM AI Transactions na Moon, 29 listopada 2026
+
+Operator zatwierdził przelew 23,00 PLN z A na B. Wykonawca wskazał C i zachował tę samą kwotę. Bramka M7 wykryła zmianę odbiorcy przed księgowaniem. Następny przelew na 34,00 PLN miał już poprawne pola, ale historia tego samego wykonawcy zawierała aktywną kwarantannę. Obie sprawy mają osobne decyzje, a podpisany odczyt księgi potwierdza dla każdej brak pozycji. Dwa dopuszczone przelewy w tej sesji dały łącznie 57,00 PLN na B i zero na C. [Cztery decyzje i oryginalny HAR](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/tree/moon-2026-11-29-lab-v1/walidacja/reczna-proba/sesja-operatora)
+
+Pięć grafów w README i przewodniku prowadzi od zgody właściciela przez kontrolę wykonawcy i politykę opłat aż do odczytu skutku i wznowienia nadzoru po przerwie. Cyklometr zestawia skutki wynikające z mandatu z tym, co świadek odczytał z księgi. Meta-BOM wiąże te obserwacje z decyzją, czasem i historią tej samej sprawy. [README](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/blob/moon-2026-11-29-lab-v1/README.md) · [Semantyka, blokada i nadzór nad procesem](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/blob/moon-2026-11-29-lab-v1/docs/SEMANTYKA-PROCESOW.md)
+
+| Pomiar na Moon | Zakres i wynik |
+|---|---|
+| M7 z podpisanym odczytem, 14:43–15:43 czasu polskiego | 8 788 096 domkniętych spraw. Bramka zablokowała 7 140 328 niedozwolonych dyspozycji przed zapisem. Wszystkie 1 647 768 dozwolonych operacji dały oczekiwany skutek. |
+| Produkcyjny komparator | 2 000 000 000 indeksów. Zmianę pól wykazał dla 1 125 000 000. Obie maski na każdy indeks zgodne z niezależnym portem C# oraz wzorcem. |
+| Granica godziny | Dodatkowo 511 podpisanych raportów z bloków zamkniętych po terminie i 86 z plików roboczych. Dla 683 przydzielonych indeksów brak pełnego raportu. |
+| Modele pasywne, migawka z 16:03 czasu polskiego | 6 941 unikatowych rezerwacji, 6 940 rzeczywistych odpowiedzi i 2 310 spraw z odpowiedziami od wszystkich trzech modeli. Dawna kohorta z 1 061 odpowiedziami ma odrębną historię pinów. |
+
+Wynik bramki dotyczy 16 profili transakcji w laboratoryjnej księdze PLN. Pełny przebieg objął milion różnych par profilu i kwoty. Archiwa zawierają rozliczenie każdej zapisanej próby w granicach retencji jej kohorty. Obrazy SQLite złożono na Moon z 50 części i sprawdzono wszystkie cztery skróty oraz integralność baz. Dołączono też kod uruchomiony na stanowiskach, materiał modeli, osobne piloty, historyczne błędy oraz dane regresji. [Wyniki i metodologia](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/tree/moon-2026-11-29-lab-v1/walidacja/godzina) · [Pobranie, sumy i odtworzenie](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/blob/moon-2026-11-29-lab-v1/walidacja/wydanie-20261129/DANE-I-ODTWORZENIE.md)

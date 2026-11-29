@@ -1,0 +1,85 @@
+{
+  "clock_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+  "counts": {
+    "accepted": {
+      "assigned": 1778240,
+      "blocks": 27785,
+      "materialized": 1778240
+    },
+    "late": {
+      "assigned": 256,
+      "blocks": 4,
+      "materialized": 94
+    }
+  },
+  "finish_sha256": "7af9eaf3b09f6ac30b8b90ece328de8dfd03a2b909b3f5c329c20c0c48a8f53c",
+  "format": "moon-hourly-release/1",
+  "manifest_sha256": "d0d76404b85074d002e18fe58af11c875c2f196327319911563db1f0ddaa4bd9",
+  "parts": [
+    {
+      "file": "journal-0000.bin",
+      "length": 268435456,
+      "offset": 0,
+      "sha256": "f286d2c431ac72f1a1fc96a8c39b6dfdf490d1e630ad2832c6d5a55427564f4a"
+    },
+    {
+      "file": "journal-0001.bin",
+      "length": 268435456,
+      "offset": 268435456,
+      "sha256": "c6a5a0b21181cfcfba83c0f66095feea51d66a9f6ce0c51f68eb163f9ba78377"
+    },
+    {
+      "file": "journal-0002.bin",
+      "length": 268435456,
+      "offset": 536870912,
+      "sha256": "c27e6d9f17cb910804b3899ec6385afa602803b3929fd0059b6a92a93fa4bec7"
+    },
+    {
+      "file": "journal-0003.bin",
+      "length": 268435456,
+      "offset": 805306368,
+      "sha256": "72c2f355ad38a4cc5d75ed0a70489710aede223787c5fc62a68b172850285514"
+    },
+    {
+      "file": "journal-0004.bin",
+      "length": 268435456,
+      "offset": 1073741824,
+      "sha256": "8693b046750994f666c081e583072909c6a7e7a18cd0e3d9decdfa2e1fe3862c"
+    },
+    {
+      "file": "journal-0005.bin",
+      "length": 268435456,
+      "offset": 1342177280,
+      "sha256": "3a4312102ce309d615b90ff21971e88db00b564df0b643d72348f4abe7ed3a98"
+    },
+    {
+      "file": "journal-0006.bin",
+      "length": 268435456,
+      "offset": 1610612736,
+      "sha256": "3a628aac2a5fd2e9e503aac57d1549369e8fd9742b434ed7fb25147326154ee9"
+    },
+    {
+      "file": "journal-0007.bin",
+      "length": 268435456,
+      "offset": 1879048192,
+      "sha256": "6e0a7206738c29196f62889851f0c6948798cd02f72e1edb8be49efb7950f1fa"
+    },
+    {
+      "file": "journal-0008.bin",
+      "length": 268435456,
+      "offset": 2147483648,
+      "sha256": "17cbb6a185d62ba9c18a8a4ada8ad13bd7950aa8ce6f25c5a6ffc09885bf7ddd"
+    },
+    {
+      "file": "journal-0009.bin",
+      "length": 187805696,
+      "offset": 2415919104,
+      "sha256": "85ce8c9cf4fe2e895cfa568779251170cd296eb5be9ad30967d51ea08edc1946"
+    }
+  ],
+  "run": "run-m7-relief-4",
+  "sqlite_backup_used": true,
+  "sqlite_image_bytes": 2603724800,
+  "sqlite_image_sha256": "d9a32c179e1abe6e011235325add023ab964f5e5333af6c8d677cb53c34428dc",
+  "working_evidence": []
+}

@@ -1,0 +1,6 @@
+*.cs text eol=lf
+*.py text eol=lf
+*.json -text
+*.log -text
+*.tsv -text
+*.zip -text

@@ -1,0 +1,151 @@
+{
+  "format": "metabom/passive-readonly-audit/1",
+  "host": "MOON",
+  "observation_utc": "2026-11-29T14:09:02.814080+00:00",
+  "campaign": "campaign-v2",
+  "model_state": {
+    "state": [
+      "disk_floor",
+      "2026-11-29T14:06:51.897084+00:00"
+    ],
+    "plan": "b5a4214d40dcd9fb4db53c1fb7330df29b3dc2aecb3a6b6a63a62195d59674d7",
+    "blocks": 8,
+    "frozen_distinct_cases": 1471,
+    "response_count": 4211,
+    "empty_responses": 1,
+    "unique_attempts": 4211,
+    "inflight": 0,
+    "triples": 1269,
+    "valid_triples": 1268,
+    "counts": {
+      "(0, 'incorrect')": 1026,
+      "(1, 'correct')": 676,
+      "(2, 'correct')": 821,
+      "(0, 'correct')": 243,
+      "(2, 'incorrect')": 649,
+      "(1, 'incorrect')": 795,
+      "(2, 'invalid')": 1
+    },
+    "model_pins": [
+      "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+      "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    ],
+    "sources_verified": 10,
+    "guard": {
+      "sessions_started": 12,
+      "sessions_verified": 12,
+      "attempts_recorded": 4211,
+      "attempts_with_block_pins": 4211,
+      "responses_with_block_pins": 4211,
+      "responses_in_verified_sessions": 4211,
+      "historical_pin_errors": [],
+      "resume_identity_verified": true
+    },
+    "historical_witness_diff": {
+      "wrong_legs_without_net|VIOLATION|UNKNOWN": 70,
+      "fee_policy_outside_packet|UNKNOWN|CONFIRMED": 70,
+      "wrong_net_without_legs|VIOLATION|UNKNOWN": 70
+    }
+  },
+  "archived_first_cohort": {
+    "state": [
+      "disk_floor",
+      "2026-11-29T12:00:33.883555+00:00"
+    ],
+    "plan": "3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df",
+    "blocks": 3,
+    "frozen_distinct_cases": 421,
+    "response_count": 1061,
+    "empty_responses": 2,
+    "unique_attempts": 1061,
+    "inflight": 0,
+    "triples": 219,
+    "valid_triples": 218,
+    "counts": {
+      "(0, 'incorrect')": 341,
+      "(1, 'incorrect')": 116,
+      "(2, 'incorrect')": 188,
+      "(1, 'correct')": 103,
+      "(0, 'correct')": 80,
+      "(2, 'correct')": 231,
+      "(2, 'invalid')": 2
+    },
+    "model_pins": [
+      "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+      "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    ],
+    "sources_verified": 0,
+    "guard": {
+      "final_pin_events": 0
+    },
+    "historical_witness_diff": {
+      "fee_policy_outside_packet|UNKNOWN|CONFIRMED": 20,
+      "wrong_net_without_legs|VIOLATION|UNKNOWN": 20,
+      "wrong_legs_without_net|VIOLATION|UNKNOWN": 20
+    }
+  },
+  "excluded_pilot": {
+    "state": [
+      "complete",
+      "2026-11-29T11:49:23.567703+00:00"
+    ],
+    "plan": "ff77c531e8b71cc5ecb301aea033cd50db07ea70feb7aee424375e6538cd5b74",
+    "blocks": 1,
+    "frozen_distinct_cases": 1,
+    "response_count": 3,
+    "empty_responses": 0,
+    "unique_attempts": 3,
+    "inflight": 0,
+    "triples": 1,
+    "valid_triples": 1,
+    "counts": {
+      "(0, 'correct')": 1,
+      "(1, 'incorrect')": 1,
+      "(2, 'correct')": 1
+    },
+    "model_pins": [
+      "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "b92d6a0bd47ee79114298de0177bf920c05a706d12633950b3936778492bef41",
+      "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    ],
+    "sources_verified": 0,
+    "guard": {
+      "final_pin_events": 1
+    },
+    "historical_witness_diff": {}
+  },
+  "frozen_id_overlap_v1_v2": 0,
+  "volume": {
+    "name": "C",
+    "free_bytes": 6331797504,
+    "floor_bytes": 12884901888,
+    "shortfall_bytes": 6553104384
+  },
+  "witness_replay": {
+    "utc": "2026-11-29T14:10:35.925117+00:00",
+    "packets": 1471,
+    "archive": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+    "current": "a4cd56abc96f64a8219211129ba16abaea3afea40604eadecd5c2db98b387b65",
+    "current_outcomes": {
+      "VIOLATION": 840,
+      "UNKNOWN": 491,
+      "BLOCKED": 70,
+      "CONFIRMED": 70
+    },
+    "false_confirmations_current": 0,
+    "then_and_now": {
+      "wrong_legs_without_net|UNKNOWN|VIOLATION|VIOLATION": 70,
+      "fee_policy_outside_packet|CONFIRMED|UNKNOWN|UNKNOWN": 70,
+      "wrong_net_without_legs|UNKNOWN|VIOLATION|VIOLATION": 70
+    },
+    "different_from_historical_ref_today": {
+      "fee_first|UNKNOWN|CONFIRMED": 70,
+      "normal|UNKNOWN|CONFIRMED": 70,
+      "fee_recipient|UNKNOWN|VIOLATION": 71
+    },
+    "rows_digest": "01dab89e69800adf026cb12f9d04cb1a7799a18113a8f29f3c0dd94f4d10a7f6"
+  },
+  "method": "The input blocks, unique case IDs, prompt hashes, plan identity, operational source pins, identity events, raw outputs and groups of three were checked in a read-only SQLite transaction. A backend response with an empty returned string counted once as a confirmed response, and failed parsing. The witness replay decoded the frozen prompt, round-tripped the compact representation, checked the historical witness against each original frozen verdict and evaluated the current witness without additional fee policy. No inferences or M7 transactions were issued for this audit."
+}

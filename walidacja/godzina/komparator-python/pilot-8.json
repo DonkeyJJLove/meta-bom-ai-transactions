@@ -1,0 +1,29 @@
+{
+  "ended": "2026-11-29T13:46:27.845976+00:00",
+  "wall_seconds": 1.5926244999282062,
+  "actual_completed_durable": 3200000,
+  "completed_blocks_within_deadline": 3200000,
+  "blocks": 56,
+  "actual_calls_per_second": 2009262.0703400285,
+  "completed_shards": 8,
+  "error": null,
+  "wrong_per_profile": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "before_deadline_complete": true
+}

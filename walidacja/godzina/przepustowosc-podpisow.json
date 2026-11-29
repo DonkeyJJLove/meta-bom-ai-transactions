@@ -1,0 +1,105 @@
+{
+  "window": {
+    "host": "MOON",
+    "start_utc": "2026-11-29T13:43:04.6900384Z",
+    "seconds": 3600,
+    "volume_floor_gib": 12,
+    "end_utc": "2026-11-29T14:43:04.6900384Z"
+  },
+  "host": "MOON",
+  "cpu": "AMD Ryzen 9 9950X3D (16 physical cores, 32 logical)",
+  "python": "3.12.10",
+  "cryptography": "50.0.0",
+  "openssl": "OpenSSL 4.0.1 9 Jun 2026",
+  "clock": "Windows perf_counter_ns",
+  "priority": "BELOW_NORMAL_PRIORITY_CLASS",
+  "measured_signed_message_bytes": 376,
+  "pilot_calibration_lengths": [
+    375,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376,
+    376
+  ],
+  "source_sha256": "136bbda568d25306f83fc451e7c974f32dd01470bfce9c6fd4e34d1b7f87b6e6",
+  "start_utc": "2026-11-29T13:45:36.308858+00:00",
+  "measurements": [
+    {
+      "workers": 1,
+      "clock_seconds": 5,
+      "measured_pairs": 45465,
+      "pairs_per_second": 9093.0,
+      "monotonic_start_ns": 812506100599300,
+      "utc_armed": "2026-11-29T13:45:36.462681+00:00",
+      "workers_count_and_cpu_s": [
+        [
+          0,
+          45465,
+          5.0
+        ]
+      ]
+    },
+    {
+      "workers": 2,
+      "clock_seconds": 5,
+      "measured_pairs": 89970,
+      "pairs_per_second": 17994.0,
+      "monotonic_start_ns": 812511334948500,
+      "utc_armed": "2026-11-29T13:45:41.697383+00:00",
+      "workers_count_and_cpu_s": [
+        [
+          0,
+          45311,
+          4.96875
+        ],
+        [
+          1,
+          44659,
+          5.0
+        ]
+      ]
+    },
+    {
+      "workers": 4,
+      "clock_seconds": 5,
+      "measured_pairs": 185592,
+      "pairs_per_second": 37118.4,
+      "monotonic_start_ns": 812516571745800,
+      "utc_armed": "2026-11-29T13:45:46.934449+00:00",
+      "workers_count_and_cpu_s": [
+        [
+          0,
+          44573,
+          4.984375
+        ],
+        [
+          1,
+          46987,
+          4.984375
+        ],
+        [
+          2,
+          44270,
+          4.96875
+        ],
+        [
+          3,
+          49762,
+          5.0
+        ]
+      ]
+    }
+  ],
+  "finish_utc": "2026-11-29T13:45:52.046287+00:00"
+}

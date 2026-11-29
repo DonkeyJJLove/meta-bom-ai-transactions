@@ -1,0 +1,72 @@
+{
+  "at_utc": "2026-11-29T13:54:06.579940+00:00",
+  "host": "MOON",
+  "station": "pooled",
+  "uuid": "8b3acacb56ab43308b7380ec098417e5",
+  "manifest_sha256": "88a514bb17580d54467da80183c5f0d481a47c27e781ebcba01bca8ecae35c8a",
+  "clock": {
+    "deadline_utc": "2026-11-29T14:43:04.6900384Z",
+    "file_sha256": "8fd061dcdac818e71776f9585d4d1e8a84c3d389c27c0055580cba92ddd9b70f",
+    "start_utc": "2026-11-29T13:43:04.6900384Z"
+  },
+  "first_timestamp_basis": "monotonic first_ns",
+  "clock_calibration_width_ns": 900,
+  "boundary_close_blocks": 0,
+  "accepted_commit_bounds_ns": [
+    812701909376200,
+    812702039128000
+  ],
+  "awaiting_durable_commit_timestamp": 0,
+  "states": {
+    "accepted": 2
+  },
+  "assigned_indices": {
+    "accepted": 64
+  },
+  "signed_reports_by_status": {
+    "accepted": 64
+  },
+  "unfinished_inside_allocations": 0,
+  "failure_rows": 0,
+  "by_status": {
+    "accepted": {
+      "entries": 16,
+      "authorized_commits": 12,
+      "before_execution": 52,
+      "full_signed_reports": 64
+    }
+  },
+  "profiles_by_status": {
+    "accepted": {
+      "0": 4,
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4,
+      "6": 4,
+      "7": 4,
+      "8": 4,
+      "9": 4,
+      "10": 4,
+      "11": 4,
+      "12": 4,
+      "13": 4,
+      "14": 4,
+      "15": 4
+    }
+  },
+  "accepted_intervals": [
+    [
+      4096,
+      4160
+    ]
+  ],
+  "semantic_sha256_by_status": {
+    "accepted": "2e348c07cd739e35d5dc618e07a8be95bebe4e186b2631bcb3f284117980c32a"
+  },
+  "record_and_reports_sha256_by_status": {
+    "accepted": "c7317c5001a09beebb5fb8e2012f5076f564ac6d0466ae9e87427aca01d622fe"
+  },
+  "final_run": true
+}

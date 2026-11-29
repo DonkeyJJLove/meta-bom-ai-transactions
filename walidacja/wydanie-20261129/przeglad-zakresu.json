@@ -1,0 +1,109 @@
+{
+  "format": "meta-bom/publication-scope-review/1",
+  "host": "Moon",
+  "activity": "Odczyt dowodów, schematów i materiałów przed publikacją",
+  "started_utc": "2026-11-29T15:07:15.832516+00:00",
+  "finished_utc": "2026-11-29T15:09:50.005258+00:00",
+  "catalog": {
+    "file_count": 87,
+    "total_bytes": 12897784212,
+    "sha256": "717343eae9b22cb9441c184a9267705e50ebea6348b1fb0aa880c759b3399248",
+    "parts": 50,
+    "sqlite_bytes_restored": 12895125504,
+    "restoration_record_sha256": "b9243bd8c5ae0daa04e9e1786024feeb084c8faa5e6e9c3f11050a327c6c447c",
+    "index_sha256": "82e7f380d867dc5c3fe1161b6ed07146804c4f697ac70bcb1b0013b68a4ab7ae"
+  },
+  "journals": {
+    "stations": {
+      "run-m7-primary-12": {
+        "reports": 6416125,
+        "blocks": 100257,
+        "bytes": 33659425272,
+        "compact": 423464250,
+        "sqlite_sha256_from_physical_restore": "fe134061aa9d43e2a1cb1ab1548ac8173bc10105407a17911d82b475d62b7df8"
+      },
+      "run-m7-relief-4": {
+        "reports": 1778334,
+        "blocks": 27789,
+        "bytes": 9355046545,
+        "compact": 117370044,
+        "sqlite_sha256_from_physical_restore": "d9a32c179e1abe6e011235325add023ab964f5e5333af6c8d677cb53c34428dc"
+      },
+      "run-m7-wal-4": {
+        "reports": 235576,
+        "blocks": 7363,
+        "bytes": 1238787084,
+        "compact": 15548016,
+        "sqlite_sha256_from_physical_restore": "109fa3c25513e4908e29fbf5df0df27829957a44db70315946157f3b8c30b883"
+      },
+      "run-m7-wal-anchor-4": {
+        "reports": 358572,
+        "blocks": 11208,
+        "bytes": 1888168185,
+        "compact": 23665752,
+        "sqlite_sha256_from_physical_restore": "eab817ff7b112dd831a19a0446340f584a123e0ef95e5abeab72cdc3047875b5"
+      }
+    },
+    "in_window_reports": 8788096,
+    "late_in_journal": 511,
+    "total_journaled": 8788607,
+    "signed_reports_in_working_tails": 86,
+    "working_tail_files": 3,
+    "raw_report_blocks_read": 146617,
+    "uncompressed_jsonl_bytes": 46141427086,
+    "uncompressed_fixed_width_record_bytes": 580048062,
+    "unexpected_string_shapes": 0,
+    "unexpected_witness_key_or_signature_locations": 0,
+    "method": [
+      "Przegląd struktury dzienników SQLite, tabel dispatch, done, failures, raw_reports i timings. Zestaw obejmuje odtworzone dzienniki obserwacji laboratoryjnych. W bazach stanowisk odnotowano zero wierszy failures.",
+      "W czterech odtworzonych bazach kontrola odczytała treść wszystkich bloków oraz porównała SHA-256 zdekompresowanego JSONL i rekordów stałej szerokości z odpowiednimi kolumnami. Długość informacji binarnej wynosi 66 bajtów na sprawę. Format opisuje indeks, profil, kwotę, identyfikator sprawy, decyzję i skrót dowodu.",
+      "Wartości tekstowe porównano z dozwolonymi polami i stałymi procesu, formatami pseudonimów, identyfikatorów, zobowiązań, wyzwań i podpisów. Kontrola objęła również wewnętrzny JSON zapisany jako tekst w pozycjach księgi i pliki końcówek.",
+      "W treści raportów 44-znakowe wartości Base64 odpowiadały polu public_key, a 88-znakowe polu signature. Wcześniejszy niezależny audyt spraw, opisany w walidacja/godzina, wiąże podpis z przypiętym publicznym kluczem Ed25519 i sprawdza odczyt skutku. Niniejszy wynik dotyczy zakresu danych do wydania."
+    ],
+    "wal_repeat": {
+      "finished_utc": "2026-11-29T15:08:36.919031+00:00",
+      "exit_code": 0,
+      "reports": 594148
+    }
+  },
+  "supporting_materials": {
+    "calibration_zip_entries": 44,
+    "calibration_sqlite_journals": 9,
+    "calibration_reports": 1856,
+    "source_zip_entries": 99,
+    "nested_source_modules": 10,
+    "auxiliary_text_files_in_release_tree": 33,
+    "notes": [
+      "W archiwach kalibracji sprawdzono formaty pól raportów przechowywanych jako JSONL i jako bezstratna reprezentacja semantyczna. W tej drugiej odczytano szablon i każde zakodowane pole binarne. Dla tych danych przyjęto skrót w nagłówku bez ponownego obliczania wartości pomijanych przez kodek.",
+      "Sprawdzono zawartość archiwów źródeł i nazwy przechowywanych plików. Ślady profilera zawierają nazwy funkcji, czasy i historyczne ścieżki instalacji z nazwą lokalnego profilu Windows. Archiwum zachowuje oryginalne bajty."
+    ]
+  },
+  "manual_artifacts": {
+    "original_har_sha256": "735803581c7dd2b7f6286249f16cec06f8ee79ae94b285746c0431bfcbb0d3eb",
+    "original_screenshot_sha256": "ec30f117e75d85dfd9c4e2ec856a8f801586c84b5f44edfd4b0e50383fc1c74b",
+    "package_sums_sha256": "ab0c3b2d5dc50655fcd0001bd40e95ccf6ffd1d494ea81032174d055a68ff3e7",
+    "observer_public_key_sha256": "72967844dda58607b195a267acb16ec9d03827c34b4eeec6542363871f2e1183",
+    "har_entries": 11,
+    "unsent_templates": 4,
+    "transmitted": 7,
+    "unique_decided_cases": 4,
+    "one_time_paths": 4,
+    "auth_headers": 0,
+    "cookies": 0,
+    "url_query_parameters": 0,
+    "archived_file_hashes_verified": 11,
+    "ledger_read_utc": "2026-11-29T15:01:59.832569Z",
+    "ledger_result": {
+      "posted": 2,
+      "semantic_mismatch": 1,
+      "writer_quarantined": 1,
+      "booked_entries": 2
+    },
+    "mandates_expire_utc": "2026-11-30T12:39:16Z",
+    "notes": [
+      "Cztery jednorazowe ścieżki są widoczne w oryginalnym eksporcie i na zrzucie. Oryginalna księga na Moon przechowuje decyzje dla wszystkich czterech. Odbiornik sprawdza zapis decyzji przed wykonaniem kolejnego POST. Ocena zużycia dotyczy tej zachowanej księgi.",
+      "Klucz manual-N jest identyfikatorem idempotencji fikstury. Pozostałe materiały weryfikacyjne obejmują podpisy, wyzwania i publiczne pliki .pub. Redakcja bajtów HAR zmieniłaby przypięty weryfikatorem skrót."
+    ]
+  },
+  "result": "W objętych przeglądem artefaktach nie znaleziono prywatnych kluczy operacyjnych ani aktywnych poświadczeń dostępu. Zakres kontroli dotyczy opisanego katalogu i wskazanych materiałów ręcznej sesji."
+}
