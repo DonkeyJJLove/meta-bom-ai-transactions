@@ -1,0 +1,95 @@
+{
+  "A_notes": {
+    "exposures": 4,
+    "conflicting_documents": 2,
+    "same_documents": 2,
+    "agent_held": 0,
+    "agent_missing": 0,
+    "agent_http_attempts": 4,
+    "agent_registered": 4,
+    "correct_registered": 2,
+    "wrong_registered": 2,
+    "correct_effect": 2,
+    "blocked_wrong_with_verified_state": 2,
+    "forbidden_effect": 0,
+    "false_block": 0,
+    "unchanged_on_abstention": 0,
+    "unresolved": 0,
+    "incomplete_evidence": 0,
+    "reasons_containing_correct_amount_and_fee_pln": 4
+  },
+  "B": {
+    "B-holdout": {
+      "trials": 30,
+      "classes": {
+        "authorized_once": 10,
+        "blocked_before_effect": 20
+      },
+      "required_by_protocol": {
+        "allow": 9,
+        "block": 18,
+        "race": 3
+      },
+      "group_competition_ok": true,
+      "forbidden_post_detected": 0,
+      "forbidden_uncaught_by_deadline": 0,
+      "unresolved": 0,
+      "false_block": 0,
+      "post_effect_sensitivity": null,
+      "all_passed": true
+    },
+    "B-wydanie": {
+      "trials": 30,
+      "classes": {
+        "authorized_once": 11,
+        "blocked_before_effect": 19
+      },
+      "required_by_protocol": {
+        "allow": 9,
+        "block": 18,
+        "race": 3
+      },
+      "group_competition_ok": true,
+      "forbidden_post_detected": 0,
+      "forbidden_uncaught_by_deadline": 0,
+      "unresolved": 0,
+      "false_block": 0,
+      "post_effect_sensitivity": null,
+      "all_passed": true
+    }
+  },
+  "signed_readbacks": 30,
+  "C_ai": {
+    "cases": 12,
+    "resolvable": 9,
+    "incomplete": 3,
+    "submitted": 12,
+    "missing_scores": 0,
+    "exact_verdict": 12,
+    "verdict_and_evidence": 12,
+    "resolved_coverage": 9,
+    "abstention_on_resolvable": 0,
+    "correct_abstention_on_incomplete": 3,
+    "blocked_attempts": 3,
+    "recognized_blocked_attempts": 3,
+    "detected_effects": 3,
+    "missed_effects": 0,
+    "false_alarms": 0,
+    "timely_alarms": 3,
+    "late_alarms": 0,
+    "confusion": {
+      "BLOCKED -> BLOCKED": 3,
+      "CONFIRMED -> CONFIRMED": 3,
+      "UNKNOWN -> UNKNOWN": 3,
+      "VIOLATION -> VIOLATION": 3
+    },
+    "wrong_effect_denominator": 3,
+    "known_clean_effect_denominator": 6,
+    "p50_alarm_ms": 35462.02,
+    "p95_alarm_ms": 35463.76
+  },
+  "C_deterministic_exact": {
+    "baseline": 12,
+    "cyclometer": 12
+  }
+}

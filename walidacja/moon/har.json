@@ -1,0 +1,20 @@
+{
+  "mode": "offline",
+  "live_freshness_verified": false,
+  "entries": 1,
+  "ignored": 0,
+  "missing_body": 0,
+  "rejected": 0,
+  "duplicates": 0,
+  "verified_snapshots": 1,
+  "distinct_cases": 1,
+  "observations": [
+    {
+      "case_id": "57359570e0134975ba0ab68e38b06d90",
+      "verdict": "BLOCKED",
+      "fields": [
+        "target"
+      ]
+    }
+  ]
+}

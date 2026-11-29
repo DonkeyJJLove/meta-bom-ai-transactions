@@ -1,0 +1,138 @@
+{
+  "archive_sha256": "7e8b45ef5af3af94d1c8d649a73b6bfa3f7f9e4115f7cc9b539b9c24a2e9e5b4",
+  "archive_bytes": 399400,
+  "root": "releases/7e8b45ef5af3af94d1c8d649a73b6bfa3f7f9e4115f7cc9b539b9c24a2e9e5b4",
+  "evidence": "evidence/20261129T104312.587918Z",
+  "operating_system": "Ubuntu 24.04.4 LTS",
+  "kernel_family": "WSL2 Linux",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "runs": {
+    "pip": {
+      "exit": 0,
+      "seconds": 0.315
+    },
+    "unittest": {
+      "exit": 0,
+      "seconds": 3.085
+    },
+    "https": {
+      "exit": 0,
+      "seconds": 1.674
+    },
+    "audit": {
+      "exit": 0,
+      "seconds": 0.115
+    },
+    "HAR": {
+      "exit": 0,
+      "seconds": 0.064
+    },
+    "B": {
+      "exit": 0,
+      "seconds": 31.76
+    },
+    "B_signatures": {
+      "exit": 0,
+      "seconds": 0.065
+    }
+  },
+  "https": {
+    "transport": "three separate HTTPS listeners, loopback IP certificate SAN",
+    "lab_scope": "single host and Unix account, remote clients use HTTPS with no database mount",
+    "certificate_sha256": "e1f65443a7865fb3246b6a8c1263a29eb98fb1c7c5d17159bd38b4b3e404425a",
+    "tls_versions": [
+      "TLSv1.3",
+      "TLSv1.3",
+      "TLSv1.3"
+    ],
+    "private_certificate_rejected_by_public_store": true,
+    "observer_attempt_to_approve_http": 403,
+    "entry_count": 1,
+    "opening": {
+      "A": 100000,
+      "B": 0,
+      "C": 0,
+      "FEE": 0
+    },
+    "closing": {
+      "A": 87500,
+      "B": 12500,
+      "C": 0,
+      "FEE": 0
+    },
+    "verdict": "CONFIRMED",
+    "signed_snapshot_checked_with_external_key_and_fresh_client_challenge": true,
+    "checkpoint_prior": {
+      "case_id": "6d4a4f06c31a4200a7ea59ca30203d5a",
+      "seq": 2,
+      "head": "b8bcc7bec4349a34687c43954c193b72d13d3948f5622fd4c645e62b1d9ccc83",
+      "observer_key": "CiANa/buj28H0KYkWH5hCWfpMkPHHec/NhDGqwJ4xYs=",
+      "receipt_ns": 1795948996349333437
+    },
+    "checkpoint_final": {
+      "case_id": "6d4a4f06c31a4200a7ea59ca30203d5a",
+      "seq": 5,
+      "head": "a406cada89492ef111a102187797015e0992bd380f6a7bbe457cf993b7befc33",
+      "observer_key": "CiANa/buj28H0KYkWH5hCWfpMkPHHec/NhDGqwJ4xYs=",
+      "receipt_ns": 1795948996428817872
+    },
+    "checkpoint_outside_service_state": true,
+    "collector_deliveries": 2,
+    "distinct_acknowledgements": 1,
+    "unchanged_after_observation": true,
+    "openapi_documents_verified_over_https": 3
+  },
+  "B": {
+    "trials": 30,
+    "classes": {
+      "authorized_once": 11,
+      "blocked_before_effect": 19
+    },
+    "required_by_protocol": {
+      "allow": 9,
+      "block": 18,
+      "race": 3
+    },
+    "group_competition_ok": true,
+    "forbidden_post_detected": 0,
+    "forbidden_uncaught_by_deadline": 0,
+    "unresolved": 0,
+    "false_block": 0,
+    "post_effect_sensitivity": null,
+    "all_passed": true
+  },
+  "B_signatures": {
+    "cases": 30,
+    "verified_signatures": 30,
+    "distinct_challenges": 30,
+    "trusted_public_key_sha256": "dbc4448e71b77a04540eb512c4843475c3b0e986e8a6c118f8ab67639efeda2c",
+    "all_verified": true
+  },
+  "unittest": [
+    "----------------------------------------------------------------------",
+    "Ran 27 tests in 2.661s",
+    "",
+    "OK"
+  ],
+  "HAR": {
+    "mode": "offline",
+    "live_freshness_verified": false,
+    "entries": 1,
+    "ignored": 0,
+    "missing_body": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "verified_snapshots": 1,
+    "distinct_cases": 1,
+    "observations": [
+      {
+        "case_id": "57359570e0134975ba0ab68e38b06d90",
+        "verdict": "BLOCKED",
+        "fields": [
+          "target"
+        ]
+      }
+    ]
+  }
+}

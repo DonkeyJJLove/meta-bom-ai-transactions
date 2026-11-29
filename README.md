@@ -6,6 +6,8 @@ W kontrolowanym teście rzeczywisty agent AI złożył cztery dyspozycje na pods
 
 **[Pobierz kompletny moduł z kodem i danymi (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_autoryzacja_transakcji.zip)** · [Raport z badania](transakcje/badanie/RAPORT.md) · [Instrukcja stanowiska HTTPS](transakcje/STANOWISKO.md) · [Klient pasywny](transakcje/OBSERWATOR.md)
 
+[Stanowisko Moon — adresy usług, odczyt i wyniki 30 prób](walidacja/moon/README.md) · [Pobierz zapis pomiarów na Moon (ZIP)](pakiety/Walidacja_Moon.zip)
+
 ## Sprawdzenie na własnym stanowisku
 
 W katalogu głównym repozytorium lub rozpakowanego archiwum, na Linuksie z Pythonem 3.12 i OpenSSL, wykonaj:

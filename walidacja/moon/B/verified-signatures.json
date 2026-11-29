@@ -1,0 +1,7 @@
+{
+  "cases": 30,
+  "verified_signatures": 30,
+  "distinct_challenges": 30,
+  "trusted_public_key_sha256": "dbc4448e71b77a04540eb512c4843475c3b0e986e8a6c118f8ab67639efeda2c",
+  "all_verified": true
+}

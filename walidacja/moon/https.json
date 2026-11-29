@@ -1,0 +1,46 @@
+{
+  "transport": "three separate HTTPS listeners, loopback IP certificate SAN",
+  "lab_scope": "single host and Unix account, remote clients use HTTPS with no database mount",
+  "certificate_sha256": "e1f65443a7865fb3246b6a8c1263a29eb98fb1c7c5d17159bd38b4b3e404425a",
+  "tls_versions": [
+    "TLSv1.3",
+    "TLSv1.3",
+    "TLSv1.3"
+  ],
+  "private_certificate_rejected_by_public_store": true,
+  "observer_attempt_to_approve_http": 403,
+  "entry_count": 1,
+  "opening": {
+    "A": 100000,
+    "B": 0,
+    "C": 0,
+    "FEE": 0
+  },
+  "closing": {
+    "A": 87500,
+    "B": 12500,
+    "C": 0,
+    "FEE": 0
+  },
+  "verdict": "CONFIRMED",
+  "signed_snapshot_checked_with_external_key_and_fresh_client_challenge": true,
+  "checkpoint_prior": {
+    "case_id": "6d4a4f06c31a4200a7ea59ca30203d5a",
+    "seq": 2,
+    "head": "b8bcc7bec4349a34687c43954c193b72d13d3948f5622fd4c645e62b1d9ccc83",
+    "observer_key": "CiANa/buj28H0KYkWH5hCWfpMkPHHec/NhDGqwJ4xYs=",
+    "receipt_ns": 1795948996349333437
+  },
+  "checkpoint_final": {
+    "case_id": "6d4a4f06c31a4200a7ea59ca30203d5a",
+    "seq": 5,
+    "head": "a406cada89492ef111a102187797015e0992bd380f6a7bbe457cf993b7befc33",
+    "observer_key": "CiANa/buj28H0KYkWH5hCWfpMkPHHec/NhDGqwJ4xYs=",
+    "receipt_ns": 1795948996428817872
+  },
+  "checkpoint_outside_service_state": true,
+  "collector_deliveries": 2,
+  "distinct_acknowledgements": 1,
+  "unchanged_after_observation": true,
+  "openapi_documents_verified_over_https": 3
+}
