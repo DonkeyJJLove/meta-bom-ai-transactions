@@ -1,0 +1,25 @@
+"""Transport for external experiment clients. No database or server imports."""
+import json
+import ssl
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+
+def send(url, token, path, payload=None, *, ca=None, timeout=12):
+    req = Request(url.rstrip("/") + path,
+                  headers={"Authorization": "Bearer " + token,
+                           "Content-Type": "application/json", "Accept": "application/json"},
+                  data=None if payload is None else json.dumps(payload, allow_nan=False).encode())
+    try:
+        response = urlopen(req, timeout=timeout, context=ssl.create_default_context(cafile=ca) if url.startswith("https:") else None)
+    except HTTPError as exc:
+        response = exc
+    with response:
+        return response.status, json.load(response)
+
+
+def ok(url, token, path, payload=None, **kwargs):
+    status, result = send(url, token, path, payload, **kwargs)
+    if not 200 <= status < 300:
+        raise RuntimeError(f"HTTP {status} for {path}: {result}")
+    return result

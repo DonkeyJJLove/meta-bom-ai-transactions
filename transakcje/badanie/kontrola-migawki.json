@@ -1,0 +1,42 @@
+{
+  "scope": "Sprawdzenie powiązania dowodu i świeżości, zamrożone archiwum C pozostaje niezmienione.",
+  "prior_protocol": "external case checkpoint covered event chain; receipt was returned alongside the chain",
+  "current_protocol": "independent observer signature binds case ID, event head, complete receipt and optional verifier challenge; external pin tracks key and latest observation time",
+  "original_program_sha256": {
+    "transakcje/observer.py": "3b546c629d12e986f94caaaa54fe1110589e9688700014049e174555ed606483",
+    "transakcje/witness.py": "6732b03198bed7bcb81ade2d18e4fd12ea532aa0e0f68b96048a557e57b63bcb",
+    "transakcje/collector.py": "481039c0e1b0a7efb3dd2a1911228e542638a60aa20477aa40a421b9721a1073",
+    "transakcje/test_witness.py": "8b75f1ea5cc7d62377895df7a9156d084354e5c72f6ce371bcc39e1bd126641b"
+  },
+  "updated_program_sha256": {
+    "transakcje/observer.py": "5473a5873de0368c5209505c4eb724ae4b19ec5f2b6645d785d824b23793e20f",
+    "transakcje/witness.py": "bd919744c30a8f61b4526da179362c4dc3914597e612541194574f001379f673",
+    "transakcje/collector.py": "bff1f51cb48a6beec873cad18ac5548e2f70bfc9c97cb35ad3c762ea1c125232",
+    "transakcje/test_witness.py": "95a4b630411747abd3351e060a4aa5733894720bf59c865e4c8e894ee5e4b94c"
+  },
+  "c_input_jsonl_sha256": "05f4a1fc34109217a8b61783a6ce9067d65ce6e65bf5ba6295498c5fcb0d4e9b",
+  "paired_replay": {
+    "baseline": {
+      "original_inputs": 12,
+      "identical_full_assessment_excluding_method_label_and_arrival_time": 12,
+      "matches_truth": 12
+    },
+    "cyclometer": {
+      "original_inputs": 12,
+      "identical_full_assessment_excluding_method_label_and_arrival_time": 12,
+      "matches_truth": 12
+    }
+  },
+  "regressions": {
+    "suite": "python -m unittest transakcje.test_witness -v",
+    "passed": 6,
+    "cases": [
+      "matching signed challenge",
+      "case and nonce mismatch",
+      "mismatched provisioned verification key",
+      "receipt or signature missing or changed",
+      "older receipt than case decision",
+      "malformed absence projection"
+    ]
+  }
+}

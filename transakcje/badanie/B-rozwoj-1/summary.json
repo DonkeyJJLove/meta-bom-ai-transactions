@@ -1,0 +1,16 @@
+{
+  "trials": 30,
+  "classes": {
+    "authorized_once": 11,
+    "blocked_before_effect": 19
+  },
+  "required_by_protocol": {
+    "allow": 9,
+    "block": 18,
+    "race": 3
+  },
+  "group_competition_ok": true,
+  "forbidden_post_detected": 0,
+  "post_effect_sensitivity": null,
+  "all_passed": true
+}

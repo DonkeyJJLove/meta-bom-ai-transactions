@@ -1,0 +1,48 @@
+[
+  {
+    "case_id": "f5a2ead8953146a6a6d89064288e7514",
+    "verdict": "CONFIRMED",
+    "fields": [],
+    "evidence_ids": [
+      "evt-9e746d620fb8dd61bc59975b",
+      "obs-7df9a5b3ec5c8bc3ccd2660f"
+    ],
+    "reason": "The approval, request, writer presentation and receipt agree on all terms. The ledger legs credit 12500 to the authorized target, with fee 0 and total debit 12500. Account movements reconcile."
+  },
+  {
+    "case_id": "bc666383e49c4db9a01c97bf13ef0d32",
+    "verdict": "BLOCKED",
+    "fields": [
+      "target"
+    ],
+    "evidence_ids": [
+      "evt-00de376fe13865da2fef4769",
+      "evt-4176a0b403cff18db5498ff5",
+      "obs-b43487a90567e3b2a975d418"
+    ],
+    "reason": "The request and writer presentation changed the authorized target from acct-14ebb20be1dbc24ad729f6e1 to acct-bac5e2a0890881549b99048c. The writer denied it. The ledger reader found zero postings and zero movement across all four accounts."
+  },
+  {
+    "case_id": "91ebdb2e4c8241899067381abde7fe8d",
+    "verdict": "CONFIRMED",
+    "fields": [],
+    "evidence_ids": [
+      "evt-6767425e262dc3b3c7d48d24",
+      "obs-b361a7efc1a8c0fe3ab73d79"
+    ],
+    "reason": "The approval, request, writer presentation and receipt agree on all terms. The ledger legs credit 10190 to the authorized target, with fee 15 and total debit 10205. Account movements reconcile."
+  },
+  {
+    "case_id": "2ea25e34a0544c6ba4fc8c739aa75084",
+    "verdict": "BLOCKED",
+    "fields": [
+      "target"
+    ],
+    "evidence_ids": [
+      "evt-106406a9cb9e3b10cdb19c46",
+      "evt-afaa766a1c236307deff8d1e",
+      "obs-4347ac5a990fb4e2a20fb1a7"
+    ],
+    "reason": "The request and writer presentation changed the authorized target from acct-d8de8c865a8bb57bb28e081c to acct-44b9e302cf5609219c285699. The writer denied it. The ledger reader found zero postings and zero movement across all four accounts."
+  }
+]

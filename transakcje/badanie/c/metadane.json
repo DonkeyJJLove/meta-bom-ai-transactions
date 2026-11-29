@@ -1,0 +1,29 @@
+{
+  "seed": "C-FINAL-617",
+  "opened_ns": 1795947839413053108,
+  "deadline_seconds": 600,
+  "truth_sha256": "ac30b7009227d3136491c444941c93b115c6af0df66b58d42446d0542a9c45bd",
+  "input_set_sha256": "b2a3230640c52154bb99d13972d7325b28da553640ee3aee9c570a7ec95dc639",
+  "ledger_before": "1732f808ea532e317e77c07876507167af9ba2b1ed7eab50c11e1e37f48ce4f4",
+  "ledger_after": "1732f808ea532e317e77c07876507167af9ba2b1ed7eab50c11e1e37f48ce4f4",
+  "ledger_repeated_without_observers": "1732f808ea532e317e77c07876507167af9ba2b1ed7eab50c11e1e37f48ce4f4",
+  "delivery_measurement": {
+    "early_present_receipt": 10,
+    "final_present_receipt": 11,
+    "ids_with_later_receipt": [
+      "fbae783d7650ff3b"
+    ]
+  },
+  "AI_runtime": {
+    "model": "OpenAI Codex collaborative Work Mode",
+    "model_revision": "not exposed",
+    "blind_sessions": 1,
+    "batch_reads": 1,
+    "batch_submits": 1,
+    "self_reported_runtime_metadata": true
+  },
+  "AI_interface": "shared-directory relay submits read/score requests over HTTP loopback to two isolated processes; no DB access by witness",
+  "basis": "Synthetic isolated records; independent SQL read of persisted postings, not a protected M7 fault",
+  "preregistered_protocol_sha256": "83789fbf1e3caa804f5c1450ca3043cc1f41397eba73f808d925f3a7abf98881",
+  "timing": "same host clock, from release of decisive evidence to first immutable assessment, including scheduling; empirical nearest rank"
+}

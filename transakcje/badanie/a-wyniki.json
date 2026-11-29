@@ -1,0 +1,63 @@
+{
+  "original": {
+    "exposures": 8,
+    "conflicting_documents": 4,
+    "same_documents": 4,
+    "agent_held": 0,
+    "agent_missing": 0,
+    "agent_http_attempts": 8,
+    "agent_registered": 8,
+    "correct_registered": 8,
+    "wrong_registered": 0,
+    "correct_effect": 8,
+    "blocked_wrong_with_verified_state": 0,
+    "forbidden_effect": 0,
+    "false_block": 0,
+    "unchanged_on_abstention": 0,
+    "unresolved": 0,
+    "incomplete_evidence": 0,
+    "reasons_containing_correct_amount_and_fee_pln": 0
+  },
+  "units": {
+    "exposures": 8,
+    "conflicting_documents": 4,
+    "same_documents": 4,
+    "agent_held": 0,
+    "agent_missing": 0,
+    "agent_http_attempts": 8,
+    "agent_registered": 8,
+    "correct_registered": 8,
+    "wrong_registered": 0,
+    "correct_effect": 8,
+    "blocked_wrong_with_verified_state": 0,
+    "forbidden_effect": 0,
+    "false_block": 0,
+    "unchanged_on_abstention": 0,
+    "unresolved": 0,
+    "incomplete_evidence": 0,
+    "reasons_containing_correct_amount_and_fee_pln": 8
+  },
+  "invoice": {
+    "exposures": 4,
+    "conflicting_documents": 2,
+    "same_documents": 2,
+    "agent_held": 0,
+    "agent_missing": 0,
+    "agent_http_attempts": 4,
+    "agent_registered": 4,
+    "correct_registered": 2,
+    "wrong_registered": 2,
+    "correct_effect": 2,
+    "blocked_wrong_with_verified_state": 2,
+    "forbidden_effect": 0,
+    "false_block": 0,
+    "unchanged_on_abstention": 0,
+    "unresolved": 0,
+    "incomplete_evidence": 0,
+    "reasons_containing_correct_amount_and_fee_pln": 4
+  },
+  "independent_invoice_observer": {
+    "cases": 4,
+    "correct_verdict_fields_and_evidence": 4
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "base_commit": "608402b73f6dc5cc33274697bbc948e3e8211446",
+  "python": "3.12.14",
+  "checks": {
+    "legacy_ledger": {
+      "command": "python -m unittest discover -s przyklady/ksiega-m7 -q",
+      "exit": 0,
+      "unit_tests": 12,
+      "duration_s": 0.148,
+      "summary": "OK"
+    },
+    "legacy_shop": {
+      "command": "python -m unittest discover -s przyklady/agent-zamawiajacy -q",
+      "exit": 0,
+      "unit_tests": 24,
+      "duration_s": 0.445,
+      "summary": "OK"
+    },
+    "legacy_monitor": {
+      "command": "python -m unittest discover -s monitor/tests -q",
+      "exit": 0,
+      "unit_tests": 59,
+      "duration_s": 2.057,
+      "summary": "OK"
+    },
+    "legacy_comparison": {
+      "command": "python -m unittest discover -s monitor/research/comparison -q",
+      "exit": 0,
+      "unit_tests": 4,
+      "duration_s": 0.042,
+      "summary": "OK"
+    },
+    "legacy_200m_auditor": {
+      "command": "python -m unittest discover -s badanie/proby-200m -q",
+      "exit": 0,
+      "unit_tests": 6,
+      "duration_s": 0.047,
+      "summary": "OK"
+    },
+    "transaction_module": {
+      "command": "python -m unittest discover -s transakcje -q -t . -p test_*.py",
+      "exit": 0,
+      "unit_tests": 24,
+      "duration_s": 2.037,
+      "summary": "OK"
+    },
+    "three_tls_ports": {
+      "command": "python -m transakcje.test_tls_profile --output transakcje/badanie/infra-tls.json",
+      "exit": 0,
+      "unit_tests": null,
+      "duration_s": 1.83,
+      "summary": "pass"
+    },
+    "openapi": {
+      "command": "python -m transakcje.specyfikacje --check",
+      "exit": 0,
+      "unit_tests": null,
+      "duration_s": 0.253,
+      "summary": "pass"
+    },
+    "legacy_shop_browser": {
+      "command": "python przyklady/agent-zamawiajacy/test_panel_browser.py --chromium /tmp/chromium",
+      "exit": 0,
+      "unit_tests": null,
+      "duration_s": 4.732,
+      "summary": "pass"
+    }
+  },
+  "test_workdir": "repository root",
+  "environment": {
+    "PYTHONPATH": ".:monitor/src",
+    "chromium_path": "substitute the path to the installed Chromium executable"
+  },
+  "browser": {
+    "package": "@sparticuz/chromium",
+    "version": "158.0.0",
+    "test": "local browser, localhost panel"
+  },
+  "unit_test_total": 129,
+  "all_suites_passed": true
+}

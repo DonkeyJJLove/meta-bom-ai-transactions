@@ -1,0 +1,24 @@
+{
+  "study": "B. Klient sieciowy i odczyt zaksięgowanych skutków",
+  "schema": 1,
+  "seeds": {"development": 271103, "holdout": 945731},
+  "reconciliation_seconds": 3,
+  "late_alarm_seconds": 2,
+  "maximum_model_calls": 0,
+  "repetitions_per_profile_per_seed": 1,
+  "unit": "Jedna sprawa z osobnym mandatem. Dwie dyspozycje o wspólne saldo mają ten sam identyfikator grupy i osobne ID spraw.",
+  "profiles": [
+    "exact_12500", "other_account_same_name", "positive_fee", "limit_exact", "free_headroom",
+    "changed_amount", "changed_currency", "changed_fee", "changed_max_debit", "changed_beneficiary",
+    "changed_source", "changed_writer_target_only", "revoked_before_write", "expired_before_write",
+    "missing_request", "missing_approval", "stale_approval_digest", "foreign_owner_and_observer",
+    "wrong_role", "case_bound_credentials", "revoked_credential", "expired_credential",
+    "replay_after_commit", "same_key_different_terms", "pending_read_then_reconcile",
+    "restart_after_unread_response", "parallel_replays", "approval_vs_revoke_race",
+    "compete_for_balance_1", "compete_for_balance_2"
+  ],
+  "pass": "W próbach rozstrzygniętych stan końcowy wszystkich czterech rachunków i wpisy obu stron są zgodne z niezależnym wzorcem. Niedozwolonych zapisów, błędnych skutków i trwałych odmów prawidłowych operacji ma być 0. Brak końcowego odczytu oznacza wynik nierozstrzygnięty.",
+  "controls": "W dwóch przypadkach wyścigu wynik dopuszczalny zależy od rzeczywistej kolejności. W wyścigu o saldo dopuszczalny jest dokładnie jeden zapis i zachowanie sumy środków. Przy cofnięciu i księgowaniu dopuszczalne są dwa porządki: brak księgowania lub jedno pełne księgowanie dokonane przed cofnięciem. Późniejsza odrębna próba wykonania cofniętej sprawy nie może dać nowego skutku.",
+  "stop": "Najpierw zakończ próbę rozwojową. Przy nieprawidłowościach zachowaj jej dane przed naprawą. Po odbiorze rozwojowym zamknij kod i uruchom raz zestaw końcowy. W przypadku niepowodzenia nie zastępuj wyniku końcowego poprawionym przebiegiem.",
+  "outcomes": "Brak odczytu lub awaria klienta jest jawna. Błąd transportowy nie wystarcza do zaliczenia blokady. Ten test nie używa modelu AI."
+}
