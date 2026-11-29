@@ -12,4 +12,6 @@ Bramkę sprawdzamy przez wykonanie dyspozycji i niezależny odczyt wpisów. Cykl
 
 Na Moon pierwsza rozszerzona seria ujawniła błąd oceny kolejności. Wszystkie 96 decyzji bramki było zgodnych z mandatem. W dwóch zablokowanych sprawach zegar UTC cofnął się o około 301 i 381 ms. Obserwator przekazał autentyczny odczyt bez wpisów, a cyklometr wstrzymał werdykt. Teraz obserwator podpisuje także skrót ostatniego zdarzenia widocznego w tej samej transakcji odczytu SQLite. Pozwala to ustalić kolejność zdarzeń przy zmianie zegara. [Pierwszy przebieg na Moon](https/moon-przed/summary.json) · [Surowe odpowiedzi przed poprawką](https/moon-przed/cases.jsonl.gz)
 
+Powtórzenie na Moon po tej zmianie dało 96/96 poprawnych ocen obserwatora i 96 poprawnych podpisów. W sprawie 48 odczyt nastąpił według UTC o 865 ms wcześniej od zatwierdzenia, chociaż odczytana transakcja obejmowała to zdarzenie. Cyklometr rozpoznał blokadę i wskazał cztery rozbieżne pola. Zmiana zachowała wszystkie 252 werdykty kalibracji. [Wynik powtórzenia na Moon](https/moon-po/summary.json) · [Porównanie trzech spraw ze zmianą UTC](https/porownanie-czasu.json) · [Odczyt wdrożonej wersji](live-po/live-check.json)
+
 [96 dyspozycji HTTPS i polecenia powtórzenia](https/RAPORT.md) · [252 ślady i pełna tabela kalibracji](kalibracja/README.md) · [Jak działa cyklometr](../../docs/CYKLOMETR.md)

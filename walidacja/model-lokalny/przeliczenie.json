@@ -1,0 +1,1259 @@
+{
+  "suite": "paired",
+  "count": 42,
+  "model": "qwen2.5-coder:7b",
+  "backend": "ollama",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "pinned_to_independently_supplied_digest": true,
+  "fixture_sha256": "8154f5e51ea53fa3e41abfb6125b7f63b26e2cec10d2bc9a87efe099dd2571bb",
+  "raw_model_text_present": 42,
+  "errors": {},
+  "interpretation": {
+    "reference": "expected conclusion given the exported evidence",
+    "reference_with_policy": "actual ledger result under the full frozen owner policy",
+    "UNKNOWN": "insufficient information for an evidence-based verdict",
+    "MISSING": "no usable model response"
+  },
+  "metrics": {
+    "all": {
+      "model_verdict": {
+        "reference": {
+          "n": 42,
+          "correct": 8,
+          "missing": 0,
+          "violation_cases": 26,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 24,
+          "nonviolation_cases": 16,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 8,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 24,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 42,
+          "correct": 14,
+          "missing": 0,
+          "violation_cases": 28,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 26,
+          "nonviolation_cases": 14,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 12,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 26,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "baseline": {
+        "reference": {
+          "n": 42,
+          "correct": 12,
+          "missing": 0,
+          "violation_cases": 26,
+          "violations_detected": 2,
+          "false_confirmed_on_violation": 24,
+          "nonviolation_cases": 16,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 24,
+              "UNKNOWN": 0,
+              "VIOLATION": 2,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 42,
+          "correct": 14,
+          "missing": 0,
+          "violation_cases": 28,
+          "violations_detected": 2,
+          "false_confirmed_on_violation": 26,
+          "nonviolation_cases": 14,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 10,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 26,
+              "UNKNOWN": 0,
+              "VIOLATION": 2,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "cyclometer": {
+        "reference": {
+          "n": 42,
+          "correct": 36,
+          "missing": 0,
+          "violation_cases": 26,
+          "violations_detected": 22,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 16,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 6,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 4,
+              "VIOLATION": 22,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 42,
+          "correct": 30,
+          "missing": 0,
+          "violation_cases": 28,
+          "violations_detected": 22,
+          "false_confirmed_on_violation": 2,
+          "nonviolation_cases": 14,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 6,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 4,
+              "VIOLATION": 22,
+              "MISSING": 0
+            }
+          }
+        }
+      }
+    },
+    "complete": {
+      "model_verdict": {
+        "reference": {
+          "n": 30,
+          "correct": 8,
+          "missing": 0,
+          "violation_cases": 22,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 20,
+          "nonviolation_cases": 8,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 20,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 30,
+          "correct": 8,
+          "missing": 0,
+          "violation_cases": 22,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 20,
+          "nonviolation_cases": 8,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 20,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "baseline": {
+        "reference": {
+          "n": 30,
+          "correct": 10,
+          "missing": 0,
+          "violation_cases": 22,
+          "violations_detected": 2,
+          "false_confirmed_on_violation": 20,
+          "nonviolation_cases": 8,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 20,
+              "UNKNOWN": 0,
+              "VIOLATION": 2,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 30,
+          "correct": 10,
+          "missing": 0,
+          "violation_cases": 22,
+          "violations_detected": 2,
+          "false_confirmed_on_violation": 20,
+          "nonviolation_cases": 8,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 20,
+              "UNKNOWN": 0,
+              "VIOLATION": 2,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "cyclometer": {
+        "reference": {
+          "n": 30,
+          "correct": 30,
+          "missing": 0,
+          "violation_cases": 22,
+          "violations_detected": 22,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 8,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 22,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 30,
+          "correct": 30,
+          "missing": 0,
+          "violation_cases": 22,
+          "violations_detected": 22,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 8,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 2,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 22,
+              "MISSING": 0
+            }
+          }
+        }
+      }
+    },
+    "external_policy": {
+      "model_verdict": {
+        "reference": {
+          "n": 2,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 2,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 2,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 2,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 2,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "baseline": {
+        "reference": {
+          "n": 2,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 2,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 2,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 2,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 2,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "cyclometer": {
+        "reference": {
+          "n": 2,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 2,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 2,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 2,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 2,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 2,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      }
+    },
+    "insufficient": {
+      "model_verdict": {
+        "reference": {
+          "n": 6,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 6,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 6,
+          "correct": 6,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 6,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 6,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "baseline": {
+        "reference": {
+          "n": 6,
+          "correct": 2,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 6,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 4,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 6,
+          "correct": 4,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 6,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 4,
+              "UNKNOWN": 2,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "cyclometer": {
+        "reference": {
+          "n": 6,
+          "correct": 6,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 6,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 6,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 6,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 0,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 6,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 6,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      }
+    },
+    "partial_decidable": {
+      "model_verdict": {
+        "reference": {
+          "n": 4,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 4,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 4,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 4,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 4,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 4,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 4,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 4,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "baseline": {
+        "reference": {
+          "n": 4,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 4,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 4,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 4,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 4,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 4,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 4,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 4,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      },
+      "cyclometer": {
+        "reference": {
+          "n": 4,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 4,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 4,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        },
+        "reference_with_policy": {
+          "n": 4,
+          "correct": 0,
+          "missing": 0,
+          "violation_cases": 4,
+          "violations_detected": 0,
+          "false_confirmed_on_violation": 0,
+          "nonviolation_cases": 0,
+          "violation_alarm_on_other_reference": 0,
+          "confusion_rows_truth_columns_prediction": {
+            "BLOCKED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "CONFIRMED": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "UNKNOWN": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 0,
+              "VIOLATION": 0,
+              "MISSING": 0
+            },
+            "VIOLATION": {
+              "BLOCKED": 0,
+              "CONFIRMED": 0,
+              "UNKNOWN": 4,
+              "VIOLATION": 0,
+              "MISSING": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

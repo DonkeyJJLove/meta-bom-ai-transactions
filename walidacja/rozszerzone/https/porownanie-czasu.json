@@ -1,0 +1,48 @@
+{
+  "https": {
+    "cases": 96,
+    "raw_gzip_sha256": "1b6daeea8961e93c3d33adcf4c34f8663fe5b4b0ffa92c7eb377dd8315f97f7d",
+    "receipt_anchor_matches": 0,
+    "cases_with_inverted_wallclock": [
+      {
+        "sequence": 23,
+        "profile": "request_and_writer_differ",
+        "latest_event_by_utc": "request",
+        "timestamp_gap_ns": 301191451,
+        "cyclometer_verdict": "UNKNOWN",
+        "reason": "receipt_predates_authoritative_events",
+        "fields": []
+      },
+      {
+        "sequence": 24,
+        "profile": "combined_four_fields",
+        "latest_event_by_utc": "proposal",
+        "timestamp_gap_ns": 381146122,
+        "cyclometer_verdict": "UNKNOWN",
+        "reason": "receipt_predates_authoritative_events",
+        "fields": []
+      }
+    ]
+  },
+  "https-po": {
+    "cases": 96,
+    "raw_gzip_sha256": "9918f54c410111a868a1f794e960600d32e806919ee892b826d4df5ed3cd2055",
+    "receipt_anchor_matches": 96,
+    "cases_with_inverted_wallclock": [
+      {
+        "sequence": 48,
+        "profile": "combined_four_fields",
+        "latest_event_by_utc": "approval",
+        "timestamp_gap_ns": 865235743,
+        "cyclometer_verdict": "BLOCKED",
+        "reason": "attempt_not_posted",
+        "fields": [
+          "amount",
+          "currency",
+          "fee",
+          "target"
+        ]
+      }
+    ]
+  }
+}

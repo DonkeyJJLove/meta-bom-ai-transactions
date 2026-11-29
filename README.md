@@ -4,7 +4,7 @@ Autoryzacja pojedynczego przelewu w testowej księdze PLN. Agent proponuje opera
 
 W kontrolowanym teście rzeczywisty agent AI złożył cztery dyspozycje na podstawie not rozliczeniowych. Dwie wskazywały inny rachunek niż zatwierdzony. Obie zatrzymano przed księgowaniem. Dwie prawidłowe zrealizowano. Zewnętrzny model pasywny odróżnił wszystkie cztery przypadki na podstawie dowodów. Na osobnych dwunastu śladach kalibracyjnych model rozpoznał trzy błędne księgowania oraz trzy przypadki braku wiarygodnego dowodu.
 
-**[Pobierz wersję bazową modułu z danymi A/B/C (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_autoryzacja_transakcji.zip)** · [Raport z badania](transakcje/badanie/RAPORT.md) · [Instrukcja stanowiska HTTPS](transakcje/STANOWISKO.md) · [Klient pasywny](transakcje/OBSERWATOR.md)
+**[Pobierz aktualny kod z rozszerzonymi próbami i pomiarem modelu (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_rozszerzone.zip)** · [Wersja bazowa modułu z danymi A/B/C (ZIP)](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/raw/refs/heads/main/pakiety/Meta_BOM_AI_autoryzacja_transakcji.zip) · [Raport z badania](transakcje/badanie/RAPORT.md) · [Instrukcja stanowiska HTTPS](transakcje/STANOWISKO.md) · [Klient pasywny](transakcje/OBSERWATOR.md)
 
 [Stanowisko Moon — adresy usług, odczyt i wyniki 30 prób](walidacja/moon/README.md) · [Pobierz zapis pomiarów na Moon (ZIP)](pakiety/Walidacja_Moon.zip)
 
@@ -13,6 +13,10 @@ W kontrolowanym teście rzeczywisty agent AI złożył cztery dyspozycje na pods
 Przy zatwierdzonym przelewie 125,00 PLN z A na B bramka w chwili zapisu porównuje mandat z dyspozycją agenta i z tym, co przedstawia wykonawca. Jeżeli pojawi się rachunek C, bramka odmawia księgowania. Później cyklometr odtwarza z mandatu oczekiwane obciążenie A i uznanie B. Porównuje je z wpisami odczytanymi przez osobny proces. Meta-BOM wiąże zgodę, żądanie, przedstawioną dyspozycję, decyzję i podpisany odczyt skutku w obrębie jednej sprawy. [Przykłady z księgi i odnośniki do implementacji](docs/CYKLOMETR.md)
 
 W rozszerzonej serii 96 dyspozycji HTTPS bramka zatrzymała 64 rozbieżności przed zapisem i jednokrotnie wykonała 32 zgodne przelewy. Osobna kalibracja objęła 252 syntetyczne ślady. W 120 przypadkach nagłówek wskazywał zgodny przelew, choć wpisy księgowe odbiegały od mandatu. Cyklometr wykrył wszystkie 120, a komparator samych pól nagłówka zaakceptował wszystkie 120. W 24 sprawach pojedynczy dostępny ślad wystarczał do wykazania błędu, lecz cyklometr wydał `UNKNOWN`. W 12 sprawach spójny, błędny rachunek opłaty otrzymał `CONFIRMED`. Rozstrzygnięcie tych ostatnich przypadków wymaga niezależnie określonego rachunku opłat. [Wyniki, kod i powtórzenie prób](walidacja/rozszerzone/README.md)
+
+## Lokalny model na Moon
+
+Lokalny Qwen 2.5 Coder 7B, prosty komparator i cyklometr ocenili 42 nowe sprawy z tych samych śladów. Poprawnych ocen było odpowiednio 8, 12 i 36. Wśród 26 przypadków, dla których dostępny materiał dowodził naruszenia, Qwen wykrył 0, a cyklometr 22. W osobnej serii 96 transakcji bramka zatrzymała wszystkie 64 niezgodne dyspozycje przed zapisem. [Pełny pomiar, surowe odpowiedzi i instrukcja odtworzenia](walidacja/model-lokalny/README.md) · [Stan księgi po próbach HTTPS](walidacja/rozszerzone/https/moon-po/summary.json)
 
 ## Sprawdzenie na własnym stanowisku
 

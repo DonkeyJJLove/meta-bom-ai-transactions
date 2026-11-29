@@ -1,0 +1,3 @@
+# Preserve original bytes of measurements written by Windows.
+walidacja/model-lokalny/moon/cases.jsonl -text whitespace=cr-at-eol
+walidacja/model-lokalny/moon/summary.json -text whitespace=cr-at-eol

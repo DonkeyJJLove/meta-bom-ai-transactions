@@ -1,0 +1,20 @@
+{
+  "schema": "meta-bom/moon-live-check/1",
+  "checked_unix": 1795949674,
+  "openapi_http_200": {
+    "transakcje": true,
+    "obserwator": true,
+    "kolektor": true
+  },
+  "urls": [
+    "https://127.0.0.1:8010",
+    "https://127.0.0.1:8011",
+    "https://127.0.0.1:8012"
+  ],
+  "case_id": "977a965347084222880405db6cc181dc",
+  "verdict": "CONFIRMED",
+  "entry_count": 1,
+  "challenge": "2667e27aeca75a9cd87254081e7b988671efe50beb35a16e838f440dd7905ff8",
+  "signed_readback_checked": true,
+  "observer_public_key_sha256": "144f50e56c83ed668c0f266f57b280d5340fdfe360e0d3377ed4d290d5e7621f"
+}

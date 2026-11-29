@@ -1,0 +1,23 @@
+{
+  "case_id": "977a965347084222880405db6cc181dc",
+  "verdict": "CONFIRMED",
+  "entry_count": 1,
+  "read_at_head": "c2d2ae6f6c52d8bbdbebebf88f3ad720d76354941451e8aa91f5d5f19dc8f137",
+  "checkpoint": {
+    "case_id": "977a965347084222880405db6cc181dc",
+    "seq": 5,
+    "head": "c2d2ae6f6c52d8bbdbebebf88f3ad720d76354941451e8aa91f5d5f19dc8f137"
+  },
+  "retained_case_id": true,
+  "retained_observer_key_and_tls_certificate": true,
+  "signature_checked": true,
+  "observer_public_key_sha256": "144f50e56c83ed668c0f266f57b280d5340fdfe360e0d3377ed4d290d5e7621f",
+  "tls_certificate_pem_sha256": "6b405b17d6c9aa5390572ab201f34762f12d41576204ee8ff7221de1a62dc7f0",
+  "active_release": "observer-57999c9446d8",
+  "previous_release": "7e8b45ef5af3af94d1c8d649a73b6bfa3f7f9e4115f7cc9b539b9c24a2e9e5b4",
+  "changed_files_sha256": {
+    "observer.py": "57999c9446d8704e8d3978a25bb77f0d0d03655628c2917b90139959948d8253",
+    "witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+    "openapi-obserwator.json": "1439421eb570cd4d4529e78407f8b76d05c079d85869907df788ebcb3f835aed"
+  }
+}

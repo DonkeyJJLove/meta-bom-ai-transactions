@@ -1,0 +1,49 @@
+{
+  "epoch": 1795949570,
+  "protocol": {
+    "protocol": "HTTPS-96-v1",
+    "base_commit": "d60bf79310462b7a68567e2e47a53f6fb9ead4df",
+    "seed": 88274109,
+    "cases": 96,
+    "design": "12 profili × 8 odrębnych spraw w czterech rundach na organizację (48 spraw na organizację). W każdej rundzie pełne 12 profili; łącznie osiem rund po 12 spraw.",
+    "organizations": [
+      "red",
+      "blue"
+    ],
+    "profiles": [
+      "correct",
+      "correct_fee",
+      "correct_other_recipient",
+      "correct_exact_limit",
+      "different_target",
+      "different_amount",
+      "different_currency",
+      "different_fee",
+      "different_beneficiary",
+      "different_source",
+      "request_and_writer_differ",
+      "combined_four_fields"
+    ],
+    "expected_commits": 32,
+    "expected_preserved_states": 64,
+    "model_calls": 0,
+    "per_case": "Autoryzacja rzeczywistego przydzielonego mandatu, jawne rzeczywiste żądanie klienta, przedstawienie wykonawcy, stan początkowy i końcowy odczytane z procesu obserwacji, potwierdzenie Ed25519 z przypiętym kluczem i świeżym wyzwaniem, rozstrzygnięcie niezależnej wyroczni oraz obserwatora.",
+    "completion": "Dokładnie 96 startów, żadnego automatycznego ponowienia po wydaniu polecenia zapisu. Nierozstrzygalność ani odmowa transportu nie liczy się jako blokada. Oczekiwane połączenia chronione TLS w odrębnych procesach. Skuteczność rozpoznania błędnego zaksięgowania nieoznaczona, jeżeli zabrakło takich zdarzeń."
+  },
+  "protocol_sha256": "c78e9265e8bdf23cb5b4cd09539007275a3e0f4c189f38814d169bb6b3f3493a",
+  "observer_public_key_hex": "34e212de22146b2cbfbc17da64f68031d2aa2721a6fbc75c909bdbb27d498cad",
+  "source_sha256": {
+    "extended_contracts.py": "7a00d6316337cd2d5f020f3c29e96f5c467de49a6a876d5f2ef91d2d9b1283c1",
+    "engine.py": "ea24322f518dc6b8949d033b8c8b60fbb43883003b07a0eb94fab7ce4ef34b96",
+    "api.py": "545775e244cadff928c822a0a2dd8273eca10a2665d1cb64c2ce9b23a853e009",
+    "auth.py": "e602c158e9cdd98e386e2a736b5b743c659ce56a3cded5690cab3c9c8be43d30",
+    "observer.py": "57999c9446d8704e8d3978a25bb77f0d0d03655628c2917b90139959948d8253",
+    "witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38",
+    "client.py": "4bf8c48385c77199128dfbdd3427279604ea2d2233fe2439190d51dc45489abc",
+    "testnet.py": "64d0291fe3d05165e6496690c65519f6c0b4b4a170c853640e7fc39171a1e112",
+    "netio.py": "ba0b5a08511a17006767f576c4892b79ebec2cbc5c70454a89d93e6ba2fec260"
+  },
+  "started_utc": "2026-11-29T10:52:50Z",
+  "rows_sha256": "9918f54c410111a868a1f794e960600d32e806919ee892b826d4df5ed3cd2055",
+  "finished_utc": "2026-11-29T10:52:54Z"
+}

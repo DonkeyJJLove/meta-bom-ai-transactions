@@ -1,0 +1,11 @@
+{
+  "run_exit": 0,
+  "verify_exit": 0,
+  "sha256_raw_jsonl": "3f7c9942499a222e7a03c273def0505ec545dbf942c77399f5dbff686ef8b204",
+  "rows": 252,
+  "sha256_wyniki_json": "985c86652fd12bc9975972672fc6d85079d0e7d1ea9b4b824e3a145c60e8bef3",
+  "inputs_sha256": {
+    "extended_calibration.py": "2c9294280e158f6bbc03acf4cf7a10f833342b0d92a73c562d519f7abdd850e0",
+    "witness.py": "b66d1fa6cf52bd216e73658b0d3f51f6bf09978f266a54c14e8f5e449389dd38"
+  }
+}
