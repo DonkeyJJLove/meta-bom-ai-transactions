@@ -24,3 +24,7 @@ Do porównania wybrano modele obecne na Moon i obsługujące odpowiedzi tekstowe
 Dodatkowy test na 105 sprawach obejmuje po jednej sprawie z każdej pary profil–ziarno. Porównujemy odpowiedź na ten sam materiał po zmianie kolejności pól obiektów JSON. Wartości oraz kolejność elementów tablic, w tym zdarzeń, pozostają zgodne. Dla kontrolnego podzbioru 21 spraw przewidziano także powtórzenie pierwotnego promptu. Wyniki tych wywołań liczymy oddzielnie od próby podstawowej.
 
 Różnice między metodami liczymy parami dla tych samych identyfikatorów. Pięć zestawów nowych parametrów pozwala sprawdzić powtarzalność w obrębie profili. Mechanizmy tych profili są znane z wcześniejszej kalibracji. Odsetki opisują zaprojektowany rozkład przypadków. Nie są częstością naruszeń w rzeczywistych płatnościach.
+
+## Budżet modelu rozumującego
+
+W głównym porównaniu limit wynosi 64 tokeny wyjściowe dla każdego modelu. W silniku llama.cpp budżet może obejmować także wewnętrzne rozumowanie GPT-OSS. Brak ostatecznej odpowiedzi JSON obciąża główny wynik. Przed uruchomieniem głównej serii GPT-OSS ustalono warunek dodatkowego pomiaru. Jeżeli ponad 105 z 1 050 odpowiedzi tego modelu nie dostarczy ważnego werdyktu, wykonujemy osobną serię na 105 sprawach o indeksie wariantu 0, zwiększając wyłącznie limit do 512 tokenów. Miarą jest zmiana pokrycia oraz liczby poprawnych werdyktów dla dokładnie tych samych 105 spraw. Nowy przebieg nie zastępuje wyników podstawowych.
