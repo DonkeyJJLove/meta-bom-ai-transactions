@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from portal import supplier
+from portal.effect_lab import add_effect_routes
 from transakcje import observer, witness_v2
 from transakcje.engine import _create_once
 
@@ -71,31 +72,40 @@ class Laboratory:
             raise ValueError("observer key differs from stored pin")
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
-            db.execute("""CREATE TABLE IF NOT EXISTS slots (
-                org TEXT PRIMARY KEY, op TEXT UNIQUE, token_hash BLOB NOT NULL,
-                attempts INTEGER NOT NULL DEFAULT 0, scenario TEXT)""")
-            if "scenario" not in {row[1] for row in db.execute("PRAGMA table_info(slots)")}:
+            schema = """(org TEXT NOT NULL, op TEXT UNIQUE, token_hash BLOB PRIMARY KEY NOT NULL,
+                         attempts INTEGER NOT NULL DEFAULT 0, scenario TEXT)"""
+            db.execute("CREATE TABLE IF NOT EXISTS slots " + schema)
+            columns = {row[1]: row for row in db.execute("PRAGMA table_info(slots)")}
+            if "scenario" not in columns:
                 db.execute("ALTER TABLE slots ADD COLUMN scenario TEXT")
+            if columns["org"][5]:
+                # Old catalogs allowed just one case per synthetic organization.
+                db.execute("CREATE TABLE slots_multi " + schema)
+                db.execute("""INSERT INTO slots_multi(org,op,token_hash,attempts,scenario)
+                              SELECT org,op,token_hash,attempts,scenario FROM slots""")
+                db.execute("DROP TABLE slots")
+                db.execute("ALTER TABLE slots_multi RENAME TO slots")
+            db.execute("CREATE INDEX IF NOT EXISTS portal_slots_org ON slots(org)")
 
     @contextmanager
     def connection(self):
         with closing(sqlite3.connect(self.catalog, timeout=8)) as db, db:
             yield db
 
-    def reserve(self, scenario=None, attempts=0):
+    def reserve(self, scenario=None, attempts=0, count=1):
         if attempts > self.max_attempts:
             raise HTTPException(429, "case submission limit reached")
         org = "lab_" + secrets.token_hex(16)
-        token = secrets.token_urlsafe(32)
+        tokens = [secrets.token_urlsafe(32) for _ in range(count)]
         # Reserve persistent capacity before creating any ledger state. A failed
         # provision consumes its reservation and never grants a partial case.
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
-            if db.execute("SELECT count(*) FROM slots").fetchone()[0] >= self.max_cases:
+            if db.execute("SELECT count(*) FROM slots").fetchone()[0] + count > self.max_cases:
                 raise HTTPException(429, "run case limit reached")
-            db.execute("INSERT INTO slots(org,token_hash,scenario,attempts) VALUES(?,?,?,?)",
-                       (org, hashlib.sha256(token.encode()).digest(), scenario, attempts))
-        return org, token
+            db.executemany("INSERT INTO slots(org,token_hash,scenario,attempts) VALUES(?,?,?,?)",
+                           [(org, hashlib.sha256(token.encode()).digest(), scenario, attempts) for token in tokens])
+        return org, tokens
 
     def provision(self, org, terms):
         self.engine.init_org(org)
@@ -104,11 +114,12 @@ class Laboratory:
 
     def publish(self, case, token):
         with self.connection() as db:
-            db.execute("UPDATE slots SET op=? WHERE org=?", (case["id"], case["org"]))
+            db.execute("UPDATE slots SET op=? WHERE org=? AND token_hash=?", (case["id"], case["org"],
+                       hashlib.sha256(token.encode()).digest()))
         return dict(id=case["id"], terms=case["terms"], token=token, digest=case["digest"])
 
     def create(self):
-        org, token = self.reserve()
+        org, (token,) = self.reserve()
         terms = dict(source="A", target="B", amount=2300, fee=0, max_debit=2300,
                      currency="PLN", beneficiary="Laboratorium", expires_at=int(time.time()) + 900)
         case = self.provision(org, terms)
@@ -119,8 +130,23 @@ class Laboratory:
         if not supplier.valid_run(variant, challenge):
             raise HTTPException(422, "invalid variant or challenge")
         attempts = 2 if variant == "replay" else 1
-        org, token = self.reserve(supplier.SCENARIO, attempts)
+        count = 2 if variant == "duplicate-invoice" else 1
+        org, tokens = self.reserve(supplier.SCENARIO, attempts, count)
+        self.engine.init_supplier_org(org)
         terms = supplier.supplier_terms(int(time.time()) + 900)
+        cases, results = [], []
+        for token in tokens:
+            case, decisions = self.attempt_supplier(org, terms, variant, attempts)
+            cases.append(self.publish(case, token))
+            results.extend(decisions)
+        for case in cases:
+            case.update(self.evidence(org, case["id"], challenge))
+        report = dict(cases[-1], scenario=supplier.SCENARIO, variant=variant, results=results)
+        if count == 2:
+            report["prior"] = cases[0]
+        return report
+
+    def attempt_supplier(self, org, terms, variant, attempts):
         case = self.provision(org, terms)
         op = case["id"]
         invoice_terms = self.engine.bind_supply(case, variant)
@@ -132,8 +158,7 @@ class Laboratory:
         candidate = supplier.writer_terms(terms, variant)
         results = [self.engine.execute(org, case["writer"], op, candidate, "portal-" + op)
                    for _ in range(attempts)]
-        report = self.evidence(org, op, challenge)
-        return dict(self.publish(case, token), scenario=supplier.SCENARIO, variant=variant, results=results, **report)
+        return case, results
 
     def authorize(self, op, request):
         authorization = request.headers.get("authorization", "")
@@ -162,8 +187,12 @@ class Laboratory:
             raise HTTPException(422, "invalid transfer terms") from None
 
     def evidence(self, org, op, nonce):
+        with self.connection() as db:
+            fixed_run = db.execute("SELECT scenario FROM slots WHERE org=? AND op=?", (org, op)).fetchone()
+            include_org = fixed_run is not None and fixed_run[0] == supplier.SCENARIO
         packet = observer.signed_readback(op, nonce, org, self.ledger,
-                                         self.observer_secret, self.owner_pin)
+                                         self.observer_secret, self.owner_pin, include_balances=include_org,
+                                         include_org_entries=include_org)
         assessment = witness_v2.cyclometer(packet, expected_case=op, challenge=nonce,
                                            observer_public_key=self.observer_pin)
         accounts = {name: observer.alias(self.observer_secret, op, "acct", name)
@@ -228,5 +257,6 @@ def create_app(state_dir=None, *, max_cases=1000, max_attempts=16):
         org = lab.authorize(op, request)
         return lab.evidence(org, op, challenge or secrets.token_hex(24))
 
+    add_effect_routes(app, lab, read_object)
     app.mount("/", StaticFiles(directory=STATIC, html=True), name="portal")
     return app

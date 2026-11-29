@@ -234,10 +234,18 @@ def projection(db, org, case_id, key, public_key):
             data = {"variant":payload["variant"], "mandate_digest":payload["policy"]["mandate_digest"],
                     "release_id":payload["release"]["release_id"], "invoice_number":payload["invoice"]["invoice_number"],
                     "release_sha256":digest(payload["release"]), "invoice_sha256":digest(payload["invoice"])}
+            if "finance_mandate" in payload:
+                data.update(policy_sha256=digest(payload["policy"]), terms_sha256=digest(payload["invoice"]["terms"]),
+                            finance_mandate_sha256=digest(payload["finance_mandate"]))
+                data["signed_documents"] = {name:payload[name] for name in (
+                    "policy","policy_signature","supplier_public_key","release","release_signature",
+                    "invoice","invoice_signature","artifact")}
         elif kind == "supplier_gate":
             data = {name:payload[name] for name in ("variant","passed","fields","expected","observed",
                                                      "checks","mandate_digest")}
             data.update({name:payload[name] for name in ("mandate_state","approved_epoch","current_epoch")
+                         if name in payload})
+            data.update({name:payload[name] for name in ("finance","invoice_identity","paid_case_id","idempotency_key")
                          if name in payload})
         else:
             data = {k: payload[k] for k in ("decision","reason","fields") if k in payload}
@@ -295,7 +303,7 @@ def state(db, org, op):
             "terms":terms,"balances":accounts,"movements":movements}
 
 
-def signed_readback(op, challenge, org, ledger, key, pub, *, include_balances=False):
+def signed_readback(op, challenge, org, ledger, key, pub, *, include_balances=False, include_org_entries=False):
     """Sign the event chain and ledger projection from one read-only snapshot."""
     label = partial(alias,key,op)
     with snapshot(ledger) as db:
@@ -312,6 +320,8 @@ def signed_readback(op, challenge, org, ledger, key, pub, *, include_balances=Fa
                "movements":{label("acct",k):v for k,v in truth["movements"].items()},
                "balances":{label("acct",k):v for k,v in truth["balances"].items()} if include_balances else {},
                "balance_scope":"organization" if include_balances else "case-movements-only"}
+    if include_org_entries:
+        receipt["organization_entries"] = truth["total_entries"]
     receipt["id"] = label("obs",digest(receipt))
     receipt["at_ns"] = truth["at_ns"]
     signer = observer_signer(key)

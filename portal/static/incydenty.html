@@ -24,27 +24,40 @@
       <p class="eyebrow"><span class="small-rule"></span> Meta-SBOM / Studia przypadków</p>
       <h1>Laboratorium incydentów</h1>
       <p class="lede">Wybierz udokumentowany przypadek. Sprawdź na syntetycznej transakcji, jak decyzja bramki przekłada się na zapis w księdze.</p>
-    </div></div>
+    </div><a class="secondary resource-link" href="/zasoby.html">Rejestr wydań i wysyłka dokumentów →</a></div>
     <noscript><p>Włącz JavaScript, aby przeglądać katalog i uruchamiać próby.</p></noscript>
     <div id="catalog-error" class="notice" role="alert"></div>
     <section id="katalog" class="catalog-layout" aria-label="Katalog i dokumentacja przypadków">
       <div class="card catalog-card">
-        <div class="card-title"><h2>Katalog przypadków</h2><span id="count" class="tag" role="status">…</span></div>
+        <div class="card-title"><h2>Katalog przypadków</h2></div>
         <div class="catalog-tools">
           <label for="search">Szukaj <input id="search" type="search" placeholder="Nazwa, źródło, słowo kluczowe" disabled></label>
           <label for="kind">Rodzaj <select id="kind" disabled><option value="">Wszystkie</option><option value="incydent">Incydenty</option><option value="kampania">Kampanie</option></select></label>
+          <label for="group-filter" id="group-label" hidden>Obszar <select id="group-filter" disabled><option value="">Wszystkie obszary</option></select></label>
+          <label for="control-filter">Kontrola rozliczenia <select id="control-filter" disabled><option value="">Wszystkie kontrole</option></select></label>
         </div>
+        <div class="filter-results"><p id="count" class="catalog-count" role="status"></p><button id="clear-filters" type="button" hidden>Wyczyść filtry</button></div>
+        <a id="skip-cases" class="skip" href="#source-panel" hidden>Przejdź do opisu wybranego przypadku</a>
         <ul id="case-list" class="case-list" aria-label="Wybór przypadku"></ul>
-        <p class="empty-list" id="empty-list" hidden>Brak pasujących przypadków. Zmień słowa wyszukiwania lub rodzaj.</p>
+        <p class="empty-list" id="empty-list" hidden>Brak pasujących przypadków. Zmień zapytanie lub filtry.</p>
       </div>
-      <article id="source-panel" class="card source-panel" aria-labelledby="source-title" hidden>
-        <div class="source-meta"><span class="document-icon" aria-hidden="true"><i class="glyph doc"></i></span><span id="source-kind"></span></div>
+      <article id="source-panel" class="card source-panel" aria-labelledby="source-title" tabindex="-1" hidden>
+        <div class="source-meta"><span class="document-icon" aria-hidden="true"><i class="glyph doc"></i></span><span><span id="source-kind"></span><span id="source-group"></span></span></div>
         <h2 id="source-title"></h2>
         <p id="source-summary"></p>
-        <div class="source-byline"><a id="source-url" target="_blank" rel="noopener noreferrer"></a><span>Publikacja <time id="source-date"></time></span></div>
+        <div class="source-byline"><a id="source-url" target="_blank" rel="noopener noreferrer"></a></div>
+        <dl class="source-dates">
+          <div><dt>Publikacja źródła</dt><dd><time id="source-date"></time></dd></div>
+          <div><dt>Zdarzenie lub okres obserwacji</dt><dd id="source-occurred"></dd></div>
+        </dl>
+        <ul id="additional-sources" class="additional-sources" aria-label="Dodatkowe publikacje" hidden></ul>
         <div class="source-notes">
-          <h3>Powiązanie z ćwiczeniem</h3><p id="source-relation"></p>
+          <h3 id="source-control"></h3><p id="source-relation"></p>
           <h3>Zakres wniosków</h3><p id="source-limit"></p>
+        </div>
+        <div class="case-actions">
+          <a href="#proby" class="secondary resource-link">Porównaj próby rozliczenia</a>
+          <a id="case-resource" class="secondary resource-link" hidden>Uruchom próbę na zasobie →</a>
         </div>
       </article>
     </section>
@@ -60,7 +73,7 @@
     </section>
     <section id="proby" class="trials" aria-labelledby="trial-title">
       <h2 id="trial-title">Porównaj dwie próby</h2>
-      <p class="section-note">Oba przyciski uruchamiają rozliczenie syntetycznej faktury w testowej księdze. Każde uruchomienie zakłada osobną sprawę. Publikacja opisuje incydent, a ćwiczenie sprawdza wybrany warunek rozliczenia.</p>
+      <p class="section-note">Obie próby dotyczą syntetycznej faktury. Porównaj decyzje i liczbę wpisów w testowej księdze. Wyniki dotyczą wybranego warunku rozliczenia.</p>
       <div id="scenario-error" class="notice" role="alert"></div>
       <div class="trial-grid">
         <article id="control" class="card trial">
@@ -72,7 +85,8 @@
         <article id="scenario" class="card trial">
           <h3>Próba wariantu</h3>
           <p class="trial-intro" id="mapped-variant">Wczytywanie wariantów…</p>
-          <label for="variant">Wariant ćwiczenia <select id="variant" disabled></select></label>
+          <label for="variant">Wariant ćwiczenia <select id="variant" aria-describedby="variant-scope" disabled></select></label>
+          <p id="variant-scope" class="trial-intro"></p>
           <button id="run-scenario" type="button" class="primary run-trial" disabled>Uruchom wariant</button>
           <div id="scenario-output" class="trial-output" aria-label="Wynik próby wariantu"></div>
         </article>

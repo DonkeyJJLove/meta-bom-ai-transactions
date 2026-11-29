@@ -67,6 +67,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--observer-sha256", required=True)
-    parser.add_argument("--catalog", type=Path, default=Path(__file__).parent / "static" / "incydenty.json")
+    parser.add_argument("--catalog", type=Path, default=Path(__file__).parent / "walidacja-incydenty" / "katalog-v1.json")
     args = parser.parse_args()
     print(json.dumps(audit(args.archive, args.catalog, args.observer_sha256), indent=2))

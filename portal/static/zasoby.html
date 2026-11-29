@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173c39">
+  <meta name="color-scheme" content="light">
+  <title>Wysyłka i wydania · Meta-SBOM</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/zasoby.css">
+  <script src="/zasoby.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do laboratorium</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="/" aria-label="Meta-SBOM, strona główna"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Meta-SBOM</a>
+      <nav aria-label="Nawigacja laboratorium"><a href="#proba">Wybór próby</a><a href="#wyniki">Wyniki</a></nav>
+      <a class="repo" href="/incydenty.html">Katalog incydentów</a>
+    </div>
+  </header>
+  <main id="main" class="shell resource-page">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="small-rule"></span> Meta-SBOM / Laboratorium zasobów</p>
+        <h1 id="page-title">Wysyłka i wydania</h1>
+        <p class="lede">Wyślij dokument do testowej skrzynki lub opublikuj plik w lokalnym rejestrze. Porównaj zgodę właściciela z tym, co świadek odczytał po próbie.</p>
+      </div>
+    </section>
+    <noscript><p class="notice">Włącz JavaScript, aby wykonać próbę i pobrać jej dowód.</p></noscript>
+    <p id="resource-alert" class="notice" role="alert"></p>
+    <aside class="case-context" id="case-context" aria-labelledby="case-title" hidden>
+      <div><p>Przypadek z katalogu</p><h2 id="case-title"></h2><p id="case-variant"></p></div>
+      <button id="restore-case" class="secondary" type="button" hidden>Przywróć wariant przypadku</button>
+    </aside>
+    <section id="proba" class="card controls-card" aria-labelledby="choose-resource">
+      <h2 id="choose-resource">Wybierz zasób</h2>
+      <fieldset class="resource-choices" id="resource-choices" disabled>
+        <legend class="sr-only">Wybierz zasób testowy</legend>
+        <label class="resource-choice">
+          <input type="radio" name="resource" value="outbox" checked>
+          <span><strong>Skrzynka wysyłkowa</strong><small>Dokument dostawy i jego odbiorca</small></span>
+        </label>
+        <label class="resource-choice">
+          <input type="radio" name="resource" value="registry">
+          <span><strong>Rejestr wydań</strong><small>Plik wydania, wydawca i kanał publikacji</small></span>
+        </label>
+      </fieldset>
+      <div class="resource-setup">
+        <div>
+          <h3>Próba kontrolna</h3>
+          <p id="control-note">Ładowanie warunków próby…</p>
+          <button type="button" class="secondary" id="run-control" disabled>Uruchom kontrolę</button>
+        </div>
+        <div>
+          <label for="variant">Wariant ze zmianą</label>
+          <select id="variant" disabled aria-describedby="variant-note"><option>Ładowanie wariantów…</option></select>
+          <p id="variant-note"></p>
+          <button type="button" class="primary" id="run-variant" disabled>Uruchom wariant</button>
+        </div>
+      </div>
+    </section>
+    <section id="wyniki" class="resource-results" aria-labelledby="results-title">
+      <h2 id="results-title">Odczyt zasobu</h2>
+      <p class="section-note">Każda próba ma własny identyfikator. Liczba wpisów pochodzi z odczytu skrzynki i rejestru dla tej sprawy.</p>
+      <div class="result-pair">
+        <article class="card result-card" aria-labelledby="control-heading"><h3 id="control-heading" tabindex="-1">Kontrola</h3><div id="control-result"><p class="awaiting">Oczekuje na próbę kontrolną.</p></div></article>
+        <article class="card result-card" aria-labelledby="variant-heading"><h3 id="variant-heading" tabindex="-1">Wariant ze zmianą</h3><div id="variant-result"><p class="awaiting">Oczekuje na próbę wariantu.</p></div></article>
+      </div>
+    </section>
+    <p class="sr-only" role="status" id="run-status"></p>
+  </main>
+  <footer class="shell"><span>Meta-SBOM · Laboratorium procesów</span><a href="#main">Na początek</a></footer>
+</body>
+</html>

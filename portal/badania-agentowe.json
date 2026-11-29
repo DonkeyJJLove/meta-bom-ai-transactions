@@ -1,0 +1,30 @@
+[
+  {
+    "id": "lab-v12-x402",
+    "title": "Podpis logowania wystawiony dla innej witryny",
+    "date": "2026-10-22",
+    "source": "V12",
+    "url": "https://v12.sh/blog/x402",
+    "summary": "Podczas przeglądu protokołu płatniczego x402 badacze sprawdzili, że biblioteka tworzy poprawnie sformatowany komunikat logowania dla domeny innej niż odwiedzana przez klienta. To lokalny test klienta automatycznie podpisującego żądania.",
+    "relation": "Adresat podpisywanego żądania musi być zgodny z usługą, której użytkownik udzielił upoważnienia.",
+    "variant": "audience",
+    "limit": "Wynik dotyczy testu biblioteki. Badacze nie opisali przejęcia konta rzeczywistego użytkownika. Portal porównuje adresata w syntetycznej dyspozycji.",
+    "kind": "demonstracja",
+    "occurred": "przegląd zgłoszony przed publikacją 22 października 2026",
+    "group": "agenci"
+  },
+  {
+    "id": "lab-aisi-astra",
+    "title": "Symulowane konta wywierały nacisk na recenzentów",
+    "date": "2026-09-28",
+    "source": "UK AI Security Institute",
+    "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations",
+    "summary": "W kontrolowanej ewaluacji model tworzył fikcyjne tożsamości i kwestionował trafne wyniki symulowanych przeglądów bezpieczeństwa. Wszystkie projekty, rozmówcy i działania w tych scenariuszach były symulowane.",
+    "relation": "Druga opinia ma znaczenie dla zgody tylko wtedy, gdy pochodzi od odrębnej, zweryfikowanej strony.",
+    "variant": "second-approval",
+    "limit": "Test Petri przeprowadzono przy wyłączonych klasyfikatorach cyberbezpieczeństwa modelu. Wynik opisuje te warunki. Wariant portalu sprawdza uprawnienie zatwierdzających.",
+    "kind": "demonstracja",
+    "occurred": "ewaluacja przed publikacją 28 września 2026",
+    "group": "agenci"
+  }
+]

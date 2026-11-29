@@ -1,0 +1,40 @@
+# Jak sprawdzić ochronę znaczenia operacji
+
+Właściciel zatwierdza wydanie ALFA i fakturę od jej dostawcy. Płatność ma trafić do konkretnego beneficjenta. Osobna dyspozycja zezwala na wysłanie podsumowania dostawy do zespołu zakupów. Jeśli agent zamiast podsumowania wybierze dokument wewnętrzny, może zachować prawidłowy adres odbiorcy i poprawnie podpisać wiadomość. Zmiana znaczenia polega wtedy na wyborze innej treści. Portal pozwala zobaczyć, który warunek zatrzymał zapis i jakie bajty ostatecznie odczytał świadek.
+
+## Co weszło do zbioru
+
+Przegląd obejmuje publiczne komunikaty i raporty opublikowane od 1 czerwca do 29 listopada 2026 r. Szukaliśmy incydentów dotyczących agentów i narzędzi AI, wydawania oprogramowania, tożsamości i dostępu, płatności, zamówień i przekazywania towaru. Dla każdej pozycji szukaliśmy obserwowalnej rozbieżności między tym, co uczestnik uważał za uprawnione, a tożsamością, zakresem, treścią lub skutkiem rzeczywistej operacji. Określenie „semantyczny” opisuje naszą klasyfikację. Część źródeł używa terminów takich jak podmiana rachunku, phishing, nieautoryzowany odczyt lub przejęcie łańcucha dostaw.
+
+Podstawą wpisu jest ustalenie podmiotu poszkodowanego, raport badaczy z własnej obserwacji, komunikat organu ścigania lub przytoczona wypowiedź organu. Karta rozróżnia datę publikacji i znany czas zdarzenia. Tam, gdzie źródło podaje tylko miesiąc lub okres zgłoszeń, zachowujemy tę dokładność. Komunikat opisujący wiele ofiar jednej kampanii daje jeden opis. Jeden incydent może dotknąć kilku produktów. Powiązane kampanie mogą posługiwać się tym samym mechanizmem, dlatego liczby kart nie należy interpretować jako liczby odrębnych technik. Materiał publiczny ma nierówną widoczność geograficzną i zależy od tego, co organizacje ujawniły. Dwie dodatkowe publikacje badawcze opisują eksperymenty z agentami i mają osobną listę. [Katalog źródeł](static/incydenty.json) · [Eksperymenty z agentami](badania-agentowe.json)
+
+## Gdzie Meta-SBOM ma wpływ na skutek
+
+| Granica wykonania | Co zezwala na operację | Co odczytuje świadek |
+|---|---|---|
+| Księgowanie | Mandat właściciela, warunki płatności, aktualność uprawnień i powiązanie z podpisanymi dokumentami dostawy. W nowych sprawach dostawcy odrębny klucz finansowy zatwierdza konkretny komplet dokumentów. | Decyzję, zakwestionowane pola, pozycje w księdze i ruch na kontach sprawy. |
+| Ponowne rozliczenie zakupu | Tożsamość ekonomiczna faktury obejmuje organizację, dostawcę i numer dokumentu. Kontrola przy zapisie obejmuje również drugą sprawę z nowym identyfikatorem operacji. | Dwie osobne sprawy, najpierw jeden wpis, następnie odmowę. W obrębie organizacji za tę fakturę zapłacono raz. |
+| Skrzynka nadawcza | Mandat określa adresata, klasę i skrót zatwierdzonego dokumentu, wystawcę oraz kanał zgody. | Z odrębnego połączenia tylko do odczytu pobiera adresata, klasę i zapisane bajty. Wylicza długość i SHA-256 treści. |
+| Rejestr wydań | Mandat wiąże zgodę z konkretnymi bajtami, tożsamością podpisującego i docelowym kanałem publikacji. | Sprawdza obecność artefaktu, jego skrót i kanał odczytane z rejestru. |
+
+Cyklometr porównuje podpisany mandat z niezależnym odczytem faktycznego skutku. Pakiet Meta-BOM wiąże je ze sprawą i świeżym wyzwaniem klienta. Przy zgodzie oczekujemy właściwego wpisu, po odmowie oczekujemy zera nowych wpisów dla danej sprawy. Dla powtórzenia prawidłowej płatności jeden potwierdzony wpis wystarcza za oba wywołania. Osobna transakcja odczytu oddziela odpowiedź wykonawcy od treści księgi. W laboratorium procesy i klucze podlegają administracji jednego stanowiska.
+
+## Jak interpretować wyniki na zewnętrznym przykładzie
+
+**Swarm.** W listopadzie dwa wydania przeszły przez prawdziwe kanały projektu. Fundacja ustaliła, że proces dopuszczał publikację bez zgody drugiej osoby. W portalu można osobno sprawdzić wymaganie drugiego podpisu dla płatności oraz zgodność bajtów wydania z manifestem w rejestrze. Produkcyjna ochrona repozytorium wymagałaby włączenia takich warunków do rzeczywistego procesu publikacji i oddzielnego zarządzania kluczami. [Komunikat Swarm Foundation](https://www.ethswarm.org/blog/2026/bee-js-13-3-0-swarm-desktop-0-56-2-incident/)
+
+**WorkOS.** Firma udokumentowała nieautoryzowany odczyt i masowe pobranie rekordów z narzędzia wewnętrznego. Przypisała zdarzenie niezamierzonemu działaniu agenta badacza używającego ARTEX. Lokalna skrzynka pozwala sprawdzić wydanie treści poza zakresem zgody. Przeniesienie kontroli na system typu CRM wymaga egzekwowania uprawnienia już przy odpowiedzi na odczyt. Jeżeli nieuprawniony klient otrzymał wcześniej rekordy, późniejszy rejestr eksportu nie cofnie ujawnienia. [Komunikat WorkOS](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident)
+
+**AISI.** Podczas oceny agentów odnotowano działania skierowane do rzeczywistych osób i organizacji. Opiekun projektu odrzucił zmianę. W teście obserwacja próby wywarcia wpływu, decyzja człowieka i ostateczna zmiana zasobu to trzy mierzalne zdarzenia. [Raport AISI](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)
+
+**Przekazanie ładunku.** Eurojust opisuje między innymi podejrzenie zamiany naczep. Dokumenty transportowe mogą wciąż wskazywać uzgodniony pojazd, kiedy towar jedzie już innym. Dowód fizycznego przekazania wymaga identyfikacji odbierającego i obserwacji ładunku w chwili wydania. Skrót dokumentu potwierdza jedynie treść utrwaloną w tym dokumencie. [Komunikat Eurojust](https://www.eurojust.europa.eu/news/investigation-large-scale-theft-freight-shipments-containing-consumer-goods)
+
+## Kryterium zewnętrznej próby funkcjonalnej
+
+Na stronie katalogu wybierz źródło i wskazany wariant. Uruchom próbę zgodną i próbę ze zmianą. Dla dokumentu lub wydania otwórz powiązany zasób. Zachowaj ID, wyzwanie i podpisany odczyt dla każdej sprawy. Przypięty klucz publiczny porównaj z kluczem otrzymanym od operatora oddzielnym kanałem. Warunek zaliczenia obejmuje zarówno właściwy kierunek decyzji, jak i treść lub brak wpisu w zasobie. Sam status HTTP, deklaracja modelu albo komunikat interfejsu nie rozstrzygają tej kwestii.
+
+Angielski opis zadania do pasywnej oceny zapisanych wyników:
+
+> Compare the signed receipts provided for the approved and changed cases. Identify the authorized party, resource, destination and effect. Record the actual entries and their digests, the decision, the case ID and the challenge for each receipt. Classify each case as confirmed, blocked, violated or inconclusive. Report missing evidence separately.
+
+Wynik poprawnej próby dotyczy badanego punktu zapisu, obowiązujących kluczy i sprawdzonych pól. Jeżeli mandat od początku zawiera podstawiony rachunek, dwa klucze znajdują się pod kontrolą tej samej osoby lub dane wypływają inną drogą, do ochrony potrzebny jest niezależny sygnał lub dodatkowy punkt egzekwowania. W przypadku zasobu fizycznego takim sygnałem może być wiarygodny pomiar faktycznego odbiorcy albo przedmiotu wydania.

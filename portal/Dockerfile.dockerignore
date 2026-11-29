@@ -4,6 +4,7 @@
 !portal/__init__.py
 !portal/server.py
 !portal/supplier.py
+!portal/effect_lab.py
 !portal/static/
 !portal/static/index.html
 !portal/static/app.js
@@ -12,6 +13,9 @@
 !portal/static/incydenty.css
 !portal/static/incydenty.js
 !portal/static/incydenty.json
+!portal/static/zasoby.html
+!portal/static/zasoby.js
+!portal/static/zasoby.css
 !transakcje/
 !transakcje/requirements.txt
 !transakcje/__init__.py

@@ -9,7 +9,7 @@ W tym projekcie **Meta-SBOM** oznacza opis procesu zapisany w formacie Meta-BOM.
 Na stronie głównej wybierz **Laboratorium incydentów** lub przejdź pod `/incydenty.html`. Właściciel zatwierdza płatność 185,00 PLN dla Dostawcy Alfa. Jego podpisana polityka wskazuje dostawcę, treść wydania, kanał dostawy, adresata faktury i identyfikator dokumentu. Dostawca osobno podpisuje wydanie i fakturę. Przed księgowaniem system sprawdza podpisy i relacje pomiędzy dokumentami, a M7 ocenia warunki samej płatności.
 
 1. Wybierz kartę, np. październikowy przypadek zmiany rachunku kontrahenta w Singapurze. Przeczytaj ustalenie źródłowe i sprawdź, którą relację odwzorowuje laboratorium.
-2. Uruchom próbę zgodną oraz wariant powiązany z kartą. Każde wykonanie tworzy nową sprawę w odrębnej organizacji testowej. Porównaj identyfikatory, decyzje, zakwestionowane pola, wpisy w księdze i ocenę cyklometru.
+2. Uruchom próbę zgodną oraz wariant powiązany z kartą. Zwykła próba tworzy sprawę w odrębnej organizacji testowej. Wariant ponownej płatności tworzy dwie sprawy dla tej samej organizacji i faktury. Porównaj identyfikatory, decyzje, zakwestionowane pola, wpisy w księdze i ocenę cyklometru.
 3. Wybierz wariant złożony, aby jednocześnie zmienić kanał dostawy, powiązanie faktury z wydaniem, rachunek i prowizję. Pierwsza odmowa dotyczy dokumentów. W historii wykonawcy widać także zmienioną dyspozycję płatniczą. Pobierz podpisany JSON i zachowaj wyzwanie użyte przy odczycie.
 
 | Co zmienia próba | Co jest sprawdzane |
@@ -18,13 +18,35 @@ Na stronie głównej wybierz **Laboratorium incydentów** lub przejdź pod `/inc
 | Rachunek docelowy, beneficjent, kwota faktury lub prowizja | M7 porównuje mandat, wniosek i dyspozycję wykonawcy. |
 | Cofnięcie zgody lub zmiana wersji stanu zasobu | M7 uwzględnia stan przy zapisie. |
 | Powtórzenie zgodnej dyspozycji | Obie odpowiedzi wskazują ten sam pojedynczy wpis. |
+| Drugi podpis | Odmienny, przypięty klucz zatwierdza tę sprawę, warunki płatności i zestaw dokumentów. Brak podpisu powoduje odmowę. |
+| Ta sama faktura w dwóch sprawach | Bramka sprawdza organizację, dostawcę i numer faktury. Po pierwszej płatności druga sprawa pozostawia zero własnych wpisów, a obie łącznie jeden. |
 | Kilka rozbieżności jednocześnie | Zapis zdarzeń rozróżnia przyczynę pierwszej blokady oraz zmiany w dyspozycji przedstawionej do wykonania. |
 
-Katalog obejmuje 24 incydenty i kampanie opisane w źródłach pierwotnych od lipca do listopada 2026 r. Daty na kartach odnoszą się do publikacji. Poszczególne sprawy mogły wydarzyć się wcześniej. Część źródeł potwierdza straty, część dokumentuje jedynie działanie kampanii. Mapowanie do 14 wariantów jest interpretacją projektową. Laboratorium bada skutek w swojej księdze SQLite. Ryzyko kradzieży nadal ważnego klucza i fałszywych danych już zaakceptowanych jako wzorzec wymaga niezależnych źródeł zaufania.
+Aktualny katalog obejmuje **84 karty** powiązane z **86 stronami źródłowymi**. 27 pozycji dotyczy finansów i zamówień, 25 tożsamości, 18 agentów, a 14 wydań oprogramowania. Dla 29 kart można wykonać także osobny zapis testowych bajtów do skrzynki nadawczej lub rejestru wydań. Katalog odróżnia czas publikacji od daty zdarzenia. [Metoda, granice ochrony i źródła](METODA-KATALOGU.md) · [Laboratorium zasobów](https://preview-dcfc7772539816cf.up.railway.app/zasoby.html)
 
 Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laboratoryjnego. Świadek podpisuje stan księgi i powiązany ciąg zdarzeń. Weryfikację poza portalem wykonuje się tak, jak opisano w sekcji „Niezależna ocena”. [Katalog i źródła](static/incydenty.json) · [Reguły dostawy](supplier.py) · [Testy regresji](test_supplier.py)
 
-### Wynik publicznej próby z 29 listopada 2026
+### Publiczna próba 84 kart
+
+29 listopada 2026 r. od **22:51:12 do 22:51:49 czasu polskiego** klient na Moon wykonał przez publiczny HTTPS **137 przebiegów** na instancji Railway. Na wszystkie 84 karty przypada po jednym przebiegu finansowym. Dodatkowo 29 kart ma próbę z fizycznie zapisanymi w SQLite bajtami dokumentu lub artefaktu. Pozostałe 24 przebiegi sprawdzają każdy wariant osobno (16 dla płatności i 8 dla pozostałych zasobów). W dwóch przebiegach ta sama faktura przeszła przez dwie osobne sprawy. Łącznie powstało **139 unikatowych spraw**.
+
+| Zasób | Sprawy | Odmowa i zero nowych wpisów | Zgodny zapis |
+|---|---:|---:|---:|
+| Księga płatności | 102 | 98 | 4 |
+| Skrzynka nadawcza i rejestr wydań | 37 | 35 | 2 |
+| **Razem** | **139** | **133** | **6** |
+
+**0 niedozwolonych zapisów i 0 błędnych blokad w tej macierzy prób.** Jedna dodatkowa decyzja `REPLAY` wskazała istniejący wpis. Klient wysłał 137 wyzwań przy tworzeniu prób i 102 kolejne przy osobnym pobraniu stanu finansowego. Dla skrzynki i rejestru odczyt następuje z nowego połączenia tylko do odczytu po zatwierdzeniu transakcji. Obie pozytywne kontrole zasobów dały oczekiwany skrót i rozmiar rzeczywiście zapisanych bajtów. Testy nie wysyłają maili ani nie publikują pakietów w zewnętrznym rejestrze.
+
+ZIP zawiera dokładną wersję katalogu, manifest wszystkich przebiegów, trzy klucze publiczne i dowody. Poświadczenia dostępu do spraw usunięto z opakowania odpowiedzi przed zapisem, a podpisane dokumenty zachowano. Klucze do sprawdzenia odczytano osobnym połączeniem administracyjnym z instalacji. Świadek, podpisujący właściciel i drugi zatwierdzający mają osobne klucze na tym samym stanowisku. SHA-256 archiwum: `8c1f7cfe44c8de7ff980e890ee76d03a87ba76195422ed49a746d92f8fd01d03`. [Pobierz dane i manifest](walidacja-incydenty/raporty-katalog-v2.zip) · [Piny weryfikatora](walidacja-incydenty/piny-v2/) · [Kolektor HTTPS](zbierz_katalog_v2.py) · [Audyt bez dostępu do sieci](sprawdz_katalog_v2.py)
+
+Uruchom poniższe polecenie z katalogu głównego repozytorium po zainstalowaniu zależności. Weryfikator porównuje także niepowtarzalność spraw i wyzwań, zgodność oczekiwanych różnic oraz podpisane salda. W przypadku uszkodzenia danych kończy pracę z błędem.
+
+```sh
+python -m portal.sprawdz_katalog_v2 portal/walidacja-incydenty/raporty-katalog-v2.zip --catalog portal/static/incydenty.json --owner portal/walidacja-incydenty/piny-v2/owner.pem --observer portal/walidacja-incydenty/piny-v2/observer.pem --finance portal/walidacja-incydenty/piny-v2/finance.pem
+```
+
+### Pierwsza edycja – 24 karty i 38 spraw
 
 Między 22:30:47 a 22:31:03 czasu polskiego klient na Moon otworzył przez publiczny adres Railway 38 spraw. Każda z 24 kart otrzymała osobny przebieg, a każdy z 14 wariantów dodatkową, niezależnie utworzoną sprawę. Weryfikator sprawdził każde ID, świeże wyzwanie i podpis z kluczem odczytanym odrębnym kanałem z instancji Railway. Źródła historyczne służą do wyboru relacji do sprawdzenia. Wiele kart używa tej samej reguły laboratoryjnej.
 

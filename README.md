@@ -12,7 +12,9 @@ Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent prz
 
 **[Otwórz portal Meta-BOM](https://preview-dcfc7772539816cf.up.railway.app/)** · **[Laboratorium incydentów i dostaw](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html)**
 
-W nowym laboratorium płatność **185 zł dla Dostawcy Alfa** zależy również od tego, kto podpisał wydanie, jaka treść dotarła do odbiorcy i czy faktura dotyczy właśnie tej dostawy. Można porównać zgodną sprawę ze sprawą, w której zmieniono jedną lub kilka z tych relacji, a następnie pobrać podpisany odczyt księgi. Katalog zawiera 24 opisy opublikowane od lipca do listopada 2026 r. Wiele z nich prowadzi do tej samej kontroli. Każda karta wskazuje źródło, analogię i granicę próby. [Instrukcja i zakres pomiaru](portal/README.md#wydanie-dostawcy-faktura-i-płatność)
+**84 opisy incydentów i kampanii, 86 stron źródłowych, 24 wykonywalne warianty.** Przegląd obejmuje publikacje od czerwca do 29 listopada 2026 r. W katalogu można przejść od raportu źródłowego do tej relacji, którą sprawdza bramka, i zobaczyć granicę porównania. Dwie publikacje o symulacjach agentowych opisujemy osobno. [Przegląd i metoda](portal/METODA-KATALOGU.md) · [Pełna lista źródeł](portal/static/incydenty.json)
+
+W laboratorium płatność **185 zł dla Dostawcy Alfa** zależy od podpisanych warunków, dokumentów dostawy i drugiej zgody na tę samą operację. Najprostszy przykład błędu procesowego to żądanie zapłaty tej samej faktury w nowej sprawie. Pierwsza zgoda tworzy wpis, a następna próba kończy się odmową. W dodatkowym laboratorium można sprawdzić także wysyłkę niewłaściwego dokumentu albo publikację zmienionych bajtów w rejestrze. Każda próba kończy się podpisanym odczytem badanego zasobu. [Wysyłka i wydania na żywo](https://preview-dcfc7772539816cf.up.railway.app/zasoby.html) · [Wyniki i powtórzenie audytu](portal/README.md#publiczna-próba-84-kart)
 
 ## 0 błędów w 8 788 096 decyzjach bramki M7
 
