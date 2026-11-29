@@ -1,5 +1,7 @@
 # Meta-BOM AI Transactions
 
+> **0 błędnych decyzji M7 w 8 788 096 pełnych sprawach na Moon.** W 16 badanych profilach bramka zatrzymała przed zapisem wszystkie 7 140 328 niedozwolonych dyspozycji i poprawnie wykonała wszystkie 1 647 768 dozwolonych. Oznacza to **0 niedozwolonych zapisów i 0 błędnych blokad**. Każdą zaliczoną sprawę sprawdzono na podstawie podpisanego odczytu księgi. [Końcowy audyt pomiaru z 29 listopada 2026 r.](walidacja/godzina/licznik-koncowy.json)
+
 **Kto miał otrzymać pieniądze, kto przedstawił dyspozycję i co rzeczywiście zapisano w księdze?** Meta-BOM AI Transactions sprawdza te trzy rzeczy dla jednego przelewu. Właściciel zatwierdza warunki, bramka **M7** egzekwuje je przy zapisie, a **cyklometr semantyczny** porównuje zatwierdzony skutek z podpisanym odczytem księgi.
 
 [![Właściciel zatwierdza 23 zł z A na B. Wykonawca wskazuje C. M7 blokuje zapis, a świadek potwierdza zero pozycji.](docs/media/semantyka-przelewu.png)](docs/media/semantyka-przelewu.svg)
