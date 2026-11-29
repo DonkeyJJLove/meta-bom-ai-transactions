@@ -13,6 +13,9 @@
 !portal/static/incydenty.css
 !portal/static/incydenty.js
 !portal/static/case-guidance.js
+!portal/static/case-graph.js
+!portal/static/incydenty-obserwacje.json
+!portal/static/proba-naleznosci.json
 !portal/static/incydenty.json
 !portal/static/zasoby.html
 !portal/static/zasoby.js

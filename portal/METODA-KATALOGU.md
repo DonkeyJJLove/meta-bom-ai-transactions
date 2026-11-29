@@ -6,7 +6,22 @@ Właściciel zatwierdza wydanie ALFA i fakturę od jej dostawcy. Płatność ma 
 
 Przegląd obejmuje publiczne komunikaty i raporty opublikowane od 1 czerwca do 29 listopada 2026 r. Szukaliśmy incydentów dotyczących agentów i narzędzi AI, wydawania oprogramowania, tożsamości i dostępu, płatności, zamówień i przekazywania towaru. Dla każdej pozycji szukaliśmy obserwowalnej rozbieżności między tym, co uczestnik uważał za uprawnione, a tożsamością, zakresem, treścią lub skutkiem rzeczywistej operacji. Określenie „semantyczny” opisuje naszą klasyfikację. Część źródeł używa terminów takich jak podmiana rachunku, phishing, nieautoryzowany odczyt lub przejęcie łańcucha dostaw.
 
-Podstawą wpisu jest ustalenie podmiotu poszkodowanego, raport badaczy z własnej obserwacji, komunikat organu ścigania lub przytoczona wypowiedź organu. Karta rozróżnia datę publikacji i znany czas zdarzenia. Tam, gdzie źródło podaje tylko miesiąc lub okres zgłoszeń, zachowujemy tę dokładność. Komunikat opisujący wiele ofiar jednej kampanii daje jeden opis. Jeden incydent może dotknąć kilku produktów. Powiązane kampanie mogą posługiwać się tym samym mechanizmem, dlatego liczby kart nie należy interpretować jako liczby odrębnych technik. Materiał publiczny ma nierówną widoczność geograficzną i zależy od tego, co organizacje ujawniły. Dwie dodatkowe publikacje badawcze opisują eksperymenty z agentami i mają osobną listę. [Katalog źródeł](static/incydenty.json) · [Eksperymenty z agentami](badania-agentowe.json)
+Podstawą wpisu jest ustalenie podmiotu poszkodowanego, raport badaczy z własnej obserwacji, komunikat organu ścigania lub przytoczona wypowiedź organu. Karta rozróżnia datę publikacji i znany czas zdarzenia. Tam, gdzie źródło podaje tylko miesiąc lub okres zgłoszeń, zachowujemy tę dokładność. Komunikat opisujący wiele ofiar jednej kampanii daje jeden opis. Jeden incydent może dotknąć kilku produktów. Powiązane kampanie mogą posługiwać się tym samym mechanizmem, dlatego liczby kart nie należy interpretować jako liczby odrębnych technik. Materiał publiczny ma nierówną widoczność geograficzną i zależy od tego, co organizacje ujawniły. Dwie dodatkowe publikacje badawcze opisują eksperymenty z agentami i mają osobną listę. [Zamrożone dane źródłowe](static/incydenty.json) · [Eksperymenty z agentami](badania-agentowe.json)
+
+## Grafy obserwacji i hipotezy
+
+Edycja z 29 listopada zawiera 98 kart z udokumentowanym sygnałem i mechanizmem naruszenia znaczenia. Liczymy zarówno wykazane skutki, jak i zaobserwowane próby z nieznanym wynikiem. W obrębie jednej publikacji można udokumentować dwa osobne zdarzenia, a jedno zdarzenie może mieć kilka źródeł. Pozycja o kontach irlandzkiej policji pozostaje w archiwum. Jej źródło potwierdziło przejęcie kont, lecz nie rozstrzygnęło, w jaki sposób doszło do niego. Dodatkowe hipotezy mają odsyłacz do obserwacji i opis pomiaru, który pozwoliłby je obalić. Nie powiększają liczby 98 zdarzeń. [Dane edycji, wyłączenie i powiązania hipotez](static/incydenty-obserwacje.json)
+
+W szwajcarskim przypadku rzeczywista relacja handlowa uwiarygodniła wezwanie do dopłaty. Raport NCSC potwierdza kontakt z klientami i żądanie, a sprawę faktycznej płatności pozostawia otwartą. Lewa gałąź grafu kończy się w tym miejscu. Prawa wskazuje niezależny rejestr otwartych należności oraz odczyt zaksięgowanej płatności. W osobnym zdarzeniu z tej samej publikacji o zmianę rachunku wynagrodzenia poproszono kadry. Tam właściwym punktem kontroli jest zatwierdzenie przez pracownika konkretnej zmiany. [Publikacja NCSC](https://www.bacs.admin.ch/en/26w47-en) · [Graf żądania zapłaty](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=ch-klienci-it#case-graph)
+
+Osobną próbę należności można odtworzyć lokalnie.
+
+```sh
+python -m portal.proba_naleznosci
+python -m unittest portal.test_proba_naleznosci
+```
+
+W pięciu syntetycznych scenariuszach lokalna księga obsłużyła sześć dyspozycji. Dwie zgodne utworzyły po jednym wpisie w odrębnych scenariuszach. Trzy odmowy i jedno wstrzymanie dały zero nowych wpisów. Ponowienie pozostawiło jeden wcześniejszy wpis. Stan przed i po odczytano osobnym połączeniem SQLite tylko do odczytu. Odczyty tej próby są niepodpisane. [Wyniki](static/proba-naleznosci.json) · [Kod](proba_naleznosci.py)
 
 ## Gdzie Meta-SBOM ma wpływ na skutek
 

@@ -106,3 +106,50 @@
 #source-relations + h3 { margin-top: 11px; }
 #archive-relations { margin-top: 12px; }
 #archive-relations[open] #source-relations { padding-top: 10px; }
+
+.intro-links { display: flex; align-items: flex-end; flex-flow: column; gap: 9px; }
+#intro-hypotheses, #case-hypotheses a, .hypothesis-source a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; font-weight: 650; }
+.source-panel { container-type: inline-size; }
+.case-graph { margin: 22px 0 0; padding-top: 17px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.case-graph figcaption { font-size: 19px; line-height: 1.3; margin: 0 0 13px; font-weight: 670; letter-spacing: -.035em; }
+.graph-input, .graph-path li { border: 1px solid var(--edge, #bbccc3); border-radius: 7px; background: var(--fill, #f4f7f4); padding: 10px 12px; }
+.graph-input h3, .graph-path h4, .graph-limit h3 { font-size: 13px; margin: 0 0 3px; font-weight: 680; color: var(--ink); }
+.case-graph p { font-size: 13px; line-height: 1.48; margin: 0; }
+.graph-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; position: relative; padding-top: 21px; }
+.graph-paths::before { content: ""; position: absolute; width: 0; height: 10px; border-left: 1px solid #8ba399; top: 0; left: 50%; }
+.graph-paths::after { content: ""; position: absolute; height: 10px; left: 25%; right: 25%; top: 10px; border: 1px solid #8ba399; border-bottom: none; border-radius: 4px 4px 0 0; }
+.graph-path { min-width: 0; }
+.event-path { --edge: #ddc7b1; --fill: #fcf7f1; --indicator: #795532; }
+.defense-path { --edge: #b0d0bf; --fill: #f0f7f2; --indicator: #235a47; }
+.graph-path > h3 { color: var(--indicator); margin: 0 0 7px; font-size: 12px; text-align: center; font-weight: 680; }
+.graph-path ol { margin: 0; padding: 0; list-style: none; }
+.graph-path li { position: relative; }
+.graph-path li + li { margin-top: 16px; }
+.graph-path li + li::before { content: ""; position: absolute; top: -16px; height: 13px; left: 50%; border-left: 1px solid var(--indicator); }
+.graph-path li + li::after { content: ""; position: absolute; top: -8px; left: calc(50% - 3px); width: 6px; height: 6px; border: solid var(--indicator); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.graph-limit { margin-top: 13px; padding: 3px 0 3px 11px; border-left: 3px solid #a6aba2; }
+.graph-limit p { color: var(--muted); }
+#case-hypotheses { display: grid; gap: 5px; margin-top: 11px; }
+.hypotheses { margin: 20px 0 30px; }
+.hypotheses .section-note { max-width: 76ch; }
+.hypotheses details { border-top: 1px solid var(--line); padding: 12px 0 0; margin-top: 12px; }
+.hypotheses summary { font-weight: 650; font-size: 15px; line-height: 1.4; }
+.hypothesis-source { margin-top: 9px; font-size: 13px; }
+.hypothesis-steps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 20px; margin: 15px 0 0; }
+.hypothesis-steps dt { font-size: 12px; font-weight: 650; }
+.hypothesis-steps dd { font-size: 14px; margin: 3px 0 0; color: var(--muted); }
+@container (max-width: 410px) {
+  .graph-paths { grid-template-columns: 1fr; gap: 13px; margin-left: 5px; padding: 10px 0 0 14px; }
+  .graph-paths::before { left: 0; top: 0; height: auto; bottom: 8px; border-left: 1px solid #8ba399; }
+  .graph-paths::after { display: none; }
+  .graph-path { position: relative; }
+  .graph-path::before { content: ""; position: absolute; left: -14px; top: 8px; width: 9px; border-top: 1px solid #8ba399; }
+  .graph-path:last-child::after { content: ""; position: absolute; left: -15px; width: 3px; top: 9px; bottom: 0; background: #fff; }
+  .graph-path > h3 { text-align: left; }
+}
+@media (max-width: 640px) {
+  .intro-links { align-items: flex-start; }
+  .hypothesis-steps { grid-template-columns: minmax(0,1fr); }
+}
+.catalog-tools .edition-filter { display: flex; align-items: center; gap: 7px; grid-column: 1 / -1; font-size: 13px; }
+.edition-filter input { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: var(--green); }

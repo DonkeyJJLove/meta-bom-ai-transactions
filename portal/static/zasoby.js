@@ -315,16 +315,16 @@ async function init() {
   const caseId = params.get("case");
   const [config, catalog] = await Promise.allSettled([
     request("/api/resources").then(response => response.json()),
-    linked ? request("/incydenty.json").then(response => response.json()) : Promise.resolve([])
+    linked ? incidentCatalog.load(request) : Promise.resolve(null)
   ]);
   if (linked) {
     if (catalog.status === "rejected") return unavailable("Nie udało się wczytać wskazanego przypadku.");
-    const record = catalog.value.find(item => item.id === caseId);
+    const record = catalog.value.records.get(caseId);
     if (!record) return unavailable("Brak wskazanego przypadku w katalogu.");
     const back = el("back-catalog");
     back.href = "/incydenty.html?case=" + encodeURIComponent(record.id);
     back.textContent = "Wróć do opisu przypadku";
-    if (caseGuidance(record).kind !== "resource") {
+    if (incidentCatalog.guidance(record).kind !== "resource") {
       return unavailable("Dla tego przypadku nie przypisano porównania w skrzynce lub rejestrze wydań.");
     }
     linkedCase = record;
@@ -339,7 +339,7 @@ async function init() {
     }
     el("case-context").hidden = false;
     el("case-title").textContent = linkedCase.title;
-    el("case-limit").textContent = caseGuidance(linkedCase).note;
+    el("case-limit").textContent = incidentCatalog.guidance(linkedCase).note;
   }
   chooseResource(target ? target.split("-")[0] : "outbox", target);
   for (const id of ["proba", "wyniki", "trial-nav"]) el(id).hidden = false;

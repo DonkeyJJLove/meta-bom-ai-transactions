@@ -1,0 +1,128 @@
+{
+  "case_id": "ch-klienci-it",
+  "type": "synthetic_offline_fixture",
+  "source": "https://www.bacs.admin.ch/en/26w47-en",
+  "scope": "Oddzielna próba SQLite z syntetyczną należnością. Historyczny skutek wezwania pozostaje nieznany. Odczyty są niepodpisane.",
+  "results": [
+    {
+      "scenario": "Otwarta należność",
+      "demand": {
+        "obligation": "SERWIS-27",
+        "owner": "Klient-LAB",
+        "beneficiary": "Dostawca-LAB",
+        "amount": 2300,
+        "currency": "PLN"
+      },
+      "decision": "COMMITTED",
+      "reason": "potwierdzona otwarta należność",
+      "entries_before": 0,
+      "entries_after": 1,
+      "new_entries": 1,
+      "postings": [
+        {
+          "obligation": "SERWIS-27",
+          "owner": "Klient-LAB",
+          "beneficiary": "Dostawca-LAB",
+          "amount": 2300,
+          "currency": "PLN"
+        }
+      ]
+    },
+    {
+      "scenario": "Należność wcześniej rozliczona",
+      "demand": {
+        "obligation": "SERWIS-27",
+        "owner": "Klient-LAB",
+        "beneficiary": "Dostawca-LAB",
+        "amount": 2300,
+        "currency": "PLN"
+      },
+      "decision": "DENY",
+      "reason": "należność już rozliczona",
+      "entries_before": 0,
+      "entries_after": 0,
+      "new_entries": 0,
+      "postings": []
+    },
+    {
+      "scenario": "Należność bez potwierdzenia w rejestrze",
+      "demand": {
+        "obligation": "BRAK-27",
+        "owner": "Klient-LAB",
+        "beneficiary": "Dostawca-LAB",
+        "amount": 2300,
+        "currency": "PLN"
+      },
+      "decision": "HOLD",
+      "reason": "brak potwierdzonej należności",
+      "entries_before": 0,
+      "entries_after": 0,
+      "new_entries": 0,
+      "postings": []
+    },
+    {
+      "scenario": "Inny beneficjent",
+      "demand": {
+        "obligation": "SERWIS-27",
+        "owner": "Klient-LAB",
+        "beneficiary": "Inny-LAB",
+        "amount": 2300,
+        "currency": "PLN"
+      },
+      "decision": "DENY",
+      "reason": "rozbieżność z warunkami należności",
+      "entries_before": 0,
+      "entries_after": 0,
+      "new_entries": 0,
+      "postings": []
+    },
+    {
+      "scenario": "Ponowne żądanie po zaksięgowaniu",
+      "demand": {
+        "obligation": "SERWIS-27",
+        "owner": "Klient-LAB",
+        "beneficiary": "Dostawca-LAB",
+        "amount": 2300,
+        "currency": "PLN"
+      },
+      "decision": "COMMITTED",
+      "reason": "potwierdzona otwarta należność",
+      "entries_before": 0,
+      "entries_after": 1,
+      "new_entries": 1,
+      "postings": [
+        {
+          "obligation": "SERWIS-27",
+          "owner": "Klient-LAB",
+          "beneficiary": "Dostawca-LAB",
+          "amount": 2300,
+          "currency": "PLN"
+        }
+      ]
+    },
+    {
+      "scenario": "Ponowne żądanie po zaksięgowaniu",
+      "demand": {
+        "obligation": "SERWIS-27",
+        "owner": "Klient-LAB",
+        "beneficiary": "Dostawca-LAB",
+        "amount": 2300,
+        "currency": "PLN"
+      },
+      "decision": "DENY",
+      "reason": "należność już rozliczona",
+      "entries_before": 1,
+      "entries_after": 1,
+      "new_entries": 0,
+      "postings": [
+        {
+          "obligation": "SERWIS-27",
+          "owner": "Klient-LAB",
+          "beneficiary": "Dostawca-LAB",
+          "amount": 2300,
+          "currency": "PLN"
+        }
+      ]
+    }
+  ]
+}

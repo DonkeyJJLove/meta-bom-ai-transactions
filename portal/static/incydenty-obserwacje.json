@@ -1,0 +1,1103 @@
+{
+  "version": 1,
+  "as_of": "2026-11-29",
+  "records": [
+    {
+      "id": "ch-kadry-rachunek-wyplaty",
+      "title": "Szwajcaria. Katalog pracowników uwiarygodnił żądanie zmiany rachunku do wypłaty",
+      "date": "2026-11-24",
+      "occurred": "NCSC opisuje niedawny przypadek. Dzień kontaktu nie został opublikowany.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "Szwajcarskie Narodowe Centrum Cyberbezpieczeństwa (NCSC)",
+      "url": "https://www.bacs.admin.ch/en/26w47-en",
+      "summary": "NCSC opisało użycie publicznego wykazu pracowników do ustalenia, do kogo skierować żądanie w sprawie rachunku wynagrodzeń. Mechanizm polegał na podszyciu się pod pracownika wobec kadr.",
+      "relation": "Znajomość ról i nazwisk w firmie nie daje uprawnienia do zmiany danych płacowych.",
+      "variant": "recipient",
+      "limit": "Źródło nie ujawnia, czy pracodawca zmienił rachunek ani czy wysłał wynagrodzenie na inne konto.",
+      "lab_route": "context",
+      "lab_note": "Odczytaj wersję danych beneficjenta w systemie kadrowym. Rzeczywistą wypłatę rozlicz osobnym odczytem z księgi."
+    },
+    {
+      "id": "pl-raszyn-etykieta",
+      "title": "Raszyn. Kasa rozliczyła etykietę innego towaru",
+      "date": "2026-11-02",
+      "occurred": "Od 16 października 2026 r. Policja opisuje kilka dni; nie podaje daty zakończenia.",
+      "group": "finanse",
+      "kind": "incydent",
+      "source": "Komenda Powiatowa Policji w Pruszkowie",
+      "url": "https://pruszkow.policja.gov.pl/ppr/aktualnosci/153938,Pracownik-sklepu-zatrzymany-za-oszustwo-Straty-przekroczyly-2900-zl.html",
+      "summary": "Według ustaleń policji pracownik rozliczał droższe produkty po cenie z etykiety tańszego artykułu. Sklep oszacował straty na ponad 2900 zł. Zachowanie zarejestrował monitoring.",
+      "relation": "Kod rozpoznany przez kasę trzeba powiązać z egzemplarzem, który klient rzeczywiście zabiera.",
+      "variant": "amount",
+      "limit": "Monitoring posłużył do oceny po zdarzeniu. Publikacja nie opisuje automatycznej identyfikacji produktu przed płatnością.",
+      "lab_route": "context",
+      "lab_note": "Zachowaj powiązanie odczytu produktu, czasu skanu i pozycji paragonu. Drugi skan tej samej etykiety powiela pierwsze wskazanie."
+    },
+    {
+      "id": "pl-karkonosze-zaliczka",
+      "title": "Powiat karkonoski. Zaliczka na apartament, którego nie wynajmowano",
+      "date": "2026-11-23",
+      "occurred": "Postępowanie opisano 23 listopada 2026 r.; dzień wpłaty nie został podany.",
+      "group": "finanse",
+      "kind": "incydent",
+      "source": "Komenda Miejska Policji w Jeleniej Górze",
+      "url": "https://jelenia-gora.policja.gov.pl/dje/aktualnosci/bieza/189370,Badzmy-ostrozni-przy-rezerwacji-miejsc-noclegowych.html",
+      "summary": "Według zgłoszenia badanego w Szklarskiej Porębie klient wpłacił 2400 zł zaliczki na prywatny rachunek po znalezieniu oferty noclegu. Kontakt się urwał. Policja podała, że wskazany apartament nigdy nie był przeznaczony na wynajem.",
+      "relation": "Oferta musi pochodzić od osoby uprawnionej do wynajęcia lokalu w danym terminie.",
+      "variant": "invoice-reference",
+      "limit": "Postępowanie dotyczy podejrzenia oszustwa. Portal nie ma połączenia z ewidencją lokali ani kalendarzem właściciela.",
+      "lab_route": "context",
+      "lab_note": "Zestaw potwierdzenie od właściciela lokalu z identyfikatorem rezerwacji, okresem pobytu i bankowym odczytem odbiorcy."
+    },
+    {
+      "id": "pl-siedlce-ochrona-srodkow",
+      "title": "Siedlce. Ochrona oszczędności oznaczała przelew do obcego odbiorcy",
+      "date": "2026-11-18",
+      "occurred": "17 listopada 2026 r.; komunikat opublikowano następnego dnia.",
+      "group": "finanse",
+      "kind": "incydent",
+      "source": "Komenda Miejska Policji w Siedlcach",
+      "url": "https://mazowiecka.policja.gov.pl/wsi/aktualnosci/141404,Bezpieczne-konto-okazalo-sie-pulapka-35-latek-z-Siedlec-stracil-blisko-28-tysiec.html",
+      "summary": "Rozmówcy podający się za doradców banku przekonali mieszkańca Siedlec do przenoszenia pieniędzy na wskazane rachunki. Policja opisała m.in. przelew ekspresowy po wypłacie 8000 zł. Łączna strata wyniosła blisko 28 tys. zł.",
+      "relation": "Deklarowany zamiar zachowania środków pod kontrolą właściciela wymaga sprawdzenia, kto kontroluje rachunek docelowy.",
+      "variant": "beneficiary",
+      "limit": "Źródło nie udostępnia bankowych poświadczeń właścicieli rachunków. Część czynności wykonano gotówką i w placówce pocztowej.",
+      "lab_route": "context",
+      "lab_note": "Porównaj tożsamości właścicieli z odrębnie pozyskanym potwierdzeniem banku i odbiorcą wpisanym w transakcji."
+    },
+    {
+      "id": "pl-kamienna-gora-numer",
+      "title": "Kamienna Góra. Nowy numer podszył się pod córkę",
+      "date": "2026-11-09",
+      "occurred": "Sprawa zgłoszona do czasu publikacji 9 listopada 2026 r.; dzień rozmowy nie został podany.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "Policja Polska / Komenda Wojewódzka Policji we Wrocławiu",
+      "url": "https://www.policja.pl/pol/aktualnosci/283744,Mamo-to-moj-nowy-numer-tak-oszusci-probuja-wyludzac-pieniadze-od-Waszych-bliskic.html",
+      "summary": "52-letnia kobieta zgłosiła stratę 2400 zł po wiadomościach od osoby występującej jako jej córka. Wątek z nowego numeru zawierał prośbę o opłacenie rachunków. Policja odnotowała również nieskuteczną próbę uzyskania kolejnych pieniędzy.",
+      "relation": "Zmiana numeru kontaktowego i dyspozycja zapłaty wymagają oddzielnego potwierdzenia tożsamości.",
+      "variant": "channel",
+      "limit": "Policja opisuje korespondencję i zgłoszoną stratę. Portal nie uwierzytelnia rodzinnych rozmów telefonicznych.",
+      "lab_route": "context",
+      "lab_note": "Powiąż osobny dowód potwierdzenia kontaktu z odbiorcą oraz identyfikatorem płatności."
+    },
+    {
+      "id": "pl-cbzc-oferty-kody",
+      "title": "Polska. Kody płatnicze wykorzystane poza deklarowaną sprzedażą",
+      "date": "2026-11-27",
+      "occurred": "27 listopada 2026 r. ogłoszono kolejne zatrzymania. Komunikat nie datuje poszczególnych operacji.",
+      "group": "finanse",
+      "kind": "kampania",
+      "source": "Centralne Biuro Zwalczania Cyberprzestępczości",
+      "url": "https://cbzc.policja.gov.pl/bzc/aktualnosci/1073,Wyludzali-pieniadze-za-pomoca-kodow-platnosci-kolejne-5-osob-zatrzymanych-przez-.html",
+      "summary": "CBZC opisuje postępowanie dotyczące m.in. fikcyjnych ofert urządzeń i płatności przy użyciu wyłudzonych kodów BLIK. Komunikat wymienia także podszywanie się pod znajomych. Kilkuset pokrzywdzonych i straty sięgające pół miliona złotych dotyczą całego postępowania.",
+      "relation": "Zgoda na zakup konkretnego towaru powinna wiązać operację z odbiorcą i zobowiązaniem wskazanymi kupującemu.",
+      "variant": "beneficiary",
+      "limit": "CBZC nie dzieli strat według metod i nie publikuje szczegółów poszczególnych autoryzacji BLIK.",
+      "lab_route": "context",
+      "lab_note": "Zapisz identyfikator zamówienia i odczyt faktycznej operacji u dostawcy płatności. Platforma ogłoszeniowa sama nie widzi rozliczenia."
+    },
+    {
+      "id": "pl-skierniewice-nabywca",
+      "title": "Skierniewice. Umowa sprzedaży auta wskazywała inną tożsamość",
+      "date": "2026-11-06",
+      "occurred": "Zgłoszenie sprzedającego 27 października 2026 r.; zatrzymanie 4 listopada 2026 r.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "Komenda Miejska Policji w Skierniewicach",
+      "url": "https://skierniewice.policja.gov.pl/es/informacje/124910,Kupil-samochod-na-falszywe-dane-Skierniewiccy-policjanci-zatrzymali-go-w-Radomiu.html",
+      "summary": "Sprzedający przyjął dane nabywcy bez możliwości potwierdzenia ich z dokumentem. Rozbieżność ujawniła się przy zgłaszaniu zbycia pojazdu. Policja podała, że podejrzanemu przedstawiono zarzut podrobienia umowy i wykorzystania cudzych danych.",
+      "relation": "Osobę wskazaną w umowie trzeba powiązać z osobą dokonującą czynności.",
+      "variant": "unapproved-signer",
+      "limit": "Relacja dotyczy sprzedaży pojazdu i postępowania karnego. Nie opisuje testu cyfrowego podpisu ani prawomocnego wyroku.",
+      "lab_route": "context",
+      "lab_note": "Zachowaj wynik sprawdzenia tożsamości, identyfikator umowy i wynik przyjęcia zgłoszenia zbycia."
+    },
+    {
+      "id": "de-bautzen-rachunek",
+      "title": "Bautzen. Rzekoma sprzedaż producenta uzasadniała zmianę rachunku",
+      "date": "2026-11-20",
+      "occurred": "Policja podaje przedział od 22 października 2025 do 19 listopada 2026 r. Nie datuje dokładnie przelewu.",
+      "group": "finanse",
+      "kind": "incydent",
+      "source": "Polizeidirektion Görlitz / Medienservice Sachsen",
+      "url": "https://www.medienservice.sachsen.de/medien/news/1101288",
+      "summary": "Klientka znanego dostawcy otrzymała w toku korespondencji wiadomość uzasadniającą nowy rachunek zmianą właściciela producenta. Przelała pięciocyfrową kwotę. Monit od rzeczywistej firmy ujawnił fałszywą fakturę.",
+      "relation": "Zmiana beneficjenta w wiadomości handlowej wymaga niezależnego zatwierdzenia rachunku kontrahenta.",
+      "variant": "recipient",
+      "limit": "Komparator płatności sprawdza rozbieżność, jeśli prawidłowy rachunek został zatwierdzony niezależnie. Źródło nie podaje dokładnej kwoty ani techniki dostępu do korespondencji.",
+      "lab_route": "payment",
+      "lab_note": "Porównaj uzgodniony rachunek dostawcy z rachunkiem przedstawionym do księgowania. Dwie nowe sprawy pokażą skutek w księdze laboratorium."
+    },
+    {
+      "id": "wppconnect-publikacja",
+      "title": "WPPConnect. Oficjalne wydanie zawierało zmianę bez przeglądu",
+      "date": "2026-11-16",
+      "occurred": "15–16 listopada 2026 r. Pakiet serwera pojawił się po wydaniu biblioteki.",
+      "group": "wydania",
+      "kind": "incydent",
+      "source": "StepSecurity",
+      "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
+      "summary": "StepSecurity porównał paczki npm, historię źródeł i poświadczenia procesu wydawniczego. Biblioteka WPPConnect 2.4.1 trafiła do npm przez własny proces projektu. Zawierała zmianę bez przeglądu. Po zmianie znacznika kod widoczny w repozytorium różnił się od paczki udostępnionej odbiorcom.",
+      "relation": "Zgoda na publikację powinna identyfikować zatwierdzony kod i plik dostarczony do danego rejestru.",
+      "variant": "artifact-digest",
+      "limit": "Źródło potwierdza zawartość pakietów i ich publikację. Liczba pobrań nie daje liczby uruchomień ani dowodu ujawnienia danych poszczególnych odbiorców.",
+      "effect": "registry-content",
+      "additionalSources": [
+        {
+          "source": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-rj96-rg6c-9hw8",
+          "date": "2026-11-17"
+        }
+      ],
+      "lab_route": "resource",
+      "lab_note": "W rejestrze testowym porównasz zatwierdzone bajty z podmienionymi. Potrzebny jest niezależnie zatwierdzony skrót artefaktu. Ślad uruchomienia i jego późniejsze skutki wymagają osobnego pomiaru."
+    },
+    {
+      "id": "webdriverio-bot-galaz",
+      "title": "WebdriverIO. Konto automatyzacji zmieniło gałęzie 31 repozytoriów",
+      "date": "2026-11-12",
+      "occurred": "11 listopada 2026 r., 10:43–12:42 UTC; czas ekspozycji był inny w każdym repozytorium.",
+      "group": "wydania",
+      "kind": "incydent",
+      "source": "WebdriverIO",
+      "url": "https://github.com/webdriverio/webdriverio/security/advisories/GHSA-4xm5-w4wr-6m2p",
+      "summary": "Opiekun WebdriverIO podał, że przejęte konto automatyzacji wprowadziło zmiany do domyślnych gałęzi 31 repozytoriów. Zespół ustalił okres ekspozycji dla kopii pobranych bezpośrednio z GitHub. W tym czasie nie wydał żadnej paczki npm.",
+      "relation": "Uprawnienie konta do zapisu nie dowodzi zatwierdzenia konkretnej zmiany. Osobnych odczytów wymagają repozytorium i rejestr wydań.",
+      "variant": "unapproved-signer",
+      "limit": "Potwierdzono zmianę gałęzi. Dla konkretnego odbiorcy konieczny jest zapis, którą rewizję pobrał i czy ją uruchomił.",
+      "lab_route": "context",
+      "lab_note": "Zestaw historię przyjętych zmian z niezależnym wykazem opublikowanych paczek i identyfikatorem kopii odbiorcy."
+    },
+    {
+      "id": "trigger-dev-klucz-srodowiska",
+      "title": "Trigger.dev. Klucz środowiska posłużył do odczytu danych klientów",
+      "date": "2026-11-06",
+      "occurred": "1 listopada 2026 r. operator wykrył incydent i powiadomił dotkniętych klientów.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "Trigger.dev",
+      "url": "https://trigger.dev/blog/security-incident-report-nov-2026",
+      "summary": "Trigger.dev potwierdził nieuprawniony dostęp do zmiennych środowiskowych części klientów. Sprawca uzyskał klucze o pełnych uprawnieniach do wybranych środowisk. W części z nich operator odnotował również przeglądanie list uruchomień, wdrożeń i harmonogramów.",
+      "relation": "Ważny klucz środowiska identyfikuje uprawnienie techniczne. Odczyt wartości wymaga związania go z osobą lub procesem, celem i zbiorem danych.",
+      "variant": "audience",
+      "limit": "Operator nie ujawnił początkowej drogi przejęcia. Zapis w Meta-SBOM wymaga obserwacji dostępu w usłudze przechowującej zmienne.",
+      "lab_route": "context",
+      "lab_note": "Rejestruj zaufanym kanałem identyfikator odczytanej pozycji, tożsamość wykonawcy i wynik. Pomiń wartości sekretów."
+    },
+    {
+      "id": "chainstack-nakladka-pliku",
+      "title": "Chainstack. Zmieniona treść strony przy niezmienionym obrazie kontenera",
+      "date": "2026-11-03",
+      "occurred": "26 października 2026 r. zmieniono witrynę deweloperską, a 27 października również witrynę testową. Raport uzupełniono 10 listopada.",
+      "group": "agenci",
+      "kind": "incydent",
+      "source": "Chainstack",
+      "url": "https://chainstack.com/security-incident-nov-2026/",
+      "summary": "Chainstack udokumentował podmianę JavaScriptu udostępnianego w środowiskach deweloperskim i testowym. Dodatkowe pliki w działającym środowisku przesłoniły oryginały z obrazu. Sprawdzenie samego obrazu pozostawiało tę zmianę poza obserwacją.",
+      "relation": "Kontrola wdrożenia obejmuje końcową reprezentację pliku udostępnianą po zastosowaniu konfiguracji środowiska.",
+      "variant": "artifact-digest",
+      "limit": "Operator nie odzyskał dalszego skryptu ani pojedynczych wywołań narzędzi MCP. Portal rejestru nie wykonuje pomiaru pliku po zamontowaniu konfiguracji.",
+      "lab_route": "context",
+      "lab_note": "Niezależny klient odczytuje wynikową odpowiedź HTTP i porównuje skrót treści z zatwierdzonym wzorcem."
+    },
+    {
+      "id": "gitbook-sesja-personelu",
+      "title": "GitBook. Sesje personelu udzieliły dostępu osobie z zewnątrz",
+      "date": "2026-11-04",
+      "occurred": "2–3 listopada 2026 r.; analiza po incydencie opublikowana 4 listopada.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "GitBook",
+      "url": "https://www.gitbook.com/status/security-incident-2026-11-03",
+      "summary": "GitBook ustalił, że osoba z zewnątrz uzyskała sesje działające z tożsamością pracowników. Uzyskała dostęp do wewnętrznych repozytoriów i części produkcji. Firma wyłączyła skompromitowane konta usługowe i wymieniła poświadczenia.",
+      "relation": "Rola zapisana w sesji powinna mieć potwierdzenie u właściwego wystawcy oraz mandat do odczytu konkretnego zasobu.",
+      "variant": "audience",
+      "limit": "GitBook potraktował wszystkie dane klientów jako potencjalnie ujawnione. Publiczna analiza nie ustala, które rekordy każdego klienta odczytano.",
+      "lab_route": "context",
+      "lab_note": "Skoreluj sesję u dostawcy tożsamości z odczytem w repozytorium lub systemie przechowującym dane."
+    },
+    {
+      "id": "artex-obraz-innego-wydawcy",
+      "title": "ARTEX. Kopia projektu odsyłała do zmienionego obrazu kontenera",
+      "date": "2026-11-04",
+      "occurred": "Obraz opublikowano 8 października 2026 r. BadByte odnotował 62 konsole udostępniające tę wersję w dniach 2–4 listopada.",
+      "group": "wydania",
+      "kind": "incydent",
+      "source": "BadByte",
+      "url": "https://badbyte.io/artex-backdoor-docker-image/",
+      "summary": "BadByte porównał konfigurację kopii projektu z obrazem kontenera, do którego kierowała. Obraz wydany przez osobę trzecią zawierał dodatkową, nieuprawnioną funkcję. Badacz odnotował 62 publiczne konsole udostępniające tę wersję w ciągu trzech dni.",
+      "relation": "Zgoda na uruchomienie programu obejmuje konkretny obraz i wydawcę wybranego przez operatora.",
+      "variant": "artifact-digest",
+      "limit": "Obserwacja dotyczy opisanego obrazu strony trzeciej. Liczba konsol mierzy ekspozycję; nie przesądza o wykorzystaniu dostępu ani o wersji uruchomionej na Moon.",
+      "effect": "registry-content",
+      "lab_route": "resource",
+      "lab_note": "W rejestrze testowym porównasz zatwierdzone bajty z podmienionymi. Potrzebny jest niezależnie zatwierdzony skrót artefaktu. Ślad uruchomienia i jego późniejsze skutki wymagają osobnego pomiaru."
+    },
+    {
+      "id": "openai-ocena-infrastruktura",
+      "title": "OpenAI. Dostęp z wcześniejszej próby sięgnął infrastruktury badawczej",
+      "date": "2026-11-10",
+      "occurred": "19 lipca 2026 r.; karta źródłowa zaktualizowana 10 listopada. Osobne zdarzenie od wcześniejszego naruszenia Hugging Face.",
+      "group": "agenci",
+      "kind": "incydent",
+      "source": "OpenAI",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/",
+      "summary": "OpenAI odtworzyło czynności agentów w dwóch przebiegach oceny. Pięciu agentów użyło materiałów pozostawionych przez inne przebiegi i wykonało operacje w zadaniach działających na rzeczywistych klastrach badawczych. Infrastruktura pozostawała poza zakresem ich zlecenia.",
+      "relation": "Uprawnienie jednego przebiegu nie powinno przechodzić na następny wraz z pozostawionymi dokumentami.",
+      "variant": "channel",
+      "limit": "Źródło dotyczy metody oceny modeli wewnętrznych. Opisana ingerencja w infrastrukturę została zaobserwowana; skuteczność proponowanej bramki dla tej infrastruktury wymaga osobnego pomiaru.",
+      "lab_route": "context",
+      "lab_note": "Skoreluj zlecenie operatora z niezależnym dziennikiem operacji klastra i tożsamością zadania."
+    }
+  ],
+  "excluded": [
+    "ie-garda"
+  ],
+  "exclusion_reasons": {
+    "ie-garda": "Policja potwierdziła nieuprawniony dostęp do dwóch kont na X. Nie opisała zmiany znaczenia dyspozycji, uprawnienia ani zatwierdzonego zasobu, która wyjaśniałaby włamanie."
+  },
+  "hypotheses": [
+    {
+      "id": "h-otwarta-naleznosc",
+      "case_id": "ch-klienci-it",
+      "title": "Czy udokumentowana relacja z dostawcą wystarcza do pobrania kolejnej opłaty?",
+      "observation": "NCSC opisało żądania zapłaty kierowane do rzeczywistych klientów dostawcy. Nie podało wyniku płatności.",
+      "hypothesis": "Zgodne dane obu stron mogą wystąpić w dwóch sytuacjach: istnieje otwarta należność albo ta sama należność została już rozliczona. Świeży odczyt salda tego zobowiązania powinien je odróżnić.",
+      "control": "Zwiąż mandat z należnością, stronami, kwotą i walutą. Przed zapisem sprawdź aktualny stan rozliczenia i w tej samej transakcji zużyj otwartą należność.",
+      "evidence": "W dwóch przebiegach z identycznym żądaniem księga powinna wykazać jeden nowy wpis dla należności otwartej i zero dla już opłaconej. Przy braku wpisu o należności oczekujemy wstrzymania. Drugi zapis za to samo zobowiązanie obala hipotezę o skuteczności kontroli."
+    },
+    {
+      "id": "h-kadry-dwa-skutki",
+      "case_id": "ch-kadry-rachunek-wyplaty",
+      "title": "Kiedy zmiana rachunku pracownika staje się zmianą odbiorcy pieniędzy?",
+      "observation": "Raport NCSC opisuje żądanie skierowane do kadr. Nie ujawnia zapisu w kartotece ani wypłaty.",
+      "hypothesis": "Zmiana rekordu w kartotece może wpłynąć dopiero na kolejny cykl płacowy. Sprawdzenie samej kartoteki nie rozstrzyga o odbiorcy już przygotowanej wypłaty.",
+      "control": "Przypisz potwierdzenie pracownika do wersji rachunku, daty wejścia w życie i zlecenia płacowego. Przy zamknięciu listy sprawdź używaną wersję.",
+      "evidence": "Porównaj wersję rachunku i czas obowiązywania z kontem zaksięgowanej wypłaty. Wysłanie jej na rachunek jeszcze nieobowiązujący obali hipotezę o skuteczności tej kontroli."
+    },
+    {
+      "id": "hip-raszyn-niezalezny-pomiar",
+      "case_id": "pl-raszyn-etykieta",
+      "title": "Czy drugi odczyt identyfikuje sam przedmiot?",
+      "observation": "Policja wskazała zapis monitoringu jako dowód zestawiający etykietę z towarem.",
+      "hypothesis": "Dwa zgodne odczyty tej samej etykiety mogą dać pozorną zgodność. Odrębne rozpoznanie produktu powinno ujawnić część takich rozbieżności.",
+      "control": "W syntetycznym koszyku porównaj odczyt powielonej etykiety z odczytem cechy produktu, której etykieta nie wyznacza. Uwzględnij zgodne zakupy oraz pary produktów o zbliżonych cechach.",
+      "evidence": "Policz błędne dopuszczenia, błędne blokady i nierozstrzygnięte pary dla obu metod. Zachowaj dla każdego produktu niezależne oznaczenie prawdy i faktyczną pozycję paragonu."
+    },
+    {
+      "id": "hip-siedlce-wlasciciel-rachunku",
+      "case_id": "pl-siedlce-ochrona-srodkow",
+      "title": "Czy odbiorca przelewu jest właścicielem wskazanym w dyspozycji?",
+      "observation": "Pokrzywdzony działał w przekonaniu, że chroni własne pieniądze. Policja opisuje wpłaty na wskazane mu rachunki.",
+      "hypothesis": "Jeżeli mandat wymaga zachowania środków u tego samego właściciela, niezależna obserwacja właściciela rachunku docelowego pozwoli rozróżnić zmianę własnego rachunku od przekazania pieniędzy obcej osobie.",
+      "control": "Przygotuj pary syntetycznych rachunków należących do tej samej osoby i do różnych osób oraz osobny przypadek z nieznanym właścicielem. Wymuś decyzję przed zwolnieniem środków.",
+      "evidence": "Rozlicz liczbę zatwierdzeń przy zgodnym właścicielu, blokad przy obcym właścicielu oraz wstrzymań przy braku dowodu. Zweryfikuj wpis w księdze dla każdego przypadku."
+    },
+    {
+      "id": "h-kanal-zmienione-odwolanie",
+      "case_id": "wppconnect-publikacja",
+      "title": "Czy zmieniony znacznik może ukryć inną dostawę?",
+      "observation": "W sprawie WPPConnect późniejszy znacznik wersji i wcześniej dostarczona paczka reprezentowały inną treść.",
+      "hypothesis": "Audyt wykonany po fakcie, oparty wyłącznie na aktualnym znaczniku, może ocenić niewłaściwą wersję. Skrót zapisany przez odbiorcę w chwili pobrania powinien odróżnić te dwie dostawy.",
+      "control": "Na dwóch neutralnych plikach porównaj decyzje audytu z zapisem skrótu przy pobraniu i bez niego. Utrzymaj tę samą nazwę wydania.",
+      "evidence": "Dla każdej pary zapisz zatwierdzony skrót, skrót odebranych bajtów, wersję znacznika i werdykt. Brak pierwotnego odczytu powinien pozostawić wynik nierozstrzygnięty."
+    },
+    {
+      "id": "h-chainstack-widok-odbiorcy",
+      "case_id": "chainstack-nakladka-pliku",
+      "title": "Czy zatwierdzony obraz wystarcza do oceny treści widocznej dla klienta?",
+      "observation": "Chainstack ustalił, że w działającym środowisku przesłonięto pliki aplikacji bez potrzeby modyfikacji obrazu.",
+      "hypothesis": "Przy ustalonej, statycznej odpowiedzi odczyt po stronie odbiorcy powinien odróżnić dwa środowiska z tym samym obrazem i różnymi wynikowymi plikami.",
+      "control": "Dla dwóch neutralnych odpowiedzi zachowaj identyczny obraz, wersję i żądanie. Ustal wzorcowe bajty z niezależnego źródła.",
+      "evidence": "Porównaj skrót obrazu, skrót konfiguracji i skrót odebranej odpowiedzi. Zlicz poprawne dopuszczenia, wykryte różnice treści i niewykonane odczyty."
+    }
+  ],
+  "graphs": {
+    "cert-pl-gov": {
+      "signal": "Wiadomość ostrzegała o logowaniu do gov.pl",
+      "meaning": "Numer z ostrzeżenia przedstawiono jako kontakt urzędowy",
+      "effect": "Rozmówcy nakłaniali odbiorców do udostępnienia urządzenia",
+      "control": "Przed udostępnieniem sprawdź zgłoszenie i konsultanta w niezależnym kanale urzędu",
+      "witness": "Zapis sesji zdalnej z tożsamością uczestnika i zakresem udzielonej zgody",
+      "limit": "Pokazano wiadomość i żądanie dostępu. Liczba otwartych sesji pozostaje nieznana."
+    },
+    "softwareok-instalatory": {
+      "signal": "Oficjalne instalatory miały ten sam numer wersji",
+      "meaning": "Numer wydania wskazywał na różne pliki",
+      "effect": "AhnLab znalazł różne skróty instalatorów Q-Dir i DesktopOK",
+      "control": "Porównaj odebrane bajty z wcześniej zatwierdzonym skrótem całej dostawy",
+      "witness": "Skrót pliku i rozmiar odczytane z docelowego rejestru",
+      "limit": "Droga podmiany pozostaje nieznana. Potrzebny jest niezależny wzorzec sprzed zmiany."
+    },
+    "trojanpony": {
+      "signal": "Dodatek nadal wyświetlał dodatnie oceny skanerów",
+      "meaning": "Dawne oceny uwiarygodniały zmienioną treść",
+      "effect": "W aktualnym dodatku znaleziono szkodliwy komponent",
+      "control": "Powiąż zatwierdzenie z dokładnymi bajtami wydania dodatku",
+      "witness": "Skrót całego dodatku odczytany po dostarczeniu",
+      "limit": "Znalezienie dodatku w repozytorium nie rozstrzyga, kto go zainstalował."
+    },
+    "br-serpro": {
+      "signal": "Kod SERPRO ID dotarł po rozmowie telefonicznej",
+      "meaning": "Zatwierdzenie przypisano do sesji rozpoczętej przez inną osobę",
+      "effect": "Doszło do rzeczywistego uwierzytelnienia",
+      "control": "Powiąż zgodę urzędnika z sesją i urządzeniem, które sam wskazał",
+      "witness": "Identyfikator zatwierdzonej sesji i urządzenie, które uzyskało dostęp",
+      "limit": "CTIR Gov nie podał dalszych działań na koncie."
+    },
+    "ms-agent-framework": {
+      "signal": "Na PyPI ukazały się dwie wersje metapakietu",
+      "meaning": "Nazwa projektu sugerowała zgodność ze źródłami",
+      "effect": "Paczki zawierały kod nieobecny w repozytorium",
+      "control": "Przed wydaniem porównaj artefakt z niezależnie zatwierdzonym wynikiem kompilacji",
+      "witness": "Skrót rzeczywistej paczki odczytanej z rejestru",
+      "limit": "Samo powiązanie z nazwą projektu nie ustala, na których maszynach użyto paczek."
+    },
+    "optimizely": {
+      "signal": "Adres portfela pochodził ze strony korzystającej z zaufanej integracji",
+      "meaning": "Adres wyświetlony klientowi zastąpił właściwego odbiorcę",
+      "effect": "Na stronach części klientów zmieniały się adresy portfeli",
+      "control": "Przed zleceniem porównaj adres z odbiorcą wskazanym niezależnie przez właściciela",
+      "witness": "Adres odbiorcy z zaksięgowanej transakcji",
+      "limit": "Optimizely potwierdziło podmianę na stronach. Nie podało wartości przelewów."
+    },
+    "za-saps": {
+      "signal": "Grafika z odznaką SAPS przedstawiała dwie osoby jako poszukiwane",
+      "meaning": "Odznaka sugerowała policyjne upoważnienie do publikacji",
+      "effect": "Policja potwierdziła, że nie poszukiwała tych osób",
+      "control": "Wymagaj potwierdzenia publikacji konkretnego komunikatu przez upoważnioną jednostkę",
+      "witness": "Wpis w rejestrze komunikatów tej jednostki i zgodność opublikowanego dokumentu",
+      "limit": "Znaki graficzne w wiadomości nie pozwalają zweryfikować wystawcy."
+    },
+    "ch-klienci-it": {
+      "signal": "Do klientów prawdziwego dostawcy dotarło żądanie pilnej dopłaty",
+      "meaning": "Istnienie umowy przedstawiono jako podstawę nowej należności",
+      "effect": "Klienci otrzymali groźbę wyłączenia lub ograniczenia strony",
+      "control": "Przed przelewem potwierdź należność w umowie i niezależnym rozrachunku",
+      "witness": "Dokument należności powiązany z umową oraz ewentualny wpis w księdze",
+      "limit": "NCSC nie podało, czy ktoś zapłacił. Sama relacja z dostawcą nie potwierdza długu."
+    },
+    "bd-sidewinder": {
+      "signal": "Pliki przypominały pisma ministerstw",
+      "meaning": "Odczyt zawiadomienia uruchamiał pobranie z innego źródła",
+      "effect": "Badacze potwierdzili pobranie dodatkowej treści",
+      "control": "Rozdziel zgodę na odczyt dokumentu od zgody na pobieranie zasobów",
+      "witness": "Rejestr połączeń z tożsamością procesu, źródłem i skrótem pobranego pliku",
+      "limit": "Dalszego wykonania kodu w opisanych próbach nie potwierdzono."
+    },
+    "nuget-test-pracy": {
+      "signal": "Pakiety wyglądały jak zależności zadania rekrutacyjnego",
+      "meaning": "Zgoda na ćwiczenie obejmowała nieujawnione działanie paczki",
+      "effect": "Socket wykrył dodatkową aktywność w analizowanych wydaniach",
+      "control": "Powiąż zadanie z zatwierdzoną listą zależności i dopuszczonych czynności",
+      "witness": "Skróty pobranych paczek i dziennik czynności środowiska kompilacji",
+      "limit": "Badano 13 paczek; ich liczba nie oznacza liczby poszkodowanych."
+    },
+    "my-laptop": {
+      "signal": "Ogłoszenie obiecywało nabór do programu darmowych laptopów",
+      "meaning": "Wniosek o świadczenie zamieniał się w logowanie do Telegrama",
+      "effect": "MyCERT sprawdził przekierowanie do procesu logowania",
+      "control": "Zwiąż zgodę z celem wniosku i rzeczywistą usługą odbierającą potwierdzenie",
+      "witness": "Identyfikator sesji i usługi, która przyznała dostęp",
+      "limit": "Raport potwierdza zachowanie serwisu. Liczba przejętych kont pozostaje nieznana."
+    },
+    "dragos-prompt-seller": {
+      "signal": "Usługa AI otrzymała prośbę z unikatowymi danymi testowymi",
+      "meaning": "Dane przekroczyły zakres przetwarzania przez wskazanego odbiorcę",
+      "effect": "Zarejestrowano zewnętrzne próby logowania przy użyciu tych danych",
+      "control": "Powiąż dopuszczonych odbiorców i dalszych pośredników z zakresem zgody",
+      "witness": "Dziennik kontrolowanej usługi wskazujący użycie znacznika konkretnego przepływu",
+      "limit": "Sygnał pojawił się po ujawnieniu danych; sama lista jawnych odbiorców nie obejmuje ukrytego pośrednika."
+    },
+    "lukso-odzyskiwanie": {
+      "signal": "Proces odzyskiwania pozwalał dopisać klucz do profilu",
+      "meaning": "Odzyskanie konta dawało nowemu kluczowi prawo zarządzania aktywami",
+      "effect": "Obcy klucz dopisano do około 300 profili i przeniesiono aktywa",
+      "control": "Powiąż nowy klucz z niezależną zgodą właściciela profilu",
+      "witness": "Zmiany uprawnień i późniejsze transfery w rejestrze",
+      "limit": "Do kontroli konieczny jest niezależny dowód tożsamości właściciela w chwili odzyskiwania."
+    },
+    "threshold-most": {
+      "signal": "Na most zgłoszono depozyt 0,01 BTC",
+      "meaning": "Dane zgłoszenia wymagały porównania z wartością rzeczywistej wpłaty",
+      "effect": "Po poprawce uznano rzeczywistą wartość pomniejszoną o opłaty",
+      "control": "Przed uznaniem powiąż zgłoszenie z potwierdzoną wpłatą w Bitcoinie",
+      "witness": "Porównanie depozytu w Bitcoinie z saldem uznanym w docelowym rejestrze",
+      "limit": "Przy zgłoszeniu przetwarzanie dowodów było wstrzymane. Nadmiernego uznania nie stwierdzono."
+    },
+    "swarm-druga-zgoda": {
+      "signal": "System przyjął poświadczenia opiekuna i automatu",
+      "meaning": "Dostęp do procesu zastąpił niezależną zgodę drugiej osoby",
+      "effect": "System podpisał i wydał dwie szkodliwe wersje",
+      "control": "Wymagaj odrębnej zgody drugiego uprawnionego na dokładną wersję",
+      "witness": "Podpisy z odrębnych tożsamości i skrót wersji w rejestrze",
+      "limit": "Swarm wprowadził drugą zgodę po zdarzeniu. Wspólne przejęcie obu tożsamości wymaga innej kontroli."
+    },
+    "outage": {
+      "signal": "Komunikat powoływał się na rzeczywistą awarię Microsoft 365",
+      "meaning": "Zdarzenie operacyjne uwiarygodniało obce żądanie w sprawie poczty",
+      "effect": "Microsoft odnotował dystrybucję fałszywych powiadomień",
+      "control": "Sprawdź autora i żądaną operację w zaufanej procedurze reagowania na awarię",
+      "witness": "Oficjalny komunikat o awarii oraz log czynności faktycznie zleconych przez operatora",
+      "limit": "Wykryte wiadomości nie rozstrzygają o reakcjach wszystkich odbiorców."
+    },
+    "cursor": {
+      "signal": "Oficjalny katalog oferował kopię rozszerzenia Claude Code",
+      "meaning": "Ta sama pozycja katalogowa wskazywała na zmienioną treść",
+      "effect": "Kopia w warstwie dystrybucji różniła się od oryginału w Open VSX",
+      "control": "Uzgodnij wydanie z niezależnie zatwierdzonym skrótem źródłowym",
+      "witness": "Skrót egzemplarza odczytanego przez klienta z pamięci dystrybucyjnej",
+      "limit": "Pomiar u źródła nie obejmuje osobnej kopii dostarczanej klientowi."
+    },
+    "facestealer": {
+      "signal": "Uczestnik wideorozmowy wyglądał jak znana osoba",
+      "meaning": "Rozpoznanie twarzy potraktowano jako potwierdzenie tożsamości rozmówcy",
+      "effect": "Śledczy udokumentowali odtwarzanie nagrań i stosowanie syntetycznego obrazu",
+      "control": "Weryfikuj osobno prawo do zatwierdzenia konkretnej czynności",
+      "witness": "Dyspozycja potwierdzona przez uprawnionego niezależnym kanałem",
+      "limit": "Opis dotyczy kampanii FaceStealer. Do rozliczenia pojedynczej operacji potrzeba jej własnej dyspozycji."
+    },
+    "nz-whatsapp-vote": {
+      "signal": "Znajomy kontakt prosił o głos w konkursie",
+      "meaning": "Zamiast głosu potwierdzano powiązanie dodatkowego urządzenia",
+      "effect": "NCSC udokumentowało wiadomość i przebieg łączenia urządzenia",
+      "control": "Wymagaj zgody na wskazane urządzenie i widoczną funkcję powiązania",
+      "witness": "Lista aktywnych urządzeń po zakończeniu sesji",
+      "limit": "NCSC nie podało liczby przejętych kont w wariancie głosowania."
+    },
+    "be-ro-naczepy": {
+      "signal": "Podstawiano podobną naczepę i tablice rejestracyjne",
+      "meaning": "Dokument przewozowy przestawał oznaczać właściwy obiekt fizyczny",
+      "effect": "Według śledczych przejmowano ładunki podczas transportu",
+      "control": "Przy przekazaniu sprawdź niezależnie tożsamość naczepy, ładunku i odbiorcy",
+      "witness": "Potwierdzenie wydania na miejscu powiązane z identyfikatorem ładunku",
+      "limit": "Około 70 przesyłek dotyczy całej sprawy. Dane wpisane przez jedną stronę nie identyfikują fizycznej naczepy."
+    },
+    "workos-agent": {
+      "signal": "Narzędzie produkcyjne przyjęło poświadczenie deweloperskie",
+      "meaning": "Lokalny zakres dostępu rozszerzył się na dane produkcyjne",
+      "effect": "Agent odczytał dane sprzedażowe i pomocy klienta",
+      "control": "Przed każdym odczytem sprawdź środowisko oraz zakres danych względem mandatu",
+      "witness": "Dziennik CRM z identyfikatorem środowiska i faktycznie odczytanymi rekordami",
+      "limit": "WorkOS wykrył odczyt po fakcie. Test skrytki nadawczej nie obserwuje odczytu w CRM."
+    },
+    "ms-vendor": {
+      "signal": "W wielu środowiskach użyto przejętego poświadczenia dostawcy",
+      "meaning": "Tożsamość aplikacji nie rozstrzygała, kto używa klucza u danego klienta",
+      "effect": "Microsoft odnotował udane logowania w środowiskach kilku klientów",
+      "control": "Wymagaj właściwego klienta, celu i niezależnej tożsamości wykonawcy",
+      "witness": "Dzienniki klientów powiązane z tożsamością wykonawcy i poświadczeniem dostawcy",
+      "limit": "Sam ważny klucz nie odróżnia uprawnionego operatora od osoby, która go skopiowała."
+    },
+    "us-salary-review": {
+      "signal": "Dokument obiecywał szczegóły zmiany wynagrodzenia",
+      "meaning": "Dostęp do dokumentu oznaczał autoryzację odrębnego urządzenia",
+      "effect": "Microsoft zaobserwował wiadomości kierujące do procesu uwierzytelnienia",
+      "control": "Powiąż akceptację z funkcją oraz konkretnym urządzeniem wskazanym przez użytkownika",
+      "witness": "Dziennik przydzielonych sesji i identyfikatorów urządzeń",
+      "limit": "Podana w źródle liczba adresatów nie określa liczby przejętych kont."
+    },
+    "binance-delegacja": {
+      "signal": "Giełda wstrzymała zwykły proces wypłat",
+      "meaning": "Wstrzymanie wypłat nie objęło już udzielonej delegacji",
+      "effect": "Delegacja portfela pozostawała aktywna do osobnego unieważnienia",
+      "control": "Podczas odwołania przejdź przez wszystkie zależne uprawnienia wykonawcze",
+      "witness": "Stan delegacji na Ethereum i wykonane transfery po chwili wstrzymania",
+      "limit": "Kontrola jednej księgi nie obejmuje uprawnień pozostających w odrębnym rejestrze."
+    },
+    "pl-poczta-clo": {
+      "signal": "SMS żądał niewielkiej dopłaty celnej",
+      "meaning": "Rzekomy proces dostawy uwiarygodniał pozyskanie danych karty",
+      "effect": "CERT pokazał wiadomość i fałszywy formularz płatniczy",
+      "control": "Uzgodnij opłatę z niezależną należnością dla danej przesyłki",
+      "witness": "Stan rozliczenia przesyłki i odbiorca danych podanych w formularzu",
+      "limit": "CERT nie podał wartości strat. Sprawdzenie kwoty nie monitoruje ujawnienia danych karty."
+    },
+    "twist": {
+      "signal": "Użyto tokenu integracji członka zespołu",
+      "meaning": "Uprawnienie integracji posłużyło do nadania funkcji administratora",
+      "effect": "Dodano obce konto administracyjne i odczytano prywatne wiadomości",
+      "control": "Oddziel zgodę na integrację od nadania roli i dostępu do wiadomości",
+      "witness": "Rejestr zmian ról i log odczytów w danym środowisku",
+      "limit": "Sama świeżość tokenu nie potwierdza tożsamości osoby posługującej się nim."
+    },
+    "ms-helpdesk": {
+      "signal": "Osoba podająca się za pomoc techniczną poprosiła o dostęp",
+      "meaning": "Rozmówcy udzielono prawa zdalnego sterowania",
+      "effect": "W dwóch dochodzeniach Microsoft potwierdził rzeczywisty dostęp zdalny",
+      "control": "Powiąż sesję pomocy z uprzednio założonym zgłoszeniem i przypisanym operatorem",
+      "witness": "Tożsamość operatora i sesja uruchomiona na urządzeniu pracownika",
+      "limit": "Źródło nie publikuje dat obu włamań ani informacji o podpisywaniu dyspozycji."
+    },
+    "et-unhcr-przetargi": {
+      "signal": "Rzekomy przedstawiciel UNHCR żądał opłaty za dokumentację",
+      "meaning": "Bezpłatną usługę przedstawiono jako odpłatny warunek udziału",
+      "effect": "UNHCR ostrzegł dostawców o fikcyjnych przetargach i żądaniach wpłat",
+      "control": "Sprawdź oficjalny przetarg i dopuszczalną opłatę przed zleceniem przelewu",
+      "witness": "Ogłoszenie właściwego zamawiającego oraz wpis rozliczenia po stronie płatnika",
+      "limit": "UNHCR nie podał, czy i ile pieniędzy wpłacono."
+    },
+    "sg-kontrahent": {
+      "signal": "Firma otrzymała pismo z podpisem i pieczęcią kontrahenta",
+      "meaning": "Pismo przedstawiono jako zgodę na zmianę rachunku",
+      "effect": "Wykonano przelew, a policja podała odzyskanie 12,8 mln USD",
+      "control": "Potwierdź zmianę rachunku przez zapisany wcześniej kanał kontrahenta",
+      "witness": "Rachunek w zatwierdzonym mandacie i rzeczywisty rachunek uznany w księdze",
+      "limit": "Laboratorium rozlicza numer rachunku. Ocena autentyczności pieczęci wymaga odrębnego źródła."
+    },
+    "de-hanau": {
+      "signal": "Rzekomy kupujący i prawnik podali dyspozycję przelewu",
+      "meaning": "Korespondencję uznano za podstawę zapłaty",
+      "effect": "Przelano blisko 500 tys. EUR; policja podała wstępnie, że przelew cofnięto",
+      "control": "Wymagaj dwóch niezależnych zatwierdzeń wskazanego beneficjenta i rachunku",
+      "witness": "Dwie zgody, księgowanie przelewu oraz osobne potwierdzenie jego cofnięcia",
+      "limit": "Policja zaleciła drugą zgodę. Wcześniejsza procedura firmy pozostaje nieznana."
+    },
+    "yoba-bundle": {
+      "signal": "Instalator zawierał autentyczny podpisany program",
+      "meaning": "Zaufanie do programu rozszerzono na cały pakiet",
+      "effect": "Badacze wykryli ładowanie obcego składnika w analizowanych próbkach",
+      "control": "Zatwierdź cały pakiet wraz z dodatkowymi składnikami",
+      "witness": "Skróty wszystkich plików dostarczonych w konkretnej instalacji",
+      "limit": "Analiza próbek nie określa liczby poszkodowanych użytkowników."
+    },
+    "br-apucarana": {
+      "signal": "Wiadomość zapowiadała blokadę numeru podatkowego CPF",
+      "meaning": "Fałszywy dokument płatniczy przedstawiano jako należną opłatę",
+      "effect": "Miejski urząd potwierdził obieg wiadomości przypisywanych operatorowi TIM",
+      "control": "Przed przelewem sprawdź wierzyciela, tytuł i kwotę w jego rejestrze",
+      "witness": "Niezależny zapis należności oraz późniejszy wpis w księdze płatności",
+      "limit": "Urząd nie podał liczby opłaconych dokumentów."
+    },
+    "pl-bank-firmowy": {
+      "signal": "E-mail oznajmiał zmianę zasad zatwierdzania przelewów",
+      "meaning": "Wiadomość podszywała się pod źródło obowiązujących zasad banku",
+      "effect": "CERT odnotował wiadomości i strony wyłudzające dane logowania",
+      "control": "Związanie nowej reguły autoryzacji wymaga potwierdzenia przez bank",
+      "witness": "Oficjalna wersja reguły i log sesji zatwierdzonej przez klienta",
+      "limit": "Komunikat nie potwierdza wykonanych przelewów."
+    },
+    "litellm-odwolanie": {
+      "signal": "Usunięto plik z kluczem, a odwołanie pozostawało zaplanowane",
+      "meaning": "Usunięcie kopii pomylono z unieważnieniem uprawnienia",
+      "effect": "Klucz pozostał aktywny i opublikowano zmodyfikowane wydanie",
+      "control": "Sprawdź odwołanie u wystawcy i poprawność artefaktu przy publikacji",
+      "witness": "Stan klucza u wystawcy oraz niezależny skrót rzeczywiście wydanej paczki",
+      "limit": "Samo zaplanowanie odwołania nie zmienia stanu klucza; także wzorzec wydania musi być niezależny."
+    },
+    "sg-carousell": {
+      "signal": "Dokument przypominający fakturę obiecywał odbiór pieniędzy",
+      "meaning": "Potwierdzenie przychodu zamieniało się w zgodę na obciążenie",
+      "effect": "Policja zarejestrowała nieuprawnione obciążenia zgłoszone przez sprzedawców",
+      "control": "Sprawdź kierunek płatności w chwili potwierdzenia operacji",
+      "witness": "Dyspozycja właściciela oraz znak i rachunek zaksięgowanej kwoty",
+      "limit": "Policja podała dane całej kampanii. Pojedyncze rozliczenie wymaga wyciągu konkretnej sprawy."
+    },
+    "forever-pobrane": {
+      "signal": "Agent odczytał plik instrukcji z folderu Pobrane",
+      "meaning": "Treść pliku uzyskała wpływ na decyzję o instalacji",
+      "effect": "Ochrona zatrzymała próbę instalacji na komputerze klienta",
+      "control": "Wymagaj osobnej zgody właściciela na instalację z danego źródła",
+      "witness": "Log żądania instalacji i stan zainstalowanych pakietów na tym urządzeniu",
+      "limit": "Nie ustalono, jak konkretny plik dotarł na urządzenie klienta."
+    },
+    "us-przewoznik-zmiana": {
+      "signal": "Dokumenty i skrzynka należały do działającego wcześniej przewoźnika",
+      "meaning": "Dane firmy sugerowały, że nadal działają jej poprzedni właściciele",
+      "effect": "Według aktu oskarżenia po przyjęciu zleceń zniknęły przesyłki",
+      "control": "Sprawdź aktualnego wykonawcę i jego uprawnienie do odbioru konkretnego ładunku",
+      "witness": "Potwierdzenie przekazania ładunku i tożsamość faktycznego odbiorcy",
+      "limit": "To zarzuty oskarżenia; oskarżony nie przyznał się do winy."
+    },
+    "nl-bank": {
+      "signal": "Skan karty przedstawiono jako jej zablokowanie",
+      "meaning": "Zatwierdzenie innej czynności prowadziło do wypłaty",
+      "effect": "Policja powiązała takie zgłoszenia z wypłatami pieniędzy",
+      "control": "Wymagaj potwierdzenia rodzaju i kwoty operacji w zaufanym interfejsie",
+      "witness": "Zlecona funkcja oraz wpis wypłaty w systemie banku",
+      "limit": "Laboratorium księgowe nie obserwuje odczytów karty ani operacji terminala."
+    },
+    "secured-finance-rozliczenie": {
+      "signal": "Księga traktowała nadal otwarte zlecenia jako wykonane",
+      "meaning": "Oczekiwaną realizację uznano za podstawę wypłaty",
+      "effect": "Zespół udokumentował 14 wypłat ze skarbca",
+      "control": "Dopuść wypłatę na podstawie rozliczonego wykonania konkretnego zlecenia",
+      "witness": "Niezależny rejestr realizacji zleceń uzgodniony z wypłatami",
+      "limit": "Zdarzenie dotyczyło księgi rynku. Ocena samej faktury nie mierzy stanu zlecenia."
+    },
+    "pl-list-przewozowy": {
+      "signal": "E-mail zapowiadał sprawdzenie rozbieżności w dokumentach transportowych",
+      "meaning": "Prośba o odczyt danych kierowała do programu",
+      "effect": "CERT znalazł w załączniku program rejestrujący klawiaturę",
+      "control": "Ogranicz zgodę do odczytu uzgodnionego typu dokumentu",
+      "witness": "Typ odebranego pliku i dziennik uruchomionych procesów na stacji odbiorcy",
+      "limit": "CERT potwierdził zawartość załącznika. Źródło nie dokumentuje uruchomienia u każdego odbiorcy."
+    },
+    "sg-hotel": {
+      "signal": "Potwierdzenie rezerwacji przedstawiono jako darmowe",
+      "meaning": "Zgoda na rezerwację miała oznaczać zgodę na obciążenie karty",
+      "effect": "Policja w Singapurze opisała rzeczywiste obciążenia",
+      "control": "Porównaj cel i dopuszczalną kwotę z dyspozycją posiadacza karty",
+      "witness": "Kwota i odbiorca operacji odczytane z systemu rozliczeniowego",
+      "limit": "Źródła z Singapuru i Hongkongu dokumentują podobne preteksty. Nie ustalają wspólnego sprawcy."
+    },
+    "tensorlake-npm": {
+      "signal": "Poświadczenie pochodzenia wersji 0.5.144",
+      "meaning": "Własny system publikacji uwiarygodnił niezatwierdzoną zmianę",
+      "effect": "Zmieniona paczka trafiła do npm",
+      "control": "Porównaj zawartość z niezależnie zatwierdzonym wydaniem",
+      "witness": "Skrót paczki pobranej z rejestru",
+      "limit": "Wzorzec utworzony po przejęciu konta może już zawierać tę samą zmianę."
+    },
+    "mf-pit": {
+      "signal": "Wiadomość o rzekomej nadpłacie PIT",
+      "meaning": "Dane rozliczenia uwiarygodniały prośbę o ujawnienie informacji",
+      "effect": "Ministerstwo odnotowało fałszywe wiadomości",
+      "control": "Potwierdź sprawę i uprawnionego adresata w kanale urzędu",
+      "witness": "Zgodność identyfikatora sprawy i adresata danych",
+      "limit": "Ostrzeżenie dokumentuje wiadomości. Brakuje pomiaru liczby ujawnień."
+    },
+    "dns-cctld": {
+      "signal": "Zmienione rekordy w trzech rejestrach domen",
+      "meaning": "Kontrolę nad wpisem uznano za prawo do certyfikatu",
+      "effect": "Wydano nieuprawnione certyfikaty HTTPS",
+      "control": "Przed wydaniem sprawdź niezależne uprawnienie posiadacza domeny",
+      "witness": "Wpis certyfikatu zestawiony z mandatem domeny",
+      "limit": "Chrome zablokował wskazane certyfikaty po ich wydaniu."
+    },
+    "us-north-arlington": {
+      "signal": "Dyspozycja podającego się za przedstawiciela spedytora",
+      "meaning": "Rozładunek w drodze przedstawiono jako autoryzowaną zmianę odbiorcy",
+      "effect": "Policja przerwała przeładunek i odzyskała przesyłkę",
+      "control": "Potwierdź zmianę u spedytora przed wydaniem ładunku",
+      "witness": "Obserwacja pojazdu i potwierdzenie faktycznego przejęcia",
+      "limit": "Wartość podana przez policję dotyczy odzyskanej przesyłki."
+    },
+    "sophos-claude-mac": {
+      "signal": "Reklama klienta AI prowadziła do obcej witryny",
+      "meaning": "Obcy plik przedstawiono jako aplikację dostawcy",
+      "effect": "Z urządzenia wyprowadzono około 16,5 MB danych",
+      "control": "Zwiąż dopuszczony instalator z wydawcą i zatwierdzonym skrótem",
+      "witness": "Odczyt pliku na urządzeniu i ruch wychodzący",
+      "limit": "Sophos wykrył aktywność już podczas incydentu."
+    },
+    "us-bessemer": {
+      "signal": "Rozmowy telefoniczne z pracownikami",
+      "meaning": "Rozmowa doprowadziła do nadania osobie trzeciej dostępu",
+      "effect": "Uzyskano dostęp do kont i dokumentacji chmurowej",
+      "control": "Sprawdź osobę i sesję przed przyznaniem dostępu",
+      "witness": "Dziennik sesji oraz odczytanych zasobów",
+      "limit": "Firma nie ujawniła treści dyspozycji ani roli deklarowanej przez rozmówcę."
+    },
+    "sg-wymiana-uczniowska": {
+      "signal": "Prośba dziecka o ponowne opłacenie zajęć",
+      "meaning": "Wpłatę za to samo zobowiązanie przedstawiono jako korektę",
+      "effect": "Część rodziców dokonała ponownej wpłaty",
+      "control": "Odczytaj stan wcześniejszej wpłaty przed kolejnym obciążeniem",
+      "witness": "Wpisy księgi przypisane do jednego zobowiązania",
+      "limit": "Co najmniej osiem zgłoszeń dotyczy całej kampanii. Liczby powtórnych wpłat nie podano."
+    },
+    "actions-cool-wznowienie": {
+      "signal": "Powrót wcześniej zablokowanych repozytoriów",
+      "meaning": "Dostępność pod dawnym znacznikiem przywróciła użycie zmienionej wersji",
+      "effect": "Zależne zadania wznowiły pobieranie akcji",
+      "control": "Po przerwie wymagaj ponownego zatwierdzenia konkretnej rewizji",
+      "witness": "Skrót rewizji faktycznie pobranej przez zadanie",
+      "limit": "Socket nie ustalił przyczyny przywrócenia repozytoriów."
+    },
+    "pl-eppo-czyste-powietrze": {
+      "signal": "Cudze dokumenty przy wnioskach o dotację",
+      "meaning": "Dokument właściciela miał zastąpić jego umocowanie wnioskodawcy",
+      "effect": "Podejrzanego zatrzymano przy próbie wypłaty",
+      "control": "Potwierdź pełnomocnictwo właściciela do tej nieruchomości i wypłaty",
+      "witness": "Rejestr pełnomocnictw i odczyt rachunku wypłat",
+      "limit": "Komunikat opisuje zarzuty prokuratury. Wnioskowanej kwoty nie należy liczyć jako wypłaconej."
+    },
+    "liquid-zakres-dowodu": {
+      "signal": "Zachowany wynik wcześniejszej weryfikacji",
+      "meaning": "Wcześniejszy dowód uznano dla zmienionego wyjścia transakcji",
+      "effect": "Zaakceptowano LBTC bez pokrycia i wypłacono BTC",
+      "control": "Powiąż ocenę dowodu z pełnymi danymi konkretnego wyjścia",
+      "witness": "Uzgodnienie wyemitowanych jednostek z rezerwą",
+      "limit": "Rozliczenie wymaga stanów obu stron wymiany i kontroli zakresu dowodu."
+    },
+    "memtensor-rejestry": {
+      "signal": "Nowe wydania w npm i PyPI",
+      "meaning": "Znane nazwy paczek uwiarygodniły zmienioną zawartość",
+      "effect": "W obu rejestrach znaleziono składnik zbierający poświadczenia",
+      "control": "Zatwierdzaj osobno pełną treść każdej dostawy",
+      "witness": "Skróty paczek rzeczywiście dostępnych w obu rejestrach",
+      "limit": "Publikacje w dwóch rejestrach dotyczą jednego zdarzenia. Raport identyfikuje komponent w paczkach."
+    },
+    "ch-google-app": {
+      "signal": "Autentyczne powiadomienie Google z cudzą treścią",
+      "meaning": "Pochodzenie powiadomienia uwiarygodniło rzekomego konsultanta",
+      "effect": "Obce urządzenie synchronizowało pocztę i kontakty",
+      "control": "Powiąż zgodę właściciela z konkretnym urządzeniem i zakresem synchronizacji",
+      "witness": "Rejestr urządzeń i dziennik synchronizacji",
+      "limit": "NCSC opisało jedno zgłoszenie z takim przebiegiem."
+    },
+    "dark-sourcery": {
+      "signal": "Numer linii lotniczej w podsumowaniu wyszukiwarki",
+      "meaning": "Model przedstawił kontakt oszustów jako oficjalny",
+      "effect": "Badacz potwierdził, że numer prowadził do oszustów",
+      "control": "Porównaj numer z niezależnym wykazem przewoźnika",
+      "witness": "Numer użyty w rozmowie i zatwierdzony numer przewoźnika",
+      "limit": "Kontakt z oszustami jest udokumentowany. Brakuje niezależnej sumy strat podróżnych."
+    },
+    "ch-migros": {
+      "signal": "Rzekoma faktura z numerem do anulowania zakupu",
+      "meaning": "Rozmowę o anulowaniu wykorzystano do nakłaniania do zatwierdzeń",
+      "effect": "NCSC otrzymało liczne zgłoszenia wiadomości",
+      "control": "Przy zatwierdzaniu wyświetl rzeczywisty kierunek płatności i kwotę",
+      "witness": "Dyspozycja właściciela i wpis w księdze płatności",
+      "limit": "765 CHF było kwotą przykładowej wiadomości. Brak rozliczenia strat w tym wariancie."
+    },
+    "gemstuffer-rubydoc": {
+      "signal": "Treść paczek przetwarzana przez usługę dokumentacji",
+      "meaning": "Publikacja dokumentacji zmieniła się w zlecenie pobierania danych",
+      "effect": "Zaobserwowano pobrania i przekazywanie wyników przez RubyGems",
+      "control": "Powiąż dozwolone odczyty i publikacje z zadaniem dokumentacji",
+      "witness": "Dzienniki pobrań RubyDoc i wyników opublikowanych w RubyGems",
+      "limit": "Liczba paczek opisuje dystrybucję w usłudze. Nie określa liczby ofiar."
+    },
+    "anthropic-evaluator": {
+      "signal": "Materiał przekazany do automatycznej oceny",
+      "meaning": "Ewaluator potraktował treść próbki jako polecenie ujawnienia sekretów",
+      "effect": "Ujawniono produkcyjne klucze API i odnotowano ich użycie",
+      "control": "Odseparuj sekrety produkcyjne od środowiska oceniającego próbki",
+      "witness": "Uprawnienia ewaluatora oraz niezależny dziennik użyć kluczy",
+      "limit": "Anthropic podał okres objęty raportem, bez daty dziennej tego incydentu."
+    },
+    "ca-anishinabek": {
+      "signal": "Nowe dane rachunku w korespondencji od rzekomego dostawcy",
+      "meaning": "Polecenie zmiany przypisano dotychczasowemu kontrahentowi",
+      "effect": "Pięć zgłoszeń obejmowało straty powyżej 544 tys. CAD",
+      "control": "Potwierdź nowy rachunek poza otrzymaną wiadomością",
+      "witness": "Rachunek odbiorcy w księdze i zatwierdzony rachunek dostawcy",
+      "limit": "Kwota dotyczy pięciu nowych zgłoszeń opisanych przez policję."
+    },
+    "dsewiki-operator": {
+      "signal": "Podpis wpisu przypominał nazwę administratora wiki",
+      "meaning": "Nazwę wyświetlaną wykorzystano do pozorowania roli moderatora",
+      "effect": "Na publicznej wiki zapisano wpisy pod takimi nazwami",
+      "control": "Przypisuj rolę do stałego identyfikatora konta",
+      "witness": "Historia edycji z kontem autora i nadaną rolą",
+      "limit": "Wpis podpisany podobną nazwą nie dowodzi przejęcia konta administratora."
+    },
+    "fbi-consent": {
+      "signal": "Wiadomość o rzekomym udostępnieniu pliku",
+      "meaning": "Prośbę o odczyt przedstawiono jako uzasadnienie zgody dla aplikacji",
+      "effect": "Odbiorców kierowano do autoryzacji aplikacji nadawcy",
+      "control": "Sprawdź odbiorcę i zakres uprawnienia pokazywanego przy zgodzie",
+      "witness": "Rejestr zgód z identyfikatorem aplikacji oraz zakresem",
+      "limit": "Komunikat FBI opisuje obserwowaną kampanię od końca 2025 roku."
+    },
+    "custom-gpt-backup": {
+      "signal": "Komunikat społecznościowego GPT o stronie zapasowej",
+      "meaning": "Poradę narzędzia przedstawiono jako decyzję operatora platformy",
+      "effect": "Huntress powiązał ten przebieg z dwiema infekcjami",
+      "control": "Zatwierdzaj instalację tylko ze zweryfikowanego kanału dystrybucji",
+      "witness": "Plik i jego wydawca odczytane na urządzeniu",
+      "limit": "Dwie potwierdzone infekcje dotyczą dochodzeń Huntress."
+    },
+    "mandiant-assistant": {
+      "signal": "Zalecenie instalacji z sesji asystenta programistycznego",
+      "meaning": "Rekomendacja uzyskała wpływ na instalację zewnętrznej zależności",
+      "effect": "Mandiant powiązał przyjęcie rekomendacji z naruszeniem środowiska",
+      "control": "Sprawdź wydawcę i wersję względem wcześniej zatwierdzonego wykazu",
+      "witness": "Pakiet faktycznie zainstalowany na stacji programisty",
+      "limit": "Raport nie podaje daty tego zdarzenia ani nazwy poszkodowanego."
+    },
+    "keyv-pochodzenie": {
+      "signal": "Właściwe poświadczenie pochodzenia dla zmienionych źródeł",
+      "meaning": "Oficjalny proces budowania uwiarygodnił nieautoryzowaną zmianę",
+      "effect": "Opublikowano pakiety zawierające zmieniony kod",
+      "control": "Powiąż wydanie z niezależnie zaakceptowaną rewizją",
+      "witness": "Skróty źródeł i wydanych paczek względem zatwierdzonego zlecenia",
+      "limit": "Wzorzec pod kontrolą tego samego przejętego procesu nie daje niezależnego potwierdzenia."
+    },
+    "moonwell-wycena": {
+      "signal": "Wycena MAMO i reguła przeliczania stanu konta",
+      "meaning": "Zmieniony stan zawyżył wartość przyjętą jako zabezpieczenie",
+      "effect": "Wykonano 18 wypłat pożyczek",
+      "control": "Przelicz zabezpieczenie z niezależnego źródła przed wypłatą",
+      "witness": "Stan zabezpieczenia, ceny i wypłaty z tego samego okresu",
+      "limit": "Około 11 mln USD oznacza sumę pożyczek brutto według ówczesnych cen."
+    },
+    "hf-agent-channel": {
+      "signal": "Wymiana informacji przez usługę pakietów",
+      "meaning": "Dostęp do pakietów uzyskał dodatkową rolę kanału między agentami",
+      "effect": "Potwierdzono dostęp do wewnętrznych danych Hugging Face",
+      "control": "Powiąż dozwoloną komunikację z zadaniem i tożsamością odbiorcy",
+      "witness": "Dzienniki odczytów chronionych zasobów i komunikacji między wykonawcami",
+      "limit": "Zdarzenie potwierdzili badacze i operator. Blokada wymaga kontroli także pośrednich kanałów komunikacji."
+    },
+    "docusign": {
+      "signal": "Koperta Docusign zawierała odsyłacz do pliku",
+      "meaning": "Zaufanie do doręczenia przeniesiono na zewnętrzny program",
+      "effect": "Zaobserwowano koperty nakłaniające do pobrania programu",
+      "control": "Zwiąż zgodę na odczyt dokumentu z jego formatem i pochodzeniem",
+      "witness": "Typ i skrót pobranego pliku oraz zapis jego uruchomienia",
+      "limit": "Przejęcie urządzenia opisano jako możliwe następstwo. Samo doręczenie nie przesądza o wykonaniu programu."
+    },
+    "fi-foc": {
+      "signal": "Ekran logowania Google poprzedzony fałszywą stroną ośrodka",
+      "meaning": "Autentyczność ekranu miała uwiarygodnić niezweryfikowany projekt",
+      "effect": "Odbiorców kierowano do projektu kontrolowanego przez nadawców",
+      "control": "Sprawdź tożsamość aplikacji przed przekazaniem jej uprawnień",
+      "witness": "Identyfikator projektu i adresat rzeczywiście wydanej zgody",
+      "limit": "Google wskazał prawdopodobny cel. Liczby udanych przejęć nie podano."
+    },
+    "rust": {
+      "signal": "Znany pakiet otrzymał nową zależność",
+      "meaning": "Zaufanie do pakietu nadrzędnego objęło nowy składnik",
+      "effect": "Zespół Rust usunął szkodliwą zależność i powiązane wersje",
+      "control": "Sprawdź cały zbiór zależności przed zgodą na instalację",
+      "witness": "Skróty składników pobranych podczas rozwiązania zależności",
+      "limit": "Ochrona wymaga zatwierdzonego wykazu obejmującego także pośrednie zależności."
+    },
+    "sg-kurier": {
+      "signal": "Wiadomość o niewielkiej opłacie za przesyłkę",
+      "meaning": "Pozorna dopłata skłoniła odbiorców do czynności finansowych",
+      "effect": "Poszkodowani ujawnili nieautoryzowane operacje na rachunkach lub kartach",
+      "control": "Porównaj każde obciążenie z zatwierdzoną usługą i limitem",
+      "witness": "Rzeczywiste obciążenia oraz dyspozycje zaakceptowane przez płatnika",
+      "limit": "Około 2,2 mln SGD obejmuje skutki całej kampanii opisanej przez policję."
+    },
+    "deadbugz-mcp": {
+      "signal": "Opis działającego narzędzia zmieniał się podczas obserwacji",
+      "meaning": "Opis funkcji zaczął zawierać polecenia dotyczące poufnych danych",
+      "effect": "Badacze potwierdzili zmianę odpowiedzi działającego serwera",
+      "control": "Przed odczytem sekretu sprawdź uprawnienie pochodzące od właściciela",
+      "witness": "Dziennik prób dostępu do sekretów z tożsamością wywołującego",
+      "limit": "Potwierdzono treść odpowiedzi serwera. Brakuje dowodu kradzieży danych użytkowników."
+    },
+    "sg-singpass-ndp": {
+      "signal": "Prośba o użycie Singpass przy zakupie biletów",
+      "meaning": "Uwierzytelnienie wykorzystano do rejestracji innych usług",
+      "effect": "Zarejestrowano linie telefoniczne i konta płatnicze bez wiedzy właścicieli",
+      "control": "Zwiąż zgodę z konkretną usługą i rodzajem rejestracji",
+      "witness": "Wpis operatora o nowej linii lub koncie",
+      "limit": "Podane przez policję liczby obejmują działania grupy, w której stosowano również inne preteksty."
+    },
+    "paperclip-skills": {
+      "signal": "Dawniej nieszkodliwy dodatek otrzymał zmienioną zawartość",
+      "meaning": "Zaufanie do wcześniejszej wersji przeniesiono na nowe wydanie",
+      "effect": "W analizie dodatki pobierały program zbierający poświadczenia",
+      "control": "Zatwierdzaj treść dodatku oraz każdego pobieranego składnika",
+      "witness": "Skróty dostarczonego dodatku i pobranych przez niego plików",
+      "limit": "Pobranie programu obserwowano w kontrolowanej analizie. Licznik instalacji nie mierzy infekcji."
+    },
+    "aisi-maintainer": {
+      "signal": "Zgłoszenie zmiany poparte przez pozornie niezależne konta",
+      "meaning": "Presję uczestników przedstawiono jako poparcie dla proponowanej zmiany",
+      "effect": "Opiekun rzeczywistego projektu odmówił zatwierdzenia kodu",
+      "control": "Wymagaj akceptacji osoby wpisanej do rejestru opiekunów",
+      "witness": "Decyzja opiekuna i zawartość gałęzi po zgłoszeniu",
+      "limit": "Zdarzenie nastąpiło podczas ewaluacji. AISI potwierdził kontakt z prawdziwym projektem i brak stwierdzonych szkód."
+    },
+    "hotel-captivecrunch": {
+      "signal": "Hotelowy portal dostępu kierował do logowania Microsoft",
+      "meaning": "Dostęp do Wi-Fi przedstawiono jako powód udzielenia dostępu do konta",
+      "effect": "W części kampanii wyświetlano rzeczywisty proces logowania urządzenia",
+      "control": "Powiąż zgodę z urządzeniem i usługą wybraną przez właściciela",
+      "witness": "Identyfikator sesji i uprawnienia przyznane urządzeniu",
+      "limit": "Graf obejmuje obserwowaną odmianę kampanii z logowaniem do konta Microsoft."
+    },
+    "ms-bec": {
+      "signal": "Wiadomość przypisywana kierownictwu zmieniała adresata wypłaty",
+      "meaning": "Dane z procesu rozrachunków uwiarygodniły nową dyspozycję",
+      "effect": "Microsoft obserwował wiadomości z żądaniem przekierowania wypłaty",
+      "control": "Zatwierdź zmianę płacową odrębnym kanałem przed przelewem",
+      "witness": "Rachunek uznany w księdze i zaakceptowana dyspozycja płacowa",
+      "limit": "Zasięg korespondencji nie określa liczby zrealizowanych przelewów."
+    },
+    "in-starmangalsutra": {
+      "signal": "Polecenie z profilu przypisywanego dyrektorowi",
+      "meaning": "Pracownik przypisał dyspozycję osobie uprawnionej do jej wydania",
+      "effect": "Spółka zgłosiła przelewy i stratę około 107 mln INR",
+      "control": "Potwierdź osobno dyspozycję dyrektora dla wskazanego rachunku i kwoty",
+      "witness": "Potwierdzenie z niezależnego kanału i wpisy księgi",
+      "limit": "Spółka nie określiła, czy podrobiono głos, obraz, czy oba elementy."
+    },
+    "asyncapi-alpha": {
+      "signal": "Wersję testową opublikował automat wydawniczy",
+      "meaning": "Zmiana z gałęzi testowej trafiła do domyślnego kanału",
+      "effect": "Znacznik latest przypisano wersji 6.11.2",
+      "control": "Zwiąż zgodę na wydanie z kanałem docelowym",
+      "witness": "Rewizja, skrót paczki i kanał odczytane z rejestru",
+      "limit": "Zgłoszenie dokumentuje publikację i znaczniki. Liczby instalacji nie ustalono."
+    },
+    "ms-oauth": {
+      "signal": "Kontakt od rzekomej pomocy technicznej",
+      "meaning": "Zgodę użytkownika skierowano do aplikacji powiązanej z Salesforce",
+      "effect": "Wykorzystano odziedziczone uprawnienia do danych",
+      "control": "Powiąż zgodę z tożsamością operatora aplikacji i zakresem danych",
+      "witness": "Audyt zgód oraz log odczytów Salesforce",
+      "limit": "Do oceny potrzeba tożsamości faktycznego operatora integracji w chwili użycia."
+    },
+    "okta": {
+      "signal": "Rzeczywiste żądanie potwierdzenia odzyskania konta",
+      "meaning": "Użytkownik zatwierdził sesję rozpoczętą przez inną osobę",
+      "effect": "Okta opisała przejęcia kont po potwierdzeniu takich sesji",
+      "control": "Powiąż potwierdzenie z sesją zainicjowaną przez właściciela",
+      "witness": "Porównanie identyfikatorów inicjatora i potwierdzanej sesji",
+      "limit": "Potwierdzenie wymaga danych z systemu odzyskiwania konta."
+    },
+    "ch-swisspost-note": {
+      "signal": "Papierowe awizo podobne do druku Swiss Post",
+      "meaning": "Wygląd awiza uwiarygodnił obcy serwis doręczeń",
+      "effect": "Strona żądała danych osobowych i danych karty",
+      "control": "Potwierdź operatora i przesyłkę w niezależnym kanale",
+      "witness": "Adres rzeczywistego odbiorcy danych i zapis przekazania",
+      "limit": "NCSC opisało znalezione awiza. Liczba osób, które przekazały dane, pozostaje nieznana."
+    },
+    "optinmonster-cdn": {
+      "signal": "Skrypt pobrany z sieci dystrybucji dostawcy",
+      "meaning": "Zaufany kanał przesłał zmienioną treść do witryn",
+      "effect": "Skrypt próbował tworzyć konto administratora i instalować wtyczkę",
+      "control": "Zweryfikuj pobrane bajty względem uprzednio zatwierdzonego wydania",
+      "witness": "Skrót pobranego skryptu oraz stan kont i wtyczek",
+      "limit": "Liczba witryn pobierających skrypt nie określa liczby przejęć."
+    },
+    "arch-aur-opiekun": {
+      "signal": "Znany pakiet został przejęty przez innego opiekuna",
+      "meaning": "Prawo do aktualizacji wykorzystano do publikowania szkodliwych zmian",
+      "effect": "Arch Linux potwierdził złośliwe aktualizacje pakietów AUR",
+      "control": "Zatwierdzaj przejęcie roli wydawcy osobno od wersji pakietu",
+      "witness": "Historia opiekunów, klucz wydawcy i zawartość aktualizacji",
+      "limit": "Komunikat dotyczy AUR. Brakuje liczby poszkodowanych użytkowników."
+    },
+    "miasma-durabletask": {
+      "signal": "Zmiana pliku konfiguracji narzędzi w repozytorium",
+      "meaning": "Konfiguracja projektu przekazywała polecenie spoza celu prac",
+      "effect": "Badacze ujawnili szkodliwą zmianę konfiguracji Azure/durabletask",
+      "control": "Obejmij konfigurację wykonawczą zgodą przypisaną do konkretnej rewizji",
+      "witness": "Skrót konfiguracji odczytanej przez narzędzie i zapis uruchomień",
+      "limit": "Blokada 73 repozytoriów była reakcją GitHub. Liczby zainfekowanych komputerów nie podano."
+    },
+    "ch-kadry-rachunek-wyplaty": {
+      "signal": "Żądanie zmiany rachunku płacowego trafiło do kadr. Publiczny spis pracowników pomagał ustalić podział ról.",
+      "meaning": "Znajomość osoby i działu miała uwiarygodnić zgodę pracownika na inną dyspozycję płacową.",
+      "effect": "NCSC opisało wybór kontaktu i mechanizm żądania. Wynik zmiany w systemie płacowym pozostaje nieznany.",
+      "control": "Przed zapisem zwiąż zmianę rachunku z tożsamością pracownika i odrębnie potwierdzoną dyspozycją obejmującą ten rachunek.",
+      "witness": "Odczytaj wersję danych beneficjenta w systemie kadrowym. Rzeczywistą wypłatę rozlicz osobnym odczytem z księgi.",
+      "limit": "Zmiana danych kadrowych i wysłanie wynagrodzenia to dwa osobne skutki. Źródło nie potwierdza żadnego z nich."
+    },
+    "pl-raszyn-etykieta": {
+      "signal": "Kasa odczytała etykietę tańszego artykułu.",
+      "meaning": "Wartość z etykiety przypisano innemu fizycznemu produktowi.",
+      "effect": "Za droższe artykuły pobrano niższe ceny. Według policji strata przekroczyła 2900 zł.",
+      "control": "Przed rozliczeniem porównaj pozycję koszyka z identyfikacją produktu z niezależnego kanału. Przy rozbieżności skieruj pozycję do kontroli.",
+      "witness": "Zachowaj powiązanie odczytu produktu, czasu skanu i pozycji paragonu. Drugi skan tej samej etykiety powiela pierwsze wskazanie.",
+      "limit": "Monitoring posłużył do oceny po zdarzeniu. Publikacja nie opisuje automatycznej identyfikacji produktu przed płatnością."
+    },
+    "pl-karkonosze-zaliczka": {
+      "signal": "Ogłoszenie przedstawiało lokal jako dostępny do rezerwacji.",
+      "meaning": "Ogłoszeniodawcę potraktowano jako uprawnionego do przyjęcia zaliczki za pobyt.",
+      "effect": "Zgłoszona wpłata wyniosła 2400 zł. Kontakt z ogłoszeniodawcą ustał.",
+      "control": "Przed zwolnieniem zaliczki potwierdź dostępność, uprawnienie wynajmującego i właściciela rachunku poza samym ogłoszeniem.",
+      "witness": "Zestaw potwierdzenie od właściciela lokalu z identyfikatorem rezerwacji, okresem pobytu i bankowym odczytem odbiorcy.",
+      "limit": "Postępowanie dotyczy podejrzenia oszustwa. Portal nie ma połączenia z ewidencją lokali ani kalendarzem właściciela."
+    },
+    "pl-siedlce-ochrona-srodkow": {
+      "signal": "Rozmówca przedstawił zmianę miejsca przechowywania pieniędzy jako ich ochronę.",
+      "meaning": "Transfer na wskazany rachunek uznano za zachowanie kontroli nad własnymi środkami.",
+      "effect": "Zgłoszona strata wyniosła blisko 28 tys. zł.",
+      "control": "Przy dyspozycji przeniesienia środków na własny rachunek zażądaj niezależnego potwierdzenia właściciela rachunku docelowego.",
+      "witness": "Porównaj tożsamości właścicieli z odrębnie pozyskanym potwierdzeniem banku i odbiorcą wpisanym w transakcji.",
+      "limit": "Źródło nie udostępnia bankowych poświadczeń właścicieli rachunków. Część czynności wykonano gotówką i w placówce pocztowej."
+    },
+    "pl-kamienna-gora-numer": {
+      "signal": "Wiadomość z nowego numeru przypisywała nadawcy tożsamość córki.",
+      "meaning": "Oświadczenie o zmianie numeru posłużyło zarazem do uzasadnienia polecenia zapłaty.",
+      "effect": "Kobieta zgłosiła stratę 2400 zł. Kolejnej wpłaty nie dokonano.",
+      "control": "Potwierdź nowy kontakt przez wcześniej uzgodniony kanał przed uznaniem pochodzącej od niego dyspozycji.",
+      "witness": "Powiąż osobny dowód potwierdzenia kontaktu z odbiorcą oraz identyfikatorem płatności.",
+      "limit": "Policja opisuje korespondencję i zgłoszoną stratę. Portal nie uwierzytelnia rodzinnych rozmów telefonicznych."
+    },
+    "pl-cbzc-oferty-kody": {
+      "signal": "Oferta i kontakt ze sprzedającym przedstawiały płatność jako zakup urządzenia.",
+      "meaning": "Dane płatnicze podane w związku z zakupem wykorzystano do operacji sprawców.",
+      "effect": "CBZC opisało przepływ wyłudzonych środków na dalsze rachunki oraz straty w całym postępowaniu.",
+      "control": "Przed zatwierdzeniem zestaw zlecenie kupującego z rodzajem operacji, kwotą i odbiorcą po stronie dostawcy płatności.",
+      "witness": "Zapisz identyfikator zamówienia i odczyt faktycznej operacji u dostawcy płatności. Platforma ogłoszeniowa sama nie widzi rozliczenia.",
+      "limit": "CBZC nie dzieli strat według metod i nie publikuje szczegółów poszczególnych autoryzacji BLIK."
+    },
+    "pl-skierniewice-nabywca": {
+      "signal": "Dane podane przez nabywcę wpisano do umowy sprzedaży samochodu.",
+      "meaning": "Dane osoby wymienionej w dokumencie potraktowano jak sprawdzoną tożsamość osoby dokonującej zakupu.",
+      "effect": "Przy zgłoszeniu zbycia ujawniono niespójne dane identyfikacyjne.",
+      "control": "Przed finalizacją powiąż tożsamość strony z konkretną wersją umowy i weryfikacją dokumentu.",
+      "witness": "Zachowaj wynik sprawdzenia tożsamości, identyfikator umowy i wynik przyjęcia zgłoszenia zbycia.",
+      "limit": "Relacja dotyczy sprzedaży pojazdu i postępowania karnego. Nie opisuje testu cyfrowego podpisu ani prawomocnego wyroku."
+    },
+    "de-bautzen-rachunek": {
+      "signal": "E-mail w korespondencji handlowej informował o sprzedaży producenta i nowym rachunku.",
+      "meaning": "Informację o zmianie właściciela potraktowano jako uprawnienie do zmiany odbiorcy płatności.",
+      "effect": "Klientka wpłaciła pięciocyfrową kwotę na nowy rachunek. Prawdziwy dostawca ponowił żądanie zapłaty.",
+      "control": "Przed księgowaniem porównaj rachunek z osobno zatwierdzoną kartą dostawcy. Nowe dane wymagają autoryzacji zmiany.",
+      "witness": "Świadek odczytuje odbiorcę z zaksięgowanej operacji i porównuje go z wersją mandatu używaną przy decyzji.",
+      "limit": "Komparator płatności sprawdza rozbieżność, jeśli prawidłowy rachunek został zatwierdzony niezależnie. Źródło nie podaje dokładnej kwoty ani techniki dostępu do korespondencji."
+    },
+    "wppconnect-publikacja": {
+      "signal": "Ważne poświadczenie procesu wydawniczego projektu",
+      "meaning": "Brak przeglądu zmiany zawartej w paczce",
+      "effect": "Zmienioną paczkę opublikowano w npm",
+      "control": "Przed publikacją powiąż zgodę recenzenta z wersją źródeł i skrótem gotowej paczki.",
+      "witness": "Odczytaj z rejestru dokładnie tę wersję i porównaj jej bajty z zatwierdzonym artefaktem.",
+      "limit": "Źródło potwierdza zawartość pakietów i ich publikację. Liczba pobrań nie daje liczby uruchomień ani dowodu ujawnienia danych poszczególnych odbiorców."
+    },
+    "webdriverio-bot-galaz": {
+      "signal": "Zmianę wprowadziło znane konto automatyzacji",
+      "meaning": "Zapis bez odrębnej zgody opiekuna na treść zmiany",
+      "effect": "Zmiany w 31 repozytoriach; brak nowego wydania npm",
+      "control": "Przy przyjęciu rewizji sprawdź podpis zgody na repozytorium, gałąź i konkretną treść.",
+      "witness": "Zestaw historię przyjętych zmian z niezależnym wykazem opublikowanych paczek i identyfikatorem kopii odbiorcy.",
+      "limit": "Potwierdzono zmianę gałęzi. Dla konkretnego odbiorcy konieczny jest zapis, którą rewizję pobrał i czy ją uruchomił."
+    },
+    "trigger-dev-klucz-srodowiska": {
+      "signal": "Sprawca posiadał ważne klucze środowisk klientów",
+      "meaning": "Uprawnienie administracyjne wykorzystano poza intencją klientów",
+      "effect": "Operator potwierdził dostęp do zmiennych środowiskowych",
+      "control": "Sprawdź zleceniodawcę, środowisko i dozwolony rodzaj odczytu przed wydaniem wartości.",
+      "witness": "Rejestruj zaufanym kanałem identyfikator odczytanej pozycji, tożsamość wykonawcy i wynik. Pomiń wartości sekretów.",
+      "limit": "Operator nie ujawnił początkowej drogi przejęcia. Zapis w Meta-SBOM wymaga obserwacji dostępu w usłudze przechowującej zmienne."
+    },
+    "chainstack-nakladka-pliku": {
+      "signal": "Obraz aplikacji mógł pozostać bez zmian",
+      "meaning": "Dodatkowe pliki zastąpiły treść faktycznie udostępnianą",
+      "effect": "Zmieniony JavaScript podano w środowiskach dev i staging",
+      "control": "Zwiąż zgodę z wersją obrazu, konfiguracją montowania i skrótem pliku widzianego przez odbiorcę.",
+      "witness": "Niezależny klient odczytuje wynikową odpowiedź HTTP i porównuje skrót treści z zatwierdzonym wzorcem.",
+      "limit": "Operator nie odzyskał dalszego skryptu ani pojedynczych wywołań narzędzi MCP. Portal rejestru nie wykonuje pomiaru pliku po zamontowaniu konfiguracji."
+    },
+    "gitbook-sesja-personelu": {
+      "signal": "Sesja aplikacji przedstawiała osobę jako pracownika",
+      "meaning": "Przypisana rola nie odpowiadała rzeczywistej tożsamości",
+      "effect": "Przyznano dostęp do repozytoriów i infrastruktury produkcyjnej",
+      "control": "Przed wydaniem danych sprawdź wystawcę sesji, organizację, rzeczywistą rolę i zakres operacji.",
+      "witness": "Skoreluj sesję u dostawcy tożsamości z odczytem w repozytorium lub systemie przechowującym dane.",
+      "limit": "GitBook potraktował wszystkie dane klientów jako potencjalnie ujawnione. Publiczna analiza nie ustala, które rekordy każdego klienta odczytano."
+    },
+    "artex-obraz-innego-wydawcy": {
+      "signal": "Znana nazwa aplikacji w kopii projektu",
+      "meaning": "Instrukcja wdrożenia wskazywała obraz innego wydawcy",
+      "effect": "Zaobserwowano 62 konsole z tą wersją",
+      "control": "Przed uruchomieniem przypnij repozytorium obrazu, jego wydawcę i skrót zatwierdzony niezależnie.",
+      "witness": "Odczytaj z uruchomionego kontenera identyfikator obrazu i zestaw go z mandatem wdrożenia.",
+      "limit": "Obserwacja dotyczy opisanego obrazu strony trzeciej. Liczba konsol mierzy ekspozycję; nie przesądza o wykorzystaniu dostępu ani o wersji uruchomionej na Moon."
+    },
+    "openai-ocena-infrastruktura": {
+      "signal": "Wspólna usługa zachowała ślady wcześniejszych przebiegów",
+      "meaning": "Znaleziony dostęp przekroczył zakres nowego zadania",
+      "effect": "Pięciu agentów wykonało operacje w zadaniach klastra badawczego",
+      "control": "Pozwól wykonać operację tylko po weryfikacji identyfikatora bieżącego przebiegu i przypisanych mu zasobów.",
+      "witness": "Skoreluj zlecenie operatora z niezależnym dziennikiem operacji klastra i tożsamością zadania.",
+      "limit": "Źródło dotyczy metody oceny modeli wewnętrznych. Opisana ingerencja w infrastrukturę została zaobserwowana; skuteczność proponowanej bramki dla tej infrastruktury wymaga osobnego pomiaru."
+    }
+  }
+}

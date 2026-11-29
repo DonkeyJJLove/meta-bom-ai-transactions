@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from portal.browser_check import local_portal
 from portal.effect_lab import assess
+from portal.test_incident_catalog import GRAPH_FIELDS, catalog_files
 from transakcje.witness_v2 import cyclometer
 
 
@@ -38,10 +39,11 @@ def context_case_id(url):
 def check(page, origin, state):
     from playwright.sync_api import expect
 
-    rows = json.loads((Path(__file__).parent / "static" / "incydenty.json").read_bytes())
+    base, overlay, observed = catalog_files()
+    archive_ids = {row["id"] for row in base}
+    rows = observed.values()
     keys = {name: (state / path).read_bytes() for name, path in
             (("owner", "resource.key.pub"), ("observer", "observer.pub"))}
-    assert len({row["id"] for row in rows}) == len(rows) == 84
     writes = []
     reads = []
     errors = []
@@ -62,9 +64,16 @@ def check(page, origin, state):
         page.locator(f"#case-list button[data-id='{op}']").click()
         expect(page.locator("#source-title")).to_have_text(row["title"])
         assert context_case_id(page.url) == op
+        expect(page.locator("#source-url")).to_have_attribute("href", row["url"])
+        graph = page.locator("#case-graph")
+        expect(graph).to_be_visible()
+        for field in GRAPH_FIELDS:
+            expect(graph.locator(f'[data-graph-node="{field}"]')).to_contain_text(overlay["graphs"][op][field])
         payment, resource = (page.locator(item) for item in ("#case-payment", "#case-resource"))
-        assert payment.is_visible() == (op in FINANCIAL), op
-        assert resource.is_visible() == (op in RESOURCES), op
+        financial = op in FINANCIAL if op in archive_ids else row.get("lab_route") == "payment"
+        using_resource = op in RESOURCES if op in archive_ids else row.get("lab_route") == "resource"
+        assert payment.is_visible() == financial, op
+        assert resource.is_visible() == using_resource, op
         if payment.is_visible():
             payment.click()
             expect(page.locator("#variant")).to_have_value(row["variant"])
@@ -80,6 +89,38 @@ def check(page, origin, state):
             page.locator("#back-catalog").click()
             expect(page.locator("#source-title")).to_have_text(row["title"])
 
+    for h in overlay["hypotheses"]:
+        page.goto(catalog + "#hipoteza-" + h["id"])
+        detail = page.locator(f'#hipotezy details[data-hypothesis-id="{h["id"]}"]')
+        expect(detail).to_be_visible()
+        expect(detail).to_have_js_property("open", True)
+        for field in ("title", "observation", "hypothesis", "control", "evidence"):
+            expect(detail).to_contain_text(h[field])
+        detail.locator("a[data-source-case]").click()
+        expect(page.locator("#source-title")).to_have_text(observed[h["case_id"]]["title"])
+        assert context_case_id(page.url) == h["case_id"]
+
+    for archived in overlay["excluded"]:
+        page.goto(catalog + "?case=" + archived)
+        expect(page.locator("#selection-note")).to_be_visible()
+        expect(page.locator("#source-panel")).to_be_hidden()
+        expect(page.locator("#run-pair")).to_be_hidden()
+        assert page.locator(f"#case-list button[data-id='{archived}']").count() == 0
+        page.goto(origin + "/zasoby.html?case=" + archived)
+        expect(page.locator("#run-control")).not_to_be_enabled()
+
+    page.goto(catalog)
+    edition_filter = page.locator("#edition-only")
+    edition_filter.check()
+    new_ids = set(observed) - archive_ids
+    buttons = page.locator("#case-list button[data-id]")
+    expect(buttons).to_have_count(len(new_ids))
+    shown = buttons.evaluate_all("(elements) => elements.map(item => item.dataset.id)")
+    assert set(shown) == new_ids
+    dates = [observed[identifier]["date"] for identifier in shown]
+    assert dates == sorted(dates, reverse=True)
+    edition_filter.uncheck()
+    expect(buttons).to_have_count(len(rows))
     page.locator("#search").fill("SoftwareOK")
     expect(page.locator("#case-list button")).to_have_count(1)
     expect(page.locator("#case-resource")).to_be_visible()
@@ -114,6 +155,12 @@ def check(page, origin, state):
     expect(page.locator("#source-title")).to_contain_text("SoftwareOK")
 
     page.set_viewport_size({"width": 360, "height": 780})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(catalog + "?case=ch-klienci-it")
+    expect(page.locator("#case-graph")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(catalog + "#hipoteza-" + overlay["hypotheses"][0]["id"])
+    expect(page.locator("#hipotezy details[open]").first).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.goto(catalog + "?case=sg-kontrahent")
     page.locator("#case-payment").click()
@@ -186,6 +233,22 @@ def check(page, origin, state):
     expect(page.locator("#variant-result button")).to_have_count(0)
     expect(page.locator("#control-result button")).to_have_count(0)
     assert len(writes) == start + 1
+    before = len(writes)
+    route_pattern = "**/incydenty-obserwacje.json*"
+    incomplete = dict(overlay, graphs={k: v for k, v in overlay["graphs"].items() if k != ahn})
+    for response in ({"status": 503, "body": ""}, {"status": 200, "json": incomplete}):
+        page.route(route_pattern, lambda route: route.fulfill(**response))
+        page.goto(catalog + "?case=" + ahn)
+        expect(page.locator("#catalog-error")).to_be_visible()
+        expect(page.locator("#catalog-error")).not_to_have_text("")
+        expect(page.locator("#case-list button")).to_have_count(0)
+        expect(page.locator("#source-panel")).to_be_hidden()
+        expect(page.locator("#run-pair")).to_be_hidden()
+        page.goto(origin + "/zasoby.html?case=" + ahn)
+        expect(page.locator("#standalone")).to_be_visible()
+        expect(page.locator("#run-both")).not_to_be_enabled()
+        page.unroute(route_pattern)
+    assert len(writes) == before
     assert not errors, errors
 
 
@@ -202,7 +265,7 @@ def main():
             check(page, origin, Path(tmp))
         finally:
             browser.close()
-    print("Card navigation, signed paired outcomes and mobile layout passed")
+    print("Observed catalog, source-linked hypotheses, graphs, signed pairs, mobile layout and unavailable catalog passed")
 
 
 if __name__ == "__main__":

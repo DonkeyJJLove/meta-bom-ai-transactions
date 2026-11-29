@@ -2,7 +2,8 @@
 
 const el = id => document.getElementById(id);
 const scenarioPath = "/api/scenarios/supplier-release";
-const records = new Map();
+let records = new Map();
+let catalogEdition = null;
 const variants = new Map();
 const runs = new Map();
 let selected = null;
@@ -38,7 +39,7 @@ const resourceActions = {
 };
 
 function trialFilter(record) {
-  const {kind} = caseGuidance(record);
+  const {kind} = incidentCatalog.guidance(record);
   return kind === "payment" ? record.variant : kind === "resource" ? record.effect : "context";
 }
 
@@ -84,7 +85,7 @@ function row(list, label, value) {
 }
 
 function syncButtons() {
-  const enabled = selected && caseGuidance(selected).kind === "payment" && !busy;
+  const enabled = selected && incidentCatalog.guidance(selected).kind === "payment" && !busy;
   el("run-control").disabled = !enabled || !variants.has("approved");
   el("run-scenario").disabled = !enabled || !variants.has(el("variant").value);
   el("run-pair").disabled = el("run-control").disabled || el("run-scenario").disabled;
@@ -149,6 +150,66 @@ function renderPublications(record) {
   list.hidden = !list.children.length;
 }
 
+function renderGraph(record) {
+  const graph = catalogEdition.graphs[record.id];
+  for (const field of el("case-graph").querySelectorAll("[data-graph-node]")) {
+    field.textContent = graph[field.dataset.graphNode];
+  }
+  const related = el("case-hypotheses");
+  related.replaceChildren();
+  const entries = catalogEdition.hypotheses.filter(h => h.case_id === record.id);
+  for (const h of entries) {
+    const link = node("a", "Hipoteza do sprawdzenia · " + h.title);
+    link.href = "#hipoteza-" + h.id;
+    link.addEventListener("click", event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && location.hash === link.hash) revealHypothesis();
+    });
+    related.append(link);
+  }
+  if (record.id === "ch-klienci-it") {
+    const report = node("a", "Wyniki odrębnej próby należności (JSON)");
+    report.href = "/proba-naleznosci.json";
+    related.append(report);
+  }
+  related.hidden = !related.childElementCount;
+}
+
+function renderHypotheses() {
+  const items = document.createDocumentFragment();
+  for (const h of catalogEdition.hypotheses) {
+    const details = node("details");
+    details.id = "hipoteza-" + h.id;
+    details.dataset.hypothesisId = h.id;
+    const parent = records.get(h.case_id);
+    const citation = node("a", parent.title);
+    citation.href = caseURL(parent, "source-panel").href;
+    citation.dataset.sourceCase = parent.id;
+    const summary = node("summary", h.title);
+    const body = node("dl", undefined, "hypothesis-steps");
+    for (const [key, heading] of [
+      ["observation", "Obserwacja opisana w źródle"],
+      ["hypothesis", "Hipoteza do sprawdzenia"],
+      ["control", "Proponowana kontrola"],
+      ["evidence", "Pomiar rozstrzygający"]
+    ]) row(body, heading, h[key]);
+    const source = node("p", "Karta źródłowa · ", "hypothesis-source");
+    source.append(citation);
+    details.append(summary, source, body);
+    items.append(details);
+  }
+  el("hypothesis-list").replaceChildren(items);
+  const empty = catalogEdition.hypotheses.length === 0;
+  for (const id of ["hipotezy", "nav-hypotheses", "intro-hypotheses"]) el(id).hidden = empty;
+}
+
+function revealHypothesis() {
+  if (!location.hash.startsWith("#hipoteza-")) return;
+  const details = document.getElementById(location.hash.slice(1));
+  if (!details?.hasAttribute("data-hypothesis-id")) return;
+  details.open = true;
+  details.scrollIntoView({block: "start"});
+}
+
 function caseURL(record, hash = "") {
   const url = new URL(location.href);
   if (record) url.searchParams.set("case", record.id);
@@ -166,7 +227,7 @@ function focusAt(id) {
 function selectRecord(record, resetVariant = false) {
   const changed = selected?.id !== record?.id;
   selected = record;
-  const guidance = record && caseGuidance(record);
+  const guidance = record && incidentCatalog.guidance(record);
   const hasPayment = guidance?.kind === "payment";
   const hasResource = guidance?.kind === "resource";
   if (changed) el("run-status").textContent = "";
@@ -187,10 +248,12 @@ function selectRecord(record, resetVariant = false) {
     el("source-date").textContent = displayDate(record.date);
     el("source-occurred").textContent = record.occurred ? displayDate(record.occurred) : "Brak osobnej daty w karcie";
     renderPublications(record);
+    renderGraph(record);
     const archive = el("archive-relations");
     if (changed) archive.open = false;
-    archive.hidden = guidance.kind !== "context";
-    if (guidance.kind === "context") archive.append(el("source-relations"));
+    const historicalAnalogy = guidance.kind === "context" && !catalogEdition.additions.has(record.id);
+    archive.hidden = !historicalAnalogy;
+    if (historicalAnalogy) archive.append(el("source-relations"));
     else el("source-notes").prepend(el("source-relations"));
     el("source-control").textContent = "Badana relacja";
     el("source-relation").textContent = record.relation;
@@ -213,10 +276,12 @@ function filterCatalog(useAddress = false) {
   const kind = el("kind").value;
   const group = el("group-filter").value;
   const control = el("control-filter").value;
-  const visible = [...records.values()].filter(record => (!kind || record.kind === kind) &&
+  const additionsOnly = el("edition-only").checked;
+  const visible = [...records.values()].filter(record => (!additionsOnly || catalogEdition.additions.has(record.id)) &&
+    (!kind || record.kind === kind) &&
     (!group || record.group === group) && (!control || trialFilter(record) === control) &&
     folded([record.title, record.source, record.summary, record.relation, record.date, record.occurred,
-      groups[record.group], trialName(trialFilter(record)), ...(record.additionalSources || []).map(item => item.source)].join(" ")).includes(query));
+      groups[record.group], trialName(trialFilter(record)), ...(record.additionalSources || []).map(item => item.source)].join(" ")).includes(query)).sort((a, b) => b.date.localeCompare(a.date));
   const list = el("case-list");
   const items = document.createDocumentFragment();
   for (const record of visible) {
@@ -242,7 +307,7 @@ function filterCatalog(useAddress = false) {
   }
   list.replaceChildren(items);
   el("count").textContent = "Przypadki (" + visible.length + " z " + records.size + ")";
-  el("clear-filters").hidden = !(query || kind || group || control);
+  el("clear-filters").hidden = !(query || kind || group || control || additionsOnly);
   el("empty-list").hidden = visible.length > 0;
   const requested = useAddress ? new URL(location.href).searchParams.get("case") : null;
   const unknown = requested !== null && !records.has(requested);
@@ -488,7 +553,7 @@ async function measure(recordId, variant, retry) {
 }
 
 async function execute(which, retry = false) {
-  if (busy || !selected || caseGuidance(selected).kind !== "payment") return;
+  if (busy || !selected || incidentCatalog.guidance(selected).kind !== "payment") return;
   const recordId = selected.id;
   const variant = el("variant").value;
   const requested = which === "pair" ? ["approved", variant] : [which === "control" ? "approved" : variant];
@@ -513,8 +578,9 @@ async function execute(which, retry = false) {
 }
 
 async function loadCatalog() {
-  const response = await request("/incydenty.json");
-  for (const record of await response.json()) records.set(record.id, record);
+  catalogEdition = await incidentCatalog.load(request);
+  records = catalogEdition.records;
+  renderHypotheses();
   const filters = [...new Set([...records.values()].map(trialFilter))];
   filters.sort((a, b) => trialName(a).localeCompare(trialName(b), "pl"));
   for (const id of filters) el("control-filter").add(new Option(trialName(id), id));
@@ -525,9 +591,12 @@ async function loadCatalog() {
   el("control-filter").disabled = false;
   el("search").disabled = false;
   el("kind").disabled = false;
+  el("edition-only").disabled = !catalogEdition.additions.size;
   filterCatalog(true);
   const focusTarget = {"#proby": "trial-title", "#source-panel": "source-panel"}[location.hash];
   if (selected && focusTarget && (focusTarget !== "trial-title" || !el("proby").hidden)) focusAt(focusTarget);
+  if (location.hash === "#hipotezy" && !el("hipotezy").hidden) el("hipotezy").scrollIntoView({block: "start"});
+  else revealHypothesis();
 }
 
 async function loadVariants() {
@@ -542,16 +611,18 @@ async function loadVariants() {
 }
 
 el("search").addEventListener("input", () => filterCatalog());
-for (const id of ["kind", "group-filter", "control-filter"]) el(id).addEventListener("change", () => filterCatalog());
+for (const id of ["kind", "group-filter", "control-filter", "edition-only"]) el(id).addEventListener("change", () => filterCatalog());
+window.addEventListener("hashchange", revealHypothesis);
 window.addEventListener("popstate", () => {
   if (!records.size) return;
   for (const id of ["search", "kind", "group-filter", "control-filter"]) el(id).value = "";
+  el("edition-only").checked = false;
   filterCatalog(true);
 });
 el("case-payment").addEventListener("click", event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (!selected || caseGuidance(selected).kind !== "payment") return;
+  if (!selected || incidentCatalog.guidance(selected).kind !== "payment") return;
   el("variant").value = selected.variant;
   variantChanged();
   if (location.href !== el("case-payment").href) history.pushState(null, "", el("case-payment").href);
@@ -559,6 +630,7 @@ el("case-payment").addEventListener("click", event => {
 });
 el("clear-filters").addEventListener("click", () => {
   for (const id of ["search", "kind", "group-filter", "control-filter"]) el(id).value = "";
+  el("edition-only").checked = false;
   filterCatalog();
   el("search").focus();
 });

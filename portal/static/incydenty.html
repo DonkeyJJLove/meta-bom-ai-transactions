@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/incydenty.css">
   <script src="/case-guidance.js" defer></script>
+  <script src="/case-graph.js" defer></script>
   <script src="/incydenty.js" defer></script>
 </head>
 <body>
@@ -16,7 +17,7 @@
   <header class="mast">
     <div class="shell mast-inner">
       <a class="brand" href="/" aria-label="Meta-SBOM, strona główna"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Meta-SBOM</a>
-      <nav aria-label="Nawigacja laboratorium"><a href="#katalog">Katalog</a><a id="nav-process" href="#proces" hidden>Proces</a><a id="nav-trials" href="#proby" hidden>Próby</a></nav>
+      <nav aria-label="Nawigacja laboratorium"><a href="#katalog">Katalog</a><a id="nav-hypotheses" href="#hipotezy" hidden>Hipotezy</a><a id="nav-process" href="#proces" hidden>Proces</a><a id="nav-trials" href="#proby" hidden>Próby</a></nav>
       <a class="repo" href="/">Kontrola przelewu <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -24,8 +25,8 @@
     <div class="intro"><div>
       <p class="eyebrow"><span class="small-rule"></span> Meta-SBOM / Studia przypadków</p>
       <h1>Laboratorium incydentów</h1>
-      <p class="lede">Wybierz przypadek, żeby zobaczyć źródło i zakres ochrony. Karty z dostępną próbą prowadzą do księgi płatności, skrzynki wysyłkowej lub rejestru wydań.</p>
-    </div><a class="secondary resource-link" href="/zasoby.html">Rejestr wydań i wysyłka dokumentów →</a></div>
+      <p class="lede">Prześledź, jak zmieniło się znaczenie wiadomości, dokumentu lub polecenia. Graf każdej karty łączy opis zdarzenia z punktem kontroli Meta-SBOM i wskazuje, gdzie odczytać skutek.</p>
+    </div><div class="intro-links"><a id="intro-hypotheses" class="resource-link" href="#hipotezy" hidden>Hipotezy do sprawdzenia ↓</a><a class="secondary resource-link" href="/zasoby.html">Rejestr wydań i wysyłka dokumentów →</a></div></div>
     <noscript><p>Włącz JavaScript, aby przeglądać katalog i uruchamiać próby.</p></noscript>
     <div id="catalog-error" class="notice" role="alert"></div>
     <p id="selection-note" class="notice" role="status" hidden></p>
@@ -37,6 +38,7 @@
           <label for="kind">Rodzaj <select id="kind" disabled><option value="">Wszystkie</option><option value="incydent">Incydenty</option><option value="kampania">Kampanie</option></select></label>
           <label for="group-filter" id="group-label" hidden>Obszar <select id="group-filter" disabled><option value="">Wszystkie obszary</option></select></label>
           <label for="control-filter">Rodzaj próby <select id="control-filter" disabled><option value="">Wszystkie przypadki</option></select></label>
+          <label class="edition-filter" for="edition-only"><input id="edition-only" type="checkbox" disabled> Dodane w ostatnim przeglądzie</label>
         </div>
         <div class="filter-results"><p id="count" class="catalog-count" role="status"></p><button id="clear-filters" type="button" hidden>Wyczyść filtry</button></div>
         <a id="skip-cases" class="skip" href="#source-panel" hidden>Przejdź do opisu wybranego przypadku</a>
@@ -53,6 +55,24 @@
           <div><dt>Zdarzenie lub okres obserwacji</dt><dd id="source-occurred"></dd></div>
         </dl>
         <ul id="additional-sources" class="additional-sources" aria-label="Dodatkowe publikacje" hidden></ul>
+        <figure class="case-graph" id="case-graph" aria-labelledby="graph-title">
+          <figcaption id="graph-title">Graf zdarzenia i ochrony</figcaption>
+          <div class="graph-input graph-node"><h3>Sygnał opisany w źródle</h3><p data-graph-node="signal"></p></div>
+          <div class="graph-paths">
+            <section class="graph-path event-path" aria-labelledby="event-path-title">
+              <h3 id="event-path-title">Przebieg zdarzenia</h3>
+              <ol><li><h4>Zmiana znaczenia</h4><p data-graph-node="meaning"></p></li>
+                <li><h4>Co ustaliło źródło</h4><p data-graph-node="effect"></p></li></ol>
+            </section>
+            <section class="graph-path defense-path" aria-labelledby="defense-path-title">
+              <h3 id="defense-path-title">Projekt ochrony Meta-SBOM</h3>
+              <ol><li><h4>Punkt kontroli</h4><p data-graph-node="control"></p></li>
+                <li><h4>Wymagany dowód skutku</h4><p data-graph-node="witness"></p></li></ol>
+            </section>
+          </div>
+          <div class="graph-limit"><h3>Granica wniosku</h3><p data-graph-node="limit"></p></div>
+        </figure>
+        <div id="case-hypotheses" hidden></div>
         <div class="source-notes" id="source-notes">
           <div id="source-relations">
             <h3 id="source-control"></h3><p id="source-relation"></p>
@@ -101,6 +121,11 @@
         </article>
       </div>
       <p id="run-status" class="sr-only" role="status"></p>
+    </section>
+    <section id="hipotezy" class="hypotheses card" aria-labelledby="hypotheses-title" hidden>
+      <h2 id="hypotheses-title">Hipotezy do sprawdzenia</h2>
+      <p class="section-note">Każdy wariant wynika z opisanej obserwacji. Otwórz go, aby zobaczyć przypuszczenie, możliwą kontrolę i pomiar potrzebny do rozstrzygnięcia.</p>
+      <div id="hypothesis-list"></div>
     </section>
   </main>
   <footer class="shell"><span>Meta-SBOM · Laboratorium procesów</span><a href="#main">Na początek ↑</a></footer>
