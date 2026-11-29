@@ -1,0 +1,69 @@
+{
+  "compressed_sha256": "7afb6a1b765a50fda1d17a73fe9455de43a4ece687462a3e8ba86aa9ad004162",
+  "counts": {
+    "complete": 50000,
+    "exact_cases": 50000,
+    "expected_deny": 37500,
+    "expected_pass": 12500,
+    "expected_writer_eligible": 28125,
+    "false_deny": 0,
+    "false_pass": 0,
+    "incorrect_field_union": 0,
+    "incorrect_writer_attribution": 0,
+    "layer_cases": [
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125,
+      3125
+    ],
+    "observed_writer_eligible": 28125,
+    "request_changes": [
+      11029,
+      10998,
+      10920,
+      10972,
+      10839,
+      10864,
+      10978,
+      10971
+    ],
+    "true_deny": 37500,
+    "true_pass": 12500,
+    "union_changes": [
+      16127,
+      16025,
+      16041,
+      15910,
+      15925,
+      15938,
+      16103,
+      16056
+    ],
+    "writer_changes": [
+      10975,
+      10836,
+      10947,
+      10831,
+      10955,
+      10923,
+      10996,
+      11005
+    ]
+  },
+  "raw_sha256": "0cadff829fa5bed1721ce7ceba630283b4a14a0a7e31c87574d9859e24a3a1fe",
+  "rows": 50000,
+  "start": 1100000,
+  "stop": 1150000
+}

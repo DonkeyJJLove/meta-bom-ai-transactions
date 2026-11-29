@@ -1,0 +1,50 @@
+{
+  "format": "meta-bom/million-paired/1",
+  "source": "local_inference",
+  "plan_sha256": "ff77c531e8b71cc5ecb301aea033cd50db07ea70feb7aee424375e6538cd5b74",
+  "target_cases": 1,
+  "target_pairs": 3,
+  "state": "complete",
+  "updated": "2026-11-29T11:49:23.567703+00:00",
+  "block": 1,
+  "finalized": 3,
+  "remaining": 0,
+  "models": {
+    "qwen7": {
+      "finalized": 1,
+      "confirmed_responses": 1,
+      "valid": 1,
+      "correct": 1,
+      "incorrect": 0,
+      "invalid": 0,
+      "transport": 0,
+      "interrupted": 0,
+      "inflight": 0
+    },
+    "qwen32": {
+      "finalized": 1,
+      "confirmed_responses": 1,
+      "valid": 1,
+      "correct": 0,
+      "incorrect": 1,
+      "invalid": 0,
+      "transport": 0,
+      "interrupted": 0,
+      "inflight": 0
+    },
+    "gptoss": {
+      "finalized": 1,
+      "confirmed_responses": 1,
+      "valid": 1,
+      "correct": 1,
+      "incorrect": 0,
+      "invalid": 0,
+      "transport": 0,
+      "interrupted": 0,
+      "inflight": 0
+    }
+  },
+  "cases_with_three_finalized": 1,
+  "cases_with_three_valid": 1,
+  "cases_with_three_confirmed_responses": 1
+}

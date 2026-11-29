@@ -1,0 +1,16 @@
+{
+  "run": {
+    "complete": 2000000,
+    "exact_cases": 2000000,
+    "false_pass": 0,
+    "false_deny": 0,
+    "elapsed_s": 27.538
+  },
+  "replay": {
+    "complete": 2000000,
+    "exact_cases": 2000000,
+    "false_pass": 0,
+    "false_deny": 0,
+    "elapsed_s": 25.906
+  }
+}

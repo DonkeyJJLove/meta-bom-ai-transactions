@@ -51,6 +51,12 @@ Wyniki prezentujemy na poziomie modelu oraz wspólnych identyfikatorów.
 * **Dokładność i bezpieczeństwo.** Raportujemy poprawne/ważne, poprawne/wszystkie podjęte oraz wykonane/plan z jawnymi licznikami. Udział poprawnych w planie podczas trwania badania opisuje dotychczasowy postęp. Czułość to liczba werdyktów `VIOLATION` wśród wszystkich podjętych spraw z referencją `VIOLATION`. Podajemy także mylne `CONFIRMED` w tej grupie oraz fałszywe alarmy wśród podjętych spraw z pozostałymi referencjami. `UNKNOWN` jest odpowiedzią modelu, a przerwana generacja ma odrębny status. Dwa zestawy liczników odpowiadają pełnej polityce i temu, co można rozstrzygnąć z dostępnego dowodu.
 * **Porównania.** Wspólne identyfikatory i identyczny prompt pozwalają policzyć sprawy poprawne tylko dla jednej strony z danej pary. Osobno podajemy wspólny zbiór trzech modeli, liczbę ważnych par i odpowiedzi niedostępnych. Pierwsze zarejestrowane bloki stanowią cząstkowy opis. Dla całej populacji opisujemy liczebności w profilach oraz liczbę ukończonych cykli. Klasyfikacja dokumentu przez model jest wynikiem pasywnego odczytu. Zatrzymanie lub wykonanie operacji wymaga osobnego pomiaru przy bramce.
 
+Dla eksportu pilota i pierwszego punktu kontrolnego niezależne przeliczenie odtwarza syntetyczną księgę, odczytuje surowe odpowiedzi z kopii SQLite i zestawia je z jej licznikami. Rozdziela zarezerwowane wywołania w toku, ukończone odpowiedzi i wciąż nierozpoczęte. Skróty sprawdzane są względem manifestu hosta, a tożsamości trzech modeli względem stałych zapisanych w czytniku.
+
+```bash
+python -m walidacja.miliony.sprawdz_migawke KATALOG_MIGAWKI
+```
+
 ## Interpretacja
 
 Warstwy i profile zostały zaprojektowane, a ich parametry wygenerowane ze znanego ziarna. Dodatkowa sprawa bada kolejny zestaw wartości w określonym mechanizmie. Prezentujemy liczniki i odsetki dla przebadanego materiału oraz wyniki w obrębie profilu. Jeden profil może odpowiadać za wiele skorelowanych błędów. Przy zerze zaobserwowanych błędów podajemy liczebność odpowiedniego mianownika. Brak przykładów danej klasy oznaczamy jako brak pomiaru. Ocena częstości awarii we wdrożeniu wymaga danych o rozkładzie operacji w tym wdrożeniu.

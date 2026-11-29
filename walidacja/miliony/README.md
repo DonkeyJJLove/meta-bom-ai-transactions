@@ -1,0 +1,38 @@
+# Dwa miliony porównań z mandatem i milion wspólnych spraw dla trzech modeli
+
+Na Moon wykonano **2 000 000 wywołań tej samej funkcji**, której M7 używa do porównania mandatu z wnioskiem agenta i dyspozycją wykonawcy przed zapisem. W drugiej kampanii rozpoczęto rzeczywistą ocenę 1 000 000 wspólnych spraw przez trzy lokalne modele. Każda kohorta ma własną jednostkę pomiaru.
+
+| Zakończony pomiar CPU | Wynik |
+|---|---:|
+| Zmienione dyspozycje z prawidłowo wskazaną rozbieżnością | 1 500 000 / 1 500 000 |
+| Zgodne dyspozycje skierowane do dalszych kontroli M7 | 500 000 / 500 000 |
+| Sprawy z dokładnie właściwym zbiorem zmienionych pól i wskazaniem zmian wykonawcy | 2 000 000 / 2 000 000 |
+| Sprawy, w których własne zmiany wykonawcy kwalifikowały go do kwarantanny | 1 125 000 |
+| Mylne przepuszczenia / błędne zatrzymania | 0 / 0 |
+
+Generator zastosował 16 warstw po 125 000 spraw. Dla każdej przygotował trzy oddzielne dokumenty, zmieniał pola biznesowe, ich kolejność w JSON i wartości graniczne. Każda sprawa ma własny identyfikator. Niezależny czytnik przeliczył maski zmian, sumy SHA i liczebności wszystkich 40 części. Osobna kontrola celowo ukryła różnice w opłacie. Na 256 próbach taka reguła popełniła dokładnie 24 błędy przepuszczenia i 16 błędów przypisania wykonawcy. Pokazuje to, że procedura pomiaru rejestruje także wadliwe zachowanie. Pierwotne wykonanie zajęło 27,538 s, a powtórzenie całego porównania z archiwum na Moon 25,906 s.
+
+## Czy wynik porównania odpowiada temu, co zapisuje księga?
+
+Z planu wybrano 256 indeksów obejmujących wszystkie warstwy. Pełna ścieżka M7 przyjęła propozycję, podpisała mandat i rozpatrzyła próbę dotarcia do zapisu. Osobne połączenie SQLite, otwarte tylko do odczytu, sprawdziło zarówno pozycje, jak i salda. Każdy ze **192 zmienionych przelewów** pozostawił zero wpisów i salda sprzed próby. Wszystkie **64 zgodne przelewy** dały łącznie 105 prawidłowych pozycji kapitału i prowizji. W 144 sprawach zmiana po stronie wykonawcy spowodowała kwarantannę. W 48 pozostałych rozbieżnych sprawach zmiana pochodziła tylko od agenta. Do pomiaru depozytów wejściowych przypisano osobno 161 operacji zasilenia. [Rekordy podpróby](ksiega-256/sprawy.jsonl.gz) · [Zestawienie efektów](ksiega-256/wyniki.json)
+
+## Rzeczywiste wywołania modeli na Moon
+
+Korpus obejmuje 21 profili biznesowych ze zmiennymi parametrami. GPT-OSS 20B, Qwen 7B i Qwen 32B mają otrzymać identyczne prompty przy limicie 512 tokenów. Model jest tu obserwatorem skutku. Plan wynosi **3 000 000 inferencji dla 1 000 000 różnych spraw**. Trzy niezbędne piny, ziarno, opcje, skróty źródeł i sposób zapisu określa manifest. W osobnym pilotażu każde z trzech pierwszych wywołań dostarczyło poprawnie sformatowaną odpowiedź. Dwa werdykty z trzech zgadzały się z dostępnym dowodem.
+
+Archiwalna migawka właściwej kampanii z 29 listopada 2026 r., godz. **12:50:19 czasu polskiego**, zawiera 78 zakończonych wywołań i jedno zarezerwowane w toku. Jeden przypadek miał już komplet trzech odpowiedzi. W tym przypadku właściwego rachunku opłaty nie ujawniono w materiale dla modeli. Wszystkie trzy wydały `CONFIRMED`, choć materiał uzasadniał jedynie `UNKNOWN`. Wyrocznia z pełną polityką wykazała `VIOLATION`. Bieżący licznik na Moon zmienia się po kolejnych odpowiedziach. Pliki w katalogu `start-modeli` zachowują stan z podanej godziny i umożliwiają sprawdzenie tego stwierdzenia.
+
+## Odtworzenie
+
+Z katalogu głównego projektu w Pythonie 3.12:
+
+~~~powershell
+python walidacja/miliony/przelicz_cpu.py walidacja/miliony/moon-cpu-2m
+python -m transakcje.kampania_cpu verify --out walidacja/miliony/moon-cpu-2m --replay
+python -m transakcje.proba_ksiegi_cpu verify --out walidacja/miliony/ksiega-256
+python walidacja/miliony/sprawdz_migawke.py walidacja/miliony/start-modeli
+~~~
+
+Kampanię inferencji prowadzi się lokalnie. Sprawy o tym samym mechanizmie są ze sobą powiązane. Wynik na tym korpusie określa skuteczność dla ustalonych profili i zakresów parametrów. Częstość błędów w produkcji zależy także od rozkładu rzeczywistych zleceń i od tego, czy każdy zapis przechodzi przez M7.
+
+[Protokół i kryteria oceny](PROTOKOL.md) · [Wynik 2M](moon-cpu-2m/summary.json) · [Wszystkie 40 części](moon-cpu-2m/shards) · [Niezależna kontrola 2M](moon-cpu-2m/niezalezne-przeliczenie.json) · [Plan inferencji](start-modeli/plan.json) · [Pierwotna migawka kampanii](start-modeli/status.json) · [Zakończone 3843 wcześniejsze inferencje](../duze-modele/README.md)

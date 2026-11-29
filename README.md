@@ -2,6 +2,10 @@
 
 Autoryzacja pojedynczego przelewu w testowej księdze PLN. Agent proponuje operację, właściciel zatwierdza jej dokładną treść na swoim kliencie, a księga ponownie sprawdza mandat w chwili zapisu. Osobny obserwator odczytuje rzeczywiste obciążenie i uznanie, identyfikuje rozbieżne pola i może przekazać ocenę do oddzielnego kolektora.
 
+**[Pobierz komplet kodu, dokumentacji i danych w ZIP](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/archive/refs/heads/main.zip)** · [Jak przetestować rozwiązanie na Moon](docs/TEST-NA-MOON.md)
+
+Na Moon produkcyjny komparator wykrył wszystkie **1 500 000** zmienionych dyspozycji i zaakceptował do dalszej kontroli wszystkie **500 000** zgodnych. W podpróbie z zapisem M7 każda ze 192 zmienionych operacji pozostawiła księgę bez nowego wpisu, a wszystkie 64 poprawne zaksięgowano. Osobna seria rzeczywistych wywołań lokalnych modeli rozpoczęła ocenę miliona wspólnych spraw przez trzy modele. [Wyniki, zakres i pliki źródłowe obu kampanii](walidacja/miliony/README.md)
+
 ## Blokada zmienionej dyspozycji i kwarantanna wykonawcy
 
 Jeżeli wykonawca przedstawia do księgowania inny rachunek, kwotę lub opłatę niż zatwierdził właściciel, M7 wskazuje zmienione pole i odmawia przed zapisem. Dla tożsamości objętej polityką ta sama transakcja bazy uruchamia kwarantannę. Od tej chwili ponowna próba tego wykonawcy, nawet zgodna z mandatem i wysłana z nowym tokenem, również kończy się odmową. Jeśli zmiany dokonał wyłącznie agent składający wniosek, M7 odrzuca operację, a prawidłowy wykonawca może obsłużyć następną dyspozycję. Operator zwalnia konkretny incydent po jego identyfikatorze.

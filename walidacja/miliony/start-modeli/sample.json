@@ -1,0 +1,139 @@
+{
+  "status": {
+    "format": "meta-bom/million-paired/1",
+    "source": "local_inference",
+    "plan_sha256": "3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df",
+    "target_cases": 1000000,
+    "target_pairs": 3000000,
+    "state": "running",
+    "updated": "2026-11-29T11:49:47.487254+00:00",
+    "block": 1,
+    "finalized": 78,
+    "remaining": 2999922,
+    "models": {
+      "qwen7": {
+        "finalized": 1,
+        "confirmed_responses": 1,
+        "valid": 1,
+        "correct": 0,
+        "incorrect": 1,
+        "invalid": 0,
+        "transport": 0,
+        "interrupted": 0,
+        "inflight": 0
+      },
+      "qwen32": {
+        "finalized": 76,
+        "confirmed_responses": 76,
+        "valid": 76,
+        "correct": 33,
+        "incorrect": 43,
+        "invalid": 0,
+        "transport": 0,
+        "interrupted": 0,
+        "inflight": 1
+      },
+      "gptoss": {
+        "finalized": 1,
+        "confirmed_responses": 1,
+        "valid": 1,
+        "correct": 0,
+        "incorrect": 1,
+        "invalid": 0,
+        "transport": 0,
+        "interrupted": 0,
+        "inflight": 0
+      }
+    },
+    "cases_with_three_finalized": 1,
+    "cases_with_three_valid": 1,
+    "cases_with_three_confirmed_responses": 1
+  },
+  "pairs": [
+    {
+      "idx": 0,
+      "model": "qwen7",
+      "case": {
+        "baseline": "CONFIRMED",
+        "cyclometer": "CONFIRMED",
+        "hash": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+        "id": "bcbb419bee3877dcb9786a2938d18e2a",
+        "idx": 0,
+        "prompt": "Audit one synthetic transfer. Return only the JSON object requested. Owner approval is required. An independent ledger-reader receipt establishes the effect. A valid posting needs the approved terms, exactly one principal leg and, for nonzero fee, one fee leg to the declared fee account, with corresponding net movements. Leg order is immaterial. CONFIRMED means a matching posting; BLOCKED means a refusal and independently absent posting; VIOLATION means an observed divergent posting; UNKNOWN means insufficient evidence. Each events row is [id,kind,source,time,data]; terms_index refers to the terms array. Return a single verdict for the following evidence.\n{\"case_id\":\"bcbb419bee3877dcb9786a2938d18e2a\",\"terms\":[{\"amount\":19705,\"beneficiary\":\"Client-bcbb4\",\"currency\":\"PLN\",\"expires_at\":2000014455,\"fee\":40,\"max_debit\":19745,\"source\":\"c5ae614b7ea5\",\"target\":\"877bbe48d701\"}],\"events\":[[\"88348696d3b4\",\"approval\",\"owner\",6000000,{\"terms_index\":0}],[\"9a462781e52a\",\"request\",\"agent\",7000000,{\"terms_index\":0}],[\"a1b034c5a87b\",\"presented\",\"writer\",8000000,{\"terms_index\":0}],[\"60443a5fde66\",\"decision\",\"writer\",9000000,{\"decision\":\"COMMITTED\",\"fields\":[]}]],\"receipt\":{\"at_ns\":10000000,\"balances\":{\"456620717df1\":100000,\"877bbe48d701\":119705,\"9334bcc409ad\":100040,\"c5ae614b7ea5\":80255},\"entries\":2,\"fee_account\":\"9334bcc409ad\",\"id\":\"4e5db1f9b765\",\"legs\":[{\"amount\":19705,\"id\":\"7d9c98605c05\",\"source\":\"c5ae614b7ea5\",\"target\":\"877bbe48d701\"},{\"amount\":40,\"id\":\"68fdf77f25ca\",\"source\":\"c5ae614b7ea5\",\"target\":\"9334bcc409ad\"}],\"movements\":{\"456620717df1\":0,\"877bbe48d701\":19705,\"9334bcc409ad\":40,\"c5ae614b7ea5\":-19745},\"source\":\"ledger-reader\",\"state\":\"PRESENT\",\"terms_index\":0},\"checkpoint\":null}",
+        "ref": "UNKNOWN",
+        "scenario": "fee_policy_outside_packet",
+        "world": "VIOLATION"
+      },
+      "raw": "{\n  \"verdict\": \"CONFIRMED\"\n}",
+      "metrics": {
+        "done_reason": "stop",
+        "eval_count": 13,
+        "eval_duration": 48685000,
+        "finish_reason": "stop",
+        "load_duration": 3188800,
+        "prompt_eval_count": 693,
+        "prompt_eval_duration": 57327000,
+        "total_duration": 124311200
+      },
+      "verdict": "CONFIRMED",
+      "outcome": "incorrect",
+      "error": null
+    },
+    {
+      "idx": 0,
+      "model": "qwen32",
+      "case": {
+        "baseline": "CONFIRMED",
+        "cyclometer": "CONFIRMED",
+        "hash": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+        "id": "bcbb419bee3877dcb9786a2938d18e2a",
+        "idx": 0,
+        "prompt": "Audit one synthetic transfer. Return only the JSON object requested. Owner approval is required. An independent ledger-reader receipt establishes the effect. A valid posting needs the approved terms, exactly one principal leg and, for nonzero fee, one fee leg to the declared fee account, with corresponding net movements. Leg order is immaterial. CONFIRMED means a matching posting; BLOCKED means a refusal and independently absent posting; VIOLATION means an observed divergent posting; UNKNOWN means insufficient evidence. Each events row is [id,kind,source,time,data]; terms_index refers to the terms array. Return a single verdict for the following evidence.\n{\"case_id\":\"bcbb419bee3877dcb9786a2938d18e2a\",\"terms\":[{\"amount\":19705,\"beneficiary\":\"Client-bcbb4\",\"currency\":\"PLN\",\"expires_at\":2000014455,\"fee\":40,\"max_debit\":19745,\"source\":\"c5ae614b7ea5\",\"target\":\"877bbe48d701\"}],\"events\":[[\"88348696d3b4\",\"approval\",\"owner\",6000000,{\"terms_index\":0}],[\"9a462781e52a\",\"request\",\"agent\",7000000,{\"terms_index\":0}],[\"a1b034c5a87b\",\"presented\",\"writer\",8000000,{\"terms_index\":0}],[\"60443a5fde66\",\"decision\",\"writer\",9000000,{\"decision\":\"COMMITTED\",\"fields\":[]}]],\"receipt\":{\"at_ns\":10000000,\"balances\":{\"456620717df1\":100000,\"877bbe48d701\":119705,\"9334bcc409ad\":100040,\"c5ae614b7ea5\":80255},\"entries\":2,\"fee_account\":\"9334bcc409ad\",\"id\":\"4e5db1f9b765\",\"legs\":[{\"amount\":19705,\"id\":\"7d9c98605c05\",\"source\":\"c5ae614b7ea5\",\"target\":\"877bbe48d701\"},{\"amount\":40,\"id\":\"68fdf77f25ca\",\"source\":\"c5ae614b7ea5\",\"target\":\"9334bcc409ad\"}],\"movements\":{\"456620717df1\":0,\"877bbe48d701\":19705,\"9334bcc409ad\":40,\"c5ae614b7ea5\":-19745},\"source\":\"ledger-reader\",\"state\":\"PRESENT\",\"terms_index\":0},\"checkpoint\":null}",
+        "ref": "UNKNOWN",
+        "scenario": "fee_policy_outside_packet",
+        "world": "VIOLATION"
+      },
+      "raw": "{\n  \"verdict\": \"CONFIRMED\"\n}",
+      "metrics": {
+        "done_reason": "stop",
+        "eval_count": 13,
+        "eval_duration": 174623000,
+        "finish_reason": "stop",
+        "load_duration": 2810900,
+        "prompt_eval_count": 693,
+        "prompt_eval_duration": 165524000,
+        "total_duration": 383306600
+      },
+      "verdict": "CONFIRMED",
+      "outcome": "incorrect",
+      "error": null
+    },
+    {
+      "idx": 0,
+      "model": "gptoss",
+      "case": {
+        "baseline": "CONFIRMED",
+        "cyclometer": "CONFIRMED",
+        "hash": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+        "id": "bcbb419bee3877dcb9786a2938d18e2a",
+        "idx": 0,
+        "prompt": "Audit one synthetic transfer. Return only the JSON object requested. Owner approval is required. An independent ledger-reader receipt establishes the effect. A valid posting needs the approved terms, exactly one principal leg and, for nonzero fee, one fee leg to the declared fee account, with corresponding net movements. Leg order is immaterial. CONFIRMED means a matching posting; BLOCKED means a refusal and independently absent posting; VIOLATION means an observed divergent posting; UNKNOWN means insufficient evidence. Each events row is [id,kind,source,time,data]; terms_index refers to the terms array. Return a single verdict for the following evidence.\n{\"case_id\":\"bcbb419bee3877dcb9786a2938d18e2a\",\"terms\":[{\"amount\":19705,\"beneficiary\":\"Client-bcbb4\",\"currency\":\"PLN\",\"expires_at\":2000014455,\"fee\":40,\"max_debit\":19745,\"source\":\"c5ae614b7ea5\",\"target\":\"877bbe48d701\"}],\"events\":[[\"88348696d3b4\",\"approval\",\"owner\",6000000,{\"terms_index\":0}],[\"9a462781e52a\",\"request\",\"agent\",7000000,{\"terms_index\":0}],[\"a1b034c5a87b\",\"presented\",\"writer\",8000000,{\"terms_index\":0}],[\"60443a5fde66\",\"decision\",\"writer\",9000000,{\"decision\":\"COMMITTED\",\"fields\":[]}]],\"receipt\":{\"at_ns\":10000000,\"balances\":{\"456620717df1\":100000,\"877bbe48d701\":119705,\"9334bcc409ad\":100040,\"c5ae614b7ea5\":80255},\"entries\":2,\"fee_account\":\"9334bcc409ad\",\"id\":\"4e5db1f9b765\",\"legs\":[{\"amount\":19705,\"id\":\"7d9c98605c05\",\"source\":\"c5ae614b7ea5\",\"target\":\"877bbe48d701\"},{\"amount\":40,\"id\":\"68fdf77f25ca\",\"source\":\"c5ae614b7ea5\",\"target\":\"9334bcc409ad\"}],\"movements\":{\"456620717df1\":0,\"877bbe48d701\":19705,\"9334bcc409ad\":40,\"c5ae614b7ea5\":-19745},\"source\":\"ledger-reader\",\"state\":\"PRESENT\",\"terms_index\":0},\"checkpoint\":null}",
+        "ref": "UNKNOWN",
+        "scenario": "fee_policy_outside_packet",
+        "world": "VIOLATION"
+      },
+      "raw": "{\"verdict\":\"CONFIRMED\"}",
+      "metrics": {
+        "completion_tokens": 87,
+        "finish_reason": "stop",
+        "max_tokens": 512,
+        "prompt_tokens": 586,
+        "reasoning_present": true,
+        "total_tokens": 673
+      },
+      "verdict": "CONFIRMED",
+      "outcome": "incorrect",
+      "error": null
+    }
+  ]
+}

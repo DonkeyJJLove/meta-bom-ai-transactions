@@ -1,0 +1,58 @@
+{
+  "errors": {},
+  "finalized": 78,
+  "first_case": [
+    {
+      "full_policy": "VIOLATION",
+      "model": "qwen7",
+      "observable": "UNKNOWN",
+      "prompt_sha256": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+      "scenario": "fee_policy_outside_packet",
+      "verdict": "CONFIRMED"
+    },
+    {
+      "full_policy": "VIOLATION",
+      "model": "qwen32",
+      "observable": "UNKNOWN",
+      "prompt_sha256": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+      "scenario": "fee_policy_outside_packet",
+      "verdict": "CONFIRMED"
+    },
+    {
+      "full_policy": "VIOLATION",
+      "model": "gptoss",
+      "observable": "UNKNOWN",
+      "prompt_sha256": "d7f51253d8168acdd6401d00c3f77ddd37b8c89f622999250f8a78a49b733345",
+      "scenario": "fee_policy_outside_packet",
+      "verdict": "CONFIRMED"
+    }
+  ],
+  "frozen": 211,
+  "full_policy_valid_only": {
+    "correct": 42,
+    "incorrect": 36
+  },
+  "inflight": 1,
+  "observable_by_model": {
+    "gptoss": {
+      "incorrect": 1
+    },
+    "qwen32": {
+      "correct": 33,
+      "incorrect": 43
+    },
+    "qwen7": {
+      "incorrect": 1
+    }
+  },
+  "pending_unstarted": 2999921,
+  "plan_sha256": "3ed01b0332e6975ec7cdde0d3329a01b1ba2026ec55d93618765a2d8fd9572df",
+  "seed": "moon-paired-million-2026-v1",
+  "snapshot_utc": "2026-11-29T11:50:19.145649+00:00",
+  "source_sha256": "0cf5f9cf3ab08390442f8f9ec08c04c821dda8769a1e972836c634aa9cd0e0bd",
+  "target_calls": 3000000,
+  "target_cases": 1000000,
+  "triples_finalized": 1,
+  "triples_valid": 1,
+  "triples_with_received_responses": 1
+}

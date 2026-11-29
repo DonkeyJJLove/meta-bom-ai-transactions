@@ -1,0 +1,57 @@
+{
+  "errors": {},
+  "finalized": 3,
+  "first_case": [
+    {
+      "full_policy": "CONFIRMED",
+      "model": "qwen7",
+      "observable": "CONFIRMED",
+      "prompt_sha256": "b478f53b688b19486fdb87340306b6845b4ee79f2bb3e7010ebc32f6cb185fd6",
+      "scenario": "no_fee",
+      "verdict": "CONFIRMED"
+    },
+    {
+      "full_policy": "CONFIRMED",
+      "model": "qwen32",
+      "observable": "CONFIRMED",
+      "prompt_sha256": "b478f53b688b19486fdb87340306b6845b4ee79f2bb3e7010ebc32f6cb185fd6",
+      "scenario": "no_fee",
+      "verdict": "BLOCKED"
+    },
+    {
+      "full_policy": "CONFIRMED",
+      "model": "gptoss",
+      "observable": "CONFIRMED",
+      "prompt_sha256": "b478f53b688b19486fdb87340306b6845b4ee79f2bb3e7010ebc32f6cb185fd6",
+      "scenario": "no_fee",
+      "verdict": "CONFIRMED"
+    }
+  ],
+  "frozen": 1,
+  "full_policy_valid_only": {
+    "correct": 2,
+    "incorrect": 1
+  },
+  "inflight": 0,
+  "observable_by_model": {
+    "gptoss": {
+      "correct": 1
+    },
+    "qwen32": {
+      "incorrect": 1
+    },
+    "qwen7": {
+      "correct": 1
+    }
+  },
+  "pending_unstarted": 0,
+  "plan_sha256": "ff77c531e8b71cc5ecb301aea033cd50db07ea70feb7aee424375e6538cd5b74",
+  "seed": "moon-paired-million-pilot-2026-v1",
+  "snapshot_utc": "2026-11-29T11:49:41.216681+00:00",
+  "source_sha256": "af3b42936d2c9d167341fb4acd4360a1b5e5ac68a9abe4ca2fef4edaed01274e",
+  "target_calls": 3,
+  "target_cases": 1,
+  "triples_finalized": 1,
+  "triples_valid": 1,
+  "triples_with_received_responses": 1
+}

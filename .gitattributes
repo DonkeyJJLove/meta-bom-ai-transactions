@@ -10,3 +10,4 @@ walidacja/duze-modele/**/attestation.json -text whitespace=cr-at-eol
 walidacja/duze-modele/**/supplement.json -text whitespace=cr-at-eol
 walidacja/blokada-wykonawcy/windows/*.json -text whitespace=cr-at-eol
 walidacja/wykonawca-qwen/*.json* -text whitespace=cr-at-eol
+walidacja/miliony/**/*.json -text whitespace=cr-at-eol

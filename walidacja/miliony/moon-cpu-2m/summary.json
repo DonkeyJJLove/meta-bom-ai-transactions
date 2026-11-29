@@ -1,0 +1,69 @@
+{
+  "complete": true,
+  "counts": {
+    "complete": 2000000,
+    "exact_cases": 2000000,
+    "expected_deny": 1500000,
+    "expected_pass": 500000,
+    "expected_writer_eligible": 1125000,
+    "false_deny": 0,
+    "false_pass": 0,
+    "incorrect_field_union": 0,
+    "incorrect_writer_attribution": 0,
+    "layer_cases": [
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000,
+      125000
+    ],
+    "observed_writer_eligible": 1125000,
+    "request_changes": [
+      437908,
+      437117,
+      436838,
+      437580,
+      437408,
+      437542,
+      438209,
+      437576
+    ],
+    "true_deny": 1500000,
+    "true_pass": 500000,
+    "union_changes": [
+      641262,
+      640267,
+      640797,
+      641104,
+      640328,
+      640100,
+      641134,
+      640665
+    ],
+    "writer_changes": [
+      438029,
+      437271,
+      438214,
+      438038,
+      437385,
+      436464,
+      437413,
+      437650
+    ]
+  },
+  "field_comparison_opportunities": 32000000,
+  "opportunities_per_role_per_field": 2000000,
+  "requested": 2000000,
+  "updated_utc": "2026-11-29T11:50:16.522962+00:00"
+}

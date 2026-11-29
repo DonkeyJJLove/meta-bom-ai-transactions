@@ -78,6 +78,8 @@ def outcomes(hist):
         for kind in ('union','writer'):
             for cell in ('true_positive','true_negative','false_positive','false_negative'):
                 fields[field][kind+'_'+cell]=values[kind+'_'+cell]
+    for key in ('true_pass','true_deny','false_pass','false_deny'):
+        counts.setdefault(key,0)
     return counts,fields
 
 
