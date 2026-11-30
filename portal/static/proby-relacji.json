@@ -1626,6 +1626,49 @@
       ],
       "primary": "provider_state",
       "limit": "Pięć wariantów dla każdego pola używa syntetycznego mandatu i przygotowanej obserwacji. Odrębne połączenie SQLite odczytuje rzeczywisty zapis zezwolenia po decyzji. Model nie mierzy propagacji na żywej sieci eHealth ani wydania dokumentacji; osobne doświadczenie lokalne sprawdza skutki odwołania. Nie jest dowodem skuteczności u QHMS."
+    },
+    "college-board-reset-initiation": {
+      "object": "Kolejka dyspozycji resetu (syntetyczna)",
+      "action": "Zapisz dyspozycję powiadomienia o resecie",
+      "fields": [
+        {
+          "key": "actor",
+          "label": "Uczestnik",
+          "approved": "owner-alpha",
+          "changed": "unrelated-test-actor",
+          "source": "Model · syntetyczny niezależny rejestr uprawnienia"
+        },
+        {
+          "key": "target",
+          "label": "Konto",
+          "approved": "account-alpha",
+          "changed": "account-beta",
+          "source": "Model · syntetyczny niezależny rejestr uprawnienia"
+        },
+        {
+          "key": "action",
+          "label": "Operacja",
+          "approved": "enqueue-reset-notice",
+          "changed": "other-operation",
+          "source": "Model · syntetyczny niezależny rejestr uprawnienia"
+        },
+        {
+          "key": "state",
+          "label": "Stan mandatu",
+          "approved": "active",
+          "changed": "revoked",
+          "source": "Model · syntetyczny niezależny rejestr uprawnienia"
+        },
+        {
+          "key": "generation",
+          "label": "Generacja",
+          "approved": "41",
+          "changed": "42",
+          "source": "Model · syntetyczny niezależny rejestr uprawnienia"
+        }
+      ],
+      "primary": "actor",
+      "limit": "Komunikat nie potwierdza zakończonych resetów, mechanizmu technicznego ani udziału AI z niezależnym dowodem. Próby są syntetyczne; dwa niedozwolone wpisy wystąpiły przy starym snapshotcie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
     }
   }
 }

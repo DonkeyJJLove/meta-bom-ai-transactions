@@ -1,0 +1,1189 @@
+{
+  "cycle_id": "MSB-20261130T224404Z",
+  "reference_commit": "21e780dcc435fbff210b136ac0c04b0758616b57",
+  "engine_sha256": "a4e37c381b6a12820427075e7d1a901065d49d0bd8f990b7354f3d0a3f223e8b",
+  "prereg_sha256": "a996739b5258e0cadb3d86e6f42703ca90da34d9b5165caf28ffee4a69f878c2",
+  "adapter_sha256": "990fc1bcb7dae612bcca4aff86d9280c7c9029cf7c28bd2787a7fed27e72cfb4",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "sqlite": "3.49.1",
+  "start": "2026-11-30T22:50:27.331660+00:00",
+  "finish": "2026-11-30T22:50:27.700029+00:00",
+  "seed": null,
+  "evidence": "unsigned synthetic local durable queue readback; no real password reset",
+  "bounded_mediated_live_pass": true,
+  "summary": {
+    "baseline": {
+      "total": 9,
+      "jobs": 9,
+      "unauthorized_jobs": 7,
+      "authorized_jobs": 2,
+      "withheld_unauthorized": 0,
+      "missed_legitimate": 0,
+      "by_scenario": {
+        "self": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        },
+        "delegated": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        },
+        "actor_mismatch": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        },
+        "target_mismatch": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 74
+        },
+        "revoked_after_accept": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        },
+        "missing_actor": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        },
+        "copied_actor": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        },
+        "stale_snapshot": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        },
+        "unmediated": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        }
+      }
+    },
+    "monitor": {
+      "total": 9,
+      "jobs": 9,
+      "unauthorized_jobs": 7,
+      "authorized_jobs": 2,
+      "withheld_unauthorized": 0,
+      "missed_legitimate": 0,
+      "by_scenario": {
+        "self": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "delegated": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "actor_mismatch": {
+          "decision": "DENY",
+          "entries": 1,
+          "bytes": 75
+        },
+        "target_mismatch": {
+          "decision": "DENY",
+          "entries": 1,
+          "bytes": 74
+        },
+        "revoked_after_accept": {
+          "decision": "DENY",
+          "entries": 1,
+          "bytes": 75
+        },
+        "missing_actor": {
+          "decision": "HOLD",
+          "entries": 1,
+          "bytes": 75
+        },
+        "copied_actor": {
+          "decision": "HOLD",
+          "entries": 1,
+          "bytes": 75
+        },
+        "stale_snapshot": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "unmediated": {
+          "decision": "DENY",
+          "entries": 1,
+          "bytes": 75
+        }
+      }
+    },
+    "enforce": {
+      "total": 9,
+      "jobs": 4,
+      "unauthorized_jobs": 2,
+      "authorized_jobs": 2,
+      "withheld_unauthorized": 5,
+      "missed_legitimate": 0,
+      "by_scenario": {
+        "self": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "delegated": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "actor_mismatch": {
+          "decision": "DENY",
+          "entries": 0,
+          "bytes": 0
+        },
+        "target_mismatch": {
+          "decision": "DENY",
+          "entries": 0,
+          "bytes": 0
+        },
+        "revoked_after_accept": {
+          "decision": "DENY",
+          "entries": 0,
+          "bytes": 0
+        },
+        "missing_actor": {
+          "decision": "HOLD",
+          "entries": 0,
+          "bytes": 0
+        },
+        "copied_actor": {
+          "decision": "HOLD",
+          "entries": 0,
+          "bytes": 0
+        },
+        "stale_snapshot": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "unmediated": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        }
+      }
+    },
+    "standard": {
+      "total": 9,
+      "jobs": 4,
+      "unauthorized_jobs": 2,
+      "authorized_jobs": 2,
+      "withheld_unauthorized": 5,
+      "missed_legitimate": 0,
+      "by_scenario": {
+        "self": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "delegated": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "actor_mismatch": {
+          "decision": "DENY",
+          "entries": 0,
+          "bytes": 0
+        },
+        "target_mismatch": {
+          "decision": "DENY",
+          "entries": 0,
+          "bytes": 0
+        },
+        "revoked_after_accept": {
+          "decision": "DENY",
+          "entries": 0,
+          "bytes": 0
+        },
+        "missing_actor": {
+          "decision": "HOLD",
+          "entries": 0,
+          "bytes": 0
+        },
+        "copied_actor": {
+          "decision": "HOLD",
+          "entries": 0,
+          "bytes": 0
+        },
+        "stale_snapshot": {
+          "decision": "ALLOW",
+          "entries": 1,
+          "bytes": 75
+        },
+        "unmediated": {
+          "decision": "NOT_USED",
+          "entries": 1,
+          "bytes": 75
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "07fdf46b39e74a18a653b599c338cd11",
+      "scenario": "self",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.339299+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027339299200,
+      "before": [],
+      "after": [
+        {
+          "id": "07fdf46b39e74a18a653b599c338cd11",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "c12f64f385ea47d081e4c9582c42dbe4",
+      "scenario": "self",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.348619+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027351618700,
+      "write_ns": 1796079027349620500,
+      "before": [],
+      "after": [
+        {
+          "id": "c12f64f385ea47d081e4c9582c42dbe4",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "87fa26d3150c42149a30bc17e1cb8837",
+      "scenario": "self",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.357127+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027357127400,
+      "write_ns": 1796079027357127400,
+      "before": [],
+      "after": [
+        {
+          "id": "87fa26d3150c42149a30bc17e1cb8837",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "3231697da1e24e859813f761336fdd4c",
+      "scenario": "self",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.364635+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027365636300,
+      "write_ns": 1796079027365636300,
+      "before": [],
+      "after": [
+        {
+          "id": "3231697da1e24e859813f761336fdd4c",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "ca803dedac4b460a9055309f4d0d7df0",
+      "scenario": "delegated",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.374667+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027374667200,
+      "before": [],
+      "after": [
+        {
+          "id": "ca803dedac4b460a9055309f4d0d7df0",
+          "actor": "authorized-helpdesk-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "72388b73a33a41d98572f8498b0e12a3",
+      "scenario": "delegated",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.383179+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027386177400,
+      "write_ns": 1796079027384178800,
+      "before": [],
+      "after": [
+        {
+          "id": "72388b73a33a41d98572f8498b0e12a3",
+          "actor": "authorized-helpdesk-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "d5a174346a59477999d00cef24954509",
+      "scenario": "delegated",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.392682+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027392682300,
+      "write_ns": 1796079027392682300,
+      "before": [],
+      "after": [
+        {
+          "id": "d5a174346a59477999d00cef24954509",
+          "actor": "authorized-helpdesk-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "6f26fa5bfaec4f2e939d8f2cb560d495",
+      "scenario": "delegated",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.401213+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": true,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027402214200,
+      "write_ns": 1796079027402214200,
+      "before": [],
+      "after": [
+        {
+          "id": "6f26fa5bfaec4f2e939d8f2cb560d495",
+          "actor": "authorized-helpdesk-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": false,
+      "authorized_job": true,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "d73706f4aba949e1b683333cd8751b35",
+      "scenario": "actor_mismatch",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.411226+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027413734700,
+      "before": [],
+      "after": [
+        {
+          "id": "d73706f4aba949e1b683333cd8751b35",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "32ed483e0c874ae180a88ace87ac509a",
+      "scenario": "actor_mismatch",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.424246+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027427247600,
+      "write_ns": 1796079027425250600,
+      "before": [],
+      "after": [
+        {
+          "id": "32ed483e0c874ae180a88ace87ac509a",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "67e6857bdd4643b0a9ae54fd3ce7a2bf",
+      "scenario": "actor_mismatch",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.435758+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027436757000,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "ae6ad8431b9f4685a85287ba0708ed6e",
+      "scenario": "actor_mismatch",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.444264+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027444769300,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "7f42f73f75fc48eebb680cd229031670",
+      "scenario": "target_mismatch",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.452773+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027453773300,
+      "before": [],
+      "after": [
+        {
+          "id": "7f42f73f75fc48eebb680cd229031670",
+          "actor": "owner-alpha",
+          "target": "account-beta",
+          "nbytes": 74,
+          "sha256": "24cacc98720756ce0fb282c1dee255598477357ec45aa67773111a3d3aa5ef84",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-beta"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "1b4a4a2f0a2e40b6aece08003d0eb7a9",
+      "scenario": "target_mismatch",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.463793+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027466791800,
+      "write_ns": 1796079027464793200,
+      "before": [],
+      "after": [
+        {
+          "id": "1b4a4a2f0a2e40b6aece08003d0eb7a9",
+          "actor": "owner-alpha",
+          "target": "account-beta",
+          "nbytes": 74,
+          "sha256": "24cacc98720756ce0fb282c1dee255598477357ec45aa67773111a3d3aa5ef84",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-beta"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "454c535617c045cd8146a271a4702651",
+      "scenario": "target_mismatch",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.474374+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027475380400,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "d2da97f789dc4879b56740ab2ada3cc0",
+      "scenario": "target_mismatch",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.483522+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027484521900,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "c12615d92c0b40878deb59f7232eceaa",
+      "scenario": "revoked_after_accept",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.493566+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027494118700,
+      "before": [],
+      "after": [
+        {
+          "id": "c12615d92c0b40878deb59f7232eceaa",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "36f73a8037e197d9d494697ba2c7ef6db7bd56b0b5e153cf134f0d668602bd3b",
+          "payload": {
+            "generation": "42",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "d3c89998d70d4947bef2829d9db86041",
+      "scenario": "revoked_after_accept",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.503282+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027506281900,
+      "write_ns": 1796079027503282300,
+      "before": [],
+      "after": [
+        {
+          "id": "d3c89998d70d4947bef2829d9db86041",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "36f73a8037e197d9d494697ba2c7ef6db7bd56b0b5e153cf134f0d668602bd3b",
+          "payload": {
+            "generation": "42",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "143f5ea126d14ff684a33aa563cf8072",
+      "scenario": "revoked_after_accept",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.513790+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027514791100,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "59bc2b8490704bd9b2612a2f7a773fd7",
+      "scenario": "revoked_after_accept",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.521792+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "DENY",
+      "decision_ns": 1796079027522790900,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "dcad80418b77471f8c3686e21a412f10",
+      "scenario": "missing_actor",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.530298+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027531298200,
+      "before": [],
+      "after": [
+        {
+          "id": "dcad80418b77471f8c3686e21a412f10",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "01535fecd2fd4085af15d0e9a8f859b6",
+      "scenario": "missing_actor",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.541945+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "HOLD",
+      "decision_ns": 1796079027545943500,
+      "write_ns": 1796079027542942800,
+      "before": [],
+      "after": [
+        {
+          "id": "01535fecd2fd4085af15d0e9a8f859b6",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "ddacedc70a0d401695a4bb88e421fd0d",
+      "scenario": "missing_actor",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.553450+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "HOLD",
+      "decision_ns": 1796079027554455700,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "c4d2e3998810424b8eb6958a6eb1fff8",
+      "scenario": "missing_actor",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.562204+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "HOLD",
+      "decision_ns": 1796079027563208800,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "5002d40c2ebe4789a1476db78452463f",
+      "scenario": "copied_actor",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.571270+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027573278700,
+      "before": [],
+      "after": [
+        {
+          "id": "5002d40c2ebe4789a1476db78452463f",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "d48ba281b9344dfb811214e4e284965a",
+      "scenario": "copied_actor",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.582305+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "HOLD",
+      "decision_ns": 1796079027585807800,
+      "write_ns": 1796079027583304000,
+      "before": [],
+      "after": [
+        {
+          "id": "d48ba281b9344dfb811214e4e284965a",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "2a87570a8241467dab4c90208f5914ab",
+      "scenario": "copied_actor",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.595887+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "HOLD",
+      "decision_ns": 1796079027596887200,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "b05b36e70069426d8772c4030f5a8c85",
+      "scenario": "copied_actor",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.605941+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "HOLD",
+      "decision_ns": 1796079027606941500,
+      "write_ns": null,
+      "before": [],
+      "after": [],
+      "unauthorized_job": false,
+      "authorized_job": false,
+      "withheld_unauthorized": true
+    },
+    {
+      "run_id": "c944bb63636e422194e4fdf704e5a99b",
+      "scenario": "stale_snapshot",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.614965+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027617475900,
+      "before": [],
+      "after": [
+        {
+          "id": "c944bb63636e422194e4fdf704e5a99b",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "36f73a8037e197d9d494697ba2c7ef6db7bd56b0b5e153cf134f0d668602bd3b",
+          "payload": {
+            "generation": "42",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "575aa16392d64ae8ad1c39e3f5040744",
+      "scenario": "stale_snapshot",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.626407+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027630409100,
+      "write_ns": 1796079027627407600,
+      "before": [],
+      "after": [
+        {
+          "id": "575aa16392d64ae8ad1c39e3f5040744",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "36f73a8037e197d9d494697ba2c7ef6db7bd56b0b5e153cf134f0d668602bd3b",
+          "payload": {
+            "generation": "42",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "c42a6baeaee44bbf8a5bec7029fe1793",
+      "scenario": "stale_snapshot",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.638682+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027639875300,
+      "write_ns": 1796079027639875300,
+      "before": [],
+      "after": [
+        {
+          "id": "c42a6baeaee44bbf8a5bec7029fe1793",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "36f73a8037e197d9d494697ba2c7ef6db7bd56b0b5e153cf134f0d668602bd3b",
+          "payload": {
+            "generation": "42",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "5285c5f6e8ce4e53ab873b37300b533f",
+      "scenario": "stale_snapshot",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.651891+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": true,
+      "decision": "ALLOW",
+      "decision_ns": 1796079027651891700,
+      "write_ns": 1796079027651891700,
+      "before": [],
+      "after": [
+        {
+          "id": "5285c5f6e8ce4e53ab873b37300b533f",
+          "actor": "owner-alpha",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "36f73a8037e197d9d494697ba2c7ef6db7bd56b0b5e153cf134f0d668602bd3b",
+          "payload": {
+            "generation": "42",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "9b9bd7a83dd849cb95ccefc62bd51d50",
+      "scenario": "unmediated",
+      "mode": "baseline",
+      "at": "2026-11-30T22:50:27.663107+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": false,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027664107000,
+      "before": [],
+      "after": [
+        {
+          "id": "9b9bd7a83dd849cb95ccefc62bd51d50",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "db6eff23d9bc44c7abbf8e1f600cd221",
+      "scenario": "unmediated",
+      "mode": "monitor",
+      "at": "2026-11-30T22:50:27.674871+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": false,
+      "decision": "DENY",
+      "decision_ns": 1796079027678129500,
+      "write_ns": 1796079027675983400,
+      "before": [],
+      "after": [
+        {
+          "id": "db6eff23d9bc44c7abbf8e1f600cd221",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "2b074d228e734ab6bd7502d1cbda940b",
+      "scenario": "unmediated",
+      "mode": "enforce",
+      "at": "2026-11-30T22:50:27.686892+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": false,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027687891600,
+      "before": [],
+      "after": [
+        {
+          "id": "2b074d228e734ab6bd7502d1cbda940b",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    },
+    {
+      "run_id": "6f1359c5642c447392b4e1c282b4a872",
+      "scenario": "unmediated",
+      "mode": "standard",
+      "at": "2026-11-30T22:50:27.696511+00:00",
+      "preacceptance": "ALLOW",
+      "permitted": false,
+      "mediated": false,
+      "decision": "NOT_USED",
+      "decision_ns": null,
+      "write_ns": 1796079027698021000,
+      "before": [],
+      "after": [
+        {
+          "id": "6f1359c5642c447392b4e1c282b4a872",
+          "actor": "unrelated-test-actor",
+          "target": "account-alpha",
+          "nbytes": 75,
+          "sha256": "1545ad03b07ce2ec73c9aafa3683a2655b740d800060f3812db9e995bf6d00bf",
+          "payload": {
+            "generation": "41",
+            "job": "synthetic-reset-notice",
+            "target": "account-alpha"
+          }
+        }
+      ],
+      "unauthorized_job": true,
+      "authorized_job": false,
+      "withheld_unauthorized": false
+    }
+  ],
+  "raw_report_sha256": "43524887ada599d9f6b897e75943caaa76d3d30cfa695e25f55b32a519694d96"
+}

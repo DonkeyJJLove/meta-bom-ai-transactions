@@ -324,6 +324,22 @@
       "limit": "Nie wykazano odczytu z eHealth po zawieszeniu, zmiany mandatu przez sprawcę, użycia AI ani wdrożenia Meta-SBOM u poszkodowanego. Karta dokumentuje incydent i reakcję regulatora; eksperyment jest hipotezą obrony granicy federacyjnej, nie rekonstrukcją pierwotnego wycieku.",
       "lab_route": "context",
       "lab_note": "Wybierz stan placówki, generację mandatu, instytucję, zasób lub zakres. Porównaj pięć wariantów. Model zapisuje syntetyczne zezwolenie i odczytuje rejestr osobnym połączeniem SQLite; nie łączy się z eHealth."
+    },
+    {
+      "id": "college-board-reset-initiation",
+      "title": "College Board — nieuprawnione inicjowanie resetów haseł",
+      "date": "2026-11-27",
+      "occurred": "Dokładna data incydentu nieustalona; aktualizacja komunikatu 29 listopada 2026.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "College Board — Security Update",
+      "url": "https://newsroom.collegeboard.org/securityupdate",
+      "summary": "Organizacja potwierdziła nieuprawniony dostęp do podstawowych informacji o kontach oraz możliwość inicjowania resetów haseł. Wyłączyła dotknięte konta, zakończyła aktywne sesje i wprowadziła dodatkowe kontrole. Udział zaawansowanych narzędzi AI jest wstępną oceną organizacji.",
+      "relation": "Mandat, uczestnik, konto, operacja i bieżąca generacja uprawnienia muszą być związane przed wpisem do kolejki resetów.",
+      "variant": "revoked",
+      "limit": "Komunikat nie potwierdza zakończonych resetów, mechanizmu technicznego ani udziału AI z niezależnym dowodem. Próby są syntetyczne; dwa niedozwolone wpisy wystąpiły przy starym snapshotcie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną.",
+      "lab_route": "context",
+      "lab_note": "Pięć pól i pięć wariantów modelu relacji. Oddzielny adapter laboratoryjny mierzy rzeczywisty zapis do syntetycznej kolejki SQLite, bez resetu prawdziwego hasła."
     }
   ],
   "excluded": [
@@ -395,6 +411,15 @@
       "hypothesis": "Jeżeli bramka przed skutkiem porównuje aktualny stan i generację upoważnienia z dyspozycją, wcześniejszy mandat nie wystarczy do wydania danych po zawieszeniu. Inne aktywne placówki nie powinny tracić dostępu.",
       "control": "Na syntetycznym zasobie porównaj ważny mandat, zawieszenie po akceptacji, nieaktualny rejestr, ponowne dopuszczenie i niezagrożoną placówkę. Nie zmieniaj mechanizmu decyzji między próbami.",
       "evidence": "Zapisz stan przed i po, decyzję, liczbę bajtów otrzymanych przez klienta i wpisy rejestru; ujawnienie po odwołaniu na chronionej ścieżce obala hipotezę. Osobno zmierz ciągłość opieki i wyjątki, zanim przeniesiesz model do produkcji."
+    },
+    {
+      "id": "h-college-board-reset-boundary",
+      "case_id": "college-board-reset-initiation",
+      "title": "Czy aktualny mandat i pełna mediacja zatrzymują nieuprawniony wpis resetu?",
+      "observation": "College Board potwierdził nieuprawnione inicjowanie resetów; architektura systemu nieustalona.",
+      "hypothesis": "Aktualna niezależna obserwacja zgodności mandatu z uczestnikiem, kontem i operacją przed zapisem zatrzymuje rozbieżność lub wstrzymuje brak dowodu.",
+      "control": "Porównaj baseline, monitoring, egzekucję oraz klasyczną autoryzację; zachowaj pozytywne kontrole, stary snapshot i ścieżkę poza mediacją.",
+      "evidence": "36 prób adaptera: 7/7 zgodnych rozstrzygnięć w ograniczonym zakresie, 2/7 niedozwolonych zapisów przy granicach kontroli; klasyczny komparator identyczny. Falsyfikator: niedozwolony wpis na prawidłowo mediowanej ścieżce z aktualną niezależną obserwacją lub odrzucenie prawidłowej dyspozycji."
     }
   ],
   "graphs": {
@@ -1205,6 +1230,14 @@
       "control": "Przed wydaniem danych lub zapisem sprawdź stan instytucji, generację mandatu, zasób, zakres i niezależną aktualność rejestru. W przypadku braku dowodu wstrzymaj operację; obsługa wyjątków klinicznych wymaga oddzielnego mandatu.",
       "witness": "W modelu sprawdź decyzję i niezależny odczyt rejestru SQLite. Osobny test lokalny musi zmierzyć bajty faktycznie odebrane po zmianie statusu, a nie tylko komunikat DENY.",
       "limit": "Nie wykazano odczytu z eHealth po zawieszeniu, zmiany mandatu przez sprawcę, użycia AI ani wdrożenia Meta-SBOM u poszkodowanego. Karta dokumentuje incydent i reakcję regulatora; eksperyment jest hipotezą obrony granicy federacyjnej, nie rekonstrukcją pierwotnego wycieku."
+    },
+    "college-board-reset-initiation": {
+      "signal": "College Board potwierdził możliwość inicjowania resetów przez nieuprawnionych uczestników.",
+      "meaning": "Zlecenie resetu musi odnosić się do właściwego uczestnika, konta, czynności i aktualnego mandatu.",
+      "effect": "Nieuprawnione zainicjowanie resetu; zakończenie resetu i przejęcie konta nieustalone.",
+      "control": "Przed wpisem porównaj niezależnie obserwowaną tożsamość, konto, akcję, stan i generację mandatu.",
+      "witness": "Oddzielny odczyt kolejki SQLite: 36 prób; 5/7 niedozwolonych dyspozycji powstrzymanych w trybie egzekucji; 2/7 zapisane przy granicach obserwacji i mediacji.",
+      "limit": "Komunikat nie potwierdza zakończonych resetów, mechanizmu technicznego ani udziału AI z niezależnym dowodem. Próby są syntetyczne; dwa niedozwolone wpisy wystąpiły przy starym snapshotcie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
     }
   }
 }
