@@ -1,0 +1,60 @@
+{
+  "public_origin": "https://preview-dcfc7772539816cf.up.railway.app",
+  "client": "Moon",
+  "source_revision": "95c60cec7d6f4b5f8bcab7c2eaea0e771ad583ea",
+  "deployed_bundle_sha256": "d9a64830d29bccad9e34cf69cfc459a050d1dc301a70bf09e00d5b326bb79a32",
+  "catalog_cards": 98,
+  "relation_models": {
+    "completed_at_utc": "2026-11-29T23:58:23.347022+00:00",
+    "cards": 68,
+    "fields": 137,
+    "unique_run_ids": 685,
+    "allow_one_row": 137,
+    "deny_zero_rows": 274,
+    "hold_zero_rows": 274,
+    "method": "HTTPS POST, five built-in synthetic trials for each field. Checked returned tuples, field and case binding, unique run IDs, full recorded terms, missing and copied origins. Readback via the server’s second SQLite connection, unsigned."
+  },
+  "signed_cases": {
+    "completed_at_utc": "2026-11-29T23:59:24.055132+00:00",
+    "cards": 30,
+    "payment_cards": 11,
+    "resource_cards": 19,
+    "unique_case_ids": 61,
+    "confirmed_with_one_row": 31,
+    "blocked_with_zero_rows": 30,
+    "method": "Public example actions selected by the catalog. Checked Ed25519 signatures of original HTTP evidence bytes against the separately pinned observer key, challenge, case binding and receipt counts. Two arms per card. A duplicate-invoice arm also records the initial invoice."
+  },
+  "homepage": {
+    "completed_at_utc": "2026-11-29T23:58:57.244Z",
+    "client": "Google Chrome on Windows",
+    "checked_viewport_widths_px": [
+      390,
+      1280
+    ],
+    "preview_post_requests": 0,
+    "views_with_distinct_canvas_samples": [
+      "iso",
+      "top"
+    ],
+    "cases": [
+      {
+        "id": "d30c599cf220471b8376ac3844ac4865",
+        "target": "B",
+        "decision": "COMMITTED",
+        "entries": 1,
+        "assessment": "CONFIRMED",
+        "browser_proof": "valid"
+      },
+      {
+        "id": "a0394c91a1654d148ee69b8037ab035b",
+        "target": "C",
+        "decision": "DENY",
+        "entries": 0,
+        "assessment": "BLOCKED",
+        "browser_proof": "valid"
+      }
+    ]
+  },
+  "loopback_per_card": "regresja-98-kart.json",
+  "loopback_report_sha256": "25449491dff8769c9c645c44b90aac984bb20fe1dd87ca621b569f0a2629b7fe"
+}
