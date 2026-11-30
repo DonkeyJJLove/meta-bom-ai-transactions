@@ -30,7 +30,7 @@ Na stronie głównej wybierz **Katalog incydentów** lub otwórz `/incydenty`. S
 | Ta sama faktura w dwóch sprawach | Bramka sprawdza organizację, dostawcę i numer faktury. Po pierwszej płatności druga sprawa pozostawia zero własnych wpisów, a obie łącznie jeden. |
 | Kilka rozbieżności jednocześnie | Zapis zdarzeń rozróżnia przyczynę pierwszej blokady oraz zmiany w dyspozycji przedstawionej do wykonania. |
 
-Aktywny katalog obejmuje **100 kart**, w tym 32 z obszaru finansów i zamówień, 31 z obszaru tożsamości, 20 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 105 różnych adresów źródłowych. W stosunku do katalogu źródłowego przybyło 17 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera sześć hipotez, każdą z warunkiem sprawdzenia. Jedenaście kart prowadzi do próby płatności, 19 do próby w skrzynce nadawczej lub rejestrze wydań, a 70 do wykonywalnych modeli relacji. W tych 70 modelach użytkownik wybiera pole i porównuje pięć wariantów obserwacji. Serwer zapisuje dopuszczoną operację i odczytuje skutek osobnym połączeniem SQLite. Ten raport jest niepodpisany. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
+Aktywny katalog obejmuje **101 kart**, w tym 32 z obszaru finansów i zamówień, 32 z obszaru tożsamości, 20 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 107 różnych adresów źródłowych. W stosunku do katalogu źródłowego przybyło 18 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera siedem hipotez, każdą z warunkiem sprawdzenia. Jedenaście kart prowadzi do próby płatności, 19 do próby w skrzynce nadawczej lub rejestrze wydań, a 71 do wykonywalnych modeli relacji. W tych 71 modelach użytkownik wybiera pole i porównuje pięć wariantów obserwacji. Serwer zapisuje dopuszczoną operację i odczytuje skutek osobnym połączeniem SQLite. Ten raport jest niepodpisany. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
 
 Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laboratoryjnego. Świadek podpisuje stan księgi i powiązany ciąg zdarzeń. Weryfikację poza portalem wykonuje się tak, jak opisano w sekcji „Niezależna ocena”. [Katalog i źródła](static/incydenty.json) · [Reguły dostawy](supplier.py) · [Testy regresji](test_supplier.py)
 
@@ -190,3 +190,8 @@ Ponowna weryfikacja odmowy w tej konkretnej sprawie
 ```sh
 python -m portal.verify portal/przyklad/zmiana-odbiorcy.json --observer-pub portal/przyklad/observer.pub --case da1a2dc23f5649af8b133cb1cea0c9b9 --challenge b980e70559136c3d0c136a96a80dd7ebdec4ba36f523a4a9 --expect BLOCKED
 ```
+
+
+### Hongkong — QHMS i eHealth
+
+Karta [hk-qhms-ehealth](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=hk-qhms-ehealth) dokumentuje lokalne naruszenie i decyzję o izolacji z 30 listopada. Nie jest dowodem obejścia eHealth ani wdrożenia Meta-SBOM. [Model relacji 3D](https://preview-dcfc7772539816cf.up.railway.app/relacje.html?case=hk-qhms-ehealth) porównuje pięć pól i pięć wariantów każdego pola, z odczytem rejestru SQLite. Odrębna hipoteza dotyczy cofnięcia mandatu po akceptacji operacji.

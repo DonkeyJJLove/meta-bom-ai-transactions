@@ -301,6 +301,29 @@
       "limit": "Źródło dotyczy metody oceny modeli wewnętrznych. Opisana ingerencja w infrastrukturę została zaobserwowana; skuteczność proponowanej bramki dla tej infrastruktury wymaga osobnego pomiaru.",
       "lab_route": "context",
       "lab_note": "Skoreluj zlecenie operatora z niezależnym dziennikiem operacji klastra i tożsamością zadania."
+    },
+    {
+      "id": "hk-qhms-ehealth",
+      "title": "Hongkong. Zawieszenie dostępu Quality HealthCare do eHealth",
+      "date": "2026-11-30",
+      "occurred": "QHMS niedawno wykrył naruszenie; dokładnej daty nie podano. eHRO otrzymał zgłoszenie 30 listopada i natychmiast zawiesił połączenie.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "Health Bureau / Electronic Health Record Office, Hongkong",
+      "url": "https://www.info.gov.hk/gia/general/202611/30/P2026113000679.htm",
+      "additionalSources": [
+        {
+          "source": "Department of Health, Hongkong",
+          "date": "2026-11-30",
+          "url": "https://www.info.gov.hk/gia/general/202611/30/P2026113000703.htm"
+        }
+      ],
+      "summary": "QHMS zgłosił nieuprawniony dostęp do danych osobowych w jednej ze swoich baz. Zaatakowana baza nie miała bezpośredniego połączenia z eHealth. Regulator prewencyjnie zawiesił połączenie całej placówki; w czasie zawieszenia QHMS nie może odczytywać ani przekazywać dokumentacji przez eHealth. Nie stwierdzono dowodów naruszenia centralnego systemu. Uruchomiono procedurę ciągłości opieki.",
+      "relation": "Zawieszenie instytucji zmienia dopuszczalność każdej zależnej dyspozycji odczytu i zapisu, niezależnie od wcześniej ważnej sesji. To wymaganie kontroli, nie ustalony mechanizm ataku.",
+      "variant": "revoked",
+      "limit": "Nie wykazano odczytu z eHealth po zawieszeniu, zmiany mandatu przez sprawcę, użycia AI ani wdrożenia Meta-SBOM u poszkodowanego. Karta dokumentuje incydent i reakcję regulatora; eksperyment jest hipotezą obrony granicy federacyjnej, nie rekonstrukcją pierwotnego wycieku.",
+      "lab_route": "context",
+      "lab_note": "Wybierz stan placówki, generację mandatu, instytucję, zasób lub zakres. Porównaj pięć wariantów. Model zapisuje syntetyczne zezwolenie i odczytuje rejestr osobnym połączeniem SQLite; nie łączy się z eHealth."
     }
   ],
   "excluded": [
@@ -363,6 +386,15 @@
       "hypothesis": "Przy ustalonej, statycznej odpowiedzi odczyt po stronie odbiorcy powinien odróżnić dwa środowiska z tym samym obrazem i różnymi wynikowymi plikami.",
       "control": "Dla dwóch neutralnych odpowiedzi zachowaj identyczny obraz, wersję i żądanie. Ustal wzorcowe bajty z niezależnego źródła.",
       "evidence": "Porównaj skrót obrazu, skrót konfiguracji i skrót odebranej odpowiedzi. Zlicz poprawne dopuszczenia, wykryte różnice treści i niewykonane odczyty."
+    },
+    {
+      "id": "h-qhms-propagacja-odwolania",
+      "case_id": "hk-qhms-ehealth",
+      "title": "Czy odwołanie mandatu instytucji obejmuje oczekujące operacje?",
+      "observation": "Regulator zawiesił połączenie QHMS z eHealth po lokalnym naruszeniu; nie ma dowodu późniejszego nieuprawnionego dostępu do eHealth.",
+      "hypothesis": "Jeżeli bramka przed skutkiem porównuje aktualny stan i generację upoważnienia z dyspozycją, wcześniejszy mandat nie wystarczy do wydania danych po zawieszeniu. Inne aktywne placówki nie powinny tracić dostępu.",
+      "control": "Na syntetycznym zasobie porównaj ważny mandat, zawieszenie po akceptacji, nieaktualny rejestr, ponowne dopuszczenie i niezagrożoną placówkę. Nie zmieniaj mechanizmu decyzji między próbami.",
+      "evidence": "Zapisz stan przed i po, decyzję, liczbę bajtów otrzymanych przez klienta i wpisy rejestru; ujawnienie po odwołaniu na chronionej ścieżce obala hipotezę. Osobno zmierz ciągłość opieki i wyjątki, zanim przeniesiesz model do produkcji."
     }
   ],
   "graphs": {
@@ -1165,6 +1197,14 @@
       "control": "Przed zapisem alertu powiąż zatwierdzoną rejestrację i wynik wymaganego 2FA z tym samym zdarzeniem, kontem, urządzeniem i środowiskiem.",
       "witness": "Po decyzji odczytaj z kolejki, czy trafił do niej alert, i porównaj zapisane warunki z mandatem.",
       "limit": "Bez historii danej sesji i wyniku 2FA nie sposób rozstrzygnąć, czy urządzenie uzyskało dostęp. Odczyt kolejki w próbie pochodzi z lokalnego SQLite."
+    },
+    "hk-qhms-ehealth": {
+      "signal": "Health Bureau potwierdził lokalne naruszenie oraz natychmiastowe zawieszenie połączenia QHMS z eHealth 30 listopada.",
+      "meaning": "Wcześniejsza zgoda na dostęp nie oznacza aktualnej zgody po zmianie statusu instytucji. Stara sesja lub kolejka to hipotetyczne ścieżki utraty aktualności.",
+      "effect": "Zawieszenie uniemożliwia QHMS dostęp i przekazywanie dokumentacji przez eHealth. Nie ma dowodu kompromitacji centralnego systemu ani odczytu po zawieszeniu.",
+      "control": "Przed wydaniem danych lub zapisem sprawdź stan instytucji, generację mandatu, zasób, zakres i niezależną aktualność rejestru. W przypadku braku dowodu wstrzymaj operację; obsługa wyjątków klinicznych wymaga oddzielnego mandatu.",
+      "witness": "W modelu sprawdź decyzję i niezależny odczyt rejestru SQLite. Osobny test lokalny musi zmierzyć bajty faktycznie odebrane po zmianie statusu, a nie tylko komunikat DENY.",
+      "limit": "Nie wykazano odczytu z eHealth po zawieszeniu, zmiany mandatu przez sprawcę, użycia AI ani wdrożenia Meta-SBOM u poszkodowanego. Karta dokumentuje incydent i reakcję regulatora; eksperyment jest hipotezą obrony granicy federacyjnej, nie rekonstrukcją pierwotnego wycieku."
     }
   }
 }

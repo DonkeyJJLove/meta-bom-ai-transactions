@@ -47,11 +47,11 @@ class RelationLabHTTPTests(unittest.TestCase):
     def test_published_profiles_cover_all_otherwise_unserved_cases(self):
         active_ids = set(catalog_files()[2])
         self.assertTrue(OTHER_LABS <= active_ids)
-        self.assertEqual(len(active_ids), 100)
+        self.assertEqual(len(active_ids), 101)
         self.assertEqual(set(self.profiles), active_ids - OTHER_LABS)
-        self.assertEqual(len(self.profiles), 70)
+        self.assertEqual(len(self.profiles), 71)
         self.assertEqual(self.definitions["version"], 1)
-        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 146)
+        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 151)
         self.assertEqual({spec["key"] for spec in self.profiles["pcloud-pass"]["fields"]},
                          {"event_state", "account", "device", "environment", "event_id", "mfa_result"})
         self.assertEqual({spec["key"] for spec in self.profiles["fifa-dostep"]["fields"]},
@@ -135,6 +135,8 @@ class RelationLabHTTPTests(unittest.TestCase):
             ("ch-google-app", "scope", "Kalendarz testowy", "Poczta i kontakty"),
             ("binance-delegacja", "authorization", "Wypłaty wstrzymane", "Wypłaty dozwolone"),
             ("binance-delegacja", "delegation", "Delegacja unieważniona", "Delegacja nadal aktywna"),
+            ("hk-qhms-ehealth", "provider_state", "Placówka aktywna", "Placówka zawieszona"),
+            ("hk-qhms-ehealth", "generation", "Generacja 41", "Generacja 42"),
             ("pcloud-pass", "event_state", "Zatwierdzono rejestrację urządzenia", "Odnotowano tylko próbę logowania"),
             ("fifa-dostep", "recipient", "Czytelnik Alfa", "Czytelnik Beta"),
             ("fifa-dostep", "resource", "Dokument A17", "Dokument B42"),
@@ -150,7 +152,7 @@ class RelationLabHTTPTests(unittest.TestCase):
                 self.assertEqual((run["decision"], run["readback"]), ("DENY", []))
 
     def test_batch_order_and_independent_sql_readback(self):
-        for case_id, field in (("ms-vendor", "operator"), ("fifa-dostep", "scope")):
+        for case_id, field in (("ms-vendor", "operator"), ("fifa-dostep", "scope"), ("hk-qhms-ehealth", "provider_state"), ("hk-qhms-ehealth", "generation")):
             with self.subTest(case=case_id, field=field):
                 self.assert_batch_readback(case_id, field)
 

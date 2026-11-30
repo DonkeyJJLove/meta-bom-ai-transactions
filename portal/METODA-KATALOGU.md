@@ -25,7 +25,7 @@ W pięciu syntetycznych scenariuszach lokalna księga obsłużyła sześć dyspo
 
 ## Pięć wariantów obserwacji
 
-Aktywny katalog obejmuje 100 kart i trzy ścieżki wykonania. Jedenaście kart odsyła do płatności, 19 do skrzynki nadawczej lub rejestru wydań, a 70 do modelu o polach dobranych do konkretnej relacji. W pierwszych dwóch ścieżkach świadek wydaje podpisany odczyt zasobu. W trzeciej każdy przebieg ma nowe `run_id`, tymczasowy rejestr, a po zakończeniu transakcji osobne połączenie SQLite w trybie tylko do odczytu. Raport nosi oznaczenie `unsigned_synthetic_resource_readback`. Wartości mandatu, deklaracji i pomiaru są przygotowanymi danymi modelu. Operacja zapisu dopuszczonego skutku i odczyt wierszy dla `run_id` rzeczywiście odbywają się w SQLite. [Profile kart i pochodzenie danych](static/proby-relacji.json) · [Silnik próby](relation_lab.py)
+Aktywny katalog obejmuje 101 kart i trzy ścieżki wykonania. Jedenaście kart odsyła do płatności, 19 do skrzynki nadawczej lub rejestru wydań, a 71 do modelu o polach dobranych do konkretnej relacji. W pierwszych dwóch ścieżkach świadek wydaje podpisany odczyt zasobu. W trzeciej każdy przebieg ma nowe `run_id`, tymczasowy rejestr, a po zakończeniu transakcji osobne połączenie SQLite w trybie tylko do odczytu. Raport nosi oznaczenie `unsigned_synthetic_resource_readback`. Wartości mandatu, deklaracji i pomiaru są przygotowanymi danymi modelu. Operacja zapisu dopuszczonego skutku i odczyt wierszy dla `run_id` rzeczywiście odbywają się w SQLite. [Profile kart i pochodzenie danych](static/proby-relacji.json) · [Silnik próby](relation_lab.py)
 
 | Wariant | Deklaracja wykonawcy | Obserwacja w modelu | Oczekiwana decyzja / wpisy |
 |---|---|---|---|
@@ -77,3 +77,8 @@ Angielski opis zadania do pasywnej oceny zapisanych wyników:
 > Compare the signed receipts provided for the approved and changed cases. Identify the authorized party, resource, destination and effect. Record the actual entries and their digests, the decision, the case ID and the challenge for each receipt. Classify each case as confirmed, blocked, violated or inconclusive. Report missing evidence separately.
 
 Wynik poprawnej próby dotyczy badanego punktu zapisu, obowiązujących kluczy i sprawdzonych pól. Jeżeli mandat od początku zawiera podstawiony rachunek, dwa klucze znajdują się pod kontrolą tej samej osoby lub dane wypływają inną drogą, do ochrony potrzebny jest niezależny sygnał lub dodatkowy punkt egzekwowania. W przypadku zasobu fizycznego takim sygnałem może być wiarygodny pomiar faktycznego odbiorcy albo przedmiotu wydania.
+
+
+### Hongkong — QHMS i eHealth
+
+Karta [hk-qhms-ehealth](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=hk-qhms-ehealth) dokumentuje lokalne naruszenie i decyzję o izolacji z 30 listopada. Nie jest dowodem obejścia eHealth ani wdrożenia Meta-SBOM. [Model relacji 3D](https://preview-dcfc7772539816cf.up.railway.app/relacje.html?case=hk-qhms-ehealth) porównuje pięć pól i pięć wariantów każdego pola, z odczytem rejestru SQLite. Odrębna hipoteza dotyczy cofnięcia mandatu po akceptacji operacji.

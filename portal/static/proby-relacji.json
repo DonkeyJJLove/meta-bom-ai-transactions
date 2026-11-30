@@ -1583,6 +1583,49 @@
       ],
       "primary": "recipient",
       "limit": "Tożsamości, dokumenty i wskazania usług są syntetyczne. Decyzja poprzedza zapis zezwolenia i wydanie danych. Odrębne połączenie z SQLite odczytuje zezwolenia zapisane w tej próbie. Klient mierzy bajty danych zasobu w odpowiedzi HTTP. Po zgodzie otrzymuje metadane dokumentu A17. Przy odmowie lub wstrzymaniu treść zasobu jest pusta. Pomiar dotyczy wyłącznie laboratorium."
+    },
+    "hk-qhms-ehealth": {
+      "object": "Rejestr zezwoleń federacyjnych na odczyt eHealth (syntetyczny)",
+      "action": "Zapisz zezwolenie na odczyt metadanych dokumentu dla aktywnej placówki",
+      "fields": [
+        {
+          "key": "provider_state",
+          "label": "Aktualny stan placówki",
+          "approved": "Placówka aktywna",
+          "changed": "Placówka zawieszona",
+          "source": "Model · aktualny rejestr regulatora"
+        },
+        {
+          "key": "generation",
+          "label": "Generacja mandatu",
+          "approved": "Generacja 41",
+          "changed": "Generacja 42",
+          "source": "Model · bieżąca generacja upoważnienia w rejestrze regulatora"
+        },
+        {
+          "key": "provider",
+          "label": "Instytucja objęta mandatem",
+          "approved": "Placówka Alfa",
+          "changed": "Placówka Beta",
+          "source": "Model · tożsamość instytucji potwierdzona przez usługę sesji"
+        },
+        {
+          "key": "resource",
+          "label": "Zasób objęty upoważnieniem",
+          "approved": "Dokument syntetyczny A17",
+          "changed": "Dokument syntetyczny B42",
+          "source": "Model · identyfikator zasobu po stronie lokalnego serwera"
+        },
+        {
+          "key": "scope",
+          "label": "Zakres wydania danych",
+          "approved": "Metadane dokumentu",
+          "changed": "Pełna treść dokumentu",
+          "source": "Model · zakres odpowiedzi po stronie zasobu"
+        }
+      ],
+      "primary": "provider_state",
+      "limit": "Pięć wariantów dla każdego pola używa syntetycznego mandatu i przygotowanej obserwacji. Odrębne połączenie SQLite odczytuje rzeczywisty zapis zezwolenia po decyzji. Model nie mierzy propagacji na żywej sieci eHealth ani wydania dokumentacji; osobne doświadczenie lokalne sprawdza skutki odwołania. Nie jest dowodem skuteczności u QHMS."
     }
   }
 }
