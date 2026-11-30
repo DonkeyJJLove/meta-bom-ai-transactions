@@ -99,6 +99,10 @@ Archiwum zawiera 38 pełnych odpowiedzi z podpisanymi odczytami, manifest z wyzw
 python -m portal.sprawdz_katalog portal/walidacja-incydenty/raporty-20261129.zip --observer-sha256 7dce8cbbb26d498a37b507190a79063f4c6db80f570252a492b7c6735e42ac39
 ```
 
+## Publiczny adres laboratorium
+
+Strona główna, katalog i graf 3D korzystają z plików aktualnego wydania. Podczas rozruchu gotowość API można sprawdzić pod adresem `/healthz`. Gotowy serwer odpowiada kodem HTTP 200, typem `application/json` i wartością `{"ok":true}`. [Otwórz portal](https://preview-dcfc7772539816cf.up.railway.app/) · [Instalacja i odtworzenie konfiguracji Railway](railway/README.md)
+
 ## Uruchomienie
 
 Z głównego katalogu repozytorium uruchom Docker Compose. Księga i klucze pozostają w nazwanym wolumenie między uruchomieniami.

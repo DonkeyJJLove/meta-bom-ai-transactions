@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>Uruchamianie portalu · Meta-SBOM</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #18342f; background: #f2f5f1; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; min-height: 100svh; margin: 0; padding: 22px; display: grid; place-items: center; }
+    main { width: min(100%, 580px); overflow: hidden; background: #fff; border: 1px solid #bdcec4; border-radius: 18px; box-shadow: 0 16px 50px #163c2c12; }
+    header { padding: 28px clamp(22px, 6vw, 42px); background: #103b36; color: #ecfff6; display: flex; align-items: center; gap: 13px; }
+    header strong { font-size: 1.12rem; }
+    .mark { display: flex; align-items: center; gap: 3px; width: 26px; height: 24px; }
+    .mark i { width: 6px; background: #a1efcf; height: 13px; transform: skewY(-19deg); }
+    .mark i:nth-child(2) { height: 22px; }
+    .body { padding: 24px clamp(22px, 6vw, 42px) 35px; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.12; letter-spacing: -0.04em; margin: 3px 0 13px; }
+    p { line-height: 1.55; margin: 0; color: #405b53; }
+    .status { margin-top: 18px; border-top: 1px solid #d8e3db; padding-top: 14px; }
+    button { margin-top: 16px; padding: 9px 15px; font: inherit; font-weight: 600; border: 1px solid #246451; border-radius: 6px; color: #fff; background: #16614d; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #147470; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Meta-SBOM</strong></header>
+  <section class="body" aria-labelledby="title">
+    <h1 id="title">Uruchamianie portalu</h1>
+    <p id="intro">Gdy laboratorium będzie gotowe, otworzy się strona pod wybranym adresem.</p>
+    <p id="status" class="status" role="status" hidden></p>
+    <button id="retry" type="button" hidden>Sprawdź ponownie</button>
+    <noscript><p class="status">Odśwież tę stronę ręcznie za chwilę. Automatyczne sprawdzanie dostępności wymaga JavaScript.</p></noscript>
+  </section>
+</main>
+<script>
+(() => {
+  const status = document.getElementById("status");
+  const retry = document.getElementById("retry");
+  const marker = "metaSbomWakeRequested";
+  status.hidden = false;
+
+  function stop(message) {
+    status.textContent = message;
+    retry.hidden = false;
+  }
+
+  async function check() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    try {
+      const response = await fetch("/healthz", {
+        method: "GET", credentials: "omit", cache: "no-store",
+        redirect: "error", signal: controller.signal, headers: { Accept: "application/json" }
+      });
+      const media = (response.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+      if (!response.ok || media !== "application/json") return false;
+      return (await response.json())?.ok === true;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function waitForPortal() {
+    retry.hidden = true;
+    status.textContent = "Sprawdzam dostępność laboratorium…";
+    const deadline = Date.now() + 40000;
+    for (let i = 0; i < 14 && Date.now() < deadline; i++) {
+      if (await check()) {
+        try {
+          // A fallback served again after reload waits for an explicit retry.
+          history.replaceState({ ...history.state, [marker]: true }, "");
+        } catch {
+          stop("Laboratorium odpowiedziało. Odśwież tę stronę ręcznie.");
+          return;
+        }
+        location.reload();
+        return;
+      }
+      await new Promise(resolve => setTimeout(resolve, Math.min(750 + i * 300, 3000)));
+    }
+    stop("Laboratorium nadal nie odpowiada. Możesz ponowić sprawdzenie za chwilę.");
+  }
+
+  retry.addEventListener("click", waitForPortal);
+  if (history.state?.[marker]) {
+    stop("Laboratorium odpowiedziało, lecz wybrana strona nadal jest niedostępna. Spróbuj ponownie za chwilę.");
+  } else {
+    waitForPortal();
+  }
+})();
+</script>
+</body>
+</html>

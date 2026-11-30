@@ -1,0 +1,60 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+	servers {
+		timeouts {
+			idle 2s
+		}
+	}
+}
+
+# The VM redirects public traffic to this listener while port 8080 is idle.
+# Only public files from the active release are reachable through file_server.
+:8079 {
+	root * /opt/metabom-releases/live/portal/static
+	header {
+		Cache-Control no-store
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+	}
+	@readapi {
+		path /healthz /api /api/*
+		method GET HEAD
+	}
+	@api path /healthz /api /api/*
+	@incidents path /incydenty /incydenty/
+	@relations path /relacje /relacje/
+	@resources path /zasoby /zasoby/
+	route {
+		handle @readapi {
+			reverse_proxy 127.0.0.1:8080 {
+				lb_try_duration 6s
+				lb_try_interval 300ms
+			}
+		}
+		handle @api {
+			reverse_proxy 127.0.0.1:8080
+		}
+		handle {
+			rewrite @incidents /incydenty.html
+			rewrite @relations /relacje.html
+			rewrite @resources /zasoby.html
+			file_server
+		}
+	}
+	handle_errors {
+		@apiFailure path /healthz /api /api/*
+		handle @apiFailure {
+			header Content-Type application/json
+			header Cache-Control no-store
+			header Retry-After 3
+			respond `{"ok":false,"detail":"Uruchamianie API Meta-SBOM. Ponów połączenie za chwilę."}` 503
+		}
+		handle {
+			respond "Nie znaleziono strony." {err.status_code}
+		}
+	}
+}

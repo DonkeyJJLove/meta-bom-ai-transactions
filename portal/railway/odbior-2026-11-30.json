@@ -1,0 +1,191 @@
+{
+  "date_utc": "2026-11-30",
+  "public_origin": "https://preview-dcfc7772539816cf.up.railway.app",
+  "release": "d9a64830d29bccad9e34cf69cfc459a050d1dc301a70bf09e00d5b326bb79a32",
+  "before": {
+    "checked_utc": "2026-11-30T00:09:15.902378+00:00",
+    "paths": [
+      "/",
+      "/healthz",
+      "/incydenty",
+      "/relacje.html?case=ms-vendor"
+    ],
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "observed_page": "Welcome to your Railway VM"
+  },
+  "isolated_fallback_test_on_vm": {
+    "backend_available": false,
+    "html_matches_release": true,
+    "health_http": 503,
+    "api_post_http": 503,
+    "unknown_page_http": 404
+  },
+  "after_install": {
+    "start": "2026-11-30T00:14:01.484800+00:00",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "t": 0.129,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/incydenty",
+        "status": 200,
+        "t": 0.219,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/relacje.html?case=ms-vendor",
+        "status": 200,
+        "t": 0.11,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/process-scene.js",
+        "status": 200,
+        "t": 0.116,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/proby-relacji.json",
+        "status": 200,
+        "t": 0.142,
+        "hash_ok": true,
+        "starter": false
+      }
+    ],
+    "health": [
+      [
+        200,
+        "application/json",
+        "{\"ok\":true}",
+        0.119
+      ]
+    ],
+    "example": [
+      [
+        "ALLOW",
+        1
+      ],
+      [
+        "DENY",
+        0
+      ],
+      [
+        "DENY",
+        0
+      ],
+      [
+        "HOLD",
+        0
+      ],
+      [
+        "HOLD",
+        0
+      ]
+    ],
+    "same_observer": true,
+    "end": "2026-11-30T00:14:02.518978+00:00"
+  },
+  "no_request_interval_by_tester_seconds": 396,
+  "first_external_read_after_idle": {
+    "start": "2026-11-30T00:20:38.279272+00:00",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "t": 0.345,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/incydenty",
+        "status": 200,
+        "t": 0.194,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/relacje.html?case=ms-vendor",
+        "status": 200,
+        "t": 0.093,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/process-scene.js",
+        "status": 200,
+        "t": 0.105,
+        "hash_ok": true,
+        "starter": false
+      },
+      {
+        "path": "/proby-relacji.json",
+        "status": 200,
+        "t": 0.134,
+        "hash_ok": true,
+        "starter": false
+      }
+    ],
+    "health": [
+      [
+        200,
+        "application/json",
+        "{\"ok\":true}",
+        0.105
+      ]
+    ],
+    "example": [
+      [
+        "ALLOW",
+        1
+      ],
+      [
+        "DENY",
+        0
+      ],
+      [
+        "DENY",
+        0
+      ],
+      [
+        "HOLD",
+        0
+      ],
+      [
+        "HOLD",
+        0
+      ]
+    ],
+    "same_observer": true,
+    "end": "2026-11-30T00:20:39.532470+00:00"
+  },
+  "chrome_on_moon": {
+    "hero": "Meta-SBOM · Laboratorium przelewów",
+    "report": {
+      "title": "Jedno poświadczenie dostawcy, kilka środowisk klientów",
+      "variants": [
+        "Zgodność · 1",
+        "Deklaracja · 0",
+        "Podmiana · 0",
+        "Brak odczytu · 0",
+        "Kopia · 0"
+      ],
+      "model": 705
+    },
+    "posts": [
+      "/api/relations/run"
+    ],
+    "errors": [],
+    "finished": "2026-11-30T00:20:47.828Z"
+  },
+  "container_started_at_before_idle": "2026-11-30T00:09:33.924022512Z",
+  "container_started_at_after_idle": "2026-11-30T00:09:33.924022512Z",
+  "full_vm_sleep_observed": null
+}
