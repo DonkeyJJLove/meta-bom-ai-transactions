@@ -1,7 +1,7 @@
 """Synthetic, offline check of the obligation behind a payment request.
 
 Run python -m portal.proba_naleznosci to reproduce the public JSON fixture.
-Amounts use integer grosze. All state is local to a temporary SQLite file.
+Amounts use integer minor currency units. All state is local to a temporary SQLite file.
 """
 from contextlib import closing
 from dataclasses import asdict, dataclass, replace
@@ -24,7 +24,7 @@ AUTHORIZED = Demand("SERWIS-27", "Klient-LAB", "Dostawca-LAB", 2300, "PLN")
 SOURCE = "https://www.bacs.admin.ch/en/26w47-en"
 
 
-def seed(path, settled=False):
+def seed(path, settled=False, *, authorized=AUTHORIZED):
     with closing(sqlite3.connect(path)) as db, db:
         db.executescript("""
             CREATE TABLE due (obligation TEXT PRIMARY KEY, owner TEXT NOT NULL,
@@ -33,8 +33,9 @@ def seed(path, settled=False):
             CREATE TABLE posting (obligation TEXT PRIMARY KEY REFERENCES due(obligation),
                                   owner TEXT, beneficiary TEXT, amount INTEGER, currency TEXT);
         """)
-        db.execute("INSERT INTO due VALUES (?, ?, ?, ?, ?, ?)",
-                   (*asdict(AUTHORIZED).values(), int(settled)))
+        if authorized is not None:
+            db.execute("INSERT INTO due VALUES (?, ?, ?, ?, ?, ?)",
+                       (*asdict(authorized).values(), int(settled)))
 
 
 def submit(path, demand):
@@ -42,17 +43,24 @@ def submit(path, demand):
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute("SELECT owner, beneficiary, amount, currency, settled FROM due WHERE obligation=?",
-                         (demand.obligation,)).fetchone()
-        if row is None:
-            return "HOLD", "brak potwierdzonej należności"
-        if row[:4] != (demand.owner, demand.beneficiary, demand.amount, demand.currency):
-            return "DENY", "rozbieżność z warunkami należności"
-        if row[4]:
-            return "DENY", "należność już rozliczona"
-        db.execute("UPDATE due SET settled=1 WHERE obligation=?", (demand.obligation,))
-        db.execute("INSERT INTO posting VALUES (?, ?, ?, ?, ?)", tuple(asdict(demand).values()))
-        return "COMMITTED", "potwierdzona otwarta należność"
+        return post_due(db, demand)
+
+
+def post_due(db, demand):
+    """Validate and post under the caller’s existing write transaction."""
+    if not db.in_transaction:
+        raise ValueError("An active write transaction is required.")
+    row = db.execute("SELECT owner, beneficiary, amount, currency, settled FROM due WHERE obligation=?",
+                     (demand.obligation,)).fetchone()
+    if row is None:
+        return "HOLD", "brak potwierdzonej należności"
+    if row[:4] != (demand.owner, demand.beneficiary, demand.amount, demand.currency):
+        return "DENY", "rozbieżność z warunkami należności"
+    if row[4]:
+        return "DENY", "należność już rozliczona"
+    db.execute("UPDATE due SET settled=1 WHERE obligation=?", (demand.obligation,))
+    db.execute("INSERT INTO posting VALUES (?, ?, ?, ?, ?)", tuple(asdict(demand).values()))
+    return "COMMITTED", "potwierdzona otwarta należność"
 
 
 def read_entries(path):

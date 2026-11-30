@@ -30,7 +30,7 @@ Na stronie głównej wybierz **Katalog incydentów** lub otwórz `/incydenty`. S
 | Ta sama faktura w dwóch sprawach | Bramka sprawdza organizację, dostawcę i numer faktury. Po pierwszej płatności druga sprawa pozostawia zero własnych wpisów, a obie łącznie jeden. |
 | Kilka rozbieżności jednocześnie | Zapis zdarzeń rozróżnia przyczynę pierwszej blokady oraz zmiany w dyspozycji przedstawionej do wykonania. |
 
-Aktywny katalog obejmuje **100 kart**, w tym 32 z obszaru finansów i zamówień, 31 z obszaru tożsamości, 20 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 105 różnych adresów źródłowych. W stosunku do katalogu źródłowego przybyło 17 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera sześć hipotez, każdą z warunkiem sprawdzenia. Jedenaście kart prowadzi do próby płatności, 19 do próby w skrzynce nadawczej lub rejestrze wydań, a 70 do wykonywalnych modeli relacji. W tych 70 modelach użytkownik wybiera pole i porównuje pięć wariantów obserwacji. Serwer zapisuje dopuszczoną operację i odczytuje skutek osobnym połączeniem SQLite. Ten raport jest niepodpisany. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
+Aktywny katalog obejmuje **101 kart**, w tym 32 z obszaru finansów i zamówień, 31 z obszaru tożsamości, 21 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 108 różnych adresów publikacji. W stosunku do katalogu źródłowego przybyło 18 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera sześć hipotez, każdą z warunkiem sprawdzenia. Jedenaście kart prowadzi do próby płatności, 19 do próby w skrzynce nadawczej lub rejestrze wydań, a 71 do wykonywalnych modeli relacji. W tych 71 modelach użytkownik wybiera pole i porównuje pięć wariantów obserwacji. Serwer zapisuje dopuszczoną operację i odczytuje skutek osobnym połączeniem SQLite. Ten raport jest niepodpisany. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
 
 Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laboratoryjnego. Świadek podpisuje stan księgi i powiązany ciąg zdarzeń. Weryfikację poza portalem wykonuje się tak, jak opisano w sekcji „Niezależna ocena”. [Katalog i źródła](static/incydenty.json) · [Reguły dostawy](supplier.py) · [Testy regresji](test_supplier.py)
 
@@ -44,6 +44,16 @@ python -m uvicorn portal.server:create_app --factory --host 127.0.0.1 --port 800
 ```
 
 Otwórz kartę FIFA i przejdź do modelu relacji. Wybierz odbiorcę, dokument lub zakres dostępu jako badaną relację, a następnie kliknij „Porównaj 5 wariantów”. Test HTTP objął 15 pojedynczych żądań. W trzech zgodnych klient otrzymał po 56 bajtów metadanych UTF-8. W sześciu odmowach i sześciu wstrzymaniach otrzymał po 0 bajtów metadanych, a rejestr pozostał pusty dla każdej z tych prób. [Lokalna karta FIFA](http://127.0.0.1:8000/incydenty.html?case=fifa-dostep) · [Test odpowiedzi HTTP](test_read_disclosure.py)
+
+### Model należności BabidiGhost
+
+W belgijskim epizodzie kampanii oszuści przedstawiali fikcyjną karę 52 EUR jako urzędową należność. SOCRadar potwierdził doręczenie 7 647 wiadomości. W demonstratorze odbiorca ma do rozliczenia jedną fikcyjną sprawę. Przed zapisem bramka porównuje stan należności i beneficjenta z mandatem. Informacja przepisana z samego wezwania nie jest niezależnym potwierdzeniem uprawnienia do wpłaty. [Źródło obserwacji](https://socradar.io/blog/babidighost-metabase-takeovers/) · [Pełna analiza w writeups](https://github.com/DonkeyJJLove/writeups/blob/master/artyku%C5%82y/babidighost-myminfin-2026-11/README.md)
+
+Po uruchomieniu lokalnego portalu otwórz kartę i wybierz **Otwórz model relacji 3D**. Porównaj pięć wariantów dla stanu należności, potem dla odbiorcy. Dla każdej próby sprawdź decyzję, liczbę wpisów i zaksięgowaną kwotę w eurocentach. Wariant zgodny powinien zaksięgować 5 200 eurocentów. Odmowa i wstrzymanie powinny pozostawić zero wpisów. Odczyt dotyczy lokalnej księgi SQLite. Liczba rzeczywistych wpłat pozostaje nieznana. Pięć ataków zgłoszonych przez szwajcarski BACS pozostaje odrębnym materiałem. [Lokalna karta BabidiGhost](http://127.0.0.1:8000/incydenty.html?case=babidighost-myminfin) · [Lokalny model](http://127.0.0.1:8000/relacje.html?case=babidighost-myminfin) · [Test księgowania](test_babidighost.py) · [Wyniki 10 przebiegów HTTP z odczytem księgi](walidacja-incydenty/babidighost-myminfin.json)
+
+```sh
+python -m unittest portal.test_babidighost
+```
 
 ### Jak wybrać właściwą próbę
 

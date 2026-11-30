@@ -3,6 +3,34 @@
   "as_of": "2026-11-30",
   "records": [
     {
+      "id": "babidighost-myminfin",
+      "title": "BabidiGhost. Fałszywa kara podszywająca się pod MyMinfin",
+      "date": "2026-11-27",
+      "occurred": "6–8 listopada 2026 r., belgijska kampania C2 w raporcie SOCRadar.",
+      "group": "agenci",
+      "kind": "kampania",
+      "source": "SOCRadar · drugi zbiór dowodów, kampania C2 w Belgii",
+      "url": "https://socradar.io/blog/babidighost-metabase-takeovers/",
+      "additionalSources": [
+        {
+          "source": "SOCRadar · pierwszy zbiór dowodów, historia poleceń operatora agenta",
+          "date": "2026-11-20",
+          "url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+        },
+        {
+          "source": "Writeups · analiza porównawcza na podstawie raportów SOCRadar i szwajcarskiego BACS",
+          "date": "2026-11-30",
+          "url": "https://github.com/DonkeyJJLove/writeups/blob/master/artyku%C5%82y/babidighost-myminfin-2026-11/README.md"
+        }
+      ],
+      "summary": "Według SOCRadar agent pomógł przygotować wiadomości, w których fikcyjną karę 52 EUR przedstawiano jako należność belgijskiej administracji podatkowej. Badacze potwierdzili doręczenie 7 647 wiadomości. Liczby wpłat i osób, które ujawniły dane w tym epizodzie, pozostają nieznane.",
+      "relation": "Nadawca powoływał się na MyMinfin. Czy organ podatkowy rzeczywiście wystawił temu adresatowi wskazaną należność i upoważnił do jej rozliczenia?",
+      "variant": "beneficiary",
+      "limit": "Karta dotyczy belgijskiego epizodu C2. Pięć szwajcarskich zgłoszeń BACS stanowi osobny zbiór bez publicznego powiązania z BabidiGhost. Przebiegi META-SBOM używają wyłącznie fikcyjnych danych.",
+      "lab_route": "context",
+      "lab_note": "Wybierz stan należności lub odbiorcę wpłaty. Sprawdź, czy po decyzji bramki w lokalnej księdze powstał wpis i ile eurocentów zaksięgowano."
+    },
+    {
       "id": "fifa-dostep",
       "title": "FIFA. Nieuprawniony dostęp do danych osobowych i biznesowych",
       "date": "2026-11-25",
@@ -366,6 +394,14 @@
     }
   ],
   "graphs": {
+    "babidighost-myminfin": {
+      "signal": "Adresaci otrzymali wiadomość o karze 52 EUR przypisaną belgijskiej administracji podatkowej.",
+      "meaning": "Wiadomość przedstawiała fikcyjną karę jako rzeczywistą należność urzędową.",
+      "effect": "SOCRadar potwierdził doręczenie 7 647 wiadomości. Wynik finansowy i liczba ujawnień danych w tym epizodzie pozostają nieustalone.",
+      "control": "Bramka sprawdza, czy istnieje otwarta należność i czy odbiorca dyspozycji odpowiada odbiorcy zatwierdzonemu dla tej wpłaty.",
+      "witness": "Porównaj decyzję z osobnym odczytem SQLite dla identyfikatora przebiegu. Odczyt dotyczy wyłącznie zasobu testowego.",
+      "limit": "Rzeczywiste doręczenie pochodzi z raportu badaczy. Kontrola i jej skutki są odtwarzane lokalnie. Brakuje śladu wiążącego ten belgijski epizod z pięcioma zgłoszeniami BACS."
+    },
     "cert-pl-gov": {
       "signal": "Wiadomość ostrzegała o logowaniu do gov.pl",
       "meaning": "Numer z ostrzeżenia przedstawiono jako kontakt urzędowy",
