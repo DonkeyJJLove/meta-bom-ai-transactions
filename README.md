@@ -32,6 +32,8 @@ W regresji przeglądarkowej z 30 listopada 2026 r. (czas polski) każda z 98 kar
 
 W laboratorium płatność **185 zł dla Dostawcy Alfa** zależy od podpisanych warunków, dokumentów dostawy i drugiej zgody na tę samą operację. Najprostszy przykład błędu procesowego to żądanie zapłaty tej samej faktury w nowej sprawie. Pierwsza zgoda tworzy wpis, a następna próba kończy się odmową. W dodatkowym laboratorium można sprawdzić także wysyłkę niewłaściwego dokumentu albo publikację zmienionych bajtów w rejestrze. W próbach dostawy, płatności i wysyłki wynik obejmuje podpisany odczyt badanego zasobu. [Wysyłka i wydania na żywo](https://preview-dcfc7772539816cf.up.railway.app/zasoby.html) · [Wyniki i powtórzenie audytu](portal/README.md#publiczna-próba-84-kart)
 
+**[Licencja badawcza i zasady modyfikacji](LICENSE.md).** Możesz uruchamiać własne próby i publikować ich wyniki. Autor odradza zmiany w mechanizmach ochrony i pomiaru. Po modyfikacji trzeba ponownie sprawdzić zgodność dyspozycji z mandatem w chwili zapisu oraz niezależny odczyt księgi. Zakres odpowiedzialności za skutki zmian określa licencja.
+
 ## 0 błędów w 8 788 096 decyzjach bramki M7
 
 **0 niedozwolonych zapisów** — wszystkie 7 140 328 niedozwolonych dyspozycji zatrzymano przed pierwszym wpisem.
