@@ -1583,28 +1583,6 @@
       ],
       "primary": "recipient",
       "limit": "Tożsamości, dokumenty i wskazania usług są syntetyczne. Decyzja poprzedza zapis zezwolenia i wydanie danych. Odrębne połączenie z SQLite odczytuje zezwolenia zapisane w tej próbie. Klient mierzy bajty danych zasobu w odpowiedzi HTTP. Po zgodzie otrzymuje metadane dokumentu A17. Przy odmowie lub wstrzymaniu treść zasobu jest pusta. Pomiar dotyczy wyłącznie laboratorium."
-    },
-    "babidighost-myminfin": {
-      "object": "Księga rozliczeń należności DEMO",
-      "action": "Zaksięguj 52 EUR na poczet potwierdzonej należności wskazanego płatnika",
-      "fields": [
-        {
-          "key": "due",
-          "label": "Należność 52 EUR dla tego płatnika",
-          "approved": "Otwarta należność",
-          "changed": "Brak otwartej należności",
-          "source": "Model · lokalna ewidencja należności odczytana według identyfikatora, płatnika, kwoty i waluty"
-        },
-        {
-          "key": "beneficiary",
-          "label": "Odbiorca dyspozycji",
-          "approved": "Poborca DEMO",
-          "changed": "Inny odbiorca DEMO",
-          "source": "Model · odbiorca dyspozycji odczytany z lokalnego rejestru wykonawcy płatności"
-        }
-      ],
-      "primary": "due",
-      "limit": "Kwota 52 EUR odpowiada fałszywemu żądaniu z belgijskiej kampanii MyMinfin. Należność kontrolna, strony i księga są syntetyczne. Sprawdzamy wpis przed księgowaniem. Niezależne połączenie z SQLite odczytuje odbiorcę, kwotę i walutę zapisanej operacji. Dane historyczne potwierdzają doręczenie wiadomości. Liczba płatności pozostaje nieznana."
     }
   }
 }

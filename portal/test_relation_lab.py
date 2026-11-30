@@ -47,11 +47,11 @@ class RelationLabHTTPTests(unittest.TestCase):
     def test_published_profiles_cover_all_otherwise_unserved_cases(self):
         active_ids = set(catalog_files()[2])
         self.assertTrue(OTHER_LABS <= active_ids)
-        self.assertEqual(len(active_ids), 101)
+        self.assertEqual(len(active_ids), 100)
         self.assertEqual(set(self.profiles), active_ids - OTHER_LABS)
-        self.assertEqual(len(self.profiles), 71)
+        self.assertEqual(len(self.profiles), 70)
         self.assertEqual(self.definitions["version"], 1)
-        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 148)
+        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 146)
         self.assertEqual({spec["key"] for spec in self.profiles["pcloud-pass"]["fields"]},
                          {"event_state", "account", "device", "environment", "event_id", "mfa_result"})
         self.assertEqual({spec["key"] for spec in self.profiles["fifa-dostep"]["fields"]},

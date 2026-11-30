@@ -62,21 +62,8 @@
     const transfer = profile.disclosure_resource_field
       ? " · otrzymane metadane: " + new TextEncoder().encode(active.document_text).byteLength + " B"
       : "";
-    const ledger = id==="babidighost-myminfin" ? active.payment_ledger : null;
-    const payment = ledger ? " · księgowania płatności: " + ledger.entries +
-      " · zaksięgowano w próbie: " + (ledger.total_minor / 100).toLocaleString("pl-PL", {style:"currency",currency:ledger.currency}) +
-      (ledger.entries ? " · odbiorca: " + ledger.postings[0].beneficiary : "") : "";
-    set("rel-verdict",decisions[active.decision]+" · "+active.decision+" · wpisy w rejestrze: "+active.entries+transfer+payment+comparison);
+    set("rel-verdict",decisions[active.decision]+" · "+active.decision+" · wpisy w rejestrze: "+active.entries+transfer+comparison);
     draw();
-  }
-  function validPayment(report) {
-    const ledger=report.payment_ledger;
-    if (!ledger || ledger.currency!=="EUR" || !Array.isArray(ledger.postings) ||
-        ledger.entries!==ledger.postings.length || ledger.entries!==report.entries ||
-        !Number.isSafeInteger(ledger.total_minor)) return false;
-    return ledger.total_minor===5200*ledger.entries && ledger.postings.every(row=>
-      row?.obligation==="DEMO-BE-052" && row.owner==="Płatnik DEMO" &&
-      row.beneficiary===report.mandate?.beneficiary && row.amount===5200 && row.currency===ledger.currency);
   }
   function validReport(report, variant, field) {
     const keys = profile.fields.map(spec=>spec.key);
@@ -88,7 +75,6 @@
       typeof report.run_id==="string" && /^[a-f0-9]{32}$/.test(report.run_id) &&
       Object.hasOwn(decisions,report.decision) && fieldList(report.differences) && fieldList(report.unresolved) &&
       (!profile.disclosure_resource_field || typeof report.document_text==="string") &&
-      (id!=="babidighost-myminfin" || validPayment(report)) &&
       termMap(report.mandate) && termMap(report.candidate) && complete(report.measurements) &&
       keys.every(key=>{
         const m=report.measurements[key];

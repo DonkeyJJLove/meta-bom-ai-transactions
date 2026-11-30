@@ -6,8 +6,6 @@
 !portal/supplier.py
 !portal/effect_lab.py
 !portal/relation_lab.py
-!portal/myminfin.py
-!portal/proba_naleznosci.py
 !portal/static/
 !portal/static/index.html
 !portal/static/app.js

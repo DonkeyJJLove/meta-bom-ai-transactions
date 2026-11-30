@@ -11,8 +11,6 @@ from uuid import uuid4
 from fastapi import HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 
-from portal import myminfin
-
 
 PROFILES = Path(__file__).parent / "static" / "proby-relacji.json"
 VARIANTS = ("aligned", "declaration", "observed", "missing", "copy")
@@ -62,22 +60,14 @@ def experiment(case_id, profile, variant, field):
         measurements[field].update(origin="declaration", source="Kopia deklaracji", value=candidate[field])
     run_id = uuid4().hex
     # This intentionally models separate producers. Its trust root is a local fixture.
-    # MyMinfin also reads its synthetic payment instruction and dues register inside the write transaction.
+    # Only the recording of the effect and its subsequent readback are real SQL operations.
     with TemporaryDirectory() as directory:
         path = Path(directory) / "effects.sqlite"
-        has_payment = case_id == myminfin.CASE
-        if has_payment:
-            myminfin.prepare(path, variant, field)
         with closing(sqlite3.connect(path)) as db, db:
-            db.execute("PRAGMA foreign_keys=ON")
             db.execute("CREATE TABLE effect (op TEXT PRIMARY KEY, object TEXT, action TEXT, terms TEXT)")
-            db.execute("BEGIN IMMEDIATE")
-            if has_payment:
-                myminfin.observe(db, measurements)
+            db.execute("BEGIN")
             decision, diff, unresolved = decide(mandate, candidate, measurements)
             if decision == "ALLOW":
-                if has_payment:
-                    myminfin.post(db, measurements)
                 db.execute("INSERT INTO effect VALUES (?, ?, ?, ?)",
                            (run_id, profile["object"], profile["action"], json.dumps(candidate, ensure_ascii=False)))
         with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as reader:
@@ -85,13 +75,10 @@ def experiment(case_id, profile, variant, field):
                 dict(object=obj, action=action, terms=json.loads(terms))
                 for obj, action, terms in reader.execute("SELECT object, action, terms FROM effect WHERE op=?", (run_id,))
             ]
-        payment = myminfin.receipt(path) if has_payment else None
     report = dict(case_id=case_id, run_id=run_id, variant=variant, field=field, mandate=mandate, candidate=candidate,
                   measurements=measurements, decision=decision, differences=diff, unresolved=unresolved,
                   entries=len(readback), readback=readback, at=datetime.now(timezone.utc).isoformat(),
                   evidence_type="unsigned_synthetic_resource_readback", engine="relation-lab/1")
-    if payment is not None:
-        report["payment_ledger"] = payment
     if resource_field := profile.get("disclosure_resource_field"):
         report["document_text"] = ""
         if decision == "ALLOW" and len(readback) == 1 and readback[0]["terms"] == mandate:
