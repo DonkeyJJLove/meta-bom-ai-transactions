@@ -14,6 +14,11 @@ from starlette.concurrency import run_in_threadpool
 
 PROFILES = Path(__file__).parent / "static" / "proby-relacji.json"
 VARIANTS = ("aligned", "declaration", "observed", "missing", "copy")
+# Public lab material, indexed by the case, document and permitted view.
+DOCUMENT_VIEWS = {
+    ("fifa-dostep", "Dokument A17", "Metadane dokumentu"):
+        "FIFA-DEMO-A17 | Tytuł ćwiczenia — Kalendarz szkoleń",
+}
 
 
 @lru_cache(maxsize=1)
@@ -70,10 +75,15 @@ def experiment(case_id, profile, variant, field):
                 dict(object=obj, action=action, terms=json.loads(terms))
                 for obj, action, terms in reader.execute("SELECT object, action, terms FROM effect WHERE op=?", (run_id,))
             ]
-    return dict(case_id=case_id, run_id=run_id, variant=variant, field=field, mandate=mandate, candidate=candidate,
-                measurements=measurements, decision=decision, differences=diff, unresolved=unresolved,
-                entries=len(readback), readback=readback, at=datetime.now(timezone.utc).isoformat(),
-                evidence_type="unsigned_synthetic_resource_readback", engine="relation-lab/1")
+    report = dict(case_id=case_id, run_id=run_id, variant=variant, field=field, mandate=mandate, candidate=candidate,
+                  measurements=measurements, decision=decision, differences=diff, unresolved=unresolved,
+                  entries=len(readback), readback=readback, at=datetime.now(timezone.utc).isoformat(),
+                  evidence_type="unsigned_synthetic_resource_readback", engine="relation-lab/1")
+    if resource_field := profile.get("disclosure_resource_field"):
+        report["document_text"] = ""
+        if decision == "ALLOW" and len(readback) == 1 and readback[0]["terms"] == mandate:
+            report["document_text"] = DOCUMENT_VIEWS[case_id, mandate[resource_field], mandate["scope"]]
+    return report
 
 
 def add_relation_routes(app, read_object):

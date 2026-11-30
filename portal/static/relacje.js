@@ -34,6 +34,7 @@
       active ? "Wpisy wykonanej operacji: " + active.entries + "." : "Tylko dopuszczona operacja może zapisać skutek w rejestrze testowym.",
       active ? "Odczytano z osobnego połączenia: " + active.entries + " wpisów. ID próby: " + active.run_id + "." : "Po wykonaniu można pobrać wynik odczytany z rejestru."
     ];
+    if (step === 5 && active?.document_text) paragraphs[5] += " Otrzymana treść: " + active.document_text;
     set("rel-stage-text",paragraphs[step]);
     [...el("rel-timeline").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(step===i)));
     const issue = active?.variant;
@@ -58,7 +59,10 @@
     el("rel-variant").value=active.variant;
     [...el("rel-runs").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
     const comparison=matchesExpectation(active)?"":" · Rozbieżność z oczekiwanym wynikiem eksperymentu";
-    set("rel-verdict",decisions[active.decision]+" · "+active.decision+" · wpisy w rejestrze: "+active.entries+comparison);
+    const transfer = profile.disclosure_resource_field
+      ? " · otrzymane metadane: " + new TextEncoder().encode(active.document_text).byteLength + " B"
+      : "";
+    set("rel-verdict",decisions[active.decision]+" · "+active.decision+" · wpisy w rejestrze: "+active.entries+transfer+comparison);
     draw();
   }
   function validReport(report, variant, field) {
@@ -70,6 +74,7 @@
       report.engine==="relation-lab/1" && report.evidence_type==="unsigned_synthetic_resource_readback" &&
       typeof report.run_id==="string" && /^[a-f0-9]{32}$/.test(report.run_id) &&
       Object.hasOwn(decisions,report.decision) && fieldList(report.differences) && fieldList(report.unresolved) &&
+      (!profile.disclosure_resource_field || typeof report.document_text==="string") &&
       termMap(report.mandate) && termMap(report.candidate) && complete(report.measurements) &&
       keys.every(key=>{
         const m=report.measurements[key];
@@ -83,6 +88,7 @@
     const partial = variant === "missing" || variant === "copy";
     const changed = variant === "declaration" || variant === "observed";
     const expectedDecision = changed ? "DENY" : partial ? "HOLD" : "ALLOW";
+    if (profile.disclosure_resource_field && Boolean(report.document_text) !== (expectedDecision === "ALLOW")) return false;
     const only = (list,expected) => expected ? list.length===1 && list[0]===field : list.length===0;
     if (report.decision!==expectedDecision || !only(report.differences,changed) || !only(report.unresolved,partial) ||
         report.entries !== (variant==="aligned"?1:0)) return false;

@@ -1553,6 +1553,36 @@
       ],
       "primary": "event_state",
       "limit": "Model dotyczy konta, którego polityka wymaga 2FA. Wartości z dzienników są syntetyczne. Odrzucony drugi składnik oznacza odmowę, a brak jego wyniku wstrzymuje zapis. Po dopuszczeniu operacji laboratorium zapisuje alert w kolejce SQLite. Odczyt osobnym połączeniem pokazuje liczbę i treść wpisów. Próba nie wysyła poczty ani nie ustala stanu kont w pCloud."
+    },
+    "fifa-dostep": {
+      "object": "Rejestr zezwoleń na udostępnienie dokumentów",
+      "action": "Zapisz zezwolenie dla wskazanego odbiorcy, dokumentu i zakresu odczytu",
+      "disclosure_resource_field": "resource",
+      "fields": [
+        {
+          "key": "recipient",
+          "label": "Odbiorca uprawniony do odczytu",
+          "approved": "Czytelnik Alfa",
+          "changed": "Czytelnik Beta",
+          "source": "Model · tożsamość odbiorcy powiązana z sesją przez usługę uwierzytelniania"
+        },
+        {
+          "key": "resource",
+          "label": "Dokument objęty zezwoleniem",
+          "approved": "Dokument A17",
+          "changed": "Dokument B42",
+          "source": "Model · identyfikator wybranego obiektu w katalogu dokumentów"
+        },
+        {
+          "key": "scope",
+          "label": "Zakres udostępnianych danych",
+          "approved": "Metadane dokumentu",
+          "changed": "Pełna treść dokumentu",
+          "source": "Model · zakres danych wybranych do odpowiedzi przez usługę dokumentów"
+        }
+      ],
+      "primary": "recipient",
+      "limit": "Tożsamości, dokumenty i wskazania usług są syntetyczne. Decyzja poprzedza zapis zezwolenia i wydanie danych. Odrębne połączenie z SQLite odczytuje zezwolenia zapisane w tej próbie. Klient mierzy bajty danych zasobu w odpowiedzi HTTP. Po zgodzie otrzymuje metadane dokumentu A17. Przy odmowie lub wstrzymaniu treść zasobu jest pusta. Pomiar dotyczy wyłącznie laboratorium."
     }
   }
 }

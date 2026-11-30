@@ -30,9 +30,20 @@ Na stronie głównej wybierz **Katalog incydentów** lub otwórz `/incydenty`. S
 | Ta sama faktura w dwóch sprawach | Bramka sprawdza organizację, dostawcę i numer faktury. Po pierwszej płatności druga sprawa pozostawia zero własnych wpisów, a obie łącznie jeden. |
 | Kilka rozbieżności jednocześnie | Zapis zdarzeń rozróżnia przyczynę pierwszej blokady oraz zmiany w dyspozycji przedstawionej do wykonania. |
 
-Aktywny katalog obejmuje **99 kart**, w tym 32 z obszaru finansów i zamówień, 30 z obszaru tożsamości, 20 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 103 różnych adresów źródłowych. W stosunku do katalogu źródłowego przybyło 16 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera sześć hipotez, każdą z warunkiem sprawdzenia. Jedenaście kart prowadzi do próby płatności, 19 do próby w skrzynce nadawczej lub rejestrze wydań, a 69 do wykonywalnych modeli relacji. W tych 69 modelach użytkownik wybiera pole i porównuje pięć wariantów obserwacji. Serwer zapisuje dopuszczoną operację i odczytuje skutek osobnym połączeniem SQLite. Ten raport jest niepodpisany. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
+Aktywny katalog obejmuje **100 kart**, w tym 32 z obszaru finansów i zamówień, 31 z obszaru tożsamości, 20 związanych z agentami i 17 dotyczących wydań oprogramowania. Karty odsyłają do 105 różnych adresów źródłowych. W stosunku do katalogu źródłowego przybyło 17 opisów z udokumentowaną obserwacją. Jedną kartę wyłączono, bo przytoczone źródło pozostawiało mechanizm naruszenia znaczenia nieustalony. Każda karta ma własny graf i odsyła do źródła. Osobna sekcja zawiera sześć hipotez, każdą z warunkiem sprawdzenia. Jedenaście kart prowadzi do próby płatności, 19 do próby w skrzynce nadawczej lub rejestrze wydań, a 70 do wykonywalnych modeli relacji. W tych 70 modelach użytkownik wybiera pole i porównuje pięć wariantów obserwacji. Serwer zapisuje dopuszczoną operację i odczytuje skutek osobnym połączeniem SQLite. Ten raport jest niepodpisany. [Metoda i przykład](METODA-KATALOGU.md) · [Aktywna edycja i grafy](static/incydenty-obserwacje.json)
 
 Klucze właściciela, dostawcy i świadka należą do jednego stanowiska laboratoryjnego. Świadek podpisuje stan księgi i powiązany ciąg zdarzeń. Weryfikację poza portalem wykonuje się tak, jak opisano w sekcji „Niezależna ocena”. [Katalog i źródła](static/incydenty.json) · [Reguły dostawy](supplier.py) · [Testy regresji](test_supplier.py)
+
+### Model dostępu FIFA
+
+Mandat zezwala Czytelnikowi Alfa na odczyt metadanych dokumentu A17. W katalogu głównym repozytorium, z Pythonem 3.12, uruchom lokalną instancję.
+
+```sh
+python -m pip install -r transakcje/requirements.txt
+python -m uvicorn portal.server:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Otwórz kartę FIFA i przejdź do modelu relacji. Wybierz odbiorcę, dokument lub zakres dostępu jako badaną relację, a następnie kliknij „Porównaj 5 wariantów”. Test HTTP objął 15 pojedynczych żądań. W trzech zgodnych klient otrzymał po 56 bajtów metadanych UTF-8. W sześciu odmowach i sześciu wstrzymaniach otrzymał po 0 bajtów metadanych, a rejestr pozostał pusty dla każdej z tych prób. [Lokalna karta FIFA](http://127.0.0.1:8000/incydenty.html?case=fifa-dostep) · [Test odpowiedzi HTTP](test_read_disclosure.py)
 
 ### Jak wybrać właściwą próbę
 
@@ -44,7 +55,7 @@ W karcie **Nowy rachunek kontrahenta** porównanie dotyczy przelewu. W obu spraw
 
 29 listopada 2026 r. o **23:05 czasu polskiego** przeglądarka na Moon wykonała te dwie pary przez publiczną stronę. W rejestrze wydań zgodny plik zostawił jeden wpis, a zmiana jego bajtów dała odmowę i zero wpisów. W księdze płatności przelew do B zostawił jeden wpis, a zmiana rachunku na C dała odmowę i zero wpisów. Cztery odrębne sprawy mają podpisane odczyty zweryfikowane poza przeglądarką. Samo przeglądanie kart nie wysłało żadnego żądania wykonania. [Cztery oryginalne odpowiedzi i manifest weryfikacji (ZIP)](walidacja-incydenty/nawigacja-20261129.zip) · [Przypięte klucze publiczne](walidacja-incydenty/piny-v2/)
 
-Regresję interfejsu można powtórzyć w jednorazowej lokalnej instancji z zainstalowanym Playwright i Chromium. Test otwiera wszystkie 84 karty, przechodzi do przypisanych ćwiczeń i porównuje podpisane wyniki. Sprawdza też powrót do tej samej karty, wykonanie po ręcznej zmianie wariantu oraz przerwany odczyt. Polecenie uruchom z katalogu głównego repozytorium.
+Regresję interfejsu można powtórzyć w jednorazowej lokalnej instancji z zainstalowanym Playwright i Chromium. Test otwiera wszystkie aktywne karty, sprawdza odsyłacze do przypisanych ćwiczeń i porównuje podpisane wyniki wybranych prób. Sprawdza też powrót do tej samej karty, wykonanie po ręcznej zmianie wariantu oraz przerwany odczyt. Polecenie uruchom z katalogu głównego repozytorium.
 
 ```sh
 python -m portal.browser_check_cards

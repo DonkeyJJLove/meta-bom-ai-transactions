@@ -47,13 +47,16 @@ class RelationLabHTTPTests(unittest.TestCase):
     def test_published_profiles_cover_all_otherwise_unserved_cases(self):
         active_ids = set(catalog_files()[2])
         self.assertTrue(OTHER_LABS <= active_ids)
-        self.assertEqual(len(active_ids), 99)
+        self.assertEqual(len(active_ids), 100)
         self.assertEqual(set(self.profiles), active_ids - OTHER_LABS)
-        self.assertEqual(len(self.profiles), 69)
+        self.assertEqual(len(self.profiles), 70)
         self.assertEqual(self.definitions["version"], 1)
-        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 143)
+        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 146)
         self.assertEqual({spec["key"] for spec in self.profiles["pcloud-pass"]["fields"]},
                          {"event_state", "account", "device", "environment", "event_id", "mfa_result"})
+        self.assertEqual({spec["key"] for spec in self.profiles["fifa-dostep"]["fields"]},
+                         {"recipient", "resource", "scope"})
+        self.assertEqual(self.profiles["fifa-dostep"]["disclosure_resource_field"], "resource")
         for case_id, profile in self.profiles.items():
             with self.subTest(case=case_id):
                 for name in ("action", "object", "limit"):
@@ -133,6 +136,9 @@ class RelationLabHTTPTests(unittest.TestCase):
             ("binance-delegacja", "authorization", "Wypłaty wstrzymane", "Wypłaty dozwolone"),
             ("binance-delegacja", "delegation", "Delegacja unieważniona", "Delegacja nadal aktywna"),
             ("pcloud-pass", "event_state", "Zatwierdzono rejestrację urządzenia", "Odnotowano tylko próbę logowania"),
+            ("fifa-dostep", "recipient", "Czytelnik Alfa", "Czytelnik Beta"),
+            ("fifa-dostep", "resource", "Dokument A17", "Dokument B42"),
+            ("fifa-dostep", "scope", "Metadane dokumentu", "Pełna treść dokumentu"),
         )
         for case_id, field, permitted, changed in reviewed:
             with self.subTest(case=case_id, field=field):
@@ -144,6 +150,11 @@ class RelationLabHTTPTests(unittest.TestCase):
                 self.assertEqual((run["decision"], run["readback"]), ("DENY", []))
 
     def test_batch_order_and_independent_sql_readback(self):
+        for case_id, field in (("ms-vendor", "operator"), ("fifa-dostep", "scope")):
+            with self.subTest(case=case_id, field=field):
+                self.assert_batch_readback(case_id, field)
+
+    def assert_batch_readback(self, case_id, field):
         # Retain the five ephemeral databases until this test independently reads each table.
         with TemporaryDirectory() as root:
             paths = []
@@ -155,7 +166,7 @@ class RelationLabHTTPTests(unittest.TestCase):
                 return nullcontext(str(directory))
 
             with patch("portal.relation_lab.TemporaryDirectory", side_effect=retain):
-                response = self.http.post(URL, json={**FIRST, "variant": "all"})
+                response = self.http.post(URL, json=dict(case_id=case_id, field=field, variant="all"))
             self.assertEqual(response.status_code, 200, response.text)
             runs = response.json()["runs"]
             self.assertEqual([run["variant"] for run in runs], list(VARIANTS))
@@ -163,7 +174,7 @@ class RelationLabHTTPTests(unittest.TestCase):
             self.assertEqual(len(paths), 5)
             for path, run in zip(paths, runs):
                 with self.subTest(variant=run["variant"]):
-                    self.assert_report(run, FIRST["case_id"], FIRST["field"], run["variant"])
+                    self.assert_report(run, case_id, field, run["variant"])
                     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
                         rows = db.execute("SELECT op,object,action,terms FROM effect").fetchall()
                     self.assertEqual([op for op, *_ in rows], [run["run_id"]] * run["entries"])

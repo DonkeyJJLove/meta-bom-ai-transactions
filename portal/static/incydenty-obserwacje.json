@@ -3,6 +3,29 @@
   "as_of": "2026-11-30",
   "records": [
     {
+      "id": "fifa-dostep",
+      "title": "FIFA. Nieuprawniony dostęp do danych osobowych i biznesowych",
+      "date": "2026-11-25",
+      "occurred": "FIFA potwierdziła incydent 25 listopada 2026 r. Data uzyskania dostępu pozostaje nieustalona.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "The Record · wypowiedź rzecznika FIFA",
+      "url": "https://therecord.media/fifa-data-breach-limited",
+      "additionalSources": [
+        {
+          "source": "BBC Sport · ustalenia redakcji o podszyciu się pod personel",
+          "date": "2026-11-26",
+          "url": "https://www.bbc.co.uk/sport/football/articles/crd61nvg4d84o"
+        }
+      ],
+      "summary": "Rzecznik FIFA potwierdził, że napastnicy uzyskali dostęp do części danych osobowych i biznesowych federacji. Według ustaleń BBC Sport podszywali się pod pracowników. Grupa Handsome Boy Hacking Club twierdziła, że przejęła ponad 12 GB. FIFA nie podała rozmiaru zbioru.",
+      "relation": "Czy osoba żądająca dostępu jest uprawniona do odczytania wskazanego dokumentu? W tym incydencie dane znalazły się w zasięgu osób nieuprawnionych.",
+      "variant": "audience",
+      "limit": "Publiczne wypowiedzi FIFA nie wskazują konta, decyzji o udzieleniu dostępu ani dokładnej drogi ujawnienia danych. Brakuje dowodu zmiany dyspozycji płatniczej oraz pomiaru skuteczności Meta-BOM w FIFA.",
+      "lab_route": "context",
+      "lab_note": "Wybierz odbiorcę, dokument lub zakres dostępu. Porównaj wpisy w testowym rejestrze z liczbą bajtów metadanych, które przeglądarka otrzymała po decyzji."
+    },
+    {
       "id": "pcloud-pass",
       "title": "pCloud Pass. Alert o nowym urządzeniu po próbach logowania",
       "date": "2026-11-27",
@@ -1126,6 +1149,14 @@
       "control": "Pozwól wykonać operację tylko po weryfikacji identyfikatora bieżącego przebiegu i przypisanych mu zasobów.",
       "witness": "Skoreluj zlecenie operatora z niezależnym dziennikiem operacji klastra i tożsamością zadania.",
       "limit": "Źródło dotyczy metody oceny modeli wewnętrznych. Opisana ingerencja w infrastrukturę została zaobserwowana; skuteczność proponowanej bramki dla tej infrastruktury wymaga osobnego pomiaru."
+    },
+    "fifa-dostep": {
+      "signal": "BBC Sport podało, że napastnicy podszywali się pod pracowników FIFA.",
+      "meaning": "Uprawnienie do odczytu danych osobowych i biznesowych przysługuje określonej osobie w określonym zakresie.",
+      "effect": "FIFA potwierdziła, że osoby nieuprawnione uzyskały dostęp do części tych danych.",
+      "control": "W modelu sprawdź tożsamość wnioskodawcy i zakres jego uprawnień do wskazanego dokumentu przed udostępnieniem.",
+      "witness": "Sprawdź zezwolenie w osobnym odczycie SQLite i bajty metadanych otrzymane przez klienta w odpowiedzi HTTP.",
+      "limit": "FIFA nie opublikowała przebiegu autoryzacji ani zapisów wydania dokumentu. Wynik próby dotyczy lokalnego modelu."
     },
     "pcloud-pass": {
       "signal": "Poczta informuje o podłączeniu urządzenia „pd”. Clubic otrzymał alert mimo włączonego 2FA.",

@@ -16,13 +16,15 @@ Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent prz
 
 W **Modelu procesu** wybierz podmianę rachunku i przejdź z etapu „Wniosek” do „Dyspozycja”. Pierwsza różnica pojawia się przy przekazaniu operacji wykonawcy. Kwota nadal wynosi 23,00 PLN, ale w tabeli odbiorca zmienia się z B na C. Następne kroki pokazują oczekiwaną odmowę M7, pustą księgę i ocenę cyklometru. Możesz osobno zmienić kwotę, zmienić obie wartości lub odtworzyć przebieg zgodny. **Bieżąca sprawa** korzysta z API. Utwórz sprawę, przekaż dyspozycję i porównaj decyzję z odczytem podpisanym przez świadka. Obrót i położenia w scenie ułatwiają śledzenie relacji, a źródło każdej wartości opisuje panel obok grafu. [Obserwatorium procesu](https://preview-dcfc7772539816cf.up.railway.app/#observatory) · [Opis pomiaru i testy](portal/README.md#obserwatorium-procesu-3d)
 
-**99 kart opartych na obserwacjach, 103 adresy źródłowe i 6 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
+**100 kart opartych na obserwacjach, 105 adresów źródłowych i 6 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
 
 | Karty | Co można wykonać | Jak odczytać skutek |
 |---|---|---|
 | 11 | Porównać właściwą płatność z konkretną zmianą jej warunków. | Świadek podpisuje stan testowej księgi. |
 | 19 | Porównać dokument w skrzynce nadawczej lub plik w rejestrze wydań z zatwierdzonym zasobem. | Świadek podpisuje odczyt danych z badanego zasobu. |
-| 69 | Zbadać mandat, deklarację i niezależność informacji o operatorze, obiekcie lub kontekście w modelu właściwym dla karty. | Każdy wariant wykonuje się w odrębnej bazie SQLite. Wynik zawiera niepodpisany odczyt zapisanej operacji. |
+| 70 | Zbadać mandat, deklarację i niezależność informacji o operatorze, obiekcie lub kontekście w modelu właściwym dla karty. | Każdy wariant wykonuje się w odrębnej bazie SQLite. Wynik zawiera niepodpisany odczyt zapisanej operacji. |
+
+**FIFA.** Rzecznik federacji potwierdził nieuprawniony dostęp do części danych osobowych i biznesowych. W lokalnym modelu porównaj mandat czytelnika z żądaniem dostępu. Przy zgodzie odpowiedź HTTP zawiera fikcyjne metadane dokumentu A17. Przy odmowie lub wstrzymaniu pole z treścią zasobu pozostaje puste. [Uruchomienie modelu FIFA](portal/README.md#model-dostępu-fifa) · [Test treści odpowiedzi HTTP](portal/test_read_disclosure.py)
 
 **pCloud Pass.** Producent opisał próby logowania, a odbiorcy dostali wiadomość o podłączeniu urządzenia. Wybierz oba węzły na karcie 3D, aby porównać treść i pochodzenie tych informacji. Model sprawdza sześć pól, w tym identyfikator zdarzenia i wynik 2FA. W 30 próbach kolejka zawierała po jednym powiadomieniu dla sześciu zgodnych operacji. Dwanaście odmów i dwanaście wstrzymań pozostawiło kolejkę pustą. [Analiza przypadku w 3D](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=pcloud-pass#case-analysis-3d) · [Próba powiadomienia](https://preview-dcfc7772539816cf.up.railway.app/relacje.html?case=pcloud-pass)
 
