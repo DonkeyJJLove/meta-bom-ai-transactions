@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/incydenty.css">
   <script src="/case-guidance.js" defer></script>
   <script src="/case-graph.js" defer></script>
+  <script src="/process-scene.js" defer></script>
   <script src="/readback-proof.js" defer></script>
   <script src="/incydenty.js" defer></script>
 </head>
@@ -56,6 +57,35 @@
           <div><dt>Zdarzenie lub okres obserwacji</dt><dd id="source-occurred"></dd></div>
         </dl>
         <ul id="additional-sources" class="additional-sources" aria-label="Dodatkowe publikacje" hidden></ul>
+        <section id="case-analysis-3d" class="case-analysis" aria-labelledby="case-analysis-title" tabindex="-1" hidden>
+          <div class="analysis-head">
+            <div><h3 id="case-analysis-title">pCloud Pass · analiza 3D</h3><p>Co potwierdza alert o nowym urządzeniu?</p></div>
+            <label for="case-analysis-view">Rzut
+              <select id="case-analysis-view"><option value="iso">Aksonometria</option><option value="top">Z góry</option><option value="front">Z przodu</option><option value="free" disabled>Swobodny</option></select>
+            </label>
+          </div>
+          <canvas id="case-analysis-canvas" width="800" height="360" aria-label="Mapa relacji między źródłami, stanem sesji i projektem kontroli. Każdy węzeł można też wybrać przyciskiem poniżej."></canvas>
+          <div class="analysis-key" role="group" aria-label="Znaczenie linii">
+            <span>Porównanie źródeł</span><span>Brak dowodu powiązania z sesją</span><span>Projekt kontroli</span>
+          </div>
+          <p class="analysis-help">Linie łączą dowody i pytania o tę samą operację. Wybierz węzeł lub przeciągnij scenę, aby ją obrócić.</p>
+          <div id="case-analysis-points">
+            <div role="group" aria-label="Źródła i stan sesji">
+              <button type="button" data-point="attempt">Próba logowania</button>
+              <button type="button" data-point="alert">Alert o urządzeniu</button>
+              <button type="button" data-point="sessions">Lista sesji</button>
+              <button type="button" data-point="registry">Rejestr sesji</button>
+            </div>
+            <div role="group" aria-label="Projekt ochrony Meta-SBOM">
+              <button type="button" data-point="gate">Bramka M7</button>
+              <button type="button" data-point="witness">Świadek</button>
+            </div>
+          </div>
+          <div id="case-analysis-detail" aria-live="polite" aria-atomic="true">
+            <p id="case-analysis-status"></p><h4 id="case-analysis-heading"></h4><p id="case-analysis-text"></p>
+            <p id="case-analysis-source"></p>
+          </div>
+        </section>
         <figure class="case-graph" id="case-graph" aria-labelledby="graph-title">
           <figcaption id="graph-title">Graf zdarzenia i ochrony</figcaption>
           <div class="graph-input graph-node"><h3>Sygnał opisany w źródle</h3><p data-graph-node="signal"></p></div>

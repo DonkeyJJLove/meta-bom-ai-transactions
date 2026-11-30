@@ -1503,6 +1503,56 @@
       ],
       "primary": "allocation",
       "limit": "Makieta porównuje jawne przydziały przebiegów. Sposób pozyskania dostępu i skutek w rzeczywistej infrastrukturze wymagają osobnej obserwacji."
+    },
+    "pcloud-pass": {
+      "object": "Kolejka powiadomień o urządzeniach",
+      "action": "Zapisz w kolejce komunikat „Podłączono nowe urządzenie”",
+      "fields": [
+        {
+          "key": "event_state",
+          "label": "Stan zdarzenia",
+          "approved": "Zatwierdzono rejestrację urządzenia",
+          "changed": "Odnotowano tylko próbę logowania",
+          "source": "Model · historia wyniku zdarzenia w rejestrze sesji"
+        },
+        {
+          "key": "account",
+          "label": "Konto w powiadomieniu",
+          "approved": "Konto Alfa",
+          "changed": "Konto Beta",
+          "source": "Model · identyfikator konta przypisany do zdarzenia w rejestrze sesji"
+        },
+        {
+          "key": "device",
+          "label": "Urządzenie w powiadomieniu",
+          "approved": "Laptop Alfa",
+          "changed": "Tablet Beta",
+          "source": "Model · identyfikator urządzenia przypisany do zdarzenia w rejestrze sesji"
+        },
+        {
+          "key": "environment",
+          "label": "Środowisko zdarzenia",
+          "approved": "Produkcja",
+          "changed": "Środowisko testowe QA",
+          "source": "Model · środowisko wystawcy wpisu w rejestrze sesji"
+        },
+        {
+          "key": "event_id",
+          "label": "Identyfikator zdarzenia",
+          "approved": "Zdarzenie Alfa-17",
+          "changed": "Zdarzenie Alfa-18",
+          "source": "Model · identyfikator wpisu w dzienniku sesji, wspólny dla rejestracji i wyniku 2FA"
+        },
+        {
+          "key": "mfa_result",
+          "label": "Wynik wymaganego 2FA",
+          "approved": "Drugi składnik potwierdzony",
+          "changed": "Drugi składnik odrzucony",
+          "source": "Model · wynik 2FA dla tego zdarzenia w dzienniku uwierzytelnienia"
+        }
+      ],
+      "primary": "event_state",
+      "limit": "Model dotyczy konta, którego polityka wymaga 2FA. Wartości z dzienników są syntetyczne. Odrzucony drugi składnik oznacza odmowę, a brak jego wyniku wstrzymuje zapis. Po dopuszczeniu operacji laboratorium zapisuje alert w kolejce SQLite. Odczyt osobnym połączeniem pokazuje liczbę i treść wpisów. Próba nie wysyła poczty ani nie ustala stanu kont w pCloud."
     }
   }
 }

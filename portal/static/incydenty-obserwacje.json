@@ -1,7 +1,35 @@
 {
   "version": 1,
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "records": [
+    {
+      "id": "pcloud-pass",
+      "title": "pCloud Pass. Alert o nowym urządzeniu po próbach logowania",
+      "date": "2026-11-27",
+      "occurred": "Noc z 26 na 27 listopada 2026 r. według relacji odbiorców. Godzina rozpoczęcia cyberataku pozostaje nieznana.",
+      "group": "tozsamosc",
+      "kind": "incydent",
+      "source": "pCloud · oświadczenie zespołu pCloudApp",
+      "url": "https://www.reddit.com/r/pcloud/comments/1y6fu1g/comment/19t9lvjcu2sap/",
+      "additionalSources": [
+        {
+          "source": "Clubic · alert otrzymany przez redakcję",
+          "date": "2026-11-27",
+          "url": "https://www.clubic.com/actualite-641377-connexions-suspectes-a-pcloud-pass-mails-rejetes-que-se-passe-t-il-chez-pcloud.html"
+        },
+        {
+          "source": "BleepingComputer · treść i odsyłacz w kopii wiadomości",
+          "date": "2026-11-27",
+          "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/"
+        }
+      ],
+      "summary": "pCloud potwierdził cyberatak na Pass, ujawnienie części adresów e-mail i próby logowania, po których system automatycznie wysyłał powiadomienia. Clubic otrzymał alert o podłączeniu urządzenia „pd” do konta z włączonym 2FA. Niektórzy użytkownicy zgłaszali obcą sesję na liście, inni jej tam nie widzieli. BleepingComputer sprawdził, że odsyłacz w kopii wiadomości prowadził do passqa1.pcloud.com.",
+      "relation": "Co pozwala napisać właścicielowi konta, że podłączono nowe urządzenie? Rejestr musi wiązać zakończoną rejestrację z tym samym kontem, urządzeniem i środowiskiem. Sama próba logowania uzasadnia inny komunikat.",
+      "variant": "channel",
+      "limit": "Stan sesji konkretnego odbiorcy pozostaje UNKNOWN. Brak publicznego potwierdzenia obejścia 2FA lub przejścia z QA do produkcji. Według pCloud treść sejfów pozostała chroniona. Dostęp do zaszyfrowanych kopii pozostaje nieustalony. Skuteczność Meta-SBOM w infrastrukturze pCloud pozostaje niesprawdzona.",
+      "lab_route": "context",
+      "lab_note": "W modelu konto wymaga 2FA. Sprawdź, czy bramka dopuści alert przy samej próbie logowania, przy odrzuconym drugim składniku albo po przypisaniu wyniku do innego zdarzenia na tym samym urządzeniu. Brak odczytu i kopię deklaracji możesz porównać z niezależnym potwierdzeniem."
+    },
     {
       "id": "ch-kadry-rachunek-wyplaty",
       "title": "Szwajcaria. Katalog pracowników uwiarygodnił żądanie zmiany rachunku do wypłaty",
@@ -1098,6 +1126,14 @@
       "control": "Pozwól wykonać operację tylko po weryfikacji identyfikatora bieżącego przebiegu i przypisanych mu zasobów.",
       "witness": "Skoreluj zlecenie operatora z niezależnym dziennikiem operacji klastra i tożsamością zadania.",
       "limit": "Źródło dotyczy metody oceny modeli wewnętrznych. Opisana ingerencja w infrastrukturę została zaobserwowana; skuteczność proponowanej bramki dla tej infrastruktury wymaga osobnego pomiaru."
+    },
+    "pcloud-pass": {
+      "signal": "Poczta informuje o podłączeniu urządzenia „pd”. Clubic otrzymał alert mimo włączonego 2FA.",
+      "meaning": "Alert oznacza zakończone podłączenie urządzenia. pCloud w oświadczeniu potwierdził próby logowania.",
+      "effect": "Odbiorcy otrzymali wiadomości. Ich relacje o liście aktywnych sesji dają różne wyniki.",
+      "control": "Przed zapisem alertu powiąż zatwierdzoną rejestrację i wynik wymaganego 2FA z tym samym zdarzeniem, kontem, urządzeniem i środowiskiem.",
+      "witness": "Po decyzji odczytaj z kolejki, czy trafił do niej alert, i porównaj zapisane warunki z mandatem.",
+      "limit": "Bez historii danej sesji i wyniku 2FA nie sposób rozstrzygnąć, czy urządzenie uzyskało dostęp. Odczyt kolejki w próbie pochodzi z lokalnego SQLite."
     }
   }
 }

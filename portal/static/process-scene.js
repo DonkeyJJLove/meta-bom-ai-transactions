@@ -198,6 +198,20 @@ window.MetaProcessScene = (() => {
       ctx.closePath();ctx.fillStyle=rgba(color,active?.94:.66);ctx.fill();
       if(active && !reduced.matches && clock<1){const [ux,uy]=pixel(at(.16+.65*clock));halo(ux,uy,6,color,.6);circle(ux,uy,2.15,color);}
     }
+    function drawEvidenceLinks(point) {
+      const styles = {
+        comparison: [MINT, []],
+        unresolved: [AMBER, [5, 5]],
+        design: ["#9bd1fb", [2, 4]]
+      };
+      for (const [from, to, kind] of options.evidenceLinks) {
+        const [color, dash] = styles[kind];
+        const selected = frame.focus === from || frame.focus === to;
+        const at = route(point(from), point(to), .13 + Math.abs(to - from) * .09);
+        const path = Array.from({length: 31}, (_, i) => at(i / 30));
+        stroke(path, rgba(color, selected ? .90 : .41), selected ? 1.9 : 1.1, dash);
+      }
+    }
     function drawLabels(nodes,issueStage,uncertain) {
       const boxes=[];
       const objects=nodes.map(n=>({x:n.x-scale*.27,y:n.y-scale*.25,w:scale*.54,h:scale*.5}));
@@ -254,18 +268,22 @@ window.MetaProcessScene = (() => {
       }
       const clock=clamp((ts-animationStart)/1200,0,1);
       const point=(i)=>pt(positions[i],0,.02,0);
-      link(point(0),point(3),small?.27:.70,AQUA,true,frame.step===3,clock,.76);
-      if(!options.generic && frame.step===5 && frame.verdict){
-        link(point(0),point(5),small?.34:.44,"#9bd1fb",true,true,clock,.82);
-      }
-      for(let i=0;i<5;i++){
-        const active=frame.step===i+1 && (i!==4 || Number.isInteger(frame.entries));
-        let color=issueStage>=0&&(i===issueStage-1||i===issueStage)?AMBER:i===4?"#9bd1fb":MINT;
-        // The ledger remains readable after a denial. The gate-to-ledger edge
-        // represents an actual write only for a posted transaction.
-        const write=i!==3||((d==="COMMITTED"||d==="ALLOW") && Number.isInteger(frame.entries) && frame.entries>0);
-        if(i===3&&!write)color=muted;
-        link(point(i),point(i+1),small?.17:.24,color,i===4||!write||color===AMBER,active&&write,clock);
+      if (options.evidenceLinks) {
+        drawEvidenceLinks(point);
+      } else {
+        link(point(0),point(3),small?.27:.70,AQUA,true,frame.step===3,clock,.76);
+        if(!options.generic && frame.step===5 && frame.verdict){
+          link(point(0),point(5),small?.34:.44,"#9bd1fb",true,true,clock,.82);
+        }
+        for(let i=0;i<5;i++){
+          const active=frame.step===i+1 && (i!==4 || Number.isInteger(frame.entries));
+          let color=issueStage>=0&&(i===issueStage-1||i===issueStage)?AMBER:i===4?"#9bd1fb":MINT;
+          // The ledger remains readable after a denial. The gate-to-ledger edge
+          // represents an actual write only for a posted transaction.
+          const write=i!==3||((d==="COMMITTED"||d==="ALLOW") && Number.isInteger(frame.entries) && frame.entries>0);
+          if(i===3&&!write)color=muted;
+          link(point(i),point(i+1),small?.17:.24,color,i===4||!write||color===AMBER,active&&write,clock);
+        }
       }
       for(const n of nodes.sort((a,b)=>a.depth-b.depth)){
         const edge=colors[n.i];
@@ -280,7 +298,7 @@ window.MetaProcessScene = (() => {
         }
       }
       drawLabels(nodes.sort((a,b)=>a.i-b.i),issueStage,uncertain);
-      if(clock<1&&!reduced.matches)schedule();
+      if(!options.evidenceLinks&&clock<1&&!reduced.matches)schedule();
     }
     function schedule(){if(alive&&inView&&!document.hidden&&!raf)raf=requestAnimationFrame(render);}
     function setView(name) {

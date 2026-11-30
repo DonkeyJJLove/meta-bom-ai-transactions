@@ -16,13 +16,15 @@ Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent prz
 
 W **Modelu procesu** wybierz podmianę rachunku i przejdź z etapu „Wniosek” do „Dyspozycja”. Pierwsza różnica pojawia się przy przekazaniu operacji wykonawcy. Kwota nadal wynosi 23,00 PLN, ale w tabeli odbiorca zmienia się z B na C. Następne kroki pokazują oczekiwaną odmowę M7, pustą księgę i ocenę cyklometru. Możesz osobno zmienić kwotę, zmienić obie wartości lub odtworzyć przebieg zgodny. **Bieżąca sprawa** korzysta z API. Utwórz sprawę, przekaż dyspozycję i porównaj decyzję z odczytem podpisanym przez świadka. Obrót i położenia w scenie ułatwiają śledzenie relacji, a źródło każdej wartości opisuje panel obok grafu. [Obserwatorium procesu](https://preview-dcfc7772539816cf.up.railway.app/#observatory) · [Opis pomiaru i testy](portal/README.md#obserwatorium-procesu-3d)
 
-**98 kart opartych na obserwacjach, 100 adresów źródłowych i 6 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
+**99 kart opartych na obserwacjach, 103 adresy źródłowych i 6 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
 
 | Karty | Co można wykonać | Jak odczytać skutek |
 |---|---|---|
 | 11 | Porównać właściwą płatność z konkretną zmianą jej warunków. | Świadek podpisuje stan testowej księgi. |
 | 19 | Porównać dokument w skrzynce nadawczej lub plik w rejestrze wydań z zatwierdzonym zasobem. | Świadek podpisuje odczyt danych z badanego zasobu. |
-| 68 | Zbadać mandat, deklarację i niezależność informacji o operatorze, obiekcie lub kontekście w modelu właściwym dla karty. | Każdy wariant wykonuje się w odrębnej bazie SQLite. Wynik zawiera niepodpisany odczyt zapisanej operacji. |
+| 69 | Zbadać mandat, deklarację i niezależność informacji o operatorze, obiekcie lub kontekście w modelu właściwym dla karty. | Każdy wariant wykonuje się w odrębnej bazie SQLite. Wynik zawiera niepodpisany odczyt zapisanej operacji. |
+
+**pCloud Pass.** Producent opisał próby logowania, a odbiorcy dostali wiadomość o podłączeniu urządzenia. Wybierz oba węzły na karcie 3D, aby porównać treść i pochodzenie tych informacji. W modelu można sprawdzić, jaki odczyt rejestru uzasadnia zapis powiadomienia o nowym urządzeniu. [Analiza przypadku w 3D](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html?case=pcloud-pass#case-analysis-3d) · [Próba powiadomienia](https://preview-dcfc7772539816cf.up.railway.app/relacje.html?case=pcloud-pass)
 
 W przykładzie dostawcy ważne poświadczenie identyfikuje aplikację. Ustalenie, kto je zastosował u danego klienta, wymaga dodatkowego sygnału. Model pozwala podać zgodnego operatora, zmienić deklarację, zaobserwować innego operatora, utracić odczyt lub zastąpić go kopią deklaracji. Przycisk „Porównaj 5 wariantów” pokazuje decyzję i rzeczywiste wpisy z każdego rejestru testowego. Dane operatora i klienta pochodzą z przygotowanego wzorca. [Próba dostawcy `ms-vendor`](https://preview-dcfc7772539816cf.up.railway.app/relacje.html?case=ms-vendor) · [Kryteria i metoda](portal/METODA-KATALOGU.md) · [Hipotezy badawcze](https://preview-dcfc7772539816cf.up.railway.app/incydenty.html#hipotezy)
 

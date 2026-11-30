@@ -44,14 +44,16 @@ class RelationLabHTTPTests(unittest.TestCase):
         cls.definitions = response.json()
         cls.profiles = cls.definitions["cases"]
 
-    def test_published_profiles_cover_all_68_otherwise_unserved_cases(self):
+    def test_published_profiles_cover_all_otherwise_unserved_cases(self):
         active_ids = set(catalog_files()[2])
         self.assertTrue(OTHER_LABS <= active_ids)
-        self.assertEqual(len(active_ids), 98)
+        self.assertEqual(len(active_ids), 99)
         self.assertEqual(set(self.profiles), active_ids - OTHER_LABS)
-        self.assertEqual(len(self.profiles), 68)
+        self.assertEqual(len(self.profiles), 69)
         self.assertEqual(self.definitions["version"], 1)
-        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 137)
+        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 143)
+        self.assertEqual({spec["key"] for spec in self.profiles["pcloud-pass"]["fields"]},
+                         {"event_state", "account", "device", "environment", "event_id", "mfa_result"})
         for case_id, profile in self.profiles.items():
             with self.subTest(case=case_id):
                 for name in ("action", "object", "limit"):
@@ -99,7 +101,7 @@ class RelationLabHTTPTests(unittest.TestCase):
         self.assertEqual((uid.hex, uid.version), (run["run_id"], 4))
         self.assertEqual(datetime.fromisoformat(run["at"]).utcoffset(), timedelta(0))
 
-    def test_685_individual_http_runs(self):
+    def test_all_fields_and_variants_over_http(self):
         counts = Counter()
         identifiers = set()
         started = datetime.now(timezone.utc)
@@ -117,8 +119,9 @@ class RelationLabHTTPTests(unittest.TestCase):
                         self.assertNotIn(run["run_id"], identifiers)
                         identifiers.add(run["run_id"])
                         counts[run["decision"]] += 1
-        self.assertEqual(len(identifiers), 685)
-        self.assertEqual(counts, {"ALLOW": 137, "DENY": 274, "HOLD": 274})
+        field_count = sum(len(profile["fields"]) for profile in self.profiles.values())
+        self.assertEqual(len(identifiers), len(VARIANTS) * field_count)
+        self.assertEqual(counts, {"ALLOW": field_count, "DENY": 2 * field_count, "HOLD": 2 * field_count})
 
     def test_direction_of_reviewed_owner_permissions(self):
         # Freeze these pairs separately: reversing both sides in the fixture still
@@ -129,6 +132,7 @@ class RelationLabHTTPTests(unittest.TestCase):
             ("ch-google-app", "scope", "Kalendarz testowy", "Poczta i kontakty"),
             ("binance-delegacja", "authorization", "Wypłaty wstrzymane", "Wypłaty dozwolone"),
             ("binance-delegacja", "delegation", "Delegacja unieważniona", "Delegacja nadal aktywna"),
+            ("pcloud-pass", "event_state", "Zatwierdzono rejestrację urządzenia", "Odnotowano tylko próbę logowania"),
         )
         for case_id, field, permitted, changed in reviewed:
             with self.subTest(case=case_id, field=field):

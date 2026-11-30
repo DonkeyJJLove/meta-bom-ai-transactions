@@ -84,6 +84,102 @@ function row(list, label, value) {
   list.append(wrapper);
 }
 
+const caseAnalysis = (() => {
+  // Indices match the six objects in the shared 3D renderer.
+  const points = [
+    {id: "attempt", label: "Próba logowania", status: "Potwierdzenie producenta",
+      title: "Producent potwierdził próby logowania",
+      text: "pCloud poinformował o cyberataku na Pass, ujawnieniu części adresów e-mail i próbach logowania. Według firmy powiadomienia wysłano automatycznie. Komunikat opisuje grupę kont. Rozstrzygnięcie wyniku konkretnej próby wymagałoby wpisu przypisanego do tego samego konta i zdarzenia.",
+      sources: ["reddit.com"]},
+    {id: "alert", label: "Alert o urządzeniu", status: "Udokumentowana treść wiadomości",
+      title: "Wiadomość mówiła o podłączeniu urządzenia",
+      text: "Clubic otrzymał taki alert na koncie z włączonym 2FA. BleepingComputer znalazł w kopii wiadomości odsyłacz do passqa1.pcloud.com. W klasyfikacji SPECTRA to Representation Differential. Producent opisuje próbę, a e-mail przedstawia podłączenie urządzenia jako dokonane. Nazwa hosta w odsyłaczu pozostawia otwarte pytanie o środowisko wykonania.",
+      sources: ["clubic.com", "bleepingcomputer.com"]},
+    {id: "sessions", label: "Lista sesji", status: "Rozbieżne relacje użytkowników",
+      title: "Użytkownicy widzieli różne listy sesji",
+      text: "Część osób po otrzymaniu alertu nie znalazła obcego urządzenia. Inni zgłosili widoczny wpis. W relacjach pojawiło się oznaczenie „pd”. Sama etykieta nie identyfikuje operatora. Relacje dotyczą różnych kont i chwil odczytu, więc nie pozwalają odtworzyć historii pojedynczej sesji.",
+      sources: ["clubic.com", "bleepingcomputer.com"]},
+    {id: "gate", label: "Bramka M7", status: "Projekt Meta-SBOM · przed publikacją",
+      title: "Kiedy wolno zapisać potwierdzenie w kolejce?",
+      text: "W modelu konto wymaga 2FA. Bramka sprawdza zakończoną rejestrację, wynik 2FA, identyfikator zdarzenia, konto, urządzenie i środowisko. Gdy rejestr wskazuje wyłącznie próbę logowania, bramka odmawia zapisu alertu o sukcesie. Gdy odczytu brakuje lub pochodzi z kopii deklaracji, wstrzymuje decyzję.",
+      model: true},
+    {id: "registry", label: "Rejestr sesji", status: "UNKNOWN · stan pojedynczej sesji",
+      title: "Który wpis odpowiada otrzymanemu alertowi?",
+      text: "W publicznych źródłach brakuje odczytu rejestru, który łączyłby konkretny alert, wynik 2FA i utworzenie sesji pod wspólnym identyfikatorem. Obejście 2FA pozostaje nieustalone. Według pCloud treść sejfów była bezpieczna. Publiczne materiały pozostawiają otwartą kwestię skopiowania zaszyfrowanych sejfów.",
+      sources: ["reddit.com", "bleepingcomputer.com"]},
+    {id: "witness", label: "Świadek", status: "Projekt Meta-SBOM · po decyzji",
+      title: "Co niezależny świadek powinien odczytać?",
+      text: "Po decyzji osobne połączenie odczytuje pozycje w testowej kolejce SQLite. Przy dopuszczeniu oczekujemy jednego wpisu z zatwierdzonymi warunkami. Po odmowie lub wstrzymaniu oczekujemy zera wpisów. Wysłanie e-maila i działanie takiej kontroli w pCloud wymagałyby osobnego pomiaru.",
+      model: true}
+  ];
+  const evidenceLinks = [
+    [0, 1, "comparison"], [1, 2, "comparison"],
+    [0, 4, "unresolved"], [1, 4, "unresolved"], [2, 4, "unresolved"],
+    [4, 3, "design"], [4, 5, "design"], [3, 5, "design"]
+  ];
+  const panel = el("case-analysis-3d");
+  const buttons = [...el("case-analysis-points").querySelectorAll("button")];
+  const canvas = el("case-analysis-canvas");
+  const view = el("case-analysis-view");
+  let scene = null;
+  let record = null;
+
+  function select(index) {
+    const point = points[index];
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.point === point.id));
+    el("case-analysis-status").textContent = point.status;
+    el("case-analysis-heading").textContent = point.title;
+    el("case-analysis-text").textContent = point.text;
+    const source = el("case-analysis-source");
+    source.replaceChildren();
+    if (point.model) {
+      const link = node("a", "Sprawdź warunek w modelu relacji 3D");
+      link.href = "/relacje.html?case=" + encodeURIComponent(record.id);
+      source.append(link);
+    } else {
+      const publications = [record, ...(record.additionalSources || [])];
+      const matched = point.sources.flatMap(domain => publications.filter(pub =>
+        new URL(pub.url).hostname.replace(/^www\./, "") === domain));
+      for (const [i, publication] of matched.entries()) {
+        if (i) source.append(" · ");
+        const link = node("a", publication.source);
+        link.href = publication.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        source.append(link);
+      }
+    }
+    scene?.setFrame({mode: "evidence", focus: index});
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => select(points.findIndex(point => point.id === button.dataset.point)));
+  }
+  view.addEventListener("change", () => scene?.setView(view.value));
+
+  return function show(next) {
+    if (next?.id !== "pcloud-pass") {
+      panel.hidden = true;
+      scene?.dispose();
+      scene = null;
+      record = null;
+      return;
+    }
+    if (record === next) return;
+    record = next;
+    panel.hidden = false;
+    canvas.hidden = false;
+    view.value = "iso";
+    scene = window.MetaProcessScene?.mount(canvas, {
+      labels: points.map(point => point.label), evidenceLinks, onPick: select,
+      onCamera(name) { view.value = name; }
+    });
+    canvas.hidden = !scene;
+    view.disabled = !scene;
+    select(1);
+  };
+})();
+
 function syncButtons() {
   const enabled = selected && incidentCatalog.guidance(selected).kind === "payment" && !busy;
   el("run-control").disabled = !enabled || !variants.has("approved");
@@ -233,6 +329,7 @@ function selectRecord(record, resetVariant = false) {
   const hasResource = guidance?.kind === "resource";
   if (changed) el("run-status").textContent = "";
   el("source-panel").hidden = !record;
+  caseAnalysis(record);
   el("skip-cases").hidden = !record;
   for (const id of ["proby", "proces", "nav-process", "nav-trials", "case-payment"]) el(id).hidden = !hasPayment;
   const modelLink = el("case-model");
@@ -616,6 +713,7 @@ async function loadCatalog() {
   filterCatalog(true);
   const focusTarget = {"#proby": "trial-title", "#source-panel": "source-panel"}[location.hash];
   if (selected && focusTarget && (focusTarget !== "trial-title" || !el("proby").hidden)) focusAt(focusTarget);
+  if (location.hash === "#case-analysis-3d" && !el("case-analysis-3d").hidden) focusAt("case-analysis-3d");
   if (location.hash === "#hipotezy" && !el("hipotezy").hidden) el("hipotezy").scrollIntoView({block: "start"});
   else revealHypothesis();
 }
@@ -639,6 +737,7 @@ window.addEventListener("popstate", () => {
   for (const id of ["search", "kind", "group-filter", "control-filter"]) el(id).value = "";
   el("edition-only").checked = false;
   filterCatalog(true);
+  if (location.hash === "#case-analysis-3d" && !el("case-analysis-3d").hidden) focusAt("case-analysis-3d");
 });
 el("case-payment").addEventListener("click", event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

@@ -36,6 +36,47 @@ def context_case_id(url):
     return parse_qs(urlsplit(url).query).get("case", [None])[0]
 
 
+def check_pcloud_scene(page, catalog):
+    from playwright.sync_api import expect
+
+    scene = page.locator("#case-analysis-3d")
+    page.goto(catalog + "?case=pcloud-pass#case-analysis-3d")
+    expect(scene).to_be_visible()
+    points = scene.locator("#case-analysis-points button[data-point]")
+    expect(points).to_have_count(6)
+    labels = set()
+    for key in ("alert", "attempt", "sessions", "registry", "gate", "witness"):
+        point = scene.locator(f'#case-analysis-points [data-point="{key}"]')
+        expect(point).to_be_visible()
+        point.focus()
+        point.press("Enter")
+        expect(point).to_have_attribute("aria-pressed", "true")
+        heading = scene.locator("#case-analysis-heading")
+        expect(heading).not_to_have_text("")
+        expect(scene.locator("#case-analysis-text")).not_to_have_text("")
+        labels.add(heading.inner_text())
+    assert len(labels) == 6, "Each point needs its own explanation"
+
+    canvas = scene.locator("#case-analysis-canvas")
+    expect(canvas).to_be_visible()
+    camera = scene.locator("#case-analysis-view")
+    images = []
+    for view in ("iso", "top", "front"):
+        camera.select_option(view)
+        canvas.scroll_into_view_if_needed()
+        images.append(canvas.evaluate("c => new Promise(done => requestAnimationFrame(() => "
+                                     "requestAnimationFrame(() => done(c.toDataURL()))))"))
+    assert len(set(images)) == 3, "The projections must draw different views"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert context_case_id(page.locator("#case-model").get_attribute("href")) == "pcloud-pass"
+    page.locator('#case-list [data-id="ms-vendor"]').click()
+    expect(scene).to_be_hidden()
+    page.locator('#case-list [data-id="pcloud-pass"]').click()
+    expect(scene).to_be_visible()
+    page.locator("#search").fill("zzzz-brak-wynikow")
+    expect(scene).to_be_hidden()
+
+
 def check(page, origin, state):
     from playwright.sync_api import expect
 
@@ -57,6 +98,7 @@ def check(page, origin, state):
 
     page.on("request", log_request)
     catalog = origin + "/incydenty.html"
+    check_pcloud_scene(page, catalog)
     page.goto(catalog)
     expect(page.locator("#case-list button")).to_have_count(len(rows))
     for row in rows:
@@ -159,6 +201,7 @@ def check(page, origin, state):
     expect(page.locator("#source-title")).to_contain_text("SoftwareOK")
 
     page.set_viewport_size({"width": 360, "height": 780})
+    check_pcloud_scene(page, catalog)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.goto(catalog + "?case=ch-klienci-it")
     expect(page.locator("#case-graph")).to_be_visible()
