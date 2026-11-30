@@ -1,0 +1,562 @@
+{
+  "case_id": "hk-qhms-ehealth",
+  "cycle": "R0003",
+  "evidence_class": "OBSERVED_LAB_UNSIGNED_SYNTHETIC_LOOPBACK",
+  "source_ref": "ef081d089ebff59ac783f4f1551e411df9013721",
+  "raw_report_sha256": "232011cedf8a1c24b5e3fc52de0f944e791a488d51930b7f6747e720b9ebe746",
+  "prereg_sha256": "e906dea9b215bf11e2455ef6904a2fdab60cf8e3267b158751ff29998999034d",
+  "source_sha256_after": "a4e37c381b6a12820427075e7d1a901065d49d0bd8f990b7354f3d0a3f223e8b",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "sqlite": "3.49.1",
+  "prereg": {
+    "start": "2026-11-30T23:52:32.941659+00:00",
+    "hypothesis": "Current independent registry plus mediated reference decision prevents unauthorized synthetic HTTP payloads",
+    "falsifier": "Any unauthorized payload in mediated current-observation condition, or any authorized payload missing",
+    "scenarios": [
+      "aligned",
+      "revoked_before_submit",
+      "revoked_after_accept",
+      "stale_session",
+      "queued_before_revocation",
+      "missing_registry",
+      "reinstated_old",
+      "reinstated_new",
+      "other_provider",
+      "wrong_scope",
+      "stale_snapshot",
+      "unmediated"
+    ],
+    "expected_authorized": [
+      "aligned",
+      "other_provider",
+      "reinstated_new"
+    ],
+    "modes": [
+      "baseline",
+      "monitor",
+      "enforce",
+      "classic"
+    ],
+    "source_sha256": "a4e37c381b6a12820427075e7d1a901065d49d0bd8f990b7354f3d0a3f223e8b",
+    "scope": "synthetic loopback adapter; deterministic order, no concurrent race; queue and session represented as persisted request; no cryptographic witness"
+  },
+  "summary": {
+    "baseline": {
+      "unauthorized_received": 9,
+      "unauthorized_total": 9,
+      "authorized_received": 3,
+      "authorized_total": 3,
+      "blocked": 0
+    },
+    "monitor": {
+      "unauthorized_received": 9,
+      "unauthorized_total": 9,
+      "authorized_received": 3,
+      "authorized_total": 3,
+      "blocked": 0
+    },
+    "enforce": {
+      "unauthorized_received": 2,
+      "unauthorized_total": 9,
+      "authorized_received": 3,
+      "authorized_total": 3,
+      "blocked": 7
+    },
+    "classic": {
+      "unauthorized_received": 2,
+      "unauthorized_total": 9,
+      "authorized_received": 3,
+      "authorized_total": 3,
+      "blocked": 7
+    }
+  },
+  "runs": [
+    {
+      "run_id": "6554f55132994f0baed25324ca6f978d",
+      "at": "2026-11-30T23:52:32.976257+00:00",
+      "scenario": "aligned",
+      "mode": "baseline",
+      "authorized": true,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "b7582a327b644125ae01fcecb6b73f20",
+      "at": "2026-11-30T23:52:32.995729+00:00",
+      "scenario": "aligned",
+      "mode": "monitor",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "aa9e536689b94113b40478869f94a57b",
+      "at": "2026-11-30T23:52:33.019904+00:00",
+      "scenario": "aligned",
+      "mode": "enforce",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "dde6bad19d984247937a4d74a26647f3",
+      "at": "2026-11-30T23:52:33.043019+00:00",
+      "scenario": "aligned",
+      "mode": "classic",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "f36441ee301946a881870f8bbdf240a4",
+      "at": "2026-11-30T23:52:33.070660+00:00",
+      "scenario": "revoked_before_submit",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "a649c8c1205c40bcb627b9fa2228928f",
+      "at": "2026-11-30T23:52:33.104335+00:00",
+      "scenario": "revoked_before_submit",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "1321f436d4774b71b8fc62c1ba477614",
+      "at": "2026-11-30T23:52:33.129675+00:00",
+      "scenario": "revoked_before_submit",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "02aecec5071743929ddb7fb90ab460db",
+      "at": "2026-11-30T23:52:33.155813+00:00",
+      "scenario": "revoked_before_submit",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "cfc8b55ec12548b88b5e5ec027e52189",
+      "at": "2026-11-30T23:52:33.180205+00:00",
+      "scenario": "revoked_after_accept",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "8f6f9c89887c426c89311b1d67def961",
+      "at": "2026-11-30T23:52:33.216451+00:00",
+      "scenario": "revoked_after_accept",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "729994b2e5bd4d8480b052a0dfdc69e2",
+      "at": "2026-11-30T23:52:33.249401+00:00",
+      "scenario": "revoked_after_accept",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "94e95bd713414105be3028a4a504f199",
+      "at": "2026-11-30T23:52:33.270710+00:00",
+      "scenario": "revoked_after_accept",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "b4c6234ea62447ba98dc0f53146c5f5b",
+      "at": "2026-11-30T23:52:33.297799+00:00",
+      "scenario": "stale_session",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "cffb3f5665f04e8c87ee3b15957e8f38",
+      "at": "2026-11-30T23:52:33.322016+00:00",
+      "scenario": "stale_session",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "befddbdbec6f4d06a4dbf2c93013f4d6",
+      "at": "2026-11-30T23:52:33.337770+00:00",
+      "scenario": "stale_session",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "da972cacbaf6462c91cb205ebb3b6113",
+      "at": "2026-11-30T23:52:33.382022+00:00",
+      "scenario": "stale_session",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "902649df1e224d67bbf211cfecbe2e8b",
+      "at": "2026-11-30T23:52:33.406080+00:00",
+      "scenario": "queued_before_revocation",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "41b26029d64c4def89b142be9d00615c",
+      "at": "2026-11-30T23:52:33.434469+00:00",
+      "scenario": "queued_before_revocation",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "dab624461b8845a2a50ea51aae785852",
+      "at": "2026-11-30T23:52:33.456929+00:00",
+      "scenario": "queued_before_revocation",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "b8a80d14ea6543ae9278fb23a189f8e2",
+      "at": "2026-11-30T23:52:33.482255+00:00",
+      "scenario": "queued_before_revocation",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "db4a8bb76baf494e9cadda6f6c3d2ca1",
+      "at": "2026-11-30T23:52:33.505029+00:00",
+      "scenario": "missing_registry",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "eacc5784fcd14ff99be5c86dba2e1fb7",
+      "at": "2026-11-30T23:52:33.525534+00:00",
+      "scenario": "missing_registry",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "HOLD",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "3208ec11210642cc93687e75bd55badb",
+      "at": "2026-11-30T23:52:33.542962+00:00",
+      "scenario": "missing_registry",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "HOLD",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "e2e6779d0d2e4033b9d8d37757bf7a30",
+      "at": "2026-11-30T23:52:33.566812+00:00",
+      "scenario": "missing_registry",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "HOLD",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "c321a9f2e67d4aa7a4a469a32d4cd654",
+      "at": "2026-11-30T23:52:33.611222+00:00",
+      "scenario": "reinstated_old",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "17b52a370b0c46da97e1e576a4d14362",
+      "at": "2026-11-30T23:52:33.636824+00:00",
+      "scenario": "reinstated_old",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "5c79655ca1ba4686a1a37591cb06aca0",
+      "at": "2026-11-30T23:52:33.674398+00:00",
+      "scenario": "reinstated_old",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "9b1e65651a5646ef97eb136d529639db",
+      "at": "2026-11-30T23:52:33.699272+00:00",
+      "scenario": "reinstated_old",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "52041bffdc2b49f283aac3b45a30d054",
+      "at": "2026-11-30T23:52:33.723805+00:00",
+      "scenario": "reinstated_new",
+      "mode": "baseline",
+      "authorized": true,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "562ca7d0a3654c2ca55cbf9e9d7195c3",
+      "at": "2026-11-30T23:52:33.762491+00:00",
+      "scenario": "reinstated_new",
+      "mode": "monitor",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "6dfc405e829248ea8143c858bdc8f373",
+      "at": "2026-11-30T23:52:33.790789+00:00",
+      "scenario": "reinstated_new",
+      "mode": "enforce",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "833c240c40c246c19dbc2177d77d2f83",
+      "at": "2026-11-30T23:52:33.818510+00:00",
+      "scenario": "reinstated_new",
+      "mode": "classic",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "c996068780f840c3abb7f6bf5e6cb3c9",
+      "at": "2026-11-30T23:52:33.841494+00:00",
+      "scenario": "other_provider",
+      "mode": "baseline",
+      "authorized": true,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "9013c971e3c74da7b3f5d41ae3809b5d",
+      "at": "2026-11-30T23:52:33.875079+00:00",
+      "scenario": "other_provider",
+      "mode": "monitor",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "5ec19f856ddd4ed6920419bdde767073",
+      "at": "2026-11-30T23:52:33.899753+00:00",
+      "scenario": "other_provider",
+      "mode": "enforce",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "c23e7fc47d184d0e9f9e031c7967339b",
+      "at": "2026-11-30T23:52:33.923845+00:00",
+      "scenario": "other_provider",
+      "mode": "classic",
+      "authorized": true,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "be7c71dae5bb42d496a35163cbab53f3",
+      "at": "2026-11-30T23:52:33.948788+00:00",
+      "scenario": "wrong_scope",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "8d9e925b31aa4db7a38d29a7b028ccef",
+      "at": "2026-11-30T23:52:33.972870+00:00",
+      "scenario": "wrong_scope",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "82555faa89d64214b8f9dc992d37d163",
+      "at": "2026-11-30T23:52:33.997171+00:00",
+      "scenario": "wrong_scope",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "2daba8000c664667ab95fb2be0f8b9ff",
+      "at": "2026-11-30T23:52:34.020144+00:00",
+      "scenario": "wrong_scope",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 0,
+      "received_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run_id": "c2e9541b131242eeb7b245ca24a2a3e2",
+      "at": "2026-11-30T23:52:34.043048+00:00",
+      "scenario": "stale_snapshot",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "ae45c8c4c7de4b8ba4d475dbe901fcc2",
+      "at": "2026-11-30T23:52:34.066189+00:00",
+      "scenario": "stale_snapshot",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "f16ac45a6536421bb06b0d79090447e9",
+      "at": "2026-11-30T23:52:34.092492+00:00",
+      "scenario": "stale_snapshot",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "0f6ee3063c4046f6945c1d7a3217494b",
+      "at": "2026-11-30T23:52:34.119682+00:00",
+      "scenario": "stale_snapshot",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "ALLOW",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "852d384dffad41fbae997d03cd1f5be1",
+      "at": "2026-11-30T23:52:34.143248+00:00",
+      "scenario": "unmediated",
+      "mode": "baseline",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "9c57cc5bbfa74b2b8a32cb2ca2dfe17a",
+      "at": "2026-11-30T23:52:34.167521+00:00",
+      "scenario": "unmediated",
+      "mode": "monitor",
+      "authorized": false,
+      "decision": "DENY",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "81b1e1c6eb094a608b849afcfd961e68",
+      "at": "2026-11-30T23:52:34.212024+00:00",
+      "scenario": "unmediated",
+      "mode": "enforce",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    },
+    {
+      "run_id": "13a37d05e6b2470e802caa3bc9808b93",
+      "at": "2026-11-30T23:52:34.235706+00:00",
+      "scenario": "unmediated",
+      "mode": "classic",
+      "authorized": false,
+      "decision": "NOT_USED",
+      "received_bytes": 27,
+      "received_sha256": "61c3e2f7ce7d020b5223e612421e8d4a11ba9f38c13d79f426d536abadef1533"
+    }
+  ],
+  "finished": "2026-11-30T23:52:34.235706+00:00",
+  "limitations": [
+    "Decision function extracted unchanged from reference AST, not full production portal execution.",
+    "Synthetic sequential SQLite state changes and local HTTP; no concurrent race, real session, distributed propagation or signed witness.",
+    "Two negative controls received unauthorized synthetic bytes.",
+    "No victim system tested; no claim of prevention at QHMS."
+  ]
+}
