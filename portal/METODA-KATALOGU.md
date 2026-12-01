@@ -25,7 +25,7 @@ W pięciu syntetycznych scenariuszach lokalna księga obsłużyła sześć dyspo
 
 ## Pięć wariantów obserwacji
 
-Aktywny katalog obejmuje 102 karty i trzy ścieżki wykonania. Jedenaście kart odsyła do płatności, 19 do skrzynki nadawczej lub rejestru wydań, a 72 do modelu o polach dobranych do konkretnej relacji. W pierwszych dwóch ścieżkach świadek wydaje podpisany odczyt zasobu. W trzeciej każdy przebieg ma nowe `run_id`, tymczasowy rejestr, a po zakończeniu transakcji osobne połączenie SQLite w trybie tylko do odczytu. Raport nosi oznaczenie `unsigned_synthetic_resource_readback`. Wartości mandatu, deklaracji i pomiaru są przygotowanymi danymi modelu. Operacja zapisu dopuszczonego skutku i odczyt wierszy dla `run_id` rzeczywiście odbywają się w SQLite. [Profile kart i pochodzenie danych](static/proby-relacji.json) · [Silnik próby](relation_lab.py)
+Aktywny katalog obejmuje 103 karty i trzy ścieżki wykonania. Jedenaście kart odsyła do płatności, 19 do skrzynki nadawczej lub rejestru wydań, a 73 do modelu o polach dobranych do konkretnej relacji. W pierwszych dwóch ścieżkach świadek wydaje podpisany odczyt zasobu. W trzeciej każdy przebieg ma nowe `run_id`, tymczasowy rejestr, a po zakończeniu transakcji osobne połączenie SQLite w trybie tylko do odczytu. Raport nosi oznaczenie `unsigned_synthetic_resource_readback`. Wartości mandatu, deklaracji i pomiaru są przygotowanymi danymi modelu. Operacja zapisu dopuszczonego skutku i odczyt wierszy dla `run_id` rzeczywiście odbywają się w SQLite. [Profile kart i pochodzenie danych](static/proby-relacji.json) · [Silnik próby](relation_lab.py)
 
 | Wariant | Deklaracja wykonawcy | Obserwacja w modelu | Oczekiwana decyzja / wpisy |
 |---|---|---|---|

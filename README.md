@@ -18,13 +18,15 @@ Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent prz
 
 W **Modelu procesu** wybierz podmianę rachunku i przejdź z etapu „Wniosek” do „Dyspozycja”. Pierwsza różnica pojawia się przy przekazaniu operacji wykonawcy. Kwota nadal wynosi 23,00 PLN, ale w tabeli odbiorca zmienia się z B na C. Następne kroki pokazują oczekiwaną odmowę M7, pustą księgę i ocenę cyklometru. Możesz osobno zmienić kwotę, zmienić obie wartości lub odtworzyć przebieg zgodny. **Bieżąca sprawa** korzysta z API. Utwórz sprawę, przekaż dyspozycję i porównaj decyzję z odczytem podpisanym przez świadka. Obrót i położenia w scenie ułatwiają śledzenie relacji, a źródło każdej wartości opisuje panel obok grafu. [Obserwatorium procesu](https://preview-dcfc7772539816cf.up.railway.app/#observatory) · [Opis pomiaru i testy](portal/README.md#obserwatorium-procesu-3d)
 
-**102 karty oparte na obserwacjach, 108 adresów źródłowych i 8 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
+**103 karty oparte na obserwacjach, 111 adresów źródłowych i 9 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
 
 | Karty | Co można wykonać | Jak odczytać skutek |
 |---|---|---|
 | 11 | Porównać właściwą płatność z konkretną zmianą jej warunków. | Świadek podpisuje stan testowej księgi. |
 | 19 | Porównać dokument w skrzynce nadawczej lub plik w rejestrze wydań z zatwierdzonym zasobem. | Świadek podpisuje odczyt danych z badanego zasobu. |
-| 72 | Zbadać mandat, deklarację i niezależność informacji o operatorze, obiekcie lub kontekście w modelu właściwym dla karty. | Każdy wariant wykonuje się w odrębnej bazie SQLite. Wynik zawiera niepodpisany odczyt zapisanej operacji. |
+| 73 | Zbadać mandat, deklarację i niezależność informacji o operatorze, obiekcie lub kontekście w modelu właściwym dla karty. | Każdy wariant wykonuje się w odrębnej bazie SQLite. Wynik zawiera niepodpisany odczyt zapisanej operacji. |
+
+**Medicare — zlecenie i wykonanie świadczenia.** Historyczny przypadek rozliczeń z 2020 r., ponownie przywołany w listopadowym komunikacie DOJ. Oddzielny adapter na Moon wykonał 52 syntetyczne próby: 9 z 11 niedozwolonych rozliczeń zatrzymano przed zapisem, dwa przypadki przy granicach obserwacji i mediacji pozostały kontrprzykładami. [Model i materiały laboratoryjne](portal/walidacja-incydenty/medicare-rpp-20261201/README.md).
 
 **FIFA.** Rzecznik federacji potwierdził nieuprawniony dostęp do części danych osobowych i biznesowych. W lokalnym modelu porównaj mandat czytelnika z żądaniem dostępu. Przy zgodzie odpowiedź HTTP zawiera fikcyjne metadane dokumentu A17. Przy odmowie lub wstrzymaniu pole z treścią zasobu pozostaje puste. [Uruchomienie modelu FIFA](portal/README.md#model-dostępu-fifa) · [Test treści odpowiedzi HTTP](portal/test_read_disclosure.py)
 

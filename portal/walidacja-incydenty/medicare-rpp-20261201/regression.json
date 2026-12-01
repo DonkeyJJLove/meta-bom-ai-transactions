@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "tests": 12,
+  "full_matrix_http_calls": 815,
+  "suites": [
+    "portal.test_incident_catalog",
+    "portal.test_relation_lab",
+    "portal.test_read_disclosure",
+    "portal.test_proba_naleznosci"
+  ],
+  "first_attempt": "PowerShell native stderr wrapper failure, no retained terminal receipt",
+  "raw_success_log_sha256": "16717865f7c0aab92bffffbb5e7ad37b2579f03f33dbffddf993e0acb8fde316",
+  "browser": {
+    "case": "us-medicare-rpp-claims",
+    "at": "2026-12-01T13:05:03.066961+00:00",
+    "browser_version": "158.0.8127.37",
+    "runs": 35,
+    "counts": {
+      "ALLOW": 7,
+      "DENY": 14,
+      "HOLD": 14
+    },
+    "run_ids_unique": 35,
+    "three_distinct_canvas_projections": true,
+    "canvas_sha256": [
+      "1c9a8c55546eabed977f2758b101d8d5eb97d3000fe9e5743c1a6dd8336f1e48",
+      "6886de294f71dd1f41be7f398f1f9d982fb8671dffe22f1d058cc0e4a63dfbe0",
+      "147e8edc02ba2357faa4b6912a96b731b30f9c96a0f236f5fcd427f4336ac1d0"
+    ],
+    "screenshot_sha256": "e4e0f896c46606c143ad4d22ee492625f320d9f7a63f68369b7829c3f7c88a27",
+    "back_to_same_card": true,
+    "errors": []
+  }
+}

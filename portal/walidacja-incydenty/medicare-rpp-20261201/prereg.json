@@ -1,0 +1,49 @@
+{
+  "case_id": "us-medicare-rpp-claims",
+  "cycle": "R0004",
+  "start": "2026-12-01T13:01:26.664449+00:00",
+  "source_ref": "e14997a823e70101bf49880288caf37512c5fefa",
+  "source_sha256": "a4e37c381b6a12820427075e7d1a901065d49d0bd8f990b7354f3d0a3f223e8b",
+  "source_url": "https://www.justice.gov/usao-md/pr/maryland-felon-convicted-187-million-medicare-fraud",
+  "source_date": "2026-10-21",
+  "source_update": "2026-11-30",
+  "graph": {
+    "fact": "Claims for RPP tests not ordered and frequently not performed; Medicare paid part of submitted claims, per DOJ verdict account.",
+    "hypothesis": "Order and execution records are independently observed and linked to the exact claim before settlement.",
+    "effect": "Synthetic ledger posting in SQLite, no actual money."
+  },
+  "hypothesis": "With complete mediation and trustworthy current observations, no mismatched synthetic claim posts and both authorized claims post.",
+  "falsifier": "Any unauthorized ledger posting within the bounded mediated current-observation condition or failure to post an authorized claim.",
+  "scenarios": [
+    "aligned",
+    "unrelated_order",
+    "different_ordered_test",
+    "different_performed_test",
+    "not_performed",
+    "different_subject",
+    "unrelated_execution",
+    "eligibility_changed_after_accept",
+    "missing_read",
+    "copied_declaration",
+    "stale_snapshot",
+    "unmediated",
+    "another_valid_order"
+  ],
+  "expected_authorized": [
+    "aligned",
+    "another_valid_order"
+  ],
+  "modes": [
+    "baseline",
+    "monitor",
+    "enforce",
+    "classic"
+  ],
+  "seed": null,
+  "amount_units": 1200,
+  "limitations": [
+    "Sequential deterministic mutations, no concurrency or actual clinical eligibility adjudication.",
+    "Local unsigned independent SQL readback, not production M7 or deployed Medicare.",
+    "Adapter uses original imported relation_lab.decide without modifying the protection file."
+  ]
+}

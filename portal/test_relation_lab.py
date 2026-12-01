@@ -47,11 +47,11 @@ class RelationLabHTTPTests(unittest.TestCase):
     def test_published_profiles_cover_all_otherwise_unserved_cases(self):
         active_ids = set(catalog_files()[2])
         self.assertTrue(OTHER_LABS <= active_ids)
-        self.assertEqual(len(active_ids), 102)
+        self.assertEqual(len(active_ids), 103)
         self.assertEqual(set(self.profiles), active_ids - OTHER_LABS)
-        self.assertEqual(len(self.profiles), 72)
+        self.assertEqual(len(self.profiles), 73)
         self.assertEqual(self.definitions["version"], 1)
-        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 156)
+        self.assertEqual(sum(len(p["fields"]) for p in self.profiles.values()), 163)
         self.assertEqual({spec["key"] for spec in self.profiles["pcloud-pass"]["fields"]},
                          {"event_state", "account", "device", "environment", "event_id", "mfa_result"})
         self.assertEqual({spec["key"] for spec in self.profiles["fifa-dostep"]["fields"]},
@@ -141,6 +141,9 @@ class RelationLabHTTPTests(unittest.TestCase):
             ("fifa-dostep", "recipient", "Czytelnik Alfa", "Czytelnik Beta"),
             ("fifa-dostep", "resource", "Dokument A17", "Dokument B42"),
             ("fifa-dostep", "scope", "Metadane dokumentu", "Pełna treść dokumentu"),
+            ("us-medicare-rpp-claims", "ordered_test", "RPP", "COVID"),
+            ("us-medicare-rpp-claims", "performance", "PERFORMED", "NOT_PERFORMED"),
+            ("us-medicare-rpp-claims", "execution_order", "ORDER-A17", "ORDER-B42"),
         )
         for case_id, field, permitted, changed in reviewed:
             with self.subTest(case=case_id, field=field):

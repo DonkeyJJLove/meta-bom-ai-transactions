@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "records": [
     {
       "id": "fifa-dostep",
@@ -340,6 +340,34 @@
       "limit": "Komunikat nie potwierdza zakończonych resetów, mechanizmu technicznego ani udziału AI z niezależnym dowodem. Próby są syntetyczne; dwa niedozwolone wpisy wystąpiły przy starym snapshotcie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną.",
       "lab_route": "context",
       "lab_note": "Pięć pól i pięć wariantów modelu relacji. Oddzielny adapter laboratoryjny mierzy rzeczywisty zapis do syntetycznej kolejki SQLite, bez resetu prawdziwego hasła."
+    },
+    {
+      "id": "us-medicare-rpp-claims",
+      "title": "USA. Medicare rozliczał badania bez zlecenia lub wykonania",
+      "date": "2026-10-21",
+      "occurred": "2020 r.; rozliczenia w ciągu sześciu miesięcy. Wyrok ławy przysięgłych w październiku 2026 r.; sprawa ponownie przywołana 30 listopada 2026 r.",
+      "group": "finanse",
+      "kind": "incydent",
+      "source": "U.S. Department of Justice / U.S. Attorney's Office, District of Maryland",
+      "url": "https://www.justice.gov/usao-md/pr/maryland-felon-convicted-187-million-medicare-fraud",
+      "additionalSources": [
+        {
+          "source": "U.S. Department of Justice, Office of Public Affairs",
+          "date": "2026-10-20",
+          "url": "https://www.justice.gov/opa/pr/maryland-man-convicted-187m-medicare-fraud-respiratory-testing-scheme-targeting-nursing"
+        },
+        {
+          "source": "U.S. Attorney's Office, District of Maryland — podsumowanie cyber-enabled scams",
+          "date": "2026-11-30",
+          "url": "https://www.justice.gov/usao-md/pr/maryland-us-attorney-announces-contribution-largest-enforcement-surge-against-cyber"
+        }
+      ],
+      "summary": "Według DOJ ława przysięgłych uznała właściciela laboratorium za winnego oszustwa. Za panele patogenów oddechowych (RPP), których lekarze nie zlecili i których często nie wykonano, wystawiono rozliczenia na 18,7 mln USD; Medicare wypłacił ponad 7,2 mln USD.",
+      "relation": "Roszczenie refundacyjne wymaga powiązania właściwego zlecenia, typu badania, osoby, rzeczywistego wykonania i warunków kwalifikacji z tą samą operacją przed wypłatą.",
+      "variant": "invoice-reference",
+      "limit": "Sprawa oszustwa rozliczeniowego z 2020 r., a nie dowód nowego cyberataku AI. Architektura Medicare nieujawniona. Model syntetyczny; 52 próby adaptera, 9/11 niedozwolonych rozliczeń zatrzymanych, 2/11 zapisane przy nieaktualnym odczycie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną.",
+      "lab_route": "context",
+      "lab_note": "Siedem pól i pięć wariantów modelu relacji. Osobny adapter laboratoryjny mierzy rzeczywisty zapis do syntetycznej księgi SQLite, nie wypłatę pieniędzy ani rzeczywiste świadczenie."
     }
   ],
   "excluded": [
@@ -420,6 +448,15 @@
       "hypothesis": "Aktualna niezależna obserwacja zgodności mandatu z uczestnikiem, kontem i operacją przed zapisem zatrzymuje rozbieżność lub wstrzymuje brak dowodu.",
       "control": "Porównaj baseline, monitoring, egzekucję oraz klasyczną autoryzację; zachowaj pozytywne kontrole, stary snapshot i ścieżkę poza mediacją.",
       "evidence": "36 prób adaptera: 7/7 zgodnych rozstrzygnięć w ograniczonym zakresie, 2/7 niedozwolonych zapisów przy granicach kontroli; klasyczny komparator identyczny. Falsyfikator: niedozwolony wpis na prawidłowo mediowanej ścieżce z aktualną niezależną obserwacją lub odrzucenie prawidłowej dyspozycji."
+    },
+    {
+      "id": "h-medicare-order-execution-settlement",
+      "case_id": "us-medicare-rpp-claims",
+      "title": "Czy powiązanie zlecenia i faktycznego wykonania zatrzyma niedozwolone rozliczenie?",
+      "observation": "DOJ opisał faktyczne płatności za panele RPP bez zlecenia lekarza i często bez wykonania.",
+      "hypothesis": "Aktualna niezależna obserwacja zlecenia oraz wykonania powiązanych z jedną dyspozycją pozwala powstrzymać rozbieżność przed rozliczeniem.",
+      "control": "Porównaj baseline, monitoring po zapisie, egzekucję i równoważną autoryzację klasyczną; uwzględnij brak dowodu, inną relację i zmianę po wstępnej akceptacji.",
+      "evidence": "52 próby: 11/11 zgodnych rozstrzygnięć w ograniczonym zakresie (9 niedozwolonych zatrzymanych i 2 prawidłowe wykonane); 2/11 niedozwolonych zapisów na granicach obserwacji i mediacji. Falsyfikator: niedozwolony wpis przy pełnej mediacji i aktualnych obserwacjach lub odrzucenie prawidłowej dyspozycji."
     }
   ],
   "graphs": {
@@ -1238,6 +1275,14 @@
       "control": "Przed wpisem porównaj niezależnie obserwowaną tożsamość, konto, akcję, stan i generację mandatu.",
       "witness": "Oddzielny odczyt kolejki SQLite: 36 prób; 5/7 niedozwolonych dyspozycji powstrzymanych w trybie egzekucji; 2/7 zapisane przy granicach obserwacji i mediacji.",
       "limit": "Komunikat nie potwierdza zakończonych resetów, mechanizmu technicznego ani udziału AI z niezależnym dowodem. Próby są syntetyczne; dwa niedozwolone wpisy wystąpiły przy starym snapshotcie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
+    },
+    "us-medicare-rpp-claims": {
+      "signal": "DOJ opisał wyrok ławy przysięgłych i rozliczenia paneli RPP bez zlecenia lekarza, często także bez faktycznego wykonania.",
+      "meaning": "Zlecenie, typ badania, faktyczne wykonanie, tożsamość osoby i kwalifikacja muszą wskazywać jedno świadczenie. Zgoda na inny test nie stanowi zgody na rozliczenie RPP.",
+      "effect": "Według DOJ rozliczono 18,7 mln USD, Medicare wypłacił ponad 7,2 mln USD. Szczegóły informatyczne systemu rozliczeń nieustalone.",
+      "control": "Przed księgowaniem porównaj niezależny rejestr zleceń i wykonania z zatwierdzonymi warunkami roszczenia. Brak dowodu wstrzymuje, stwierdzona rozbieżność odmawia.",
+      "witness": "Oddzielny odczyt syntetycznej księgi SQLite: 52 próby; egzekucja powstrzymała 9/11 niedozwolonych wpisów, 2/11 zapisane. Dwie zgodne operacje przeszły. Komparator klasyczny identyczny.",
+      "limit": "Sprawa oszustwa rozliczeniowego z 2020 r., a nie dowód nowego cyberataku AI. Architektura Medicare nieujawniona. Model syntetyczny; 52 próby adaptera, 9/11 niedozwolonych rozliczeń zatrzymanych, 2/11 zapisane przy nieaktualnym odczycie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
     }
   }
 }

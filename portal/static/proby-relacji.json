@@ -1669,6 +1669,63 @@
       ],
       "primary": "actor",
       "limit": "Komunikat nie potwierdza zakończonych resetów, mechanizmu technicznego ani udziału AI z niezależnym dowodem. Próby są syntetyczne; dwa niedozwolone wpisy wystąpiły przy starym snapshotcie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
+    },
+    "us-medicare-rpp-claims": {
+      "object": "Rozliczenie syntetycznego świadczenia",
+      "action": "Zapisz rozliczenie wyłącznie dla zatwierdzonego zlecenia i potwierdzonego wykonania",
+      "fields": [
+        {
+          "key": "order_id",
+          "label": "Identyfikator zlecenia",
+          "approved": "ORDER-A17",
+          "changed": "ORDER-B42",
+          "source": "Model · niezależny rejestr zleceń"
+        },
+        {
+          "key": "ordered_test",
+          "label": "Zlecony typ badania",
+          "approved": "RPP",
+          "changed": "COVID",
+          "source": "Model · rejestr zleceń wystawcy"
+        },
+        {
+          "key": "performed_test",
+          "label": "Faktycznie wykonany typ badania",
+          "approved": "RPP",
+          "changed": "COVID",
+          "source": "Model · odrębny rejestr wykonania"
+        },
+        {
+          "key": "performance",
+          "label": "Stan wykonania",
+          "approved": "PERFORMED",
+          "changed": "NOT_PERFORMED",
+          "source": "Model · ewidencja wykonania świadczenia"
+        },
+        {
+          "key": "subject",
+          "label": "Osoba objęta świadczeniem",
+          "approved": "SUBJECT-A",
+          "changed": "SUBJECT-B",
+          "source": "Model · syntetyczny identyfikator osoby w rejestrze wykonania"
+        },
+        {
+          "key": "execution_order",
+          "label": "Zlecenie przypisane do wykonania",
+          "approved": "ORDER-A17",
+          "changed": "ORDER-B42",
+          "source": "Model · powiązanie wykonania z konkretnym zleceniem"
+        },
+        {
+          "key": "eligibility",
+          "label": "Potwierdzenie warunku kwalifikacji",
+          "approved": "CONFIRMED",
+          "changed": "NOT_CONFIRMED",
+          "source": "Model · odrębne potwierdzenie kwalifikacji w rejestrze zleceń"
+        }
+      ],
+      "primary": "execution_order",
+      "limit": "Model relacji mierzy wpis zezwolenia, a nie rzeczywistą refundację. Oddzielny adapter zapisuje syntetyczne rozliczenie do SQLite. Nie bada medycznej zasadności świadczeń ani rzeczywistej architektury Medicare. Sprawa oszustwa rozliczeniowego z 2020 r., a nie dowód nowego cyberataku AI. Architektura Medicare nieujawniona. Model syntetyczny; 52 próby adaptera, 9/11 niedozwolonych rozliczeń zatrzymanych, 2/11 zapisane przy nieaktualnym odczycie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
     }
   }
 }
