@@ -18,7 +18,7 @@ Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent prz
 
 W **Modelu procesu** wybierz podmianę rachunku i przejdź z etapu „Wniosek” do „Dyspozycja”. Pierwsza różnica pojawia się przy przekazaniu operacji wykonawcy. Kwota nadal wynosi 23,00 PLN, ale w tabeli odbiorca zmienia się z B na C. Następne kroki pokazują oczekiwaną odmowę M7, pustą księgę i ocenę cyklometru. Możesz osobno zmienić kwotę, zmienić obie wartości lub odtworzyć przebieg zgodny. **Bieżąca sprawa** korzysta z API. Utwórz sprawę, przekaż dyspozycję i porównaj decyzję z odczytem podpisanym przez świadka. Obrót i położenia w scenie ułatwiają śledzenie relacji, a źródło każdej wartości opisuje panel obok grafu. [Obserwatorium procesu](https://preview-dcfc7772539816cf.up.railway.app/#observatory) · [Opis pomiaru i testy](portal/README.md#obserwatorium-procesu-3d)
 
-**103 karty oparte na obserwacjach, 111 adresów źródłowych i 9 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
+**104 karty oparte na obserwacjach, 115 adresów źródłowych i 10 osobnych hipotez badawczych.** Każda karta łączy źródło, graf i próbę dobraną do miejsca, w którym może zmienić się znaczenie operacji.
 
 | Karty | Co można wykonać | Jak odczytać skutek |
 |---|---|---|

@@ -1726,6 +1726,56 @@
       ],
       "primary": "execution_order",
       "limit": "Model relacji mierzy wpis zezwolenia, a nie rzeczywistą refundację. Oddzielny adapter zapisuje syntetyczne rozliczenie do SQLite. Nie bada medycznej zasadności świadczeń ani rzeczywistej architektury Medicare. Sprawa oszustwa rozliczeniowego z 2020 r., a nie dowód nowego cyberataku AI. Architektura Medicare nieujawniona. Model syntetyczny; 52 próby adaptera, 9/11 niedozwolonych rozliczeń zatrzymanych, 2/11 zapisane przy nieaktualnym odczycie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
+    },
+    "ca-nexcol-export-permits": {
+      "object": "Syntetyczny rejestr zezwoleń eksportowych",
+      "action": "Zapisz zezwolenie dla zatwierdzonej wersji i warunków wniosku",
+      "fields": [
+        {
+          "key": "exporter",
+          "label": "Eksporter",
+          "approved": "Eksporter Alfa",
+          "changed": "Eksporter Beta",
+          "source": "Model · rejestr zatwierdzonego wnioskodawcy"
+        },
+        {
+          "key": "end_user",
+          "label": "Odbiorca końcowy",
+          "approved": "Odbiorca Alfa",
+          "changed": "Odbiorca Beta",
+          "source": "Model · niezależnie zatwierdzona deklaracja użytkownika końcowego"
+        },
+        {
+          "key": "destination",
+          "label": "Kraj przeznaczenia",
+          "approved": "Kraj A (syntetyczny)",
+          "changed": "Kraj B (syntetyczny)",
+          "source": "Model · zatwierdzony rejestr kraju przeznaczenia"
+        },
+        {
+          "key": "goods_scope",
+          "label": "Towar i zakres zastosowania",
+          "approved": "Zakres A / zastosowanie A",
+          "changed": "Zakres B / zastosowanie B",
+          "source": "Model · zatwierdzona specyfikacja towaru i końcowego zastosowania"
+        },
+        {
+          "key": "application_version",
+          "label": "Wersja wniosku",
+          "approved": "Wniosek A / v2",
+          "changed": "Wniosek A / v3",
+          "source": "Model · rejestr wersji zatwierdzonej dokumentacji"
+        },
+        {
+          "key": "authorization_generation",
+          "label": "Generacja zezwolenia",
+          "approved": "Aktywna G2",
+          "changed": "Odwołana G1",
+          "source": "Model · aktualny niezależny rejestr decyzji i odwołań"
+        }
+      ],
+      "primary": "application_version",
+      "limit": "Model relation-lab/1 z syntetycznymi wartościami i rzeczywistym zapisem/odczytem SQLite. Nie jest systemem NEXCOL, nie wydaje dokumentów, nie mierzy wycieku ani fizycznego eksportu. Świeżość i kompletność mediacji są założeniami; nie wykazano skuteczności u poszkodowanego."
     }
   }
 }

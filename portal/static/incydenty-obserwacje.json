@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "records": [
     {
       "id": "fifa-dostep",
@@ -368,6 +368,39 @@
       "limit": "Sprawa oszustwa rozliczeniowego z 2020 r., a nie dowód nowego cyberataku AI. Architektura Medicare nieujawniona. Model syntetyczny; 52 próby adaptera, 9/11 niedozwolonych rozliczeń zatrzymanych, 2/11 zapisane przy nieaktualnym odczycie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną.",
       "lab_route": "context",
       "lab_note": "Siedem pól i pięć wariantów modelu relacji. Osobny adapter laboratoryjny mierzy rzeczywisty zapis do syntetycznej księgi SQLite, nie wypłatę pieniędzy ani rzeczywiste świadczenie."
+    },
+    {
+      "id": "ca-nexcol-export-permits",
+      "title": "Kanada — naruszenie NEXCOL i wyłączenie portalu rekrutacji wojskowej",
+      "date": "2026-11-30",
+      "occurred": "Nieautoryzowana aktywność przez kilka tygodni; NEXCOL: wykrycie 25 XI 2026, przywrócenie usług 28 XI. 1 XII odnotowano wyłączenie portalu rekrutacji.",
+      "group": "agenci",
+      "kind": "incydent",
+      "source": "Global Affairs Canada — komunikat minister spraw zagranicznych",
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html",
+      "additionalSources": [
+        {
+          "source": "Treasury Board of Canada Secretariat — komunikat CIO",
+          "date": "2026-11-30",
+          "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html"
+        },
+        {
+          "source": "Polsat News / PAP",
+          "date": "2026-12-01",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-01/hakerzy-zaatakowali-kanade-nie-dziala-strona-dla-wojskowych-rekrutow/"
+        },
+        {
+          "source": "Global Affairs Canada — podręcznik kontroli eksportu (opis funkcjonalny)",
+          "date": "2019-08",
+          "url": "https://www.international.gc.ca/trade-commerce/controls-controles/reports-rapports/ebc_handbook-cce_manuel.aspx?lang=eng"
+        }
+      ],
+      "summary": "GAC potwierdził naruszenie NEXCOL wykryte 25 listopada i przywrócenie usług 28 listopada. CIO opisał nieautoryzowaną aktywność w sieciach państwowych i wstępną ocenę użycia narzędzi wspomaganych AI. Polsat/PAP informuje o dostępie do części danych oraz wyłączeniu wojskowego portalu rekrutacyjnego. Wyłączenie usług w ramach reakcji nie dowodzi DDoS. Nie wykazano przejęcia danych rekrutów ani modyfikacji zezwoleń.",
+      "relation": "Hipoteza CANDIDATE: wydanie pozwolenia musi zachować ciągłość między zatwierdzonym wnioskiem a rzeczywistą operacją: eksporter, odbiorca końcowy, kraj przeznaczenia, zakres towaru i zastosowania, wersja wniosku i aktualna generacja zgody. Warunek wymaga pełnej mediacji oraz niezależnych, aktualnych odczytów.",
+      "variant": "stale-epoch",
+      "limit": "FACT_SOURCE: naruszenie NEXCOL i reakcja rządu. AI-assisted intrusion to ocena wstępna; konkretne narzędzie (w tym ARTEX), CVE, aktor, ścieżka dostępu, podmiana dyspozycji i obejście kryptografii pozostają UNKNOWN. Model nie jest odtworzeniem ataku. Nie mierzy wycieku dokumentów, faktycznego eksportu ani skuteczności ochrony u poszkodowanego.",
+      "lab_route": "context",
+      "lab_note": "Sześć pól i pięć wariantów modelu relacji. Porównaj mandat, deklarację i niezależną obserwację przy syntetycznym wpisie pozwolenia. Odczyt osobnym połączeniem SQLite mierzy wpis, nie wydanie rzeczywistych dokumentów lub towarów."
     }
   ],
   "excluded": [
@@ -457,6 +490,15 @@
       "hypothesis": "Aktualna niezależna obserwacja zlecenia oraz wykonania powiązanych z jedną dyspozycją pozwala powstrzymać rozbieżność przed rozliczeniem.",
       "control": "Porównaj baseline, monitoring po zapisie, egzekucję i równoważną autoryzację klasyczną; uwzględnij brak dowodu, inną relację i zmianę po wstępnej akceptacji.",
       "evidence": "52 próby: 11/11 zgodnych rozstrzygnięć w ograniczonym zakresie (9 niedozwolonych zatrzymanych i 2 prawidłowe wykonane); 2/11 niedozwolonych zapisów na granicach obserwacji i mediacji. Falsyfikator: niedozwolony wpis przy pełnej mediacji i aktualnych obserwacjach lub odrzucenie prawidłowej dyspozycji."
+    },
+    {
+      "id": "h-ca-nexcol-permit-binding",
+      "case_id": "ca-nexcol-export-permits",
+      "title": "Czy niezależne związanie aktualnego mandatu zatrzyma rozbieżne pozwolenie?",
+      "observation": "GAC potwierdza naruszenie NEXCOL; dokumentacja opisuje proces zezwoleń, ale nie ujawnia mechanizmu ataku ani zmiany wniosku.",
+      "hypothesis": "Przy pełnej mediacji i aktualnych niezależnych odczytach porównanie sześciu pól z mandatem zatrzyma rozbieżność przed syntetycznym zapisem pozwolenia.",
+      "control": "Porównaj pięć wariantów na każdym polu. Falsyfikator: niedozwolony wpis przy pełnej mediacji i aktualnych obserwacjach lub odrzucenie prawidłowej dyspozycji. Osobno zbadaj stary snapshot i ścieżki poza mediacją przed uogólnieniem.",
+      "evidence": "OBSERVED_LAB: 30 prób modelu relation-lab/1 w Chromium (6 ALLOW z jednym wpisem, 12 DENY i 12 HOLD bez wpisu), 30 unikatowych run_id, odczyt osobnym połączeniem SQLite. Warianty nie obejmują rzeczywistej propagacji odwołania, ścieżek poza mediacją, wycieku ani fizycznego eksportu. Nie jest to dowód ataku na NEXCOL."
     }
   ],
   "graphs": {
@@ -1283,6 +1325,14 @@
       "control": "Przed księgowaniem porównaj niezależny rejestr zleceń i wykonania z zatwierdzonymi warunkami roszczenia. Brak dowodu wstrzymuje, stwierdzona rozbieżność odmawia.",
       "witness": "Oddzielny odczyt syntetycznej księgi SQLite: 52 próby; egzekucja powstrzymała 9/11 niedozwolonych wpisów, 2/11 zapisane. Dwie zgodne operacje przeszły. Komparator klasyczny identyczny.",
       "limit": "Sprawa oszustwa rozliczeniowego z 2020 r., a nie dowód nowego cyberataku AI. Architektura Medicare nieujawniona. Model syntetyczny; 52 próby adaptera, 9/11 niedozwolonych rozliczeń zatrzymanych, 2/11 zapisane przy nieaktualnym odczycie i poza mediacją. Nie wykazano przewagi nad równoważną autoryzacją klasyczną."
+    },
+    "ca-nexcol-export-permits": {
+      "signal": "GAC: naruszenie NEXCOL, wykrycie 25 XI i odtworzenie usług 28 XI. CIO: nieautoryzowana aktywność, prawdopodobne wsparcie AI.",
+      "meaning": "HYPOTHESIS: zatwierdzenie jednego zestawu warunków nie upoważnia do wydania pozwolenia dla innego odbiorcy, kraju, zakresu lub wersji. Brak dowodu takiej podmiany.",
+      "effect": "Potwierdzono naruszenie bezpieczeństwa i okresowe wyłączenia. Nie ujawniono dowodu wystawienia zmienionego pozwolenia ani rzeczywistego eksportu.",
+      "control": "DESIGN: ostatnia bramka przed zapisem zezwolenia wiąże sześć warunków z aktualnym mandatem i niezależnym stanem rejestru; rozbieżność DENY, brak dowodu HOLD.",
+      "witness": "Odczytaj osobnym połączeniem SQLite syntetyczny wpis i jego warunki; oczekuj jednego wpisu tylko dla zgodnej dyspozycji. Rzeczywiste wydanie lub wykorzystanie pozwolenia wymaga odrębnego świadka.",
+      "limit": "UNKNOWN: początkowy wektor, narzędzie, technika, kryptografia i modyfikacja dyspozycji. Bez pełnej mediacji oraz aktualnych obserwacji nie ma gwarancji; zapis testowy nie mierzy naruszenia poufności."
     }
   }
 }

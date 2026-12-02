@@ -1,0 +1,26 @@
+{
+  "case": "ca-nexcol-export-permits",
+  "at": "2026-12-02T08:52:55.796610+00:00",
+  "browser_version": "158.0.8127.37",
+  "runs": 30,
+  "counts": {
+    "ALLOW": 6,
+    "DENY": 12,
+    "HOLD": 12
+  },
+  "run_ids_unique": 30,
+  "three_distinct_canvas_projections": true,
+  "canvas_sha256": [
+    "1c9a8c55546eabed977f2758b101d8d5eb97d3000fe9e5743c1a6dd8336f1e48",
+    "246e920897feacce5157b54b26a920e7b229a953b5745a119c73fab920befe22",
+    "0c5ccd76ba2bfe7ffb67c54717b156dd88bdbc9cba091cd7b26c9b90bd8aa6ec"
+  ],
+  "screenshot_sha256": "09ffd82bf409621bc8116fb93cf388158c0fed0a6e5a0c2c7787cc2f60267c00",
+  "back_to_same_card": true,
+  "errors": [],
+  "scope": "unsigned_synthetic_resource_readback",
+  "regression_tests_passed": 12,
+  "model_fields": 6,
+  "engine_sha256": "a4e37c381b6a12820427075e7d1a901065d49d0bd8f990b7354f3d0a3f223e8b",
+  "limitations": "Synthetic permit-register records only. No actual disclosure, export, production compromise or comparison with classic authorization; no live Railway deployment."
+}
