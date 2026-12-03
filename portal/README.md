@@ -4,6 +4,10 @@ Właściciel zatwierdza przelew **23,00 PLN z A na B**. W panelu można zachowa�
 
 W tym projekcie **Meta-SBOM** oznacza opis procesu zapisany w formacie Meta-BOM. Dla konkretnej sprawy łączy mandat, wersję, uczestników, żądanie wykonania, decyzję i faktyczne zapisy. Podpis obejmuje identyfikator sprawy i wyzwanie klienta. Każda sprawa otrzymuje odrębną organizację laboratoryjną, początkowe salda i losowy token. Mandat wystawia serwer według stałego scenariusza. Środki są syntetyczne.
 
+## Archiwum badań
+
+Strona [archiwum-badan.html](static/archiwum-badan.html) umożliwia wybór doświadczenia, odczyt jego statusu i pobranie odpowiedniego pakietu. Pole SHA-256 dotyczy wskazanego pliku ZIP. [Katalog źródeł](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203) · [Wydanie archiwalne](https://github.com/DonkeyJJLove/writeups/releases/tag/meta-bom-20261203-v1).
+
 ## Obserwatorium procesu 3D
 
 **Model procesu.** Wybierz przebieg zgodny, podmianę rachunku, zmianę kwoty albo obie zmiany. Przycisk „Odtwórz” i sześć przycisków etapów prowadzą przez mandat, wniosek, dyspozycję, bramkę M7, księgę i świadka. W scenariuszu podmiany wniosek zachowuje B, a wykonawca przedstawia C. Tabela pokazuje pole i obie wartości. Rachunki i kwoty w groszach pochodzą z lokalnego wzorca w JavaScript. Odtwarzanie pokazuje przewidywany przebieg i działa bez wysyłania dyspozycji. [Otwórz model](https://preview-dcfc7772539816cf.up.railway.app/#observatory) · [Wartości i logika scenariuszy](static/process-lab.js)

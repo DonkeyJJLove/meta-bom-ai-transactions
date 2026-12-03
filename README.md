@@ -2,6 +2,10 @@
 
 **Cykliczne badania incydentów:** [instrukcja agenta](AGENTS.md) · [prompt wykonawczy](PROMPT_RESEARCH.md) · [wersjonowana pamięć badań](research/RESEARCH_MEMORY.md). Każde uruchomienie odtwarza stan, bada nowe relacje, aktualizuje katalog i writeups oraz zachowuje udokumentowaną deltę. Pamięć nie nadaje uprawnień.
 
+## Archiwum badań Meta-BOM
+
+[Katalog źródeł i doświadczeń](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203) · [Writeup z dowodami](https://github.com/DonkeyJJLove/writeups/tree/master/artykuły/meta-bom-archiwum-20261203) · [Pakiety ZIP i sumy kontrolne](https://github.com/DonkeyJJLove/writeups/releases/tag/meta-bom-20261203-v1) · [Różnice między wersjami](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203/experiments/TX-PAIRS) · [Wynik negatywny pierwszego miliona](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203/experiments/TX-1M) · [Widok archiwum](portal/static/archiwum-badan.html).
+
 ## Idea działania
 
 Właściciel zatwierdza przelew **23 zł z rachunku A na rachunek B**. Agent przekazuje dyspozycję, a wykonawca przedstawia ją do zaksięgowania. Jeśli po drodze ktoś podmieni **B na C**, kwota się zgadza, a żądanie nadal ma poprawny format. Zmieniło się jednak znaczenie operacji, bo pieniądze dostałby inny odbiorca. Podpisany mandat właściciela daje systemowi punkt odniesienia także wtedy, gdy agent i wykonawca zgodnie wskazują C.

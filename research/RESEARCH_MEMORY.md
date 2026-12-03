@@ -79,3 +79,7 @@ Każdy rekord otrzymuje trwały cycle_id, UTC start/koniec, zakres okna i poziom
 - DESIGN: sześć pól, pięć wariantów; aktualny mandat i niezależny odczyt przed zapisem. Nie zmieniano ochrony, renderera ani zamrożonej bazy.
 - OBSERVED_LAB: 12/12 testów regresji po ustawieniu PYTHONUTF8=1 (pierwszy przebieg 11/12 z błędem dekodowania należności). 845 prób relacji w pętli HTTP; Chrome 158.0.8127.37: 30 prób nowej karty (6 ALLOW, 12 DENY, 12 HOLD), trzy odmienne rzuty, powrót, zero pageerror. Artefakt portal/walidacja-incydenty/nexcol-20261202/browser-summary.json. Brak adaptera skutku rzeczywistego eksportu lub wydania danych i komparatora klasycznego.
 - KATALOG: 104 karty, 115 adresów źródłowych, 74 modele, 169 pól, 10 hipotez. DEPLOY=HOLD_BINDING: brak aktualnego potwierdzonego administracyjnego dostępu do VM Railway; publiczny odczyt HTTP 200 poprzedniej edycji (101 kart). Nie obchodzono odmowy i nie uruchamiano publicznego POST. Bez przesunięcia watermarku przeglądu źródeł.
+
+## Archiwum 20261203 — konsolidacja pomiarów
+
+Przeliczono pary ID i input_hash dla dwóch historycznych kampanii 2M. Każda z czterech domen zawierała 500 000 par, bez rozbieżności wejść. Zapis dotyczy audytu tabel. Osobno wykonano modele luster i odzyskano materiały źródłowe. [Oryginały, zapisy wykonań i ograniczenia](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203) · [Pełny rejestr twierdzeń](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203/CLAIMS_REGISTER.json).

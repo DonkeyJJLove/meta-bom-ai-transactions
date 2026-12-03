@@ -1,0 +1,12 @@
+.archive { padding-block: 3rem; max-width: 70rem; }
+.archive h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.05; margin: 0 0 1rem; }
+.archive p { max-width: 78ch; line-height: 1.65; }
+.archive section { margin-block: 2rem; padding-block: 1.5rem; border-block: 1px solid #aebdb6; }
+.archive select { width: min(100%, 42rem); min-height: 2.8rem; font: inherit; margin: .4rem 0 1rem; }
+.archive label, .archive dt { display: block; font-weight: 650; }
+.archive .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-block: 1rem; }
+.archive dl { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); }
+.archive dd { margin: .3rem 0 0; }
+.archive code { overflow-wrap: anywhere; font-size: .85em; }
+.archive a:not(.primary) { text-decoration: underline; text-underline-offset: .15em; }
+.archive details summary { cursor: pointer; }
