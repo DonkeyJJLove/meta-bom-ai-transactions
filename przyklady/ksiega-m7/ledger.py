@@ -121,6 +121,11 @@ def writer_access(action, table, arg, dbname, trigger):
 def writer(db_path, grant, uri=False):
     """Service-owned handle, scoped to one authenticated mandate. Callers submit data only."""
     db = sqlite3.connect(db_path, timeout=15, uri=uri)
+    # Register on old transaction ledgers too: their triggers can be upgraded
+    # while this connection is open. The standalone example has no tx_cases.
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='tx_cases' AND type='table'").fetchone():
+        from transakcje.autoryzacja_prowizji import register_verifier
+        register_verifier(db)
     db.create_function("m7_grant", 0, lambda: grant)
     db.set_authorizer(writer_access)
     return db

@@ -66,6 +66,16 @@ SCHEMA = (
        WHEN EXISTS(SELECT 1 FROM m7_fee_gate g JOIN m7_fee_identity_conflicts x ON x.org=g.org
                    WHERE g.op=json_extract(NEW.payload,'$.op'))
        BEGIN SELECT RAISE(ABORT,'fee_authority_identity_conflict'); END""",
+    """CREATE VIEW IF NOT EXISTS m7_unverified_fee_certificates AS
+       SELECT c.id AS op FROM tx_cases c
+       JOIN m7_fee_profiles p ON p.org=c.org
+       JOIN m7_fee_claims g ON g.op=c.id
+       WHERE json_extract(c.terms,'$.fee')>0 AND
+             m7_verify_fee(p.public_key,c.org,c.id,c.digest,g.account,g.signature) IS NOT 1""",
+    """CREATE TRIGGER IF NOT EXISTS m7_fee_signature_before_post BEFORE INSERT ON transactions
+       WHEN EXISTS(SELECT 1 FROM m7_unverified_fee_certificates
+                   WHERE op=json_extract(NEW.payload,'$.op'))
+       BEGIN SELECT RAISE(ABORT,'fee_authorization_invalid_signature'); END""",
 )
 
 
@@ -96,6 +106,10 @@ def verify(public, org, op, digest, account, signature):
         return 0
 
 
+def register_verifier(db):
+    db.create_function('m7_verify_fee',6,verify)
+
+
 def sign(key, org, op, digest, account):
     claim = body(org,op,digest,account)
     return {'claim':claim,'signature':base64.b64encode(key.sign(encoded(claim))).decode('ascii')}
@@ -104,7 +118,7 @@ def sign(key, org, op, digest, account):
 def connection(path):
     db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,timeout=15)
     db.execute('PRAGMA foreign_keys=ON')
-    db.create_function('m7_verify_fee',6,verify)
+    register_verifier(db)
     return db
 
 
@@ -158,7 +172,11 @@ def install(path, document):
 
 
 def decision(db, case_id):
-    row=db.execute("""SELECT CASE WHEN x.org IS NOT NULL THEN 'fee_authority_identity_conflict' ELSE g.decision END
+    row=db.execute("""SELECT CASE WHEN x.org IS NOT NULL THEN 'fee_authority_identity_conflict'
+                            WHEN g.decision='allow' AND EXISTS(
+                                SELECT 1 FROM m7_unverified_fee_certificates WHERE op=g.op)
+                                THEN 'fee_authorization_invalid_signature'
+                            ELSE g.decision END
                      FROM m7_fee_gate g LEFT JOIN m7_fee_identity_conflicts x ON x.org=g.org WHERE g.op=?""",
                    (case_id,)).fetchone()
     return row[0] if row else 'allow'

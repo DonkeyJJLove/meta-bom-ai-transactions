@@ -225,6 +225,7 @@ class Engine:
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
         db.create_function("tx_now", 0, lambda: int(self.clock()))
+        autoryzacja_prowizji.register_verifier(db)
         return db
 
     @contextmanager

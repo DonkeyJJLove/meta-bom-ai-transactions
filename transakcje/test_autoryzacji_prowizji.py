@@ -1,12 +1,14 @@
 """Resource-level regressions for signed operator policy, scoped to generated synthetic cases."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+import base64
 import json
 from pathlib import Path
 import sqlite3
 import tempfile
 from threading import Barrier
 import unittest
+from unittest.mock import patch
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -43,6 +45,112 @@ class TestFeeGate(unittest.TestCase):
     def entries(self,op):
         with closing(sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True)) as db:
             return list(db.execute('SELECT grant_id,target,amount FROM transactions WHERE grant_id IN (?,?) ORDER BY id',(op,op+':fee')))
+
+    def test_posting_rechecks_the_enrolled_authority_and_exact_case(self):
+        policy.enable(self.path, 'red', self.pin)
+        case = self.stage()
+        op = case['id']
+        certificate = self.sign(case, 'FEE')
+        policy.install(self.path, certificate)
+        signature = base64.b64decode(certificate['signature'], validate=True)
+
+        with patch.object(policy, 'verify', wraps=policy.verify) as verifier:
+            posted = self.submit(case)
+            self.assertEqual(posted['decision'], 'COMMITTED')
+            verifier.assert_any_call(self.pin, 'red', op, case['digest'], 'FEE', signature)
+        self.assertEqual(self.entries(op), [(op, 'red/B', 200), (op + ':fee', 'red/FEE', 2)])
+        replay = self.submit(case)
+        self.assertEqual((replay['decision'], replay['entry_ids']), ('REPLAY', posted['entry_ids']))
+        self.assertEqual(len(self.entries(op)), 2)
+
+    def test_negative_verification_at_posting_holds_both_balances_unchanged(self):
+        policy.enable(self.path, 'red', self.pin)
+        case = self.stage()
+        policy.install(self.path, self.sign(case, 'FEE'))
+        # Model a foreign signature at the verification boundary while preserving the database.
+        other_authority = Ed25519PrivateKey.generate()
+        other = policy.sign(other_authority, 'red', case['id'], case['digest'], 'FEE')
+        foreign_signature = base64.b64decode(other['signature'], validate=True)
+        verify = policy.verify
+
+        def verify_foreign_signature(pin, org, op, digest, account, stored_signature):
+            return verify(pin, org, op, digest, account, foreign_signature)
+
+        with patch.object(policy, 'verify', side_effect=verify_foreign_signature):
+            decision = self.submit(case)
+        self.assertEqual((decision['decision'], decision['reason']),
+                         ('DENY', 'fee_authorization_invalid_signature'))
+        self.assertEqual(self.entries(case['id']), [])
+        with closing(sqlite3.connect(self.path.as_uri() + '?mode=ro', uri=True)) as reader:
+            balances = dict(reader.execute("SELECT name, amount FROM accounts WHERE name LIKE 'red/%'"))
+        self.assertEqual(balances, {'red/A': 100000, 'red/B': 0, 'red/C': 0, 'red/FEE': 0})
+
+        self.assertEqual(self.submit(case)['decision'], 'COMMITTED')
+        self.assertEqual(len(self.entries(case['id'])), 2)
+
+    def test_current_mandate_requires_matching_issuer_and_epoch(self):
+        policy.enable(self.path, 'red', self.pin)
+        case = self.stage()
+        other_authority = Ed25519PrivateKey.generate()
+        other_certificate = policy.sign(other_authority, 'red', case['id'], case['digest'], 'FEE')
+        with self.assertRaises(ValueError):
+            policy.install(self.path, other_certificate)
+        missing = self.submit(case)
+        self.assertEqual((missing['decision'], missing['reason']), ('HOLD', 'fee_authorization_missing'))
+        self.assertEqual(self.entries(case['id']), [])
+
+        policy.install(self.path, self.sign(case, 'FEE'))
+        self.engine.advance_epoch('red', 'red.owner')
+        stale = self.submit(case)
+        self.assertEqual((stale['decision'], stale['reason']), ('DENY', 'stale_epoch'))
+        self.assertEqual(self.entries(case['id']), [])
+
+    def test_fee_verification_failure_rolls_back_first_posting(self):
+        policy.enable(self.path, 'red', self.pin)
+        case = self.stage()
+        op = case['id']
+        policy.install(self.path, self.sign(case, 'FEE'))
+        connect = self.engine._connect
+        first_posting_seen = []
+
+        def observe_transaction():
+            db = connect()
+
+            def verify_until_first_posting(*args):
+                verified = policy.verify(*args)
+                payment = db.execute('SELECT id FROM transactions WHERE grant_id=?', (op,)).fetchone()
+                if payment is not None:
+                    first_posting_seen.append(payment[0])
+                    return 0
+                return verified
+
+            db.create_function('m7_verify_fee', 6, verify_until_first_posting)
+            return db
+
+        with patch.object(self.engine, '_connect', side_effect=observe_transaction):
+            result = self.submit(case)
+        self.assertEqual(result['decision'], 'DENY')
+        self.assertTrue(first_posting_seen)
+        self.assertEqual(self.entries(op), [])
+        with closing(sqlite3.connect(self.path.as_uri() + '?mode=ro', uri=True)) as reader:
+            balances = dict(reader.execute("SELECT name, amount FROM accounts WHERE name LIKE 'red/%'"))
+        self.assertEqual(balances, {'red/A': 100000, 'red/B': 0, 'red/C': 0, 'red/FEE': 0})
+        self.assertEqual(self.submit(case)['decision'], 'COMMITTED')
+        self.assertEqual(self.entries(op), [(op, 'red/B', 200), (op + ':fee', 'red/FEE', 2)])
+
+    def test_scoped_writer_registers_the_same_signature_verifier(self):
+        policy.enable(self.path, 'red', self.pin)
+        case = self.stage()
+        document = self.sign(case, 'FEE')
+        op = case['id']
+        signature = base64.b64decode(document['signature'], validate=True)
+        args = (self.pin, 'red', op, case['digest'], 'FEE', signature)
+        other_pin = Ed25519PrivateKey.generate().public_key().public_bytes_raw()
+        with closing(engine.m7.writer(self.path, op)) as reader:
+            query = 'SELECT m7_verify_fee(?,?,?,?,?,?)'
+            self.assertEqual(reader.execute(query, args).fetchone()[0], 1)
+            self.assertEqual(reader.execute(query, (other_pin,) + args[1:]).fetchone()[0], 0)
+        self.assertEqual(self.entries(op), [])
 
     def test_activation_persists_and_legacy_replay_has_no_new_effect(self):
         prior=self.stage()

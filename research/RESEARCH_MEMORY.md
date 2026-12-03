@@ -83,3 +83,9 @@ Każdy rekord otrzymuje trwały cycle_id, UTC start/koniec, zakres okna i poziom
 ## Archiwum 20261203 — konsolidacja pomiarów
 
 Przeliczono pary ID i input_hash dla dwóch historycznych kampanii 2M. Każda z czterech domen zawierała 500 000 par, bez rozbieżności wejść. Zapis dotyczy audytu tabel. Osobno wykonano modele luster i odzyskano materiały źródłowe. [Oryginały, zapisy wykonań i ograniczenia](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203) · [Pełny rejestr twierdzeń](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203/CLAIMS_REGISTER.json).
+
+## 3 grudnia 2026 r. — ponowna weryfikacja certyfikatu prowizji przy księgowaniu
+
+OBSERVED_LAB. W bazowej rewizji `88ed6c5fc8f9be5d8d7f34c9a283cea131f1b89b` obserwacja poprawnej operacji wykazała weryfikację przy instalacji certyfikatu i brak wywołania weryfikatora przy księgowaniu. Zmieniona wersja ponawia weryfikację podczas podejmowania decyzji oraz przed zapisem pozycji kwoty i opłaty. W kontrolowanej próbie negatywny wynik weryfikacji przy drugim wpisie wycofał obie pozycje. Oddzielny odczyt bazy potwierdził stan sald. Testy objęły także poprawną operację, obcego wystawcę, starą epokę i powtórzenie.
+
+To doświadczenie dotyczy organizacji objętych dodatkową autoryzacją prowizji i zaufania do przypisanego klucza. Model MIR-CYC posłużył do sformułowania pytania badawczego. Pomiar wykonano na odrębnej implementacji i syntetycznych dyspozycjach. [Wyniki, źródła i ograniczenia](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/walidacje/20261203-m7).
