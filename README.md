@@ -1,5 +1,9 @@
 # Meta-BOM AI Transactions
 
+**[Meta-BOM. Centralny katalog i formalizacja procesu](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom)** · [Ilustrowane artykuły 12 pakietów](https://github.com/DonkeyJJLove/writeups/tree/master/artyku%C5%82y/meta-bom-pakiety-20261203) · [Oddzielne writeupy prób](https://github.com/DonkeyJJLove/writeups/blob/master/badania/meta-bom/INDEKS_WRITEUPOW.md) · [Od trzech zgodnych luster do jednego zapisu w księdze](https://github.com/DonkeyJJLove/writeups/tree/master/artyku%C5%82y/m7-od-luster-do-ksiegi).
+
+Podpis prowizji jest sprawdzany podczas księgowania. [Próba wycofania obu wpisów](https://github.com/DonkeyJJLove/writeups/blob/master/badania/meta-bom/walidacje/20261203-m7/proby/prowizja-fee-verification-failure-rolls-back-first-posting.md) · [Testy kodu](transakcje/test_autoryzacji_prowizji.py) · [Te same metody przed zmianą i po niej](https://github.com/DonkeyJJLove/writeups/blob/master/badania/meta-bom/walidacje/20261203-m7/KONTROLE-POROWNAWCZE.json).
+
 **Cykliczne badania incydentów:** [instrukcja agenta](AGENTS.md) · [prompt wykonawczy](PROMPT_RESEARCH.md) · [wersjonowana pamięć badań](research/RESEARCH_MEMORY.md). Każde uruchomienie odtwarza stan, bada nowe relacje, aktualizuje katalog i writeups oraz zachowuje udokumentowaną deltę. Pamięć nie nadaje uprawnień.
 
 ## Archiwum badań Meta-BOM
