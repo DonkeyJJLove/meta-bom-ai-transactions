@@ -8,6 +8,8 @@ Podpis prowizji jest sprawdzany podczas księgowania. [Próba wycofania obu wpis
 
 ## Archiwum badań Meta-BOM
 
+[Pełne archiwum v2](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/wydania/20261203-v2) · [Podpisane pomiary portalu](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/walidacje/20261203-portal) · [Wyniki 27 procedur](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/receipts/20261203-wznowienie).
+
 [Katalog źródeł i doświadczeń](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203) · [Writeup z dowodami](https://github.com/DonkeyJJLove/writeups/tree/master/artykuły/meta-bom-archiwum-20261203) · [Pakiety ZIP i sumy kontrolne](https://github.com/DonkeyJJLove/writeups/releases/tag/meta-bom-20261203-v1) · [Różnice między wersjami](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203/experiments/TX-PAIRS) · [Wynik negatywny pierwszego miliona](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203/experiments/TX-1M) · [Widok archiwum](portal/static/archiwum-badan.html).
 
 ## Idea działania

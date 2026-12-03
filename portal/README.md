@@ -6,6 +6,8 @@ W tym projekcie **Meta-SBOM** oznacza opis procesu zapisany w formacie Meta-BOM.
 
 ## Archiwum badań
 
+[Pełne archiwum v2](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/wydania/20261203-v2) · [Podpisane pomiary portalu](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/walidacje/20261203-portal) · [Wyniki 27 procedur](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/receipts/20261203-wznowienie).
+
 Strona [archiwum-badan.html](static/archiwum-badan.html) umożliwia wybór doświadczenia, odczyt jego statusu i pobranie odpowiedniego pakietu. Pole SHA-256 dotyczy wskazanego pliku ZIP. [Katalog źródeł](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/stages/20261203) · [Wydanie archiwalne](https://github.com/DonkeyJJLove/writeups/releases/tag/meta-bom-20261203-v1).
 
 ## Obserwatorium procesu 3D

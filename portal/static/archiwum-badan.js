@@ -19,7 +19,7 @@ async function initialize() {
       claims: item.evidence.length ? 'Twierdzenia w rejestrze: ' + item.evidence.join(', ') : '' };
     for (const [id, value] of Object.entries(values)) document.getElementById(id).textContent = value;
     const actions = document.querySelector('#links');
-    actions.replaceChildren(link('Manifest eksperymentu', item.record + '/manifest.json'), link('Pobierz pakiet wątku', item.package));
+    actions.replaceChildren(link('Dokumentacja eksperymentu', item.manifest || item.record + '/manifest.json'), link('Pobierz pakiet wątku', item.package));
     if (item.demo) actions.append(link(item.demo.label, item.demo.url));
     const list = document.querySelector('#files');
     list.replaceChildren();
