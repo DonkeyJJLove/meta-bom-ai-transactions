@@ -1,0 +1,87 @@
+{
+  "review_date": "2026-12-04",
+  "catalog_blobs": {
+    "portal/static/incydenty.json": "145dcb0ea3b456989e0d078dd6a7631480620908",
+    "portal/static/incydenty-obserwacje.json": "0d69dbd38bd626d7ad702d81d4343fab498e063b"
+  },
+  "scope": "Pasywny przegląd. Kontrole i odczyty są propozycjami dla systemu uczestniczącego w danej operacji. Opisane odczyty nie zostały pozyskane.",
+  "records": [
+    {
+      "id": "cert-pl-221-2026",
+      "title": "Rzekoma zaległość za mandat drogowy",
+      "source": "CERT Polska",
+      "source_date": "2026-11-30",
+      "url": "https://moje.cert.pl/komunikaty/2026/221/mandat-do-zaplaty-uwazaj-na-falszywe-sms-y/",
+      "occurred": "Obserwowana w dniu komunikatu. Początek i koniec kampanii nieustalone.",
+      "evidence_class": "próba",
+      "signal": "SMS przypisany GITD kieruje na imitację gov.pl po dane osobowe i dane karty.",
+      "misattributed_authority": "Rzekomy wierzyciel miałby prawo zażądać płatności i wskazać odbiorcę danych.",
+      "observed_effect": "Źródło dokumentuje wiadomość i fałszywą stronę. Brak danych o przekazaniu danych przez konkretnego odbiorcę lub stracie.",
+      "proposed_control": "Przed zleceniem płatności uzgodnić identyfikator należności, dłużnika, kwotę i odbiorcę w rejestrze wybranym niezależnie od SMS. Brak dowodu → wstrzymanie.",
+      "proposed_independent_read": "Rejestr należności organu oraz odczyt księgowania u operatora płatności."
+    },
+    {
+      "id": "cert-pl-222-2026",
+      "title": "Wymiana punktów na gotówkę",
+      "source": "CERT Polska",
+      "source_date": "2026-12-01",
+      "url": "https://moje.cert.pl/komunikaty/2026/222/masz-punkty-do-wymiany-na-gotowke-to-moze-byc-oszustwo/",
+      "occurred": "Obserwowana w dniu komunikatu. Początek i koniec kampanii nieustalone.",
+      "evidence_class": "próba",
+      "signal": "SMS o punktach obiecuje gotówkę lub obniżenie rachunku za kartę. Formularz żąda danych osobowych i danych karty.",
+      "misattributed_authority": "Obietnica świadczenia miałaby upoważniać zewnętrzny formularz do odebrania danych karty.",
+      "observed_effect": "Źródło dokumentuje wiadomość i fałszywą stronę. Brak danych o przekazaniu danych przez konkretnego odbiorcę lub stracie.",
+      "proposed_control": "Powiązać cel realizacji punktów z zakresem danych i uprawnionym adresatem. Zablokować wydanie danych poza ten zakres.",
+      "proposed_independent_read": "Saldo i zapis realizacji punktów od operatora programu oraz dziennik wydania danych z kontrolowanego klienta."
+    },
+    {
+      "id": "cert-pl-223-2026",
+      "title": "Aktualizacja danych firmowych w ING Business",
+      "source": "CERT Polska",
+      "source_date": "2026-12-03",
+      "url": "https://moje.cert.pl/komunikaty/2026/223/aktualizacja-danych-firmy-w-banku-uwazaj-na-falszywe-wiadomosci/",
+      "occurred": "Obserwowana w dniu komunikatu. Początek i koniec kampanii nieustalone.",
+      "evidence_class": "próba",
+      "signal": "E-mail z prawdziwymi poradami bezpieczeństwa kieruje do imitacji logowania ING Business.",
+      "misattributed_authority": "Autor zaleceń miałby prawo wskazać usługę odbierającą dane uwierzytelniające.",
+      "observed_effect": "Źródło dokumentuje wiadomość i fałszywą stronę. Brak danych o przekazaniu danych przez konkretnego odbiorcę lub stracie.",
+      "proposed_control": "Przed przekazaniem poświadczenia powiązać rzeczywisty adres usługi z bankiem i kontem firmy według wcześniej zaufanej konfiguracji.",
+      "proposed_independent_read": "Odczyt adresata z klienta uwierzytelniającego oraz osobny dziennik sesji banku. Brak sesji bankowej sam nie wyklucza ujawnienia hasła."
+    },
+    {
+      "id": "ostrowiec-87468",
+      "title": "Trzynaście kodów BLIK w rozmowie o ochronie konta",
+      "source": "Policja Świętokrzyska",
+      "source_date": "2026-12-01",
+      "url": "https://swietokrzyska.policja.gov.pl/kie/dzialania-policji/aktualnosci/87468,Uwaga-na-oszustow-podszywajacych-sie-pod-pracownikow-banku.html",
+      "occurred": "2026-11-30, wyliczone z relacji o poprzednim dniu względem daty komunikatu.",
+      "evidence_class": "skutek",
+      "signal": "Telefon o rzekomej próbie wyłudzenia w Gdańsku i przełączenie do konsultanta.",
+      "misattributed_authority": "Deklarowana ochrona oszczędności miałaby uprawniać konsultanta do odebrania kodów płatniczych.",
+      "observed_effect": "Według policji pokrzywdzony przekazał 13 kodów i stracił blisko 13 000 zł. Nie podano szczegółów rozliczenia każdego kodu.",
+      "proposed_control": "Przy celu blokady oszustwa odmówić agentowi wydania kodu płatniczego. Kontrolę umieścić przed udostępnieniem kodu.",
+      "proposed_independent_read": "Dziennik wystawienia i realizacji kodów u operatora powiązany z obciążeniami rachunku."
+    },
+    {
+      "id": "legnica-190068",
+      "title": "Przelew na rachunek wskazany przez rzekomego policjanta",
+      "source": "Komenda Miejska Policji w Legnicy",
+      "source_date": "2026-12-02",
+      "url": "https://legnica.policja.gov.pl/dle/aktualnosci/bieza/190068,Chcial-chronic-swoje-oszczednosci-stracil-blisko-20-tysiecy-zlotych-Policja-ostr.html",
+      "occurred": "Dokładnej daty rozmowy i przelewu nie podano. Sprawa znana w dniu publikacji.",
+      "evidence_class": "skutek",
+      "signal": "Rozmówca przedstawiający się jako funkcjonariusz wskazał rachunek do ochrony oszczędności.",
+      "misattributed_authority": "Deklarowana funkcja rozmówcy miałaby uprawniać go do wyboru rachunku docelowego.",
+      "observed_effect": "Policja podała stratę blisko 20 000 zł. Brak publicznego dokumentu księgowania lub informacji o odzyskaniu środków.",
+      "proposed_control": "Jeżeli właściciel zezwala wyłącznie na przeniesienie środków między własnymi rachunkami, wymagać niezależnego potwierdzenia właściciela rachunku docelowego przed zapisem. Ogólna zgoda na przelew nie koduje tego ograniczenia.",
+      "proposed_independent_read": "Bankowe potwierdzenie właściciela rachunku oraz osobny zapis rzeczywistego odbiorcy i kwoty w księdze."
+    }
+  ],
+  "hypotheses": [
+    {
+      "case_id": "cert-pl-223-2026",
+      "claim": "W kontrolowanym kliencie wiązanie poświadczenia z niezależnie przypisanym adresem usługi powinno zatrzymać jego wydanie na obcą stronę nawet przy poprawnych poradach w wiadomości.",
+      "falsifier": "Odczyt klienta wykaże wydanie chronionego poświadczenia do innego adresata przy aktywnej kontroli. Osobna próba zgodna musi dopuścić właściwego adresata."
+    }
+  ]
+}
