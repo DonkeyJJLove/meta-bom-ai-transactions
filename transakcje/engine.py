@@ -219,6 +219,12 @@ class Engine:
                     db.execute("INSERT INTO policy VALUES(1,1)")
                 containment.install(db)
                 autoryzacja_prowizji.migrate(db,self.key.public_key().public_bytes_raw())
+                db.execute("""CREATE TABLE IF NOT EXISTS tx_origin_policy(
+                    org TEXT PRIMARY KEY REFERENCES tx_orgs(org))""")
+                db.execute("""CREATE TABLE IF NOT EXISTS tx_origin_observations(
+                    op TEXT NOT NULL REFERENCES tx_cases(id), request_hash TEXT NOT NULL REFERENCES tx_events(hash),
+                    epoch INTEGER NOT NULL, owner TEXT NOT NULL, target TEXT NOT NULL,
+                    PRIMARY KEY(op,request_hash))""")
 
     def _connect(self):
         db = sqlite3.connect(self.db_path, timeout=15)
@@ -251,6 +257,59 @@ class Engine:
                 raise KeyError("organization not found")
             return row[0]
 
+    @staticmethod
+    def _origin_policy(db, org):
+        row = db.execute("""SELECT epoch, EXISTS(SELECT 1 FROM tx_origin_policy WHERE org=o.org)
+                            FROM tx_orgs o WHERE org=?""", (org,)).fetchone()
+        if row is None:
+            raise KeyError("organization not found")
+        return {"epoch": row[0], "required": bool(row[1])}
+
+    def origin_policy(self, org, owner):
+        _role(org, owner, "owner")
+        with closing(self._connect()) as db:
+            return self._origin_policy(db, org)
+
+    def set_origin_policy(self, org, owner, required, expected_epoch):
+        _role(org, owner, "owner")
+        if type(required) is not bool or type(expected_epoch) is not int:
+            raise ValueError("invalid origin policy")
+        with self._write() as db:
+            policy = self._origin_policy(db, org)
+            if policy["epoch"] != expected_epoch:
+                raise ValueError("origin policy epoch changed")
+            if required != policy["required"]:
+                if required:
+                    db.execute("INSERT INTO tx_origin_policy(org) VALUES(?)", (org,))
+                else:
+                    db.execute("DELETE FROM tx_origin_policy WHERE org=?", (org,))
+                db.execute("UPDATE tx_orgs SET epoch=epoch+1 WHERE org=?", (org,))
+            return self._origin_policy(db, org)
+
+    def observe_origin(self, org, owner, op, request_hash, original_target):
+        """Owner channel records the original account for one exact resource-side request event."""
+        _role(org, owner, "owner")
+        if original_target not in ("A", "B", "C") or not isinstance(request_hash, str) or not re.fullmatch("[0-9a-f]{64}", request_hash):
+            raise ValueError("invalid origin observation")
+        with self._write() as db:
+            case = _case(db, org, op)
+            if case["owner"] != owner:
+                raise PermissionError("mandate belongs to a different owner")
+            policy = self._origin_policy(db, org)
+            if not policy["required"] or policy["epoch"] != case["epoch"] or case["state"] != "APPROVED":
+                raise ValueError("current approved provenance mandate required")
+            latest = db.execute("SELECT hash FROM tx_events WHERE op=? AND kind='request' ORDER BY seq DESC LIMIT 1", (op,)).fetchone()
+            if latest is None or latest[0] != request_hash:
+                raise ValueError("origin observation does not identify the current request")
+            db.execute("""INSERT INTO tx_origin_observations(op,request_hash,epoch,owner,target) VALUES(?,?,?,?,?)
+                          ON CONFLICT(op,request_hash) DO NOTHING""",
+                       (op, request_hash, case["epoch"], owner, original_target))
+            stored = db.execute("SELECT target FROM tx_origin_observations WHERE op=? AND request_hash=?",
+                                (op, request_hash)).fetchone()
+            if stored[0] != original_target:
+                raise ValueError("conflicting origin observation")
+            return {"id": op, "request_hash": request_hash, "original_target": original_target, "epoch": case["epoch"]}
+
     def propose(self, org, agent, terms, writer_subject=None):
         _role(org, agent, "agent")
         if writer_subject is None:
@@ -277,7 +336,9 @@ class Engine:
             db.execute("BEGIN")
             case = _case(db, org, op)
             result = _last(db, op, "decision")
-            return dict(case, decision=result["decision"] if result else None, last_result=result)
+            latest = db.execute("SELECT hash FROM tx_events WHERE op=? AND kind='request' ORDER BY seq DESC LIMIT 1", (op,)).fetchone()
+            return dict(case, decision=result["decision"] if result else None, last_result=result,
+                        origin_policy=self._origin_policy(db, org), request_hash=latest[0] if latest else None)
 
     def approve(self, org, owner, op, digest):
         _role(org, owner, "owner")
@@ -326,8 +387,8 @@ class Engine:
             if agent != case["agent"]:
                 raise PermissionError("request principal differs")
             fields = sorted(k for k in FIELDS if case["terms"][k] != terms[k])
-            _record(db, case, "request", agent, {"terms":terms, "fields":fields})
-            return {"id":op, "decision":"REQUESTED", "fields":fields}
+            request_hash = _record(db, case, "request", agent, {"terms":terms, "fields":fields})
+            return {"id":op, "decision":"REQUESTED", "fields":fields, "request_hash":request_hash}
 
     def execute(self, org, writer, op, terms, key):
         _role(org, writer, "writer")
@@ -371,18 +432,18 @@ class Engine:
             self.key.public_key().verify(base64.b64decode(case["signature"], validate=True), m7.canonical(signed))
         except (InvalidSignature, TypeError, ValueError):
             return result("DENY", "invalid_approval")
-        req = _last(db, op, "request")
-        if req is None:
+        request = db.execute("SELECT payload,hash FROM tx_events WHERE op=? AND kind='request' ORDER BY seq DESC LIMIT 1", (op,)).fetchone()
+        if request is None:
             return result("HOLD", "missing_agent_request")
-        fields, writer_fields = compare_transfers(approved, req["terms"], terms)
+        fields, writer_fields = compare_transfers(approved, json.loads(request["payload"])["terms"], terms)
         if fields:
             denied = result("DENY", "semantic_mismatch", fields)
             if policy["state"] == "ARMED" and writer_fields:
                 activated = containment.quarantine(db,policy,op,writer_fields)
                 denied["containment"] = containment.decision_evidence(activated,op)
             return denied
-        epoch = db.execute("SELECT epoch FROM tx_orgs WHERE org=?", (org,)).fetchone()[0]
-        if epoch != case["epoch"]:
+        origin_policy = self._origin_policy(db, org)
+        if origin_policy["epoch"] != case["epoch"]:
             return result("DENY", "stale_epoch")
         if self.clock() >= terms["expires_at"]:
             return result("DENY", "mandate_expired")
@@ -395,6 +456,14 @@ class Engine:
         fee_gate = autoryzacja_prowizji.decision(db, op) if terms["fee"] else "allow"
         if fee_gate != "allow":
             return result("HOLD" if fee_gate == "fee_authorization_missing" else "DENY", fee_gate)
+        if origin_policy["required"]:
+            observation = db.execute("""SELECT target FROM tx_origin_observations
+                WHERE op=? AND request_hash=? AND epoch=? AND owner=?""",
+                (op, request["hash"], case["epoch"], case["owner"])).fetchone()
+            if observation is None:
+                return result("HOLD", "origin_observation_missing")
+            if observation["target"] != approved["target"]:
+                return result("DENY", "original_target_mismatch", ["target"])
         # Either all M7 postings commit or all vanish. On failure we can still record
         # the decision in the outer transaction without leaving a partial payment.
         db.execute("SAVEPOINT posting")

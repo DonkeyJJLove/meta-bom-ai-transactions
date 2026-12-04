@@ -46,6 +46,16 @@ class Submission(Envelope):
     key: str = Field(min_length=1, max_length=128)
 
 
+class OriginPolicy(Fields):
+    required: bool
+    expected_epoch: int = Field(ge=1)
+
+
+class OriginObservation(Fields):
+    request_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    original_target: str = Field(pattern=r"^[ABC]$")
+
+
 class Record(BaseModel):
     model_config = ConfigDict(extra="allow")
     id: str
@@ -141,6 +151,30 @@ def propose(body: Proposal, req: Request, cred: Credential):
     if p.cases is not None:
         raise HTTPException(403, "creating a case requires organization-wide proposal scope")
     return req.app.state.engine.propose(p.org, p.subject, body.terms.model_dump(), writer_subject=body.writer_subject)
+
+
+@app.get("/v1/policy/origin", tags=["owner"])
+def origin_policy(req: Request, cred: Credential):
+    p = principal(cred, "owner")
+    if p.cases is not None:
+        raise HTTPException(403, "organization-wide permission required")
+    return req.app.state.engine.origin_policy(p.org, p.subject)
+
+
+@app.put("/v1/policy/origin", tags=["owner"])
+def set_origin_policy(body: OriginPolicy, req: Request, cred: Credential):
+    """Require a separately recorded original account before the first posting. Changes advance the owner epoch."""
+    p = principal(cred, "owner")
+    if p.cases is not None:
+        raise HTTPException(403, "organization-wide permission required")
+    return req.app.state.engine.set_origin_policy(p.org, p.subject, body.required, body.expected_epoch)
+
+
+@app.post("/v1/cases/{op}/origin", tags=["owner"])
+def observe_origin(op: str, body: OriginObservation, req: Request, cred: Credential):
+    """Record an observation from the approving owner's channel for the current agent request."""
+    p = principal(cred, "owner", op)
+    return req.app.state.engine.observe_origin(p.org, p.subject, op, body.request_hash, body.original_target)
 
 
 @app.get("/v1/cases/{op}", response_model=Case, tags=["status"])

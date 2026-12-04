@@ -93,3 +93,9 @@ To doświadczenie dotyczy organizacji objętych dodatkową autoryzacją prowizji
 ### 2026-12-03 · ponowny odbiór etapu
 
 PORTAL-38, PORTAL-137 i PORTAL-NAV4 otrzymały odrębne identyfikatory w katalogu Meta-BOM. Zweryfikowano archiwalne podpisy i odczyty demonstratora z 29 listopada. W PORTAL-137 rozróżniono 137 przebiegów, 139 identyfikatorów spraw i sześć decyzji COMMITTED. Kontrola archiwum nie przesuwa daty przeglądu incydentów. [Pełne archiwum v2](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/wydania/20261203-v2) · [Podpisane pomiary portalu](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/walidacje/20261203-portal) · [Wyniki 27 procedur](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/receipts/20261203-wznowienie).
+
+### 2026-12-04 · MIR-23/1.1 · pierwotny odbiorca dyspozycji
+
+W profilu włączanym przez właściciela organizacji chroniony konsument sprawdza rachunek wskazany u źródła. Właściciel, który zatwierdził mandat, przypisuje ten odczyt do konkretnego zdarzenia żądania i bieżącej epoki polityki. Pomiar dotyczy odbiorcy kwoty głównej. Prowizja ma własne warunki i świadectwo.
+
+OBSERVED_LAB. W czterech testach regresji brak aktualnego świadectwa zatrzymał księgowanie, sprzeczny odbiorca wywołał odmowę, a właściwy odbiorca pozwolił na jeden zapis ekonomiczny. Testy objęły także stare bazy, równoczesne potwierdzenia, nowe żądanie o identycznej treści, zmianę i przywrócenie ustawienia oraz uprawnienia wywołujących HTTP. Na Windowsie przeszło 47 testów transakcji i portalu. Wejścia i rachunki były syntetyczne. Rzetelność pierwotnego odczytu pozostaje założeniem właściciela. [Instrukcja i kontrakt](../transakcje/README.md#pierwotny-odbiorca-mir-23).

@@ -102,6 +102,47 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "OriginObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "original_target": {
+            "pattern": "^[ABC]$",
+            "title": "Original Target",
+            "type": "string"
+          },
+          "request_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Request Hash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_hash",
+          "original_target"
+        ],
+        "title": "OriginObservation",
+        "type": "object"
+      },
+      "OriginPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_epoch": {
+            "minimum": 1.0,
+            "title": "Expected Epoch",
+            "type": "integer"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "required",
+          "expected_epoch"
+        ],
+        "title": "OriginPolicy",
+        "type": "object"
+      },
       "Proposal": {
         "additionalProperties": false,
         "properties": {
@@ -510,6 +551,71 @@
         ]
       }
     },
+    "/v1/cases/{op}/origin": {
+      "post": {
+        "description": "Record an observation from the approving owner's channel for the current agent request.",
+        "operationId": "observe_origin_v1_cases__op__origin_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "op",
+            "required": true,
+            "schema": {
+              "title": "Op",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OriginObservation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked credential"
+          },
+          "403": {
+            "description": "Role not allowed or transaction denied"
+          },
+          "404": {
+            "description": "Case unavailable within credential scope"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Observe Origin",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
     "/v1/cases/{op}/request": {
       "post": {
         "description": "Record what the agent actually requests separately from the final writer proposal.",
@@ -662,6 +768,91 @@
           }
         ],
         "summary": "Advance Epoch",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
+    "/v1/policy/origin": {
+      "get": {
+        "operationId": "origin_policy_v1_policy_origin_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked credential"
+          },
+          "403": {
+            "description": "Role not allowed or transaction denied"
+          },
+          "404": {
+            "description": "Case unavailable within credential scope"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Origin Policy",
+        "tags": [
+          "owner"
+        ]
+      },
+      "put": {
+        "description": "Require a separately recorded original account before the first posting. Changes advance the owner epoch.",
+        "operationId": "set_origin_policy_v1_policy_origin_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OriginPolicy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked credential"
+          },
+          "403": {
+            "description": "Role not allowed or transaction denied"
+          },
+          "404": {
+            "description": "Case unavailable within credential scope"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Origin Policy",
         "tags": [
           "owner"
         ]

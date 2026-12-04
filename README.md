@@ -4,6 +4,8 @@
 
 Podpis prowizji jest sprawdzany podczas księgowania. [Próba wycofania obu wpisów](https://github.com/DonkeyJJLove/writeups/blob/master/badania/meta-bom/walidacje/20261203-m7/proby/prowizja-fee-verification-failure-rolls-back-first-posting.md) · [Testy kodu](transakcje/test_autoryzacji_prowizji.py) · [Te same metody przed zmianą i po niej](https://github.com/DonkeyJJLove/writeups/blob/master/badania/meta-bom/walidacje/20261203-m7/KONTROLE-POROWNAWCZE.json).
 
+[MIR-23. Pierwotny odbiorca dyspozycji](transakcje/README.md#pierwotny-odbiorca-mir-23) pozwala właścicielowi wymagać osobnego pomiaru dla bieżącego żądania. Księga sprawdza go tuż przed pierwszym zapisem.
+
 **Cykliczne badania incydentów:** [instrukcja agenta](AGENTS.md) · [prompt wykonawczy](PROMPT_RESEARCH.md) · [wersjonowana pamięć badań](research/RESEARCH_MEMORY.md). Każde uruchomienie odtwarza stan, bada nowe relacje, aktualizuje katalog i writeups oraz zachowuje udokumentowaną deltę. Pamięć nie nadaje uprawnień.
 
 ## Archiwum badań Meta-BOM
