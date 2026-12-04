@@ -35,3 +35,19 @@ W księdze przelew i ewentualna opłata mają wspólny punkt zatwierdzenia. Po u
 Kod wykorzystuje schemat, wyzwalacze zapisu, widok sald, kanonizację i odczyt epoki istniejącej M7. Nowe elementy obejmują zgodę wiązaną z widokiem użytkownika, role sieciowe, transakcję z opłatą, trzy interfejsy HTTPS, podpisane dowody i badania A/B/C. Użyta wersja bazowa ma SHA `608402b73f6dc5cc33274697bbc948e3e8211446`. Starsza kampania 200 mln prób ma własny zakres. [Kod pierwotnej księgi](../przyklady/ksiega-m7/ledger.py)
 
 [Odczyt archiwalnych odpowiedzi HTTP z HAR](HAR.md)
+
+
+## Pierwotny odbiorca MIR-23
+
+Właściciel organizacji może włączyć dodatkowy warunek dla pierwszego księgowania. Pierwotny rachunek docelowy musi być potwierdzony przez kanał właściciela dla dokładnego zgłoszenia agenta. W dotychczasowych bazach domyślnie obowiązują wcześniej zatwierdzone reguły. Tabele powstają podczas zwykłego otwarcia silnika. Zmiana trybu zwiększa epokę organizacji i wymaga nowych mandatów do dalszych księgowań.
+
+1. Właściciel z zakresem całej organizacji odczytuje `GET /v1/policy/origin` i ustawia `PUT /v1/policy/origin` z `{"required":true,"expected_epoch":1}`, podając odczytaną epokę.
+2. Agent i właściciel przechodzą przez istniejące utworzenie i zatwierdzenie sprawy. Po `POST /v1/cases/{op}/request` odpowiedź zawiera `request_hash`. Identyfikuje konkretne zdarzenie zgłoszenia. Ponowne zarejestrowanie nawet równoważnych pól tworzy nowy identyfikator.
+3. Po odczycie pierwotnego celu u źródła **właściciel, który zatwierdził mandat**, rejestruje `POST /v1/cases/{op}/origin` z polami `request_hash` i `original_target`. Obsługiwane rachunki to A, B i C. Dla tej samej obserwacji powtórzenie jest idempotentne. Przeciwnego celu nie da się dopisać do już potwierdzonego zdarzenia.
+4. Wykonawca korzysta ze zwykłego `POST /v1/cases/{op}/execute`. Odczyt dodatkowego świadectwa następuje dopiero po przejściu sprawdzeń mandatu, pełnych warunków przelewu, salda i prowizji, w tej samej transakcji co księgowanie. Brak pomiaru daje `HOLD / origin_observation_missing`. Przeciwny odbiorca daje `DENY / original_target_mismatch`. Ponowienie zaksięgowanej operacji zwraca istniejące identyfikatory wpisów.
+
+Pole trybu w podglądzie sprawy opisuje bieżącą politykę organizacji wraz z jej epoką. Pole `epoch` sprawy identyfikuje epokę mandatu. Powtórzenie odczytu tych samych pól od agenta nie ustanawia niezależnego pomiaru. Za rzetelność osobnego kanału i przekazanego przez niego rachunku odpowiada właściciel. Uwierzytelnienie oba kanały opierają na tej samej usłudze.
+
+```bash
+python -m unittest transakcje.test_mir23_origin
+```
