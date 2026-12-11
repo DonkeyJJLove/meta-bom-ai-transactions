@@ -8,6 +8,10 @@ Podpis prowizji jest sprawdzany podczas księgowania. [Próba wycofania obu wpis
 
 **Cykliczne badania incydentów:** [instrukcja agenta](AGENTS.md) · [prompt wykonawczy](PROMPT_RESEARCH.md) · [wersjonowana pamięć badań](research/RESEARCH_MEMORY.md). Każde uruchomienie odtwarza stan, bada nowe relacje, aktualizuje katalog i writeups oraz zachowuje udokumentowaną deltę. Pamięć nie nadaje uprawnień.
 
+## Badanie DO-T na danych pomiarowych
+
+DO-T stosuje schemat decyzji i pokwitowania do pomiarów fizycznych. Predykcje zapisuje przed otwarciem klucza. Publikacja pozwala porównać pokwitowanie, decyzję o kolejnym odczycie oraz rzeczywisty wynik na trzech stanowiskach. Zawiera też negatywny wynik transferu między topologiami. [Repozytorium i instrukcja reprodukcji](https://github.com/DonkeyJJLove/do-t-semantic-cyclometer)
+
 ## Archiwum badań Meta-BOM
 
 [Pełne archiwum v2](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/wydania/20261203-v2) · [Podpisane pomiary portalu](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/walidacje/20261203-portal) · [Wyniki 27 procedur](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/receipts/20261203-wznowienie).
