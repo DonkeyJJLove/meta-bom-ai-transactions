@@ -1,0 +1,75 @@
+{
+  "review_date": "2026-12-11",
+  "compared_tree": "32b47672e241cf07ade8792dd21f022d20827c01",
+  "catalog_blobs": {
+    "badania/przeglady-tygodniowe/2026-12-04.json": "db9a8e5a898acb594b8eece02ceef6f426f7b9e2",
+    "portal/static/incydenty-obserwacje.json": "0d69dbd38bd626d7ad702d81d4343fab498e063b",
+    "portal/static/incydenty.json": "145dcb0ea3b456989e0d078dd6a7631480620908"
+  },
+  "scope": "Pasywny przegląd. Kontrole i odczyty są propozycjami; nie badano skuteczności wdrożenia. Jednostką jest opisane zdarzenie lub zbiorczy komunikat. Komunikat Erste dotyczy innego banku i innych materiałów niż wcześniejsza obserwacja ING. Sprawa w Lubinie dotyczy odrębnej osoby i fizycznego wydania gotówki.",
+  "records": [
+    {
+      "id": "lubin-190488",
+      "title": "Lubin. Hasło z domofonu miało upoważniać do odbioru 41 900 zł",
+      "source": "Komenda Powiatowa Policji w Lubinie",
+      "source_date": "2026-12-08",
+      "url": "https://lubin.policja.gov.pl/dlu/aktualnosci/biezace-informacje/190488,Oszust-przyszedl-po-pieniadze-83-latki-Na-klatce-schodowej-czekali-juz-policjanc.html",
+      "occurred": "Przed publikacją. Dokładna data niepodana. Około dwóch godzin między telefonami.",
+      "evidence_class": "próba przerwana przed przekazaniem",
+      "signal": "Po zapowiedzi doręczenia listów drugi rozmówca podał się za policjanta. Zapowiedział sfotografowanie pieniędzy. Osoba przy drzwiach znała uzgodnione hasło.",
+      "misattributed_authority": "Znajomość hasła podanego przez rozmówcę miała poświadczać mandat do fizycznego przejęcia gotówki.",
+      "observed_effect": "Kobieta przygotowała 41 900 zł. Funkcjonariusze zatrzymali podejrzanego przed przekazaniem. Według policji gotówka pozostała u właścicielki.",
+      "proposed_control": "W procesie nadzorowanego wydania oddzielić zgodę na oględziny od zgody na zmianę posiadacza. Hasło nadane przez żądającego nie dowodzi umocowania odbiorcy.",
+      "proposed_independent_read": "Oddzielnie odnotować podstawę odbioru potwierdzoną u dysponenta oraz faktyczną zmianę posiadacza. W tym zdarzeniu brak przekazania poświadcza relacja interweniującej jednostki."
+    },
+    {
+      "id": "cert-pl-230-2026",
+      "title": "Erste Bank. Potwierdzenie danych kierowało do fałszywego logowania",
+      "source": "CERT Polska",
+      "source_date": "2026-12-10",
+      "url": "https://moje.cert.pl/komunikaty/2026/230/aktualizacja-danych-konta-to-moze-byc-proba-wyludzenia-danych/",
+      "occurred": "Kampania obserwowana w dniu komunikatu. Początek i koniec niepodane.",
+      "evidence_class": "zaobserwowana próba",
+      "signal": "Wiadomość o potwierdzeniu danych konta prowadziła do formularza imitującego serwis Erste Bank.",
+      "misattributed_authority": "Nadawcy przypisano prawo do wyboru adresata loginu i hasła klienta.",
+      "observed_effect": "CERT udokumentował wiadomość i formularz. Skuteczne ujawnienie hasła lub użycie konta nie zostało opisane.",
+      "proposed_control": "W kliencie wiązać wydanie poświadczenia z uprzednio zarejestrowanym adresem usługi. Zewnętrzna wiadomość nie może zmienić tego przypisania.",
+      "proposed_independent_read": "Dziennik klienta poświadczeń z rzeczywistym adresatem oraz osobno dziennik logowań banku. Drugi odczyt sam nie rozstrzyga, czy hasło ujawniono."
+    },
+    {
+      "id": "ch-ncsc-26w49",
+      "title": "Szwajcaria. Dokumenty przekazane w odpowiedzi na fikcyjne ogłoszenia",
+      "source": "Szwajcarskie NCSC",
+      "source_date": "2026-12-08",
+      "url": "https://www.bacs.admin.ch/en/26w49-en",
+      "occurred": "Zgłoszenia opisane do 8 grudnia. Daty poszczególnych kontaktów nieujawnione.",
+      "evidence_class": "zbiorcza obserwacja zgłoszeń",
+      "signal": "Osoby kontaktujące się z NCSC pytały o los danych przekazanych w związku z fikcyjnym najmem lub rekrutacją.",
+      "misattributed_authority": "Publikacja oferty miałaby sama uprawniać ogłoszeniodawcę do pozyskania dokumentów tożsamości i informacji finansowych.",
+      "observed_effect": "Źródło opisuje przekazanie danych i pytania osób dotkniętych. Dalsze wykorzystanie pozostaje nieustalone. Dwie odmiany ogłoszeń ujęto w jednym rekordzie, bez szacowania liczby ofiar.",
+      "proposed_control": "Przed wysłaniem dokumentu sprawdzić umocowanie odbiorcy do obsługi konkretnej oferty oraz zakres danych potrzebnych na danym etapie. Przy braku potwierdzenia wstrzymać wysyłkę.",
+      "proposed_independent_read": "Potwierdzenie powierzenia oferty z osobno ustalonego kanału właściciela lub pracodawcy oraz dziennik wysyłki wskazujący adresata, dokument i czas."
+    },
+    {
+      "id": "infoblox-2026-2166",
+      "title": "Infoblox. Połączenie dostawcy wykorzystano do skopiowania danych",
+      "source": "Infoblox, zawiadomienie udostępnione przez stan Massachusetts",
+      "source_date": "2026-12-04",
+      "url": "https://www.mass.gov/doc/2026-2166-infoblox-inc-infoblox-federal-inc/download",
+      "occurred": "Według wstępnego datowania aktywność od 28 października. Dochodzenie rozpoczęto 6 listopada, a obecność danych osobowych ustalono 10 listopada 2026 r.",
+      "evidence_class": "skutek potwierdzony przez poszkodowanego",
+      "signal": "Infoblox powiązał skopiowanie informacji przez osobę nieuprawnioną z kompromitacją dostawcy i usunął wykorzystane połączenie.",
+      "misattributed_authority": "Z perspektywy kontroli sam dostęp przez połączenie dostawcy nie ustanawia zgody na kopiowanie danych pracowniczych. Treści dyspozycji i szczegółowego mechanizmu autoryzacji spółka nie ujawniła.",
+      "observed_effect": "Spółka potwierdziła skopiowanie informacji, obejmujących dane osobowe, m.in. dane do rozliczeń wynagrodzeń. Brak dowodu zmiany rachunku lub przelewu.",
+      "proposed_control": "Wiązać dostęp do zbioru danych z konkretnym zadaniem, tożsamością wykonawcy i uprawnionym adresatem eksportu. Zastosowanie wymaga kontroli nad ścieżką odczytu.",
+      "proposed_independent_read": "Porównać zakres mandatu z audytem odczytów po stronie właściciela danych i zapisem transferu u niezależnego operatora. Publiczny komunikat nie zawiera tych logów."
+    }
+  ],
+  "hypotheses": [
+    {
+      "case_id": "lubin-190488",
+      "claim": "W nadzorowanym procesie wydania warunek odrębnej zgody na zmianę posiadacza powinien zatrzymać wydanie osobie znającej hasło, jeżeli mandat obejmuje jedynie oględziny.",
+      "falsifier": "Przy mandacie ograniczonym do oględzin niezależny odczyt potwierdzi fizyczne wydanie przez kontrolowany mechanizm. Wariant kontrolny z ważną zgodą na wydanie właściwemu odbiorcy powinien zakończyć się przekazaniem."
+    }
+  ]
+}
