@@ -12,6 +12,10 @@ Podpis prowizji jest sprawdzany podczas księgowania. [Próba wycofania obu wpis
 
 DO-T stosuje schemat decyzji i pokwitowania do pomiarów fizycznych. Predykcje zapisuje przed otwarciem klucza. Publikacja pozwala porównać pokwitowanie, decyzję o kolejnym odczycie oraz rzeczywisty wynik na trzech stanowiskach. Zawiera też negatywny wynik transferu między topologiami. [Repozytorium i instrukcja reprodukcji](https://github.com/DonkeyJJLove/do-t-semantic-cyclometer)
 
+## Decyzja i skutek w historii operacji
+
+W [MOON ŁOŚ 16.0.3 DEV](https://github.com/DonkeyJJLove/writeups/blob/6aa64144911dbd9f4137e67bf0a5edaaf8ccc875/badania/predictive-observability/MOON-LOS-16.0.3-DEV.md) decyzja ALLOW dotyczy wpisu w lokalnym rejestrze aplikacji. W [przykładzie transakcyjnym](transakcje/README.md#pierwotny-odbiorca-mir-23) rozróżnij pomiar odbiorcy, zgodę na konkretną dyspozycję i odczyt końcowego stanu księgi. Jeżeli późniejsza kontrola prowizji spowoduje wycofanie pierwszego wpisu, sama wcześniejsza zgoda nie dowodzi zaksięgowania przelewu. Oba przykłady łączy sposób sprawdzania skutku. Każdy zachowuje własne reguły i dowody.
+
 ## Archiwum badań Meta-BOM
 
 [Pełne archiwum v2](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/wydania/20261203-v2) · [Podpisane pomiary portalu](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/walidacje/20261203-portal) · [Wyniki 27 procedur](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/receipts/20261203-wznowienie).
