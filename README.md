@@ -205,3 +205,7 @@ Oczekiwany wynik to `exports: 11`, `signed_decisions: 4` i dwie zaksięgowane kw
 | Odtworzyć cztery dyspozycje lub sprawdzić model lokalny | [Ręczna próba na Moon](docs/RECZNA-PROBA-ARTEX.md) · [Test z modelem lokalnym](docs/TEST_Z_MODELEM_LOKALNYM.md) |
 | Złożyć pełne dzienniki badania i sprawdzić SHA-256 | [Pobranie i odtworzenie danych](walidacja/wydanie-20261129/DANE-I-ODTWORZENIE.md) · [Wydania GitHub](https://github.com/DonkeyJJLove/meta-bom-ai-transactions/releases) |
 | Uruchomić stanowisko lub podłączyć własnego obserwatora | [Uruchomienie HTTPS](transakcje/STANOWISKO.md) · [API transakcji](transakcje/openapi-transakcje.json) · [API obserwatora](transakcje/openapi-obserwator.json) · [API ocen](transakcje/openapi-kolektor.json) |
+
+## Obserwowalność i kontrola operatora
+
+Badanie R20 dostarcza odrębnej metody redukcji kosztu planowania w syntetycznym doborze obserwacji. Nie zastępuje potwierdzenia zapisu, odczytu zwrotnego ani niezależnego potwierdzenia skutku w transakcjach. Warstwa sygnałów powinna pokazywać człowiekowi pochodzenie, niepewność i dowód skutku, bez utożsamiania rekomendacji z autoryzacją. [R20: wyniki i koncepcja kontroli człowieka](https://github.com/DonkeyJJLove/writeups/blob/master/badania/predictive-observability/R20-wyniki-i-koncepcja-kontroli-czlowieka.md).
