@@ -1,0 +1,90 @@
+{
+  "review_date": "2026-12-18",
+  "compared_tree": "6ed2783db1b7c4a045a12cc774bbd7deec1aa72a",
+  "catalog_blobs": {
+    "badania/przeglady-tygodniowe/2026-12-04.json": "db9a8e5a898acb594b8eece02ceef6f426f7b9e2",
+    "badania/przeglady-tygodniowe/2026-12-11.json": "1ba706f2858ad019433b3e469064df8bc6516755",
+    "portal/static/incydenty-obserwacje.json": "0d69dbd38bd626d7ad702d81d4343fab498e063b",
+    "portal/static/incydenty.json": "145dcb0ea3b456989e0d078dd6a7631480620908"
+  },
+  "scope": "Przegląd pasywny. Propozycje ochrony i niezależnego pomiaru to interpretacje badawcze. Nie wykonano testów ani nie uzyskano prywatnych logów. Dwie próby zgłoszone szwajcarskiemu NCSC tworzą jeden rekord zbiorczy.",
+  "records": [
+    {
+      "id": "apify-20261109",
+      "title": "Apify. Sesje pracowników posłużyły do odczytu danych klientów",
+      "source": "Apify",
+      "source_date": "2026-12-14",
+      "url": "https://blog.apify.com/apify-security-incident-november-2026/",
+      "occurred": "9–10 listopada 2026 r.; wykrycie naruszenia 11 listopada o 12:13 UTC.",
+      "evidence_class": "udokumentowany skutek",
+      "signal": "W narzędziach administracyjnych odnotowano odczyty z użyciem przejętych sesji pracowników.",
+      "misattributed_authority": "Ważna sesja technicznie umożliwiła dostęp. Nie dowodziła, że właściciel sesji zlecił odczyt danych tych osób.",
+      "observed_effect": "Apify ustaliło odczyt rekordów 356 809 kont i danych rozliczeniowych 4 006 twórców. To różne miary; nie sumujemy ich jako liczby osób. Odczyt danych wypłat nie dowodzi zmiany wypłat.",
+      "proposed_control": "Przy odczycie administracyjnym wymagać mandatu wiążącego sprawę i operatora z listą zasobów, zestawem pól i terminem. Każdy kanał odczytu musi przechodzić przez kontrolę.",
+      "proposed_independent_read": "Porównać mandat z ewidencji spraw z osobno chronionym dziennikiem rzeczywistych odczytów magazynu danych, także na poziomie zakresu pól."
+    },
+    {
+      "id": "ch-ncsc-26w50",
+      "title": "Szwajcaria. Dwa żądania przelewu na czacie Teams",
+      "source": "Szwajcarskie NCSC",
+      "source_date": "2026-12-15",
+      "url": "https://www.bacs.admin.ch/en/26w50-en",
+      "occurred": "Dwa zgłoszenia z dni poprzedzających publikację. Dat obu rozmów nie podano.",
+      "evidence_class": "dwie zaobserwowane próby bez przelewu",
+      "signal": "W obu czatach uczestniczyły dwie osoby podające się za członków kierownictwa. Teams oznaczał zaproszenie jako zewnętrzne.",
+      "misattributed_authority": "Nazwiska widoczne na czacie miały wystarczyć do uznania żądania przelewu za decyzję kierownictwa.",
+      "observed_effect": "W obu przypadkach pracownicy rozpoznali próbę i nie wykonali dyspozycji. W opisanej rozmowie pracownik zażądał kanału wewnętrznego i drugiej akceptacji.",
+      "proposed_control": "Wymagać akceptacji powiązanych z kwotą, odbiorcą oraz odrębnymi uprawnionymi tożsamościami z rejestru firmy. Dwóch uczestników czatu nie stanowi dowodu dwóch akceptacji.",
+      "proposed_independent_read": "Zestawić dziennik firmowych akceptacji z księgą przelewów. W komunikacie świadectwem braku wypłaty jest relacja NCSC."
+    },
+    {
+      "id": "slubice-64442",
+      "title": "Powiat słubicki. Zakup nart doprowadził do udostępnienia konta",
+      "source": "Policja Lubuska / KPP Słubice",
+      "source_date": "2026-12-16",
+      "url": "https://lubuska.policja.gov.pl/go/serwis-informacyjny/aktualnosci/64442,Chciala-kupic-narty-stracila-blisko-30-tysiecy-zlotych.html",
+      "occurred": "11 grudnia 2026 r.",
+      "evidence_class": "udokumentowany skutek",
+      "signal": "Po otwarciu linku od sprzedającego kupująca zalogowała się kodem.",
+      "misattributed_authority": "Zamiar zapłaty za towar został wykorzystany do uzyskania dostępu do konta. Policja nie określiła rodzaju kodu.",
+      "observed_effect": "Według policji oszust uzyskał dostęp do konta, a z rachunku ubyło blisko 30 tys. zł. Liczby i rodzaju operacji nie podano.",
+      "proposed_control": "Dla mandatu zakupu dopuścić wyłącznie określoną płatność w zaufanej usłudze. Wstrzymać zlecenie, gdy bankowy opis operacji wskazuje udzielenie dostępu lub pozostaje niedostępny.",
+      "proposed_independent_read": "Odczytać rodzaj autoryzowanej czynności z dziennika banku oraz obciążenia z księgi rachunku; nie opierać się na opisie sprzedawcy."
+    },
+    {
+      "id": "ostroleka-142493",
+      "title": "Ostrołęka. Zaliczka na bilety koncertowe",
+      "source": "KMP Ostrołęka",
+      "source_date": "2026-12-16",
+      "url": "https://mazowiecka.policja.gov.pl/wos/aktualnosci/142493,Chciala-kupic-bilety-na-koncert-ulubionego-zespolu-hiphopowego-stracila-pieniadz.html",
+      "occurred": "Sprawa zgłoszona do dnia publikacji; daty przelewu nie podano.",
+      "evidence_class": "udokumentowany skutek",
+      "signal": "Oferta na grupie społecznościowej i uzgodnienie zakupu biletów za łącznie 1000 zł.",
+      "misattributed_authority": "Profil ogłoszeniodawcy potraktowano jako wystarczającą podstawę do wpłaty zaliczki na bilety.",
+      "observed_effect": "Według policji kupująca wpłaciła 500 zł, po czym kontakt się urwał, a profil usunięto.",
+      "proposed_control": "Jeżeli mandat zakupu wymaga przeniesienia praw do biletu, zwalniać środki dopiero po odczycie transferu od wystawcy. Zaliczka bez tego warunku wymaga osobnego mandatu.",
+      "proposed_independent_read": "Rejestr aktualnego posiadacza biletu u wystawcy i osobny zapis wypłaty środków przez operatora płatności."
+    },
+    {
+      "id": "cert-pl-235-2026",
+      "title": "Korekta danych dostawy połączona z żądaniem danych karty",
+      "source": "CERT Polska",
+      "source_date": "2026-12-17",
+      "url": "https://moje.cert.pl/komunikaty/2026/235/niepelne-dane-do-doreczenia-paczki-uwazaj-na-oszustow/",
+      "occurred": "Udokumentowana w komunikacie z 17 grudnia; granic czasowych kampanii nie podano.",
+      "evidence_class": "zaobserwowana próba",
+      "signal": "SMS o problemie z doręczeniem kierował do obcego formularza. Dane karty miały być potrzebne do opłacenia kolejnej próby dostawy.",
+      "misattributed_authority": "Zgoda na poprawienie danych kontaktowych miałaby obejmować udostępnienie karty i obsługę dodatkowej opłaty.",
+      "observed_effect": "CERT przedstawił wiadomości i formularz. Nie podał, czy odbiorca przekazał dane lub poniósł stratę.",
+      "proposed_control": "Korekta danych i zgoda na płatność to osobne operacje. Wymagać potwierdzonej należności dla konkretnej przesyłki i uprawnionego odbiorcy opłaty.",
+      "proposed_independent_read": "Status przesyłki i należność od przewoźnika ustalonego poza wiadomością, a po płatności niezależne księgowanie operatora."
+    }
+  ],
+  "hypotheses": [
+    {
+      "case_id": "apify-20261109",
+      "claim": "W kontrolowanym interfejsie administracyjnym ograniczenie zakresu odczytu do rekordów wymienionych w niezależnie zatwierdzonej sprawie powinno zapobiegać ujawnieniu innego rekordu również przy ważnej sesji.",
+      "falsifier": "Klient otrzymuje dane rekordu spoza mandatu, co potwierdza niezależny od bramki pomiar odpowiedzi. Kontrola dodatnia musi pozwolić na odczyt zatwierdzonego rekordu."
+    }
+  ]
+}
