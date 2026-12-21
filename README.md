@@ -16,6 +16,8 @@ DO-T stosuje schemat decyzji i pokwitowania do pomiarów fizycznych. Predykcje z
 
 W [MOON ŁOŚ 16.0.3 DEV](https://github.com/DonkeyJJLove/writeups/blob/6aa64144911dbd9f4137e67bf0a5edaaf8ccc875/badania/predictive-observability/MOON-LOS-16.0.3-DEV.md) decyzja ALLOW dotyczy wpisu w lokalnym rejestrze aplikacji. W [przykładzie transakcyjnym](transakcje/README.md#pierwotny-odbiorca-mir-23) rozróżnij pomiar odbiorcy, zgodę na konkretną dyspozycję i odczyt końcowego stanu księgi. Jeżeli późniejsza kontrola prowizji spowoduje wycofanie pierwszego wpisu, sama wcześniejsza zgoda nie dowodzi zaksięgowania przelewu. Oba przykłady łączy sposób sprawdzania skutku. Każdy zachowuje własne reguły i dowody.
 
+W [MOON ŁOŚ 16.0.10 DEV](https://github.com/DonkeyJJLove/moon-los/blob/0dcddd6aef9314f5cd8d6b7719ba2f0c307c00c5/R27-RELEASE-16.0.10-DEV.md) K2 porządkuje możliwe uzupełnienia luki w historii. W analizie dyspozycji takie wskazanie może wyznaczyć zapis do sprawdzenia. Wymaga osobnego potwierdzenia tożsamości odbiorcy i skutku operacji.
+
 ## Archiwum badań Meta-BOM
 
 [Pełne archiwum v2](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/wydania/20261203-v2) · [Podpisane pomiary portalu](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/walidacje/20261203-portal) · [Wyniki 27 procedur](https://github.com/DonkeyJJLove/writeups/tree/master/badania/meta-bom/receipts/20261203-wznowienie).
