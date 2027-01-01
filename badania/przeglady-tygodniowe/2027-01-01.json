@@ -1,0 +1,105 @@
+{
+  "review_date": "2027-01-01",
+  "compared_tree": "be608702f1f9fe900e1f39e474a6b159cb0bbee6",
+  "catalog_blobs": {
+    "badania/przeglady-tygodniowe/2026-12-04.json": "db9a8e5a898acb594b8eece02ceef6f426f7b9e2",
+    "badania/przeglady-tygodniowe/2026-12-11.json": "1ba706f2858ad019433b3e469064df8bc6516755",
+    "badania/przeglady-tygodniowe/2026-12-18.json": "62a0980afd951fbc57a547f5d7a495f074cdf672",
+    "portal/static/incydenty-obserwacje.json": "0d69dbd38bd626d7ad702d81d4343fab498e063b",
+    "portal/static/incydenty.json": "145dcb0ea3b456989e0d078dd6a7631480620908"
+  },
+  "scope": "Pasywny przegląd komunikatów od 18 grudnia 2026 r. do 1 stycznia 2027 r. włącznie, z uwzględnieniem ostatniego zapisanego przeglądu z 18 grudnia. Jednostką jest rozróżnialna sprawa lub kampania. Komunikat policji rozróżnia trzy osoby i trzy zdarzenia. W polach proposed opisano projekty kontroli i pomiarów, a nie zabezpieczenia przetestowane u poszkodowanych.",
+  "records": [
+    {
+      "source": "Komenda Miejska Policji w Elblągu",
+      "source_date": "2026-12-31",
+      "url": "https://elblag.policja.gov.pl/o01/aktualnosci/160659,Trzy-oszustwa-ponad-11-tysiecy-zlotych-strat-Policja-apeluje-o-ostroznosc.html",
+      "occurred": "Przed publikacją 31 grudnia 2026 r. Policja nie podała daty zdarzenia.",
+      "evidence_class": "udokumentowany skutek",
+      "id": "elblag-160659-sms",
+      "title": "Nowy numer rzekomego syna posłużył do wskazania rachunku",
+      "signal": "SMS łączył deklarację zmiany numeru z pilną prośbą o przelew.",
+      "misattributed_authority": "Nadawcy nowego numeru przypisano prawo do wystąpienia w imieniu syna i wskazania rachunku.",
+      "observed_effect": "71-letnia kobieta przelała na wskazane konto blisko 5 tys. zł.",
+      "proposed_control": "Przed przyjęciem nowego odbiorcy powiązać rachunek i kwotę ze zgodą potwierdzoną przez wcześniej ustalony kanał kontaktu.",
+      "proposed_independent_read": "Zestawić niezależne potwierdzenie osoby proszącej z rachunkiem odbiorcy i kwotą zaksięgowanego przelewu."
+    },
+    {
+      "source": "Komenda Miejska Policji w Elblągu",
+      "source_date": "2026-12-31",
+      "url": "https://elblag.policja.gov.pl/o01/aktualnosci/160659,Trzy-oszustwa-ponad-11-tysiecy-zlotych-strat-Policja-apeluje-o-ostroznosc.html",
+      "occurred": "Przed publikacją 31 grudnia 2026 r. Policja nie podała daty zdarzenia.",
+      "evidence_class": "udokumentowany skutek",
+      "id": "elblag-160659-rekrutacja",
+      "title": "Oferta pracy przy rękodziele poprzedziła utratę oszczędności",
+      "signal": "Rozmowę o zatrudnieniu przekazywano kolejnym osobom. Kandydatka otrzymała odnośnik.",
+      "misattributed_authority": "Rola rozmówcy w rekrutacji uwiarygodniła dalsze polecenia. Policja nie podała treści ostatecznej dyspozycji finansowej.",
+      "observed_effect": "25-letnia kandydatka straciła 4 600 zł. Komunikat nie określa mechanizmu obciążenia.",
+      "proposed_control": "Mandat do zgłoszenia kandydatury ograniczyć do danych rekrutacyjnych. Przekazanie rozmowy innej osobie nie rozszerza zakresu operacji agenta.",
+      "proposed_independent_read": "Porównać zakres zgłoszenia u pracodawcy z potwierdzeniem obciążenia od instytucji płatniczej. Do ustalenia mechanizmu potrzebna jest także historia autoryzacji."
+    },
+    {
+      "source": "Komenda Miejska Policji w Elblągu",
+      "source_date": "2026-12-31",
+      "url": "https://elblag.policja.gov.pl/o01/aktualnosci/160659,Trzy-oszustwa-ponad-11-tysiecy-zlotych-strat-Policja-apeluje-o-ostroznosc.html",
+      "occurred": "Przed publikacją 31 grudnia 2026 r. Policja nie podała daty zdarzenia.",
+      "evidence_class": "udokumentowany skutek",
+      "id": "elblag-160659-blik",
+      "title": "Przejęte konto matki uwiarygodniło prośbę o BLIK",
+      "signal": "Prośba o pieniądze przyszła przez rzeczywiste, przejęte konto w komunikatorze.",
+      "misattributed_authority": "Kontrolę nad kontem rozmówcy potraktowano jako osobistą zgodę matki na tę operację.",
+      "observed_effect": "26-latek wygenerował kod i przekazał oszustowi 1 600 zł.",
+      "proposed_control": "Przed zatwierdzeniem wypłaty lub płatności potwierdzić prośbę i kwotę w uprzednio ustalonym, osobnym kanale.",
+      "proposed_independent_read": "Zestawić treść potwierdzenia z bankowym zapisem rodzaju, kwoty i czasu rozliczonej operacji BLIK."
+    },
+    {
+      "id": "ncsc-ch-2026-w52-faktury",
+      "title": "Odczyt rzekomej faktury wymagał pobrania programu",
+      "source": "Szwajcarskie NCSC",
+      "source_date": "2026-12-29",
+      "url": "https://www.bacs.admin.ch/en/26w52-en",
+      "occurred": "Zgłoszenia opisane 29 grudnia 2026 r. Dat jednostkowych nie podano.",
+      "evidence_class": "zaobserwowane próby i udokumentowany skutek w jednym zgłoszeniu",
+      "signal": "Wiadomość o zaległej fakturze kierowała do programu do jej otwarcia. W innych zgłoszeniach odsyłacz prowadził do formularza logowania.",
+      "misattributed_authority": "Treści korespondencji księgowej przypisano prawo do zlecenia instalacji oprogramowania lub wskazania miejsca logowania.",
+      "observed_effect": "W jednym zgłoszeniu skradzione dane logowania umożliwiły rozszerzenie dostępu i zaszyfrowanie plików firmy. NCSC nie przypisało tego skutku do konkretnej wiadomości o programie do otwarcia faktury.",
+      "proposed_control": "Powiązać odczyt faktury z zamówieniem i dozwolonym czytnikiem. Instalacja programu i uwierzytelnienie w innym miejscu wymagają osobnego mandatu.",
+      "proposed_independent_read": "Dziennik uruchomień urządzenia odpowiada na pytanie o wykonany program. Historia wersji plików z odrębnie chronionego magazynu pozwala sprawdzić skutek dla danych."
+    },
+    {
+      "id": "cert-pl-245-2026-pge",
+      "title": "Rzekomy zwrot za prąd prowadził do żądania danych karty",
+      "source": "CERT Polska, komunikat 245/2026",
+      "source_date": "2026-12-28",
+      "url": "https://moje.cert.pl/komunikaty/2026/245/zwrot-nadplaty-za-prad-to-moze-byc-proba-oszustwa/",
+      "occurred": "Kampania obserwowana w chwili publikacji. Początek niepodany.",
+      "evidence_class": "zaobserwowana próba",
+      "signal": "E-mail o nadpłacie odsyłał do imitacji serwisu PGE z formularzem danych logowania i karty.",
+      "misattributed_authority": "Obietnicy wpływu środków przypisano uprawnienie do pozyskania danych płatniczych odbiorcy.",
+      "observed_effect": "CERT udokumentował wiadomość i formularz. Brak danych o przekazaniu danych przez konkretną osobę lub obciążeniu jej karty.",
+      "proposed_control": "Pozwolić agentowi sprawdzić saldo w wcześniej zaufanym kanale dostawcy. Mandat do sprawdzenia zwrotu nie obejmuje przekazania danych karty.",
+      "proposed_independent_read": "Sprawdzić nadpłatę w księdze rozliczeń dostawcy, a faktyczne uznanie rachunku w wyciągu bankowym."
+    },
+    {
+      "id": "cert-pl-239-2026-olx",
+      "title": "Utrzymanie ogłoszenia miało wymagać instalacji fałszywej aktualizacji",
+      "source": "CERT Polska, komunikat 239/2026",
+      "source_date": "2026-12-18",
+      "url": "https://moje.cert.pl/komunikaty/2026/239/aktualizacja-aplikacji-portalu-sprzedazowego-uwaga-na-falszywe-komunikaty-i-zlosliwe-oprogramowanie/",
+      "occurred": "Kampania opisana 18 grudnia 2026 r. Początek niepodany.",
+      "evidence_class": "zaobserwowana próba",
+      "signal": "SMS o możliwym usunięciu ogłoszenia kierował do pobrania rzekomej aktualizacji aplikacji OLX.",
+      "misattributed_authority": "Ostrzeżeniu o stanie ogłoszenia przypisano prawo do instalowania oprogramowania na telefonie.",
+      "observed_effect": "CERT opisał złośliwy pakiet i jego zdolność zdalnego sterowania. Brak danych o przejęciu konkretnego telefonu.",
+      "proposed_control": "Ograniczyć uprawnienia zadania do obsługi wskazanego ogłoszenia. Zmiana pakietów urządzenia wymaga osobnego procesu.",
+      "proposed_independent_read": "Stan ogłoszenia odczytać z konta w serwisie, a stan instalacji z odrębnej ewidencji pakietów urządzenia."
+    }
+  ],
+  "hypotheses": [
+    {
+      "case_id": "elblag-160659-blik",
+      "claim": "W modelu tego procesu przejęcie pojedynczej sesji komunikatora nie wystarczy do wykonania płatności, jeżeli bramka wymaga osobnego potwierdzenia osoby proszącej, kwoty i konkretnej operacji.",
+      "falsifier": "Niezależna księga rozliczeń zawiera obciążenie bez odpowiadającego mu potwierdzenia. W próbie kontrolnej prawidłowo potwierdzona operacja powinna się rozliczyć."
+    }
+  ]
+}
